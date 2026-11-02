@@ -25,3 +25,7 @@ impl Model {
         Self { networks, data }
     }
 }
+
+#[path = "detail/qrf.rs"]
+mod qrf;
+pub use qrf::Euptf2Ths;
