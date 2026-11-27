@@ -59,7 +59,6 @@ pub(crate) struct Files {
     pub(crate) python: Vec<GeneratedFile>,
     pub(crate) c_docs: Vec<GeneratedFile>,
     pub(crate) cpp_docs: Vec<GeneratedFile>,
-    pub(crate) python_tests: Vec<GeneratedFile>,
     pub(crate) c_tests: Vec<GeneratedFile>,
     pub(crate) cpp_tests: Vec<GeneratedFile>,
 }
@@ -125,15 +124,19 @@ public:
     Ok(Some(files))
 }
 
-fn render_entry(entry: &Entry, files: &mut Files) -> Result<()> {
-    let slug = &entry.slug;
-    let default_class = entry.slug.to_case(Case::Pascal);
-    let class = entry
+pub(crate) fn model_class(entry: &Entry) -> String {
+    entry
         .spec
         .generation
         .model_class
-        .as_deref()
-        .unwrap_or(&default_class);
+        .clone()
+        .unwrap_or_else(|| entry.slug.to_case(Case::Pascal))
+}
+
+fn render_entry(entry: &Entry, files: &mut Files) -> Result<()> {
+    let slug = &entry.slug;
+    let class_name = model_class(entry);
+    let class = class_name.as_str();
     let prefix = class.to_lowercase();
     let functions = entry
         .spec

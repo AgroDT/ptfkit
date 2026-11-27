@@ -133,6 +133,7 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
     } = loaded;
     let catalog = catalog::render(&entries, &definitions);
     let all_compiled = compile::functions(entries.clone())?;
+    let python_tests = python::render_tests(&all_compiled);
     let compiled = all_compiled
         .into_iter()
         .filter(|f| !crate::neural::public::enabled(&f.entry.spec.functions[f.function_index]))
@@ -185,7 +186,6 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
         native.cpp_modules.extend(dense.cpp);
         python.extension.extend(dense.extension);
         python.wrappers.extend(dense.python);
-        python.tests.extend(dense.python_tests);
         for (files, extra, directory) in [
             (&mut reference_c, dense.c_docs, "headers"),
             (&mut reference_cpp, dense.cpp_docs, "modules"),
@@ -215,7 +215,7 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
             Output::new(&output::RUST, rust),
             Output::new(&output::PYTHON_EXTENSION, python.extension),
             Output::new(&output::PYTHON_WRAPPER, python.wrappers),
-            Output::new(&output::PYTHON_TEST, python.tests),
+            Output::new(&output::PYTHON_TEST, python_tests),
             Output::new(&output::NATIVE_C, native.c_headers),
             Output::new(&output::NATIVE_CPP_MODULE, native.cpp_modules),
             Output::new(&output::NATIVE_C_TEST, native.c_tests),

@@ -797,6 +797,16 @@ pub(crate) enum EstimateMode {
     Geometric,
 }
 
+impl EstimateMode {
+    pub(crate) fn variant(self) -> &'static str {
+        match self {
+            Self::Arithmetic => "Arithmetic",
+            Self::Log10 => "Log10",
+            Self::Geometric => "Geometric",
+        }
+    }
+}
+
 impl VerificationKind {
     pub(crate) const ALL: [Self; 2] = [Self::Published, Self::Calculated];
 
