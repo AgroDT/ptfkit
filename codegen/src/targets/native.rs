@@ -1420,14 +1420,19 @@ fn module_test(slug: &str, functions: &[&CompiledFunction]) -> Result<String> {
     let type_traits = functions
         .iter()
         .any(|function| matches!(function.core.output, Output::Struct(_)));
-    let mut writer = Writer::new();
-    writer.line(format_args!(
-        "{HEADER}\n#include \"support/close_enough.h\""
-    ));
+    let mut includes = String::from("#include \"support/close_enough.h\"");
     if type_traits {
-        writer.line("#include <type_traits>");
+        includes.push_str("\n#include <type_traits>");
     }
-    writer.line(format_args!("\nimport ptfkit.{slug};\n"));
+    let import = format!("import ptfkit.{slug};");
+    // GCC needs the standard headers before importing a bundled model's C++ types.
+    let (first, second) = if crate::neural::public::has_model(&functions[0].entry) {
+        (includes, import)
+    } else {
+        (import, includes)
+    };
+    let mut writer = Writer::new();
+    writer.line(format_args!("{HEADER}\n{first}\n\n{second}\n"));
     writer.line("int main() {");
     writer.indented(|writer| {
     for function in functions {
