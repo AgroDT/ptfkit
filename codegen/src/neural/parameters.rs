@@ -137,6 +137,8 @@ pub(super) fn render(model: &Model, slug: &str) -> (String, String) {
         writeln!(rust,"Network{{nboot:{},widths:vec![{widths}],activations:vec![{}],inputs:vec![{}],outputs:vec![{}],offset:{}}},",n.nboot,n.activations.iter().map(|a|format!("{a:?}.into()")).collect::<Vec<_>>().join(","),rs_scales(&n.inputs),rs_scales(&n.outputs),n.offset).unwrap();
     }
     c.push_str("};\n");
+    // C++-only SDK consumers compile this translation unit as C++.
+    c.push_str("#ifdef __cplusplus\nextern \"C\"\n#endif\n");
     writeln!(c,"ptfkit_model_status ptfkit_detail_{slug}_builtin(ptfkit_model **out){{return ptfkit_detail_model_from_arrays(networks,weights,out);}}").unwrap();
     rust.push_str("];Model::from_bundled(networks,&WEIGHTS)}\n");
     (c, rust)

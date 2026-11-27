@@ -189,6 +189,14 @@ jobs:
       - name: Test ptfkit-native
         run: ctest --test-dir targets/ptfkit-native/build --output-on-failure
 
+      - name: Test installed SDK from a C++-only project
+        run: |
+          cmake --install targets/ptfkit-native/build --prefix "$RUNNER_TEMP/ptfkit-sdk"
+          cmake -S targets/ptfkit-native/tests/installed_cpp -B "$RUNNER_TEMP/ptfkit-client" \
+            -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/ptfkit-sdk"
+          cmake --build "$RUNNER_TEMP/ptfkit-client"
+          ctest --test-dir "$RUNNER_TEMP/ptfkit-client" --output-on-failure
+
   docs:
     name: Build Documentation
     runs-on: ubuntu-latest
