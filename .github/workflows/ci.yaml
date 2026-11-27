@@ -193,6 +193,8 @@ jobs:
         run: |
           cmake --install targets/ptfkit-native/build --prefix "$RUNNER_TEMP/ptfkit-sdk"
           cmake -S targets/ptfkit-native/tests/installed_cpp -B "$RUNNER_TEMP/ptfkit-client" \
+            -DCMAKE_CXX_COMPILER="$(mise where clangxx)/bin/clang++" \
+            -DCMAKE_CXX_COMPILER_CLANG_SCAN_DEPS="$(mise where clang_tools)/bin/clang-scan-deps" \
             -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/ptfkit-sdk"
           cmake --build "$RUNNER_TEMP/ptfkit-client"
           ctest --test-dir "$RUNNER_TEMP/ptfkit-client" --output-on-failure
