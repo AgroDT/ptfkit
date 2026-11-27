@@ -1,10 +1,11 @@
-//! Authenticate the canonical container and prepare uncommitted typed arrays.
+//! Prepare typed model arrays from the NumPy weights and YAML declarations.
 use super::{
     Model, ModelError,
     engine::{Network, Scale},
 };
 use crate::model::{DenseEnsembleDefinition, Entry, NeuralChannel};
-use sha2::{Digest, Sha256};
+use anyhow::{Context, ensure};
+use npyz::NpyFile;
 use std::{collections::BTreeMap, fmt::Write as _, path::Path};
 
 const HEADER: &str = "// @prepared by ptfkit-codegen; DO NOT COMMIT.\n";
@@ -18,7 +19,6 @@ fn declarations(entry: &Entry) -> anyhow::Result<BTreeMap<usize, DenseEnsembleDe
         .filter_map(|f| f.implementation.as_ref())
     {
         for definition in implementation.networks.values() {
-            crate::semantic::neural::validate_definition(definition)?;
             if let Some(previous) =
                 networks.insert(definition.parameters.network, definition.clone())
                 && previous != *definition
@@ -30,60 +30,11 @@ fn declarations(entry: &Entry) -> anyhow::Result<BTreeMap<usize, DenseEnsembleDe
             }
         }
     }
-    if networks.is_empty() || networks.keys().copied().ne(0..networks.len()) {
-        return Err(ModelError::Data.into());
-    }
+    ensure!(
+        !networks.is_empty() && networks.keys().copied().eq(0..networks.len()),
+        "network indices must be consecutive starting at zero"
+    );
     Ok(networks)
-}
-
-pub(super) fn decode(entry: &Entry, bytes: &[u8]) -> anyhow::Result<Model> {
-    let declarations = declarations(entry)?;
-    let scale = |c: &NeuralChannel| Scale {
-        kind: c.scale.clone(),
-        params: c.params.clone(),
-    };
-    let networks = declarations
-        .values()
-        .map(|n| Network {
-            nboot: n.members,
-            widths: n.widths.clone(),
-            activations: n.activations.clone(),
-            offset: n.parameters.offset,
-            inputs: n.inputs.iter().map(scale).collect(),
-            outputs: n.outputs.iter().map(scale).collect(),
-        })
-        .collect::<Vec<_>>();
-    let mut values = 0;
-    for (index, n) in networks.iter().enumerate() {
-        if n.offset != values {
-            return Err(ModelError::ParameterDefinition { network: index }.into());
-        }
-        values += n.nboot
-            * n.widths
-                .windows(2)
-                .map(|w| w[0] * w[1] + w[1])
-                .sum::<usize>();
-    }
-    let mut model = Model {
-        networks,
-        data: Vec::new(),
-    };
-    let mut metadata = super::pack::encode(&model);
-    metadata.truncate(metadata.len() - 8);
-    metadata.extend_from_slice(&(values as u64).to_le_bytes());
-    if !bytes.starts_with(&metadata) || bytes.len() != metadata.len() + values * 8 {
-        return Err(ModelError::Data.into());
-    }
-    model.data = bytes[metadata.len()..]
-        .as_chunks::<8>()
-        .0
-        .iter()
-        .map(|b| f64::from_le_bytes(*b))
-        .collect();
-    if model.data.iter().any(|v| !v.is_finite()) {
-        return Err(ModelError::Data.into());
-    }
-    Ok(model)
 }
 
 fn c_float(value: f64) -> String {
@@ -191,26 +142,45 @@ pub(super) fn render(model: &Model, slug: &str) -> (String, String) {
     (c, rust)
 }
 
-/// Resolve and validate the artifact declared by this source, without publication-specific paths.
-pub(super) fn load(entry: &Entry) -> anyhow::Result<Model> {
+fn load(entry: &Entry) -> anyhow::Result<Model> {
     let declarations = declarations(entry)?;
-    let artifact = &declarations.values().next().unwrap().parameters.artifact;
-    if declarations
-        .values()
-        .any(|d| &d.parameters.artifact != artifact)
-    {
-        return Err(ModelError::Data.into());
+    let artifact = declarations[&0].parameters.artifact.path.clone();
+    let path = entry.path.parent().unwrap().join(&artifact);
+    let scale = |c: &NeuralChannel| Scale {
+        kind: c.scale.clone(),
+        params: c.params.clone(),
+    };
+    let mut networks = Vec::with_capacity(declarations.len());
+    let mut count = 0;
+    for n in declarations.into_values() {
+        ensure!(
+            n.parameters.artifact.path == artifact,
+            "networks in a source must share a parameter file"
+        );
+        let offset = count;
+        count += n.members
+            * n.widths
+                .windows(2)
+                .map(|w| (w[0] + 1) * w[1])
+                .sum::<usize>();
+        networks.push(Network {
+            nboot: n.members,
+            widths: n.widths,
+            activations: n.activations,
+            offset,
+            inputs: n.inputs.iter().map(scale).collect(),
+            outputs: n.outputs.iter().map(scale).collect(),
+        });
     }
-    let path = entry.path.parent().unwrap().join(&artifact.path);
-    let bytes = std::fs::read(&path)?;
-    let actual = Sha256::digest(&bytes)
-        .iter()
-        .map(|v| format!("{v:02x}"))
-        .collect::<String>();
-    if artifact.sha256 != actual || artifact.bytes != bytes.len() {
-        return Err(ModelError::Integrity.into());
-    }
-    decode(entry, &bytes)
+    let bytes = std::fs::read(&path).with_context(|| format!("reading {}", path.display()))?;
+    let array = NpyFile::new(bytes.as_slice())?;
+    ensure!(
+        array.shape() == [count as u64],
+        "{} must contain a one-dimensional array of {count} parameters",
+        path.display()
+    );
+    let data = array.into_vec::<f64>()?;
+    Ok(Model { networks, data })
 }
 
 pub(crate) fn prepare(root: &Path, entries: &[Entry]) -> anyhow::Result<()> {

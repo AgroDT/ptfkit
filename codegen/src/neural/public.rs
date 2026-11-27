@@ -119,8 +119,6 @@ public:
         .iter()
         .filter(|e| e.spec.functions.iter().any(enabled))
     {
-        // Generation and preparation share the same parameter resolution and validation.
-        super::parameters::load(entry)?;
         render_entry(entry, &mut files)?;
     }
     Ok(Some(files))

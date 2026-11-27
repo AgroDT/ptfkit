@@ -65,12 +65,9 @@ functions:
       primary:
         parameters:
           artifact:
-            path: controlled.ptfm
-            sha256: d44ba75d4010d0e37e0fc6e156a903e08e3780ffde6e021e2162bcc9ab64ba16
-            bytes: 252
+            path: controlled.npy
             license: CC0-1.0
           network: 0
-          offset: 0
         members: 2
         widths:
         - 1
@@ -91,12 +88,9 @@ functions:
       secondary:
         parameters:
           artifact:
-            path: controlled.ptfm
-            sha256: d44ba75d4010d0e37e0fc6e156a903e08e3780ffde6e021e2162bcc9ab64ba16
-            bytes: 252
+            path: controlled.npy
             license: CC0-1.0
           network: 1
-          offset: 4
         members: 2
         widths:
         - 1

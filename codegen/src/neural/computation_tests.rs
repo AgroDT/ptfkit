@@ -14,8 +14,8 @@ fn fixture() -> (PathBuf, Entry) {
     )
     .unwrap();
     fs::write(
-        root.join("specs/functions/controlled.ptfm"),
-        include_bytes!("../fixtures/controlled.ptfm"),
+        root.join("specs/functions/controlled.npy"),
+        include_bytes!("../fixtures/controlled.npy"),
     )
     .unwrap();
     let entries = crate::specs::load(&root).unwrap();
@@ -306,45 +306,10 @@ fn compiled_prepared_c_and_rust_arrays_preserve_binary64_bits() {
 }
 
 #[test]
-fn preparation_rejects_corruption_and_inconsistent_parameter_artifacts() {
-    let (root, entry) = fixture();
-    let path = root.join("specs/functions/controlled.ptfm");
-    let original = fs::read(&path).unwrap();
-    let mut corrupt = original.clone();
-    *corrupt.last_mut().unwrap() ^= 1;
-    fs::write(&path, &corrupt).unwrap();
-    let error = super::parameters::prepare(&root, std::slice::from_ref(&entry)).unwrap_err();
-    assert!(matches!(
-        error.downcast_ref::<super::ModelError>(),
-        Some(super::ModelError::Integrity)
-    ));
-    fs::write(&path, &original).unwrap();
-    let mut inconsistent = entry.clone();
-    inconsistent.spec.functions[0]
-        .implementation
-        .as_mut()
-        .unwrap()
-        .networks
-        .get_mut("secondary")
-        .unwrap()
-        .parameters
-        .artifact
-        .path = "other.ptfm".into();
-    let error = super::parameters::prepare(&root, &[inconsistent]).unwrap_err();
-    assert!(matches!(
-        error.downcast_ref::<super::ModelError>(),
-        Some(super::ModelError::Data)
-    ));
-    let mut truncated = original.clone();
-    truncated.pop();
-    let error = super::parameters::decode(&entry, &truncated).err().unwrap();
-    assert!(matches!(
-        error.downcast_ref::<super::ModelError>(),
-        Some(super::ModelError::Data)
-    ));
-    let mut blocked = entry;
+fn blocked_model_needs_no_parameter_file() {
+    let (root, mut blocked) = fixture();
     blocked.spec.functions[0].status = "blocked".into();
-    fs::remove_file(path).unwrap();
+    fs::remove_file(root.join("specs/functions/controlled.npy")).unwrap();
     super::parameters::prepare(&root, std::slice::from_ref(&blocked)).unwrap();
     assert!(super::public::render(&root, &[blocked]).unwrap().is_none());
     fs::remove_dir_all(root).unwrap();

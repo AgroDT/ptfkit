@@ -4,7 +4,6 @@ mod computation;
 mod computation_tests;
 #[allow(dead_code)] // Executed by emitted targets; the generator only needs its metadata types.
 pub(crate) mod engine;
-pub(crate) mod pack;
 pub(crate) mod parameters;
 pub(crate) mod public;
 #[cfg(test)]
@@ -17,10 +16,6 @@ pub(crate) enum ModelError {
     ParameterDefinition { network: usize },
     #[error("unsupported dense model contract in {function}")]
     Contract { function: String },
-    #[error("neural artifact SHA-256 mismatch")]
-    Integrity,
-    #[error("neural parameter data is non-finite, truncated, or has trailing values")]
-    Data,
 }
 
 pub(crate) struct Model {

@@ -494,26 +494,19 @@
                 "additionalProperties": false,
                 "required": [
                   "artifact",
-                  "network",
-                  "offset"
+                  "network"
                 ],
                 "properties": {
                   "artifact": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": ["path", "sha256", "bytes", "license"],
+                    "required": ["path", "license"],
                     "properties": {
                       "path": {"type": "string", "minLength": 1},
-                      "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-                      "bytes": {"type": "integer", "minimum": 1},
                       "license": {"type": "string", "minLength": 1}
                     }
                   },
                   "network": {
-                    "type": "integer",
-                    "minimum": 0
-                  },
-                  "offset": {
                     "type": "integer",
                     "minimum": 0
                   }

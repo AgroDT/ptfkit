@@ -247,10 +247,9 @@ generate targets are documented in the
 
 Dense neural PTFs declare their architectures in `implementation.networks` and
 use the same ordered `implementation.variables` pipeline as formulas and trees.
-A network declaration contains a parameter artifact reference, network index and
-offset, member count, layer widths and activations, and named input/output channels
-with reusable scaling transforms. Parameters are authenticated against those
-declarations before preparation or generation.
+A network declaration contains a parameter artifact reference, network index, member count, layer widths and activations, and named input/output channels
+with reusable scaling transforms. The generator derives parameter offsets from
+the network dimensions in index order.
 
 | Variable operation | Meaning |
 | --- | --- |
@@ -269,7 +268,7 @@ numeric variables. Statistics fields use names such as `theta_r_mean` and
 `theta_r_std`, accessible through the existing record expression syntax.
 
 Dense-network operations select the dense backend through the normal generation
-pipeline. Network parameter declarations contain the binary path, size, SHA-256,
+pipeline. Network parameter declarations contain the NumPy array path
 and license. The source specification owns public model names and scientific
 computation. Run `mise run models:prepare` before target builds. Bundled parameters
 are shared immutable data; initialize the model explicitly and call named methods.

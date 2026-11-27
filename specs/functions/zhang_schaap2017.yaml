@@ -126,12 +126,9 @@ functions:
         retention:
           parameters:
             artifact: &rosetta_parameters
-              path: ../models/rosetta3/rosetta3.ptfm
-              sha256: d4d2ca39f41762830f736c70fba16ed68a81cb52d4639b1f48c6a24e502c4796
-              bytes: 2212632
+              path: ../models/rosetta3/rosetta3.npy
               license: CC0-1.0
             network: 0
-            offset: 0
           members: 1000
           widths:
           - 3
@@ -189,7 +186,6 @@ functions:
           parameters:
             artifact: *rosetta_parameters
             network: 4
-            offset: 272000
           members: 100
           widths:
           - 4
@@ -467,7 +463,6 @@ functions:
           parameters:
             artifact: *rosetta_parameters
             network: 1
-            offset: 59000
           members: 1000
           widths:
           - 4
@@ -531,7 +526,6 @@ functions:
           parameters:
             artifact: *rosetta_parameters
             network: 4
-            offset: 272000
           members: 100
           widths:
           - 4
@@ -822,7 +816,6 @@ functions:
           parameters:
             artifact: *rosetta_parameters
             network: 2
-            offset: 124000
           members: 1000
           widths:
           - 5
@@ -892,7 +885,6 @@ functions:
           parameters:
             artifact: *rosetta_parameters
             network: 4
-            offset: 272000
           members: 100
           widths:
           - 4
@@ -1196,7 +1188,6 @@ functions:
           parameters:
             artifact: *rosetta_parameters
             network: 3
-            offset: 195000
           members: 1000
           widths:
           - 6
@@ -1272,7 +1263,6 @@ functions:
           parameters:
             artifact: *rosetta_parameters
             network: 4
-            offset: 272000
           members: 100
           widths:
           - 4

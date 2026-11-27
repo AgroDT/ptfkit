@@ -18,7 +18,6 @@ pub(crate) struct DenseEnsembleDefinition {
 pub(crate) struct NeuralParameters {
     pub(crate) artifact: NeuralArtifact,
     pub(crate) network: usize,
-    pub(crate) offset: usize,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq)]
@@ -108,7 +107,5 @@ pub(crate) struct RawNeuralVariable {
 #[serde(deny_unknown_fields)]
 pub(crate) struct NeuralArtifact {
     pub(crate) path: String,
-    pub(crate) sha256: String,
-    pub(crate) bytes: usize,
     pub(crate) license: String,
 }
