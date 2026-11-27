@@ -773,6 +773,7 @@ impl Function {
 pub(crate) struct VerificationCase {
     pub(crate) id: String,
     pub(crate) kind: VerificationKind,
+    pub(crate) estimate: Option<EstimateMode>,
     pub(crate) inputs: BTreeMap<String, VerificationInput>,
     pub(crate) expected: BTreeMap<String, f64>,
     pub(crate) source_location: Option<String>,
@@ -785,6 +786,15 @@ pub(crate) struct VerificationCase {
 pub(crate) enum VerificationKind {
     Published,
     Calculated,
+}
+
+#[derive(Clone, Copy, Debug, Default, Deserialize, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub(crate) enum EstimateMode {
+    #[default]
+    Arithmetic,
+    Log10,
+    Geometric,
 }
 
 impl VerificationKind {
@@ -1507,6 +1517,7 @@ pub(crate) struct CompiledFunction {
 
 #[derive(Clone, Debug)]
 pub(crate) struct CompiledVerificationCase {
+    pub(crate) estimate: Option<EstimateMode>,
     pub(crate) id: String,
     pub(crate) inputs: Vec<CompiledInput>,
     pub(crate) expected: Vec<f64>,

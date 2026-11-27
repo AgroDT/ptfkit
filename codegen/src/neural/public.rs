@@ -59,6 +59,7 @@ pub(crate) struct Files {
     pub(crate) python: Vec<GeneratedFile>,
     pub(crate) c_docs: Vec<GeneratedFile>,
     pub(crate) cpp_docs: Vec<GeneratedFile>,
+    pub(crate) python_tests: Vec<GeneratedFile>,
     pub(crate) c_tests: Vec<GeneratedFile>,
     pub(crate) cpp_tests: Vec<GeneratedFile>,
 }

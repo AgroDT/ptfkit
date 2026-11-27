@@ -1,6 +1,5 @@
-"""Bundled public methods checked against frozen upstream numerical cases."""
+"""Bundled model initialization and NumPy array behavior."""
 
-import json
 import sys
 import threading
 from pathlib import Path
@@ -13,38 +12,9 @@ from ptfkit import zhang_schaap2017 as api
 from ptfkit.zhang_schaap2017 import ModelInputError, Rosetta3, Rosetta3Statistics
 
 
-def test_bundled_rosetta_matches_upstream_without_a_model_file(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-):
+def test_bundled_rosetta_runs_without_a_model_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     monkeypatch.chdir(tmp_path)
-    result = Rosetta3().calc_ptf_zhang2017_mod2(sand=30, silt=30, clay=40)
-    # Frozen upstream case mod2_arith_clay_loam, not a value from the ptfkit engine.
-    assert result.mean == pytest.approx(
-        [
-            0.11921313412479762,
-            0.4348486578079577,
-            0.009109686083606867,
-            1.3094213646469939,
-            8.74047181417013,
-            1.3099307799553759,
-            -1.009187960743742,
-        ],
-        rel=1e-12,
-        abs=1e-11,
-    )
-    assert result.stddev == pytest.approx(
-        [
-            0.009022699466985867,
-            0.010140469075525323,
-            0.0022509742698824248,
-            0.0366504620061113,
-            2.930411333703784,
-            0.843530623042398,
-            1.547848314232419,
-        ],
-        rel=1e-12,
-        abs=1e-11,
-    )
+    Rosetta3().calc_ptf_zhang2017_mod2(sand=30, silt=30, clay=40)
 
 
 @pytest.fixture(scope='module')
@@ -52,39 +22,24 @@ def rosetta_model():
     return Rosetta3()
 
 
-@pytest.mark.parametrize('level', [2, 3, 4, 5])
-@pytest.mark.parametrize('mode', [0, 1, 2])
-def test_named_rosetta_broadcasts_against_upstream(rosetta_model: Rosetta3, level: int, mode: int):
-    reference = Path(__file__).resolve().parents[3] / 'specs/models/rosetta3/reference.json'
-    cases = json.loads(reference.read_text(encoding='utf-8'))['cases']
-    cases = [
-        case
-        for case in cases
-        if case['level'] == level and case['mode'] == ('arith', 'log', 'geo')[mode]
-    ]
-    assert len(cases) == 10
-    names = ('sand', 'silt', 'clay', 'bulk_density', 'theta_33', 'theta_1500')[: level + 1]
-    method = getattr(rosetta_model, f'calc_ptf_zhang2017_mod{level}')
-    for case in cases:
-        inputs = dict(zip(names, case['inputs'], strict=True))
-        scalar = method(**inputs, estimate=mode)
-        assert scalar.mean + scalar.stddev == pytest.approx(
-            case['mean'] + case['std'], rel=1e-12, abs=1e-11, nan_ok=True
-        )
-    # Two distinct upstream samples occupy rows; columns broadcast a scalar.
-    batch = {
-        name: np.array([case['inputs'][i] for case in cases[:2]][::-1])[::-1, None]
-        for i, name in enumerate(names)
-    }
-    batch['clay'] = np.repeat(batch['clay'], 3, axis=1)
+@pytest.mark.parametrize('estimate', list(api.Estimate))
+def test_rosetta_broadcasts_into_strided_outputs(rosetta_model: Rosetta3, estimate: api.Estimate):
+    method = rosetta_model.calc_ptf_zhang2017_mod2
+    sands = np.array([30.0, 50.0])[::-1]
+    silts = 80.0 - sands
+    expected = np.array(
+        [
+            method(sand=float(sand), silt=float(silt), clay=20, estimate=estimate)
+            for sand, silt in zip(sands, silts, strict=True)
+        ]
+    )
     out = Rosetta3Statistics(*(np.empty((3, 4))[::-1, ::-2].T for _ in range(14)))
-    result = method(**batch, estimate=mode, out=out)
-    expected = np.array([case['mean'] + case['std'] for case in cases[:2]])
-    for i, (actual, target) in enumerate(zip(result.mean + result.stddev, out, strict=True)):
+    result = method(
+        sand=sands[:, None], silt=silts[:, None], clay=np.full(3, 20), estimate=estimate, out=out
+    )
+    for i, (actual, target) in enumerate(zip(result, out, strict=True)):
         assert actual is target
-        np.testing.assert_allclose(
-            actual, np.repeat(expected[:, i, None], 3, axis=1), rtol=1e-12, atol=1e-11
-        )
+        np.testing.assert_array_equal(actual, np.repeat(expected[:, i, None], 3, axis=1))
 
 
 def test_named_rosetta_rejects_invalid_samples_and_shapes(rosetta_model: Rosetta3):
@@ -103,23 +58,7 @@ def test_rosetta_native_batch_uses_named_outputs_without_full_result_allocation(
     rosetta_model: Rosetta3, monkeypatch: pytest.MonkeyPatch
 ):
 
-    # The independent frozen upstream oracle is also checked by the scalar test above.
-    expected = [
-        0.11921313412479762,
-        0.4348486578079577,
-        0.009109686083606867,
-        1.3094213646469939,
-        8.74047181417013,
-        1.3099307799553759,
-        -1.009187960743742,
-        0.009022699466985867,
-        0.010140469075525323,
-        0.0022509742698824248,
-        0.0366504620061113,
-        2.930411333703784,
-        0.843530623042398,
-        1.547848314232419,
-    ]
+    expected = rosetta_model.calc_ptf_zhang2017_mod2(sand=30, silt=30, clay=40)
     storage = np.empty((6, 14))
     out = Rosetta3Statistics(*(storage[::-2, i] for i in range(14)))
 
@@ -138,11 +77,12 @@ def test_rosetta_native_batch_uses_named_outputs_without_full_result_allocation(
 
 
 def test_rosetta_batch_preserves_overlapping_predictors(rosetta_model: Rosetta3):
+    expected = rosetta_model.calc_ptf_zhang2017_mod2(sand=30, silt=30, clay=40)
     sand = np.full(3, 30.0)
     out = Rosetta3Statistics(sand[::-1], *(np.empty(3) for _ in range(13)))
     result = rosetta_model.calc_ptf_zhang2017_mod2(sand=sand, silt=30, clay=40, out=out)
-    np.testing.assert_allclose(result.theta_r_mean, 0.11921313412479762, rtol=1e-12, atol=1e-11)
-    np.testing.assert_allclose(result.k_0_mean, 1.3099307799553759, rtol=1e-12, atol=1e-11)
+    np.testing.assert_allclose(result.theta_r_mean, expected.theta_r_mean, rtol=1e-12, atol=1e-11)
+    np.testing.assert_allclose(result.k_0_mean, expected.k_0_mean, rtol=1e-12, atol=1e-11)
 
 
 def test_rosetta_rejects_unusable_output_buffers(rosetta_model: Rosetta3):
@@ -168,11 +108,12 @@ def test_rosetta_public_interface_is_method_only():
 
 
 def test_rosetta_converts_float32_output_buffers(rosetta_model: Rosetta3):
+    expected = rosetta_model.calc_ptf_zhang2017_mod2(sand=30, silt=30, clay=40)
     out = Rosetta3Statistics(*(np.empty(2, dtype=np.float32) for _ in range(14)))
     result = rosetta_model.calc_ptf_zhang2017_mod2(sand=[30, 30], silt=30, clay=40, out=out)
     assert result is out
-    np.testing.assert_allclose(result.theta_r_mean, 0.11921313412479762, rtol=1e-6)
-    np.testing.assert_allclose(result.k_0_mean, 1.3099307799553759, rtol=1e-6)
+    np.testing.assert_allclose(result.theta_r_mean, expected.theta_r_mean, rtol=1e-6)
+    np.testing.assert_allclose(result.k_0_mean, expected.k_0_mean, rtol=1e-6)
 
 
 def test_rosetta_native_batch_releases_the_gil(rosetta_model: Rosetta3):

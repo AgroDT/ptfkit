@@ -28,6 +28,6 @@ def convert(checkout: Path, output: Path) -> None:
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--upstream', type=Path, required=True)
-    parser.add_argument('--output', type=Path, default=ROOT / 'specs/models/rosetta3/rosetta3.npy')
+    parser.add_argument('--output', type=Path, default=ROOT / 'specs/models/rosetta3.npy')
     args = parser.parse_args()
     convert(args.upstream.resolve(), args.output.resolve())

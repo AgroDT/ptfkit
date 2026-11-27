@@ -2,6 +2,8 @@ use crate::model::{CompiledTolerance, CompiledVerificationCase, Function, Output
 
 #[derive(Debug, thiserror::Error)]
 pub(crate) enum CompileError {
+    #[error("verification case `{case_id}` specifies an estimate mode for a function without one")]
+    UnexpectedEstimate { case_id: String },
     #[error("compiling {function}: implementation is unavailable")]
     MissingImplementation { function: String },
     #[error("verification case `{case_id}` references unknown input `{name}`")]

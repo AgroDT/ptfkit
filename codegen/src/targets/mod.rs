@@ -185,6 +185,7 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
         native.cpp_modules.extend(dense.cpp);
         python.extension.extend(dense.extension);
         python.wrappers.extend(dense.python);
+        python.tests.extend(dense.python_tests);
         for (files, extra, directory) in [
             (&mut reference_c, dense.c_docs, "headers"),
             (&mut reference_cpp, dense.cpp_docs, "modules"),

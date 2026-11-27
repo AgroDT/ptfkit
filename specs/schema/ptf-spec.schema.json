@@ -885,6 +885,7 @@
           "properties": {
             "id": { "type": "string", "minLength": 1 },
             "kind": { "const": "published" },
+            "estimate": { "enum": ["arithmetic", "log10", "geometric"] },
             "inputs": { "type": "object", "minProperties": 1 },
             "expected": { "type": "object", "minProperties": 1 },
             "source_location": { "type": "string", "minLength": 1 },
@@ -898,6 +899,7 @@
           "properties": {
             "id": { "type": "string", "minLength": 1 },
             "kind": { "const": "calculated" },
+            "estimate": { "enum": ["arithmetic", "log10", "geometric"] },
             "inputs": { "type": "object", "minProperties": 1 },
             "expected": { "type": "object", "minProperties": 1 },
             "source_location": { "type": "string", "minLength": 1 },

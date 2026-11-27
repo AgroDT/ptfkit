@@ -4,7 +4,7 @@ title: Rosetta3 parameters
 
 # Rosetta3 parameters
 
-The bundled `specs/models/rosetta3/rosetta3.npy` contains parameters imported
+The bundled `specs/models/rosetta3.npy` contains parameters imported
 from [USDA rosetta-soil](https://github.com/usda-ars-ussl/rosetta-soil), version
 `0.3.3.dev2+g6b0e3902f`, commit `6b0e3902f8a145805d41b691dc36f8e69e898f2a`.
 Retrieval recorded with the initial bundle: 2026-10-30. Upstream license:
@@ -20,5 +20,6 @@ The NPZ metadata uses pickle; run the importer only on a trusted checkout.
 
 Use `mise run generate` and `mise run models:prepare`, followed by
 `mise run verify`. Explicit model initialization shares immutable bundled
-weights. Named public calculation methods are covered by the normal test suites;
-`specs/models/rosetta3/reference.json` retains the upstream numerical cases.
+weights. Each function’s `verification_cases` in
+`specs/functions/zhang_schaap2017.yaml` records upstream predictions and their
+estimate mode for the Rust, C, C++, and Python tests.

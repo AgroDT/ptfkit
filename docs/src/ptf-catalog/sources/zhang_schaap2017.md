@@ -62,10 +62,6 @@ Estimate Rosetta3 level 2 hydraulic means and uncertainty.
 
     Explicit predictor levels reject invalid predictors instead of silently falling back.
 
-!!! note
-
-    Full arithmetic, log10, and geometric reference results are in the frozen upstream model fixture.
-
 !!! warning
 
     A model handle is required; the reviewed CC0 parameters are bundled.
@@ -119,10 +115,6 @@ Estimate Rosetta3 level 3 hydraulic means and uncertainty.
 !!! note
 
     Explicit predictor levels reject invalid predictors instead of silently falling back.
-
-!!! note
-
-    Full arithmetic, log10, and geometric reference results are in the frozen upstream model fixture.
 
 !!! warning
 
@@ -179,10 +171,6 @@ Estimate Rosetta3 level 4 hydraulic means and uncertainty.
 
     Explicit predictor levels reject invalid predictors instead of silently falling back.
 
-!!! note
-
-    Full arithmetic, log10, and geometric reference results are in the frozen upstream model fixture.
-
 !!! warning
 
     A model handle is required; the reviewed CC0 parameters are bundled.
@@ -238,10 +226,6 @@ Estimate Rosetta3 level 5 hydraulic means and uncertainty.
 !!! note
 
     Explicit predictor levels reject invalid predictors instead of silently falling back.
-
-!!! note
-
-    Full arithmetic, log10, and geometric reference results are in the frozen upstream model fixture.
 
 !!! warning
 
