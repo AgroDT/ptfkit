@@ -220,6 +220,15 @@ fn render_module(writer: &mut Writer, slug: &str, functions: &[&CompiledFunction
     for function in functions {
         render_function_documentation(writer, function)?;
     }
+    let entry = &functions[0].entry;
+    if crate::neural::public::has_model(entry) {
+        writer.blank_line();
+        writer.line(format_args!(
+            "## {}\n",
+            crate::neural::public::model_class(entry)
+        ));
+        writer.write(crate::neural::public::documentation(entry, "###"));
+    }
     Ok(())
 }
 

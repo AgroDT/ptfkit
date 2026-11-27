@@ -113,6 +113,9 @@ fn c_header(slug: &str, functions: &[&CompiledFunction]) -> Result<String> {
     writer.write(format_args!(
         "{HEADER}\n\n#ifndef {guard}\n#define {guard}\n\n"
     ));
+    if crate::neural::public::has_model(&functions[0].entry) {
+        writer.line(format_args!("#include <ptfkit/detail/{slug}.h>"));
+    }
     for document in shared_documents(functions) {
         writer.write(format_args!("#include <ptfkit/{document}.h>\n"));
     }
@@ -201,6 +204,9 @@ fn cpp_module(slug: &str, functions: &[&CompiledFunction]) -> Result<String> {
         writer.blank_line();
     }
     writer.write(format_args!("export module ptfkit.{slug};\n\n"));
+    if crate::neural::public::has_model(&functions[0].entry) {
+        writer.line(format_args!("export import ptfkit.detail.{slug};"));
+    }
     for document in shared_documents(functions) {
         writer.write(format_args!("export import ptfkit.{document};\n"));
     }
@@ -1415,14 +1421,13 @@ fn module_test(slug: &str, functions: &[&CompiledFunction]) -> Result<String> {
         .iter()
         .any(|function| matches!(function.core.output, Output::Struct(_)));
     let mut writer = Writer::new();
-    writer.write(format_args!(
-        "{HEADER}\n\nimport ptfkit.{slug};\n\n#include \"support/close_enough.h\""
+    writer.line(format_args!(
+        "{HEADER}\n#include \"support/close_enough.h\""
     ));
     if type_traits {
-        writer.write("\n#include <type_traits>\n\n");
-    } else {
-        writer.blank_line();
+        writer.line("#include <type_traits>");
     }
+    writer.line(format_args!("\nimport ptfkit.{slug};\n"));
     writer.line("int main() {");
     writer.indented(|writer| {
     for function in functions {

@@ -117,6 +117,7 @@ fn generated_c_and_rust_execute_independent_composition_and_uncertainty_example(
         prepared.to_string_lossy(),
         r#"
 int main(void){
+    if(calc_ptf_example2026_scalar(1,2)!=3)return 18;
     ptfkit_model *model=NULL;
     if(ptfkit_densemodel_builtin(&model)!=PTFKIT_MODEL_OK)return 1;
     ptfkit_densemodel_statistics result;
@@ -143,6 +144,7 @@ int main(void){
         r#"
 fn main(){
     use example2026::{DenseModel,Estimate};
+    assert_eq!(example2026::calc_ptf_example2026_scalar(1.,2.),3.);
     let model=DenseModel::builtin().unwrap();
     for mode in [Estimate::Arithmetic,Estimate::Log10,Estimate::Geometric]{
         let v=model.calc_ptf_example2026(2.,mode).unwrap();
@@ -311,6 +313,10 @@ fn blocked_model_needs_no_parameter_file() {
     blocked.spec.functions[0].status = "blocked".into();
     fs::remove_file(root.join("specs/functions/controlled.npy")).unwrap();
     super::parameters::prepare(&root, std::slice::from_ref(&blocked)).unwrap();
-    assert!(super::public::render(&root, &[blocked]).unwrap().is_none());
+    assert!(
+        super::public::render(&[blocked], &Default::default())
+            .unwrap()
+            .is_none()
+    );
     fs::remove_dir_all(root).unwrap();
 }

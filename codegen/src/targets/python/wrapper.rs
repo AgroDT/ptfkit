@@ -104,8 +104,6 @@ if TYPE_CHECKING:"#,
         if mode == PythonGeneration::Manual {
             continue;
         }
-        let source = &functions[0].entry.spec.source;
-        let scope = &functions[0].entry.spec.scope;
         let mut classes = BTreeMap::<String, PythonResultClass>::new();
         for resolved in &functions {
             let function = &resolved.entry.spec.functions[resolved.function_index];
@@ -144,6 +142,24 @@ if TYPE_CHECKING:"#,
                 }
             }
         }
+        let entry = &functions[0].entry;
+        let neural = entry
+            .spec
+            .functions
+            .iter()
+            .find(|f| crate::neural::public::enabled(f))
+            .map(|f| {
+                let mut names = vec![
+                    crate::neural::public::model_class(entry),
+                    f.result_class().unwrap().to_owned(),
+                    "Estimate".into(),
+                    "ModelInputError".into(),
+                ];
+                names.extend(entry.spec.generation.result_aliases.keys().cloned());
+                names.sort_by_key(|name| natural_sort_key(name));
+                names
+            })
+            .unwrap_or_default();
         let functions = functions
             .iter()
             .map(|resolved| view(resolved))
@@ -160,6 +176,7 @@ if TYPE_CHECKING:"#,
                     .map(|input| input.enum_name.clone()),
             )
             .collect::<Vec<_>>();
+        exports.extend(neural.iter().cloned());
         exports.sort_by_key(|export| natural_sort_key(export));
         exports.dedup();
         let classes = classes.into_values().collect::<Vec<_>>();
@@ -170,9 +187,9 @@ if TYPE_CHECKING:"#,
             "TYPE_CHECKING, Generic, NamedTuple, TypeVar, overload"
         };
         let text = module_source(
-            source,
-            scope,
+            entry,
             typing_imports,
+            &neural,
             &classes,
             &enums,
             &functions,
@@ -187,9 +204,9 @@ if TYPE_CHECKING:"#,
 }
 
 fn module_source(
-    source: &Source,
-    scope: &Scope,
+    entry: &crate::model::Entry,
     typing_imports: &str,
+    neural: &[String],
     classes: &[PythonResultClass],
     enums: &[PythonEnum],
     functions: &[PythonFunction<'_>],
@@ -214,7 +231,7 @@ fn module_source(
         });
     }
     module.blank_line();
-    render_module_docstring(&mut module, source, scope);
+    render_module_docstring(&mut module, &entry.spec.source, &entry.spec.scope);
     module.write("from __future__ import annotations\n\n");
     if !enums.is_empty() {
         module.write("from enum import Enum\n");
@@ -229,6 +246,13 @@ fn module_source(
         module.line(format!("from ptfkit import {document} as _{document}"));
     }
     module.line("from ptfkit._dispatch import call as _call");
+    if !neural.is_empty() {
+        let slug = &entry.slug;
+        module.line(format!(
+            "from ptfkit._models_{slug} import ({})",
+            neural.join(", ")
+        ));
+    }
     module.block(
         "from ptfkit._ptfkit import (",
         |writer| {

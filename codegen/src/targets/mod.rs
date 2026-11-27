@@ -144,10 +144,13 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
     let mut rust = rust::render_with_definitions(&compiled, &definitions)?;
     let mut python = python::render_with_definitions(&compiled, &definitions)?;
     let mut native = native::render_with_definitions(&compiled, &definitions)?;
-    if let Some(dense) = crate::neural::public::render(root, &entries)? {
+    let formula_sources = compiled.iter().map(|f| f.entry.slug.as_str()).collect();
+    if let Some(dense) = crate::neural::public::render(&entries, &formula_sources)? {
         let sources = entries
             .iter()
-            .filter(|e| e.spec.functions.iter().any(crate::neural::public::enabled))
+            .filter(|e| {
+                !formula_sources.contains(e.slug.as_str()) && crate::neural::public::has_model(e)
+            })
             .collect::<Vec<_>>();
         let lib = rust
             .iter_mut()

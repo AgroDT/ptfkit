@@ -68,6 +68,10 @@ pub(crate) fn render_with_definitions(
                 &first.entry.spec.source,
                 &first.entry.spec.scope,
             ));
+            let neural = crate::neural::public::has_model(&first.entry).then(|| {
+                let path = format!("detail/{slug}.rs");
+                quote!(#[path = #path] mod neural; pub use neural::*;)
+            });
             let unique_test_modules = functions.len() > 1;
             let mut enum_names = BTreeSet::new();
             let enum_definitions = functions
@@ -118,7 +122,7 @@ pub(crate) fn render_with_definitions(
                 PathBuf::from(format!("{slug}.rs")),
                 render_tokens(
                     module_docs,
-                    quote!(#(#enum_definitions)* #(#internal_record_definitions)* #(#lookup_conversions)* #(#tree_definitions)* #(#forest_definitions)* #(#definitions)*),
+                    quote!(#neural #(#enum_definitions)* #(#internal_record_definitions)* #(#lookup_conversions)* #(#tree_definitions)* #(#forest_definitions)* #(#definitions)*),
                 ),
             ))
         })

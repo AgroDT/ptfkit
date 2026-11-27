@@ -180,3 +180,15 @@ functions:
       secondary_std: 35.70889244992065
       shifted: 82.75
     rationale: Two primary members 0 and 2; transformed mean 50.5; secondary members v and 2v.
+- name: calc_ptf_example2026_scalar
+  status: implemented
+  public_api: {name: calc_ptf_example2026_scalar, summary: Scalar example.}
+  scope: {prediction_target: Test fraction., models: {h_theta: null, k_h: null}}
+  inputs:
+    - {name: x, unit: '1', symbol: null, domain: null, description: First input.}
+    - {name: y, unit: '1', symbol: null, domain: null, description: Second input.}
+  outputs: {type: scalar, name: value, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Scalar value.}
+  implementation:
+    variables: [{name: value, expr: x + y}]
+  verification_cases:
+    - {id: sum, kind: calculated, inputs: {x: 1.0, y: 2.0}, expected: {value: 3.0}, rationale: Test addition.}
