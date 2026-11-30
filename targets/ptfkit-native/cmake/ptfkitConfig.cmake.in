@@ -2,7 +2,7 @@
 
 include("${CMAKE_CURRENT_LIST_DIR}/ptfkitTargets.cmake")
 set(ptfkit_c_FOUND TRUE)
-file(GLOB _ptfkit_model_source "${PACKAGE_PREFIX_DIR}/@CMAKE_INSTALL_DATADIR@/ptfkit/*_data.c")
+file(GLOB _ptfkit_model_source "${PACKAGE_PREFIX_DIR}/@CMAKE_INSTALL_DATADIR@/ptfkit/model_data/*.c")
 if(_ptfkit_model_source AND NOT TARGET ptfkit_model_data)
     add_library(ptfkit_model_data STATIC ${_ptfkit_model_source})
     target_include_directories(ptfkit_model_data PRIVATE "${PACKAGE_PREFIX_DIR}/@CMAKE_INSTALL_INCLUDEDIR@")

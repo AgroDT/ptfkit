@@ -111,7 +111,7 @@ fn generated_c_and_rust_execute_independent_composition_and_uncertainty_example(
     crate::targets::run(&root, loaded).unwrap();
     super::parameters::prepare(&root, &entries).unwrap();
     let include = root.join("targets/ptfkit-native/include");
-    let prepared = root.join("targets/ptfkit-native/prepared/example2026_data.c");
+    let prepared = root.join("targets/ptfkit-native/model_data/controlled.c");
     let c = format!(
         "#include <ptfkit/ptfkit.h>\n#include {:?}\n{}",
         prepared.to_string_lossy(),

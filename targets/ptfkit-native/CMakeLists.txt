@@ -22,7 +22,7 @@ target_include_directories(ptfkit_c INTERFACE
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
 )
 
-file(GLOB PTFKIT_PREPARED_MODELS CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/prepared/*_data.c")
+file(GLOB PTFKIT_PREPARED_MODELS CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/model_data/*.c")
 if(NOT PTFKIT_PREPARED_MODELS)
     message(FATAL_ERROR "Prepared model arrays are missing. In a repository checkout run mise run models:prepare; distributions must include prepared arrays.")
 endif()
@@ -33,7 +33,7 @@ if(PTFKIT_PREPARED_MODELS)
     set_target_properties(ptfkit_model_data PROPERTIES POSITION_INDEPENDENT_CODE ON)
     target_link_libraries(ptfkit_c INTERFACE $<BUILD_INTERFACE:ptfkit_model_data>)
     # Keep native archives compiler-independent: consumers compile this data once.
-    install(FILES ${PTFKIT_PREPARED_MODELS} DESTINATION ${CMAKE_INSTALL_DATADIR}/ptfkit)
+    install(FILES ${PTFKIT_PREPARED_MODELS} DESTINATION ${CMAKE_INSTALL_DATADIR}/ptfkit/model_data)
 endif()
 
 cmake_dependent_option(

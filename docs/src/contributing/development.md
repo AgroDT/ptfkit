@@ -113,9 +113,11 @@ mise run models:prepare
 ```
 
 The target build/test tasks depend on this step. Direct `cargo`, `uv`, or CMake
-builds in a checkout require the step explicitly. It authenticates the binary
-against the YAML declarations and writes exact typed arrays to ignored preparation
-directories. `generate` writes the reviewable calculation code and wrappers;
+builds in a checkout require the step explicitly. It reads the NumPy parameters and writes
+typed arrays under
+`targets/ptfkit-rs/src/model_data/` and `targets/ptfkit-native/model_data/`,
+using the artifact filename stem. `generate` writes the reviewable calculation
+code and wrappers;
 `generate-check` checks those committed products rather than large prepared arrays.
 
 Run preparation before `cargo package`, `uv build`, or SDK staging. The crate's

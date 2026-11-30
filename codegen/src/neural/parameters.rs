@@ -10,6 +10,34 @@ use std::{collections::BTreeMap, fmt::Write as _, path::Path};
 
 const HEADER: &str = "// @prepared by ptfkit-codegen; DO NOT COMMIT.\n";
 
+pub(super) fn model_name(entry: &Entry) -> anyhow::Result<&str> {
+    let network = entry
+        .spec
+        .functions
+        .iter()
+        .filter_map(|f| f.implementation.as_ref())
+        .flat_map(|implementation| implementation.networks.values())
+        .next()
+        .context("missing network parameters")?;
+    Path::new(&network.parameters.artifact.path)
+        .file_stem()
+        .and_then(|s| s.to_str())
+        .context("model artifact needs a filename")
+}
+
+// Encode punctuation so distinct artifact stems remain distinct C identifiers.
+pub(super) fn model_symbol(name: &str) -> String {
+    let mut symbol = String::new();
+    for byte in name.bytes() {
+        if byte.is_ascii_alphanumeric() {
+            symbol.push(char::from(byte));
+        } else {
+            write!(symbol, "_{byte:02x}").unwrap();
+        }
+    }
+    symbol
+}
+
 fn declarations(entry: &Entry) -> anyhow::Result<BTreeMap<usize, DenseEnsembleDefinition>> {
     let mut networks = BTreeMap::new();
     for implementation in entry
@@ -192,12 +220,17 @@ pub(crate) fn prepare(root: &Path, entries: &[Entry]) -> anyhow::Result<()> {
         .filter(|e| e.spec.functions.iter().any(super::public::enabled))
     {
         let model = load(entry)?;
-        let (c, rust) = render(&model, &entry.slug);
-        let c_path = root.join(format!(
-            "targets/ptfkit-native/prepared/{}_data.c",
-            entry.slug
-        ));
-        let rs_path = root.join(format!("targets/ptfkit-rs/src/prepared/{}.rs", entry.slug));
+        let name = model_name(entry)?;
+        let (c, rust) = render(&model, &model_symbol(name));
+        let c_path = root.join(format!("targets/ptfkit-native/model_data/{name}.c"));
+        let rs_path = root.join(format!("targets/ptfkit-rs/src/model_data/{name}.rs"));
+        if prepared.contains(&rs_path) {
+            ensure!(
+                std::fs::read_to_string(&rs_path)? == rust,
+                "conflicting model data for {name}"
+            );
+            continue;
+        }
         std::fs::create_dir_all(c_path.parent().unwrap())?;
         std::fs::create_dir_all(rs_path.parent().unwrap())?;
         std::fs::write(&c_path, c)?;
@@ -206,8 +239,11 @@ pub(crate) fn prepare(root: &Path, entries: &[Entry]) -> anyhow::Result<()> {
         prepared.insert(rs_path);
     }
     for directory in [
-        root.join("targets/ptfkit-native/prepared"),
+        // Remove arrays left by earlier checkouts before packaging src/**.
         root.join("targets/ptfkit-rs/src/prepared"),
+        root.join("targets/ptfkit-native/prepared"),
+        root.join("targets/ptfkit-native/model_data"),
+        root.join("targets/ptfkit-rs/src/model_data"),
     ] {
         if !directory.exists() {
             continue;

@@ -48,12 +48,12 @@ typedef struct {
 #ifdef __cplusplus
 extern "C" {
 #endif
-ptfkit_model_status ptfkit_detail_zhang_schaap2017_builtin(ptfkit_model **out);
+ptfkit_model_status ptfkit_detail_rosetta3_builtin(ptfkit_model **out);
 #ifdef __cplusplus
 }
 #endif
 PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_rosetta3_builtin(ptfkit_model **out) {
-    return ptfkit_detail_zhang_schaap2017_builtin(out);
+    return ptfkit_detail_rosetta3_builtin(out);
 }
 PTFKIT_MODEL_INLINE void ptfkit_rosetta3_free(ptfkit_model *model) {
     ptfkit_detail_model_free(model);

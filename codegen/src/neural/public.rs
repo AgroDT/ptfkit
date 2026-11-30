@@ -206,7 +206,10 @@ fn render_entry(entry: &Entry, mixed: bool, files: &mut Files) -> Result<()> {
     rs_stats.push_str("}\n");
     writeln!(c_stats, "}} ptfkit_{prefix}_statistics;")?;
     cpp_stats.push_str("};\n");
-    let prepared = if mixed { "../prepared" } else { "prepared" };
+    let model_name = super::parameters::model_name(entry)?;
+    let symbol = super::parameters::model_symbol(model_name);
+    let directory = if mixed { "../model_data" } else { "model_data" };
+    let model_path = format!("{directory}/{model_name}.rs");
     let native_module = if mixed {
         format!("detail.{slug}")
     } else {
@@ -218,7 +221,7 @@ fn render_entry(entry: &Entry, mixed: bool, files: &mut Files) -> Result<()> {
         slug.clone()
     };
     let mut rs = format!(
-        "//! Bundled dense calculation methods.\nuse crate::models::{{Model,engine}};\npub use crate::models::ModelError;\nmod bundled{{include!(\"{prepared}/{slug}.rs\");}}\n#[derive(Clone,Copy,Debug)]\n#[repr(usize)]\npub enum Estimate{{Arithmetic=0,Log10=1,Geometric=2}}\n{rs_stats}\n#[derive(Debug)]\npub struct {class}{{model:Model}}\nimpl {class}{{\n/// Initialize shared immutable bundled parameters.\npub fn builtin()->Result<Self,ModelError>{{Ok(Self{{model:bundled::builtin()}})}}\n"
+        "//! Bundled dense calculation methods.\nuse crate::models::{{Model,engine}};\npub use crate::models::ModelError;\nmod bundled{{include!({model_path:?});}}\n#[derive(Clone,Copy,Debug)]\n#[repr(usize)]\npub enum Estimate{{Arithmetic=0,Log10=1,Geometric=2}}\n{rs_stats}\n#[derive(Debug)]\npub struct {class}{{model:Model}}\nimpl {class}{{\n/// Initialize shared immutable bundled parameters.\npub fn builtin()->Result<Self,ModelError>{{Ok(Self{{model:bundled::builtin()}})}}\n"
     );
     let guard = if mixed {
         format!("PTFKIT_DETAIL_{slug}_H")
@@ -226,7 +229,7 @@ fn render_entry(entry: &Entry, mixed: bool, files: &mut Files) -> Result<()> {
         format!("PTFKIT_{slug}_H")
     };
     let mut c = format!(
-        "#ifndef {guard}\n#define {guard}\n#include <ptfkit/detail/models.h>\n{c_stats}\n#ifdef __cplusplus\nextern \"C\" {{\n#endif\nptfkit_model_status ptfkit_detail_{slug}_builtin(ptfkit_model **out);\n#ifdef __cplusplus\n}}\n#endif\nPTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_{prefix}_builtin(ptfkit_model **out){{return ptfkit_detail_{slug}_builtin(out);}}\nPTFKIT_MODEL_INLINE void ptfkit_{prefix}_free(ptfkit_model *model){{ptfkit_detail_model_free(model);}}\n"
+        "#ifndef {guard}\n#define {guard}\n#include <ptfkit/detail/models.h>\n{c_stats}\n#ifdef __cplusplus\nextern \"C\" {{\n#endif\nptfkit_model_status ptfkit_detail_{symbol}_builtin(ptfkit_model **out);\n#ifdef __cplusplus\n}}\n#endif\nPTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_{prefix}_builtin(ptfkit_model **out){{return ptfkit_detail_{symbol}_builtin(out);}}\nPTFKIT_MODEL_INLINE void ptfkit_{prefix}_free(ptfkit_model *model){{ptfkit_detail_model_free(model);}}\n"
     );
     let mut cpp = format!(
         "module;\n#include <ptfkit/{header}.h>\n#include <array>\n#include <span>\n#include <new>\n#include <utility>\nexport module ptfkit.{native_module};\nexport import ptfkit.detail.neural;\nexport namespace ptfkit{{\n{cpp_stats}\nclass {class}{{\n::ptfkit_model *model_;\ninline explicit {class}(::ptfkit_model *model):model_(model){{}}\npublic:\ninline ~{class}(){{::ptfkit_{prefix}_free(model_);}}\n{class}(const {class}&)=delete;\n{class}& operator=(const {class}&)=delete;\ninline {class}({class}&& other) noexcept:model_(std::exchange(other.model_,nullptr)){{}}\ninline {class}& operator=({class}&& other) noexcept{{if(this!=&other){{::ptfkit_{prefix}_free(model_);model_=std::exchange(other.model_,nullptr);}}return *this;}}\nstatic inline {class} builtin(){{::ptfkit_model *model=nullptr;if(::ptfkit_{prefix}_builtin(&model)!=PTFKIT_MODEL_OK)throw std::bad_alloc();return {class}(model);}}\n"

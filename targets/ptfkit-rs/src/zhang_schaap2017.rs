@@ -3,7 +3,7 @@
 pub use crate::models::ModelError;
 use crate::models::{Model, engine};
 mod bundled {
-    include!("prepared/zhang_schaap2017.rs");
+    include!("model_data/rosetta3.rs");
 }
 #[derive(Clone, Copy, Debug)]
 #[repr(usize)]
