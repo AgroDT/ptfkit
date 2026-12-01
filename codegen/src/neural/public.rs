@@ -66,7 +66,11 @@ pub(crate) struct Files {
     pub(crate) c_tests: Vec<GeneratedFile>,
     pub(crate) cpp_tests: Vec<GeneratedFile>,
 }
-fn file(path: impl Into<std::path::PathBuf>, header: &str, body: impl AsRef<str>) -> GeneratedFile {
+pub(crate) fn file(
+    path: impl Into<std::path::PathBuf>,
+    header: &str,
+    body: impl AsRef<str>,
+) -> GeneratedFile {
     GeneratedFile::new(
         path.into(),
         format!("{header}{}", body.as_ref().replace("\r\n", "\n")),
@@ -80,7 +84,7 @@ pub(crate) fn render(entries: &[Entry], formula_sources: &BTreeSet<&str>) -> Res
     }
     let mut files = Files::default();
     files.rust.push(file(
-        "models.rs",
+        "dense_models.rs",
         RS_HEADER,
         include_str!("public_models.rs.in"),
     ));
@@ -127,6 +131,20 @@ public:
         )?;
     }
     Ok(Some(files))
+}
+
+impl Files {
+    pub(crate) fn append(&mut self, other: Self) {
+        self.rust.extend(other.rust);
+        self.c.extend(other.c);
+        self.cpp.extend(other.cpp);
+        self.extension.extend(other.extension);
+        self.python.extend(other.python);
+        self.c_docs.extend(other.c_docs);
+        self.cpp_docs.extend(other.cpp_docs);
+        self.c_tests.extend(other.c_tests);
+        self.cpp_tests.extend(other.cpp_tests);
+    }
 }
 
 pub(crate) fn model_class(entry: &Entry) -> String {
@@ -221,7 +239,7 @@ fn render_entry(entry: &Entry, mixed: bool, files: &mut Files) -> Result<()> {
         slug.clone()
     };
     let mut rs = format!(
-        "//! Bundled dense calculation methods.\nuse crate::models::{{Model,engine}};\npub use crate::models::ModelError;\nmod bundled{{include!({model_path:?});}}\n#[derive(Clone,Copy,Debug)]\n#[repr(usize)]\npub enum Estimate{{Arithmetic=0,Log10=1,Geometric=2}}\n{rs_stats}\n#[derive(Debug)]\npub struct {class}{{model:Model}}\nimpl {class}{{\n/// Initialize shared immutable bundled parameters.\npub fn builtin()->Result<Self,ModelError>{{Ok(Self{{model:bundled::builtin()}})}}\n"
+        "//! Bundled dense calculation methods.\nuse crate::dense_models::{{Model,engine}};\npub use crate::dense_models::ModelError;\nmod bundled{{include!({model_path:?});}}\n#[derive(Clone,Copy,Debug)]\n#[repr(usize)]\npub enum Estimate{{Arithmetic=0,Log10=1,Geometric=2}}\n{rs_stats}\n#[derive(Debug)]\npub struct {class}{{model:Model}}\nimpl {class}{{\n/// Initialize shared immutable bundled parameters.\npub fn builtin()->Result<Self,ModelError>{{Ok(Self{{model:bundled::builtin()}})}}\n"
     );
     let guard = if mixed {
         format!("PTFKIT_DETAIL_{slug}_H")

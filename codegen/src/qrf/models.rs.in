@@ -1,0 +1,16 @@
+//! Authenticated external EU-PTF v2 model loading and inference.
+use std::fmt;
+/// Failure to load or evaluate an external QRF model.
+#[derive(Debug)]
+pub enum ModelError { Io(std::io::Error), Integrity, Format, Input }
+impl fmt::Display for ModelError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Io(error) => error.fmt(f),
+            Self::Integrity => f.write_str("model integrity check failed"),
+            Self::Format => f.write_str("invalid model format"),
+            Self::Input => f.write_str("invalid predictors or probabilities"),
+        }
+    }
+}
+impl std::error::Error for ModelError {}

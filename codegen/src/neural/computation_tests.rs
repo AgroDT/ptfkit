@@ -138,8 +138,8 @@ int main(void){
     );
     let rust_src = root.join("targets/ptfkit-rs/src");
     let rust = format!(
-        "#[path={:?}]mod models;#[path={:?}]mod example2026;\n{}",
-        rust_src.join("models.rs").to_string_lossy(),
+        "#[path={:?}]mod dense_models;#[path={:?}]mod example2026;\n{}",
+        rust_src.join("dense_models.rs").to_string_lossy(),
         rust_src.join("example2026.rs").to_string_lossy(),
         r#"
 fn main(){
@@ -293,7 +293,7 @@ fn compiled_prepared_c_and_rust_arrays_preserve_binary64_bits() {
         + "\nint main(void){for(size_t i=0;i<6;++i){uint64_t bits;memcpy(&bits,&weights[i],8);printf(\"%016llx\\n\",(unsigned long long)bits);}return 0;}\n";
     let engine = Path::new(env!("CARGO_MANIFEST_DIR")).join("src/neural/engine.rs");
     let rust = format!(
-        "mod models{{#[path={:?}]pub mod engine;pub struct Model;impl Model{{pub(crate) fn from_bundled(_:Vec<engine::Network>,_:&'static [f64])->Self{{Self}}}}}}\nmod prepared{{{rust}\npub(super) fn print_bits(){{for value in WEIGHTS{{println!(\"{{:016x}}\",value.to_bits());}}}}}}\nfn main(){{prepared::print_bits();}}",
+        "mod dense_models{{#[path={:?}]pub mod engine;pub struct Model;impl Model{{pub(crate) fn from_bundled(_:Vec<engine::Network>,_:&'static [f64])->Self{{Self}}}}}}\nmod prepared{{{rust}\npub(super) fn print_bits(){{for value in WEIGHTS{{println!(\"{{:016x}}\",value.to_bits());}}}}}}\nfn main(){{prepared::print_bits();}}",
         engine.to_string_lossy()
     );
     let root = crate::test_support::fixture_root("prepared-bits");

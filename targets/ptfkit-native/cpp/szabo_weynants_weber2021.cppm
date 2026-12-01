@@ -14,7 +14,7 @@ inline Euptf2Awc2Statistics calc_ptf_szabo2021_awc_2_ptf01(const Euptf2Model &mo
     auto status = ::calc_ptf_szabo2021_awc_2_ptf01(model.native_handle(), ussand, ussilt, usclay,
                                                    depth_m, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -26,7 +26,7 @@ inline Euptf2Awc2Statistics calc_ptf_szabo2021_awc_2_ptf02(const Euptf2Model &mo
     auto status = ::calc_ptf_szabo2021_awc_2_ptf02(model.native_handle(), ussand, ussilt, usclay,
                                                    depth_m, oc, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -38,7 +38,7 @@ inline Euptf2Awc2Statistics calc_ptf_szabo2021_awc_2_ptf03(const Euptf2Model &mo
     auto status = ::calc_ptf_szabo2021_awc_2_ptf03(model.native_handle(), ussand, ussilt, usclay,
                                                    depth_m, bd, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -53,7 +53,7 @@ inline Euptf2AwcStatistics calc_ptf_szabo2021_awc_ptf01(const Euptf2Model &model
     auto status = ::calc_ptf_szabo2021_awc_ptf01(model.native_handle(), ussand, ussilt, usclay,
                                                  depth_m, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -65,7 +65,7 @@ inline Euptf2AwcStatistics calc_ptf_szabo2021_awc_ptf03(const Euptf2Model &model
     auto status = ::calc_ptf_szabo2021_awc_ptf03(model.native_handle(), ussand, ussilt, usclay,
                                                  depth_m, bd, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -80,7 +80,7 @@ inline Euptf2Fc2Statistics calc_ptf_szabo2021_fc_2_ptf01(const Euptf2Model &mode
     auto status = ::calc_ptf_szabo2021_fc_2_ptf01(model.native_handle(), ussand, ussilt, usclay,
                                                   depth_m, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -92,7 +92,7 @@ inline Euptf2Fc2Statistics calc_ptf_szabo2021_fc_2_ptf02(const Euptf2Model &mode
     auto status = ::calc_ptf_szabo2021_fc_2_ptf02(model.native_handle(), ussand, ussilt, usclay,
                                                   depth_m, oc, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -104,7 +104,7 @@ inline Euptf2Fc2Statistics calc_ptf_szabo2021_fc_2_ptf03(const Euptf2Model &mode
     auto status = ::calc_ptf_szabo2021_fc_2_ptf03(model.native_handle(), ussand, ussilt, usclay,
                                                   depth_m, bd, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -116,7 +116,7 @@ inline Euptf2Fc2Statistics calc_ptf_szabo2021_fc_2_ptf04(const Euptf2Model &mode
     auto status = ::calc_ptf_szabo2021_fc_2_ptf04(model.native_handle(), ussand, ussilt, usclay,
                                                   depth_m, caco3, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -128,7 +128,7 @@ inline Euptf2Fc2Statistics calc_ptf_szabo2021_fc_2_ptf05(const Euptf2Model &mode
     auto status = ::calc_ptf_szabo2021_fc_2_ptf05(model.native_handle(), ussand, ussilt, usclay,
                                                   depth_m, ph_h2o, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -140,7 +140,7 @@ inline Euptf2Fc2Statistics calc_ptf_szabo2021_fc_2_ptf06(const Euptf2Model &mode
     auto status = ::calc_ptf_szabo2021_fc_2_ptf06(model.native_handle(), ussand, ussilt, usclay,
                                                   depth_m, cec, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -152,7 +152,7 @@ inline Euptf2Fc2Statistics calc_ptf_szabo2021_fc_2_ptf07(const Euptf2Model &mode
     auto status = ::calc_ptf_szabo2021_fc_2_ptf07(model.native_handle(), ussand, ussilt, usclay,
                                                   depth_m, oc, bd, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -164,7 +164,7 @@ inline Euptf2Fc2Statistics calc_ptf_szabo2021_fc_2_ptf08(const Euptf2Model &mode
     auto status = ::calc_ptf_szabo2021_fc_2_ptf08(model.native_handle(), ussand, ussilt, usclay,
                                                   depth_m, oc, caco3, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -176,7 +176,7 @@ inline Euptf2Fc2Statistics calc_ptf_szabo2021_fc_2_ptf09(const Euptf2Model &mode
     auto status = ::calc_ptf_szabo2021_fc_2_ptf09(model.native_handle(), ussand, ussilt, usclay,
                                                   depth_m, oc, ph_h2o, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -188,7 +188,7 @@ inline Euptf2Fc2Statistics calc_ptf_szabo2021_fc_2_ptf11(const Euptf2Model &mode
     auto status = ::calc_ptf_szabo2021_fc_2_ptf11(model.native_handle(), ussand, ussilt, usclay,
                                                   depth_m, bd, caco3, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -200,7 +200,7 @@ inline Euptf2Fc2Statistics calc_ptf_szabo2021_fc_2_ptf12(const Euptf2Model &mode
     auto status = ::calc_ptf_szabo2021_fc_2_ptf12(model.native_handle(), ussand, ussilt, usclay,
                                                   depth_m, bd, ph_h2o, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -212,7 +212,7 @@ inline Euptf2Fc2Statistics calc_ptf_szabo2021_fc_2_ptf13(const Euptf2Model &mode
     auto status = ::calc_ptf_szabo2021_fc_2_ptf13(model.native_handle(), ussand, ussilt, usclay,
                                                   depth_m, bd, cec, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -225,7 +225,7 @@ inline Euptf2Fc2Statistics calc_ptf_szabo2021_fc_2_ptf18(const Euptf2Model &mode
     auto status = ::calc_ptf_szabo2021_fc_2_ptf18(model.native_handle(), ussand, ussilt, usclay,
                                                   depth_m, oc, bd, ph_h2o, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -240,7 +240,7 @@ inline Euptf2FcStatistics calc_ptf_szabo2021_fc_ptf01(const Euptf2Model &model, 
     auto status =
         ::calc_ptf_szabo2021_fc_ptf01(model.native_handle(), ussand, ussilt, usclay, depth_m, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -252,7 +252,7 @@ inline Euptf2FcStatistics calc_ptf_szabo2021_fc_ptf02(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_fc_ptf02(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, oc, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -264,7 +264,7 @@ inline Euptf2FcStatistics calc_ptf_szabo2021_fc_ptf03(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_fc_ptf03(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, bd, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -276,7 +276,7 @@ inline Euptf2FcStatistics calc_ptf_szabo2021_fc_ptf04(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_fc_ptf04(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, caco3, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -288,7 +288,7 @@ inline Euptf2FcStatistics calc_ptf_szabo2021_fc_ptf06(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_fc_ptf06(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, cec, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -300,7 +300,7 @@ inline Euptf2FcStatistics calc_ptf_szabo2021_fc_ptf07(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_fc_ptf07(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, oc, bd, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -312,7 +312,7 @@ inline Euptf2FcStatistics calc_ptf_szabo2021_fc_ptf08(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_fc_ptf08(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, oc, caco3, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -324,7 +324,7 @@ inline Euptf2FcStatistics calc_ptf_szabo2021_fc_ptf09(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_fc_ptf09(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, oc, ph_h2o, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -336,7 +336,7 @@ inline Euptf2FcStatistics calc_ptf_szabo2021_fc_ptf11(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_fc_ptf11(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, bd, caco3, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -348,7 +348,7 @@ inline Euptf2FcStatistics calc_ptf_szabo2021_fc_ptf14(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_fc_ptf14(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, caco3, ph_h2o, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -363,7 +363,7 @@ inline Euptf2KsStatistics calc_ptf_szabo2021_ks_ptf01(const Euptf2Model &model, 
     auto status =
         ::calc_ptf_szabo2021_ks_ptf01(model.native_handle(), ussand, ussilt, usclay, depth_m, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -375,7 +375,7 @@ inline Euptf2KsStatistics calc_ptf_szabo2021_ks_ptf02(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_ks_ptf02(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, oc, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -387,7 +387,7 @@ inline Euptf2KsStatistics calc_ptf_szabo2021_ks_ptf05(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_ks_ptf05(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, ph_h2o, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -402,7 +402,7 @@ inline Euptf2MvgStatistics calc_ptf_szabo2021_mvg_ptf01(const Euptf2Model &model
     auto status = ::calc_ptf_szabo2021_mvg_ptf01(model.native_handle(), ussand, ussilt, usclay,
                                                  depth_m, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -414,7 +414,7 @@ inline Euptf2MvgStatistics calc_ptf_szabo2021_mvg_ptf02(const Euptf2Model &model
     auto status = ::calc_ptf_szabo2021_mvg_ptf02(model.native_handle(), ussand, ussilt, usclay,
                                                  depth_m, oc, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -426,7 +426,7 @@ inline Euptf2MvgStatistics calc_ptf_szabo2021_mvg_ptf04(const Euptf2Model &model
     auto status = ::calc_ptf_szabo2021_mvg_ptf04(model.native_handle(), ussand, ussilt, usclay,
                                                  depth_m, caco3, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -438,7 +438,7 @@ inline Euptf2MvgStatistics calc_ptf_szabo2021_mvg_ptf05(const Euptf2Model &model
     auto status = ::calc_ptf_szabo2021_mvg_ptf05(model.native_handle(), ussand, ussilt, usclay,
                                                  depth_m, ph_h2o, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -450,7 +450,7 @@ inline Euptf2MvgStatistics calc_ptf_szabo2021_mvg_ptf06(const Euptf2Model &model
     auto status = ::calc_ptf_szabo2021_mvg_ptf06(model.native_handle(), ussand, ussilt, usclay,
                                                  depth_m, cec, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -462,7 +462,7 @@ inline Euptf2MvgStatistics calc_ptf_szabo2021_mvg_ptf12(const Euptf2Model &model
     auto status = ::calc_ptf_szabo2021_mvg_ptf12(model.native_handle(), ussand, ussilt, usclay,
                                                  depth_m, bd, ph_h2o, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -474,7 +474,7 @@ inline Euptf2MvgStatistics calc_ptf_szabo2021_mvg_ptf13(const Euptf2Model &model
     auto status = ::calc_ptf_szabo2021_mvg_ptf13(model.native_handle(), ussand, ussilt, usclay,
                                                  depth_m, bd, cec, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -487,7 +487,7 @@ inline Euptf2MvgStatistics calc_ptf_szabo2021_mvg_ptf20(const Euptf2Model &model
     auto status = ::calc_ptf_szabo2021_mvg_ptf20(model.native_handle(), ussand, ussilt, usclay,
                                                  depth_m, oc, caco3, ph_h2o, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -500,7 +500,7 @@ inline Euptf2MvgStatistics calc_ptf_szabo2021_mvg_ptf21(const Euptf2Model &model
     auto status = ::calc_ptf_szabo2021_mvg_ptf21(model.native_handle(), ussand, ussilt, usclay,
                                                  depth_m, oc, caco3, cec, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -513,7 +513,7 @@ inline Euptf2MvgStatistics calc_ptf_szabo2021_mvg_ptf23(const Euptf2Model &model
     auto status = ::calc_ptf_szabo2021_mvg_ptf23(model.native_handle(), ussand, ussilt, usclay,
                                                  depth_m, bd, caco3, ph_h2o, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -526,7 +526,7 @@ inline Euptf2MvgStatistics calc_ptf_szabo2021_mvg_ptf27(const Euptf2Model &model
     auto status = ::calc_ptf_szabo2021_mvg_ptf27(model.native_handle(), ussand, ussilt, usclay,
                                                  depth_m, oc, bd, caco3, ph_h2o, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -539,7 +539,7 @@ inline Euptf2MvgStatistics calc_ptf_szabo2021_mvg_ptf28(const Euptf2Model &model
     auto status = ::calc_ptf_szabo2021_mvg_ptf28(model.native_handle(), ussand, ussilt, usclay,
                                                  depth_m, oc, bd, caco3, cec, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -552,7 +552,7 @@ inline Euptf2MvgStatistics calc_ptf_szabo2021_mvg_ptf29(const Euptf2Model &model
     auto status = ::calc_ptf_szabo2021_mvg_ptf29(model.native_handle(), ussand, ussilt, usclay,
                                                  depth_m, oc, bd, ph_h2o, cec, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -567,7 +567,7 @@ inline Euptf2ThsStatistics calc_ptf_szabo2021_ths_ptf01(const Euptf2Model &model
     auto status = ::calc_ptf_szabo2021_ths_ptf01(model.native_handle(), ussand, ussilt, usclay,
                                                  depth_m, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -579,7 +579,7 @@ inline Euptf2ThsStatistics calc_ptf_szabo2021_ths_ptf02(const Euptf2Model &model
     auto status = ::calc_ptf_szabo2021_ths_ptf02(model.native_handle(), ussand, ussilt, usclay,
                                                  depth_m, oc, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -591,7 +591,7 @@ inline Euptf2ThsStatistics calc_ptf_szabo2021_ths_ptf03(const Euptf2Model &model
     auto status = ::calc_ptf_szabo2021_ths_ptf03(model.native_handle(), ussand, ussilt, usclay,
                                                  depth_m, bd, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -603,7 +603,7 @@ inline Euptf2ThsStatistics calc_ptf_szabo2021_ths_ptf04(const Euptf2Model &model
     auto status = ::calc_ptf_szabo2021_ths_ptf04(model.native_handle(), ussand, ussilt, usclay,
                                                  depth_m, caco3, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -615,7 +615,7 @@ inline Euptf2ThsStatistics calc_ptf_szabo2021_ths_ptf05(const Euptf2Model &model
     auto status = ::calc_ptf_szabo2021_ths_ptf05(model.native_handle(), ussand, ussilt, usclay,
                                                  depth_m, ph_h2o, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -630,7 +630,7 @@ inline Euptf2VgStatistics calc_ptf_szabo2021_vg_ptf01(const Euptf2Model &model, 
     auto status =
         ::calc_ptf_szabo2021_vg_ptf01(model.native_handle(), ussand, ussilt, usclay, depth_m, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -642,7 +642,7 @@ inline Euptf2VgStatistics calc_ptf_szabo2021_vg_ptf02(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_vg_ptf02(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, oc, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -654,7 +654,7 @@ inline Euptf2VgStatistics calc_ptf_szabo2021_vg_ptf03(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_vg_ptf03(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, bd, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -666,7 +666,7 @@ inline Euptf2VgStatistics calc_ptf_szabo2021_vg_ptf04(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_vg_ptf04(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, caco3, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -678,7 +678,7 @@ inline Euptf2VgStatistics calc_ptf_szabo2021_vg_ptf05(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_vg_ptf05(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, ph_h2o, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -690,7 +690,7 @@ inline Euptf2VgStatistics calc_ptf_szabo2021_vg_ptf06(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_vg_ptf06(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, cec, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -702,7 +702,7 @@ inline Euptf2VgStatistics calc_ptf_szabo2021_vg_ptf07(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_vg_ptf07(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, oc, bd, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -714,7 +714,7 @@ inline Euptf2VgStatistics calc_ptf_szabo2021_vg_ptf08(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_vg_ptf08(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, oc, caco3, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -726,7 +726,7 @@ inline Euptf2VgStatistics calc_ptf_szabo2021_vg_ptf09(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_vg_ptf09(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, oc, ph_h2o, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -738,7 +738,7 @@ inline Euptf2VgStatistics calc_ptf_szabo2021_vg_ptf10(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_vg_ptf10(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, oc, cec, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -750,7 +750,7 @@ inline Euptf2VgStatistics calc_ptf_szabo2021_vg_ptf11(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_vg_ptf11(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, bd, caco3, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -762,7 +762,7 @@ inline Euptf2VgStatistics calc_ptf_szabo2021_vg_ptf12(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_vg_ptf12(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, bd, ph_h2o, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -774,7 +774,7 @@ inline Euptf2VgStatistics calc_ptf_szabo2021_vg_ptf13(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_vg_ptf13(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, bd, cec, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -786,7 +786,7 @@ inline Euptf2VgStatistics calc_ptf_szabo2021_vg_ptf14(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_vg_ptf14(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, caco3, ph_h2o, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -798,7 +798,7 @@ inline Euptf2VgStatistics calc_ptf_szabo2021_vg_ptf15(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_vg_ptf15(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, caco3, cec, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -810,7 +810,7 @@ inline Euptf2VgStatistics calc_ptf_szabo2021_vg_ptf16(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_vg_ptf16(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, ph_h2o, cec, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -822,7 +822,7 @@ inline Euptf2VgStatistics calc_ptf_szabo2021_vg_ptf21(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_vg_ptf21(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, oc, caco3, cec, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -834,7 +834,7 @@ inline Euptf2VgStatistics calc_ptf_szabo2021_vg_ptf22(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_vg_ptf22(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, oc, ph_h2o, cec, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -846,7 +846,7 @@ inline Euptf2VgStatistics calc_ptf_szabo2021_vg_ptf24(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_vg_ptf24(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, bd, caco3, cec, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -858,7 +858,7 @@ inline Euptf2VgStatistics calc_ptf_szabo2021_vg_ptf25(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_vg_ptf25(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, bd, ph_h2o, cec, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -871,7 +871,7 @@ inline Euptf2VgStatistics calc_ptf_szabo2021_vg_ptf29(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_vg_ptf29(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, oc, bd, ph_h2o, cec, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -886,7 +886,7 @@ inline Euptf2WpStatistics calc_ptf_szabo2021_wp_ptf01(const Euptf2Model &model, 
     auto status =
         ::calc_ptf_szabo2021_wp_ptf01(model.native_handle(), ussand, ussilt, usclay, depth_m, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -898,7 +898,7 @@ inline Euptf2WpStatistics calc_ptf_szabo2021_wp_ptf02(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_wp_ptf02(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, oc, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -910,7 +910,7 @@ inline Euptf2WpStatistics calc_ptf_szabo2021_wp_ptf05(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_wp_ptf05(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, ph_h2o, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -922,7 +922,7 @@ inline Euptf2WpStatistics calc_ptf_szabo2021_wp_ptf07(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_wp_ptf07(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, oc, bd, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -934,7 +934,7 @@ inline Euptf2WpStatistics calc_ptf_szabo2021_wp_ptf08(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_wp_ptf08(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, oc, caco3, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -946,7 +946,7 @@ inline Euptf2WpStatistics calc_ptf_szabo2021_wp_ptf09(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_wp_ptf09(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, oc, ph_h2o, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -958,7 +958,7 @@ inline Euptf2WpStatistics calc_ptf_szabo2021_wp_ptf17(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_wp_ptf17(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, oc, bd, caco3, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit
@@ -970,7 +970,7 @@ inline Euptf2VgStatistics calc_ptf_szabo2021_vg_ptf26(const Euptf2Model &model, 
     auto status = ::calc_ptf_szabo2021_vg_ptf26(model.native_handle(), ussand, ussilt, usclay,
                                                 depth_m, caco3, ph_h2o, cec, &out);
     if (status != PTFKIT_MODEL_OK)
-        throw ModelError(status);
+        throw QrfModelError(status);
     return out;
 }
 } // namespace ptfkit

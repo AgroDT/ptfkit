@@ -500,10 +500,19 @@
                   "artifact": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": ["path", "license"],
+                    "required": [
+                      "path",
+                      "license"
+                    ],
                     "properties": {
-                      "path": {"type": "string", "minLength": 1},
-                      "license": {"type": "string", "minLength": 1}
+                      "path": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "license": {
+                        "type": "string",
+                        "minLength": 1
+                      }
                     }
                   },
                   "network": {
@@ -613,10 +622,60 @@
               }
             }
           }
+        },
+        "external_model": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "artifact",
+            "level"
+          ],
+          "properties": {
+            "kind": {
+              "const": "euptf2"
+            },
+            "artifact": {
+              "const": "../models/euptf2/collection.json"
+            },
+            "level": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 78
+            }
+          }
         }
       },
-      "required": [
-        "variables"
+      "oneOf": [
+        {
+          "required": [
+            "variables"
+          ],
+          "not": {
+            "required": [
+              "external_model"
+            ]
+          }
+        },
+        {
+          "required": [
+            "external_model"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "variables"
+                ]
+              },
+              {
+                "required": [
+                  "networks"
+                ]
+              }
+            ]
+          }
+        }
       ]
     },
     "lookupDefinition": {

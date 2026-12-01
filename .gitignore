@@ -12,3 +12,6 @@ __pycache__/
 # Prepared exact model arrays are shipped in packages, never committed.
 targets/ptfkit-rs/src/model_data/
 targets/ptfkit-native/model_data/
+
+# Locally imported EU-PTF v2 model artifacts.
+.euptf2-local/

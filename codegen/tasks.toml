@@ -48,6 +48,7 @@ description = "Check authenticated downloads, cache reuse and selective extracti
 run = 'uv run --no-project python codegen/scripts/test_fetch_euptf2.py'
 
 ["euptf2:rust-build"]
+depends = ["models:prepare"]
 description = "Build the public Rust THS_PTF01 reference runner"
 run = 'cargo build --manifest-path targets/ptfkit-rs/Cargo.toml --example euptf2_runner'
 

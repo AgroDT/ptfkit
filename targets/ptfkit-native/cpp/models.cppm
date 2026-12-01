@@ -10,81 +10,11 @@ module;
 export module ptfkit.models;
 export namespace ptfkit {
 enum class ModelStatus { Io = 1, Integrity = 2, Format = 3, Memory = 4, Input = 5 };
-struct NetworkShape {
-    size_t inputs, outputs, members;
-};
-class ModelError : public std::runtime_error {
+class QrfModelError : public std::runtime_error {
   public:
     ModelStatus status;
-    inline explicit ModelError(ptfkit_model_status value)
+    inline explicit QrfModelError(ptfkit_model_status value)
         : std::runtime_error("external model failure"), status(static_cast<ModelStatus>(value)) {}
-};
-class Model {
-    ::ptfkit_model *handle_ = nullptr;
-    inline explicit Model(::ptfkit_model *handle) : handle_(handle) {}
-
-  public:
-    inline ~Model() { ::ptfkit_model_free(handle_); }
-    Model(const Model &) = delete;
-    Model &operator=(const Model &) = delete;
-    inline Model(Model &&other) noexcept : handle_(std::exchange(other.handle_, nullptr)) {}
-    inline Model &operator=(Model &&other) noexcept {
-        if (this != &other) {
-            ::ptfkit_model_free(handle_);
-            handle_ = std::exchange(other.handle_, nullptr);
-        }
-        return *this;
-    }
-    static inline Model load(const char *path, const char *expected_sha256) {
-        ::ptfkit_model *handle = nullptr;
-        auto status = ::ptfkit_model_load(path, expected_sha256, &handle);
-        if (status != PTFKIT_MODEL_OK)
-            throw ModelError(status);
-        return Model(handle);
-    }
-    static inline Model from_bytes(std::span<const unsigned char> bytes,
-                                   const char *expected_sha256) {
-        ::ptfkit_model *handle = nullptr;
-        auto status =
-            ::ptfkit_model_from_bytes(bytes.data(), bytes.size(), expected_sha256, &handle);
-        if (status != PTFKIT_MODEL_OK)
-            throw ModelError(status);
-        return Model(handle);
-    }
-    inline const ::ptfkit_model *native_handle() const noexcept { return handle_; }
-    inline size_t network_count() const noexcept { return ::ptfkit_model_network_count(handle_); }
-    inline std::string sha256() const {
-        char out[65];
-        auto status = ::ptfkit_model_sha256(handle_, out);
-        if (status != PTFKIT_MODEL_OK)
-            throw ModelError(status);
-        return std::string(out);
-    }
-    inline NetworkShape network_shape(size_t index) const {
-        NetworkShape shape;
-        auto status = ::ptfkit_model_network_shape(handle_, index, &shape.inputs, &shape.outputs,
-                                                   &shape.members);
-        if (status != PTFKIT_MODEL_OK)
-            throw ModelError(status);
-        return shape;
-    }
-    inline std::vector<std::vector<double>> predict_network(size_t index,
-                                                            std::span<const double> inputs) const {
-        size_t nin, nout, nboot;
-        auto status = ::ptfkit_model_network_shape(handle_, index, &nin, &nout, &nboot);
-        if (status != PTFKIT_MODEL_OK)
-            throw ModelError(status);
-        std::vector<double> raw(nout * nboot);
-        status = ::ptfkit_model_predict_network(handle_, index, inputs.data(), inputs.size(),
-                                                raw.data(), raw.size());
-        if (status != PTFKIT_MODEL_OK)
-            throw ModelError(status);
-        std::vector<std::vector<double>> rows;
-        rows.reserve(nboot);
-        for (size_t i = 0; i < nboot; ++i)
-            rows.emplace_back(raw.begin() + i * nout, raw.begin() + (i + 1) * nout);
-        return rows;
-    }
 };
 } // namespace ptfkit
 
@@ -124,51 +54,51 @@ class Euptf2Model {
         ::ptfkit_euptf2_model *handle = nullptr;
         auto status = ::ptfkit_euptf2_load(name, path, &handle);
         if (status != PTFKIT_MODEL_OK)
-            throw ModelError(status);
+            throw QrfModelError(status);
         return Euptf2Model(handle);
     }
     static inline Euptf2Model from_bytes(const char *name, std::span<const unsigned char> bytes) {
         ::ptfkit_euptf2_model *handle = nullptr;
         auto status = ::ptfkit_euptf2_from_bytes(name, bytes.data(), bytes.size(), &handle);
         if (status != PTFKIT_MODEL_OK)
-            throw ModelError(status);
+            throw QrfModelError(status);
         return Euptf2Model(handle);
     }
     inline const ::ptfkit_euptf2_model *native_handle() const noexcept { return handle_; }
     inline std::string name() const {
         if (!handle_)
-            throw ModelError(PTFKIT_MODEL_INPUT);
+            throw QrfModelError(PTFKIT_MODEL_INPUT);
         return handle_->detail_contract->name;
     }
     inline std::vector<std::string> inputs() const {
         if (!handle_)
-            throw ModelError(PTFKIT_MODEL_INPUT);
+            throw QrfModelError(PTFKIT_MODEL_INPUT);
         const auto *c = handle_->detail_contract;
         return std::vector<std::string>(c->input_names, c->input_names + c->inputs);
     }
     inline std::vector<std::string> mean_outputs() const {
         if (!handle_)
-            throw ModelError(PTFKIT_MODEL_INPUT);
+            throw QrfModelError(PTFKIT_MODEL_INPUT);
         const auto *c = handle_->detail_contract;
         return std::vector<std::string>(c->output_names, c->output_names + c->means);
     }
     inline std::vector<std::string> quantile_outputs() const {
         if (!handle_)
-            throw ModelError(PTFKIT_MODEL_INPUT);
+            throw QrfModelError(PTFKIT_MODEL_INPUT);
         const auto *c = handle_->detail_contract;
         return std::vector<std::string>(c->output_names, c->output_names + c->components);
     }
     inline Euptf2Prediction predict(std::span<const double> inputs,
                                     std::span<const double> probabilities) const {
         if (!handle_ || probabilities.empty() || probabilities.size() > 64)
-            throw ModelError(PTFKIT_MODEL_INPUT);
+            throw QrfModelError(PTFKIT_MODEL_INPUT);
         const auto *c = handle_->detail_contract;
         std::vector<double> means(c->means), q(c->components * probabilities.size());
         auto status = ::ptfkit_euptf2_predict(handle_, inputs.data(), inputs.size(),
                                               probabilities.data(), probabilities.size(),
                                               means.data(), means.size(), q.data(), q.size());
         if (status != PTFKIT_MODEL_OK)
-            throw ModelError(status);
+            throw QrfModelError(status);
         Euptf2Prediction result{
             std::move(means), {}, std::vector<double>(probabilities.begin(), probabilities.end())};
         for (size_t i = 0; i < c->components; ++i)
@@ -202,14 +132,14 @@ class Euptf2Ths {
         ::ptfkit_euptf2_ths *handle = nullptr;
         auto status = ::ptfkit_euptf2_ths_load(path, &handle);
         if (status != PTFKIT_MODEL_OK)
-            throw ModelError(status);
+            throw QrfModelError(status);
         return Euptf2Ths(handle);
     }
     static inline Euptf2Ths from_bytes(std::span<const unsigned char> bytes) {
         ::ptfkit_euptf2_ths *handle = nullptr;
         auto status = ::ptfkit_euptf2_ths_from_bytes(bytes.data(), bytes.size(), &handle);
         if (status != PTFKIT_MODEL_OK)
-            throw ModelError(status);
+            throw QrfModelError(status);
         return Euptf2Ths(handle);
     }
     /// Inputs: sand, silt, clay (mass %), mean depth (cm).
@@ -218,7 +148,7 @@ class Euptf2Ths {
         std::array<double, 4> out;
         auto status = ::ptfkit_euptf2_ths_predict(handle_, inputs.data(), out.data());
         if (status != PTFKIT_MODEL_OK)
-            throw ModelError(status);
+            throw QrfModelError(status);
         return out;
     }
 };

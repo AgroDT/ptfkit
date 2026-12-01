@@ -940,7 +940,6 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "CACO3", "PH_H2O", "CEC"},
          {"THS", "THR", "ALP", "N", "M"},
          {0, 2, 1, 3}},
-
     };
     if (count)
         *count = sizeof(models) / sizeof(models[0]);

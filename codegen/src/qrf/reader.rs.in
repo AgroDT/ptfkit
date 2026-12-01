@@ -1,0 +1,13 @@
+struct Reader<'a> { data: &'a [u8], pos: usize }
+impl Reader<'_> {
+    fn bytes<const N: usize>(&mut self) -> Result<[u8; N], ModelError> {
+        let slice = self.data.get(self.pos..self.pos + N).ok_or(ModelError::Format)?;
+        self.pos += N;
+        slice.try_into().map_err(|_| ModelError::Format)
+    }
+    fn u32(&mut self) -> Result<usize, ModelError> { Ok(u32::from_le_bytes(self.bytes()?) as usize) }
+    fn f64(&mut self) -> Result<f64, ModelError> {
+        let value = f64::from_le_bytes(self.bytes()?);
+        if value.is_finite() { Ok(value) } else { Err(ModelError::Format) }
+    }
+}

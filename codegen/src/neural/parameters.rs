@@ -104,7 +104,7 @@ pub(super) fn render(model: &Model, slug: &str) -> (String, String) {
         "{HEADER}/* Exact binary64 hexadecimal literals. */\n#include <ptfkit/detail/models.h>\nstatic const double weights[]={{\n"
     );
     let mut rust = format!(
-        "{HEADER}use crate::models::{{Model,engine::{{Network,Scale}}}};\nstatic WEIGHTS:[f64;{}]=[\n",
+        "{HEADER}use crate::dense_models::{{Model,engine::{{Network,Scale}}}};\nstatic WEIGHTS:[f64;{}]=[\n",
         model.data.len()
     );
     for values in model.data.chunks(8) {

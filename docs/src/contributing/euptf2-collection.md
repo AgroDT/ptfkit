@@ -4,6 +4,14 @@ title: EU-PTF v2 model collection
 
 # EU-PTF v2 model collection
 
+The QRF backend lives in `codegen/src/qrf/` and participates in the normal
+`mise run validate`, `generate` and `generate-check` pipeline. It remains
+separate from the YAML-generated dense-network backend used by Rosetta3.
+EU-PTF v2 loads authenticated external forests; Rosetta3 shares bundled,
+immutable parameters and exposes its named methods from `zhang_schaap2017`.
+C++ QRF failures use `ptfkit::QrfModelError`, whose `status` records the loading
+or input error, independently of Rosetta3's `ptfkit::ModelError`.
+
 The pinned euptf2 1.0.0 package contains **77 distinct trained objects** and
 **205 ranger regression forests**. The original scientific archive additionally
 contains four forests forming **VG_PTF26**, omitted from the package registry.

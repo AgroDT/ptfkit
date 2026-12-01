@@ -1098,7 +1098,16 @@ pub(crate) struct Generation {
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
+pub(crate) struct ExternalModel {
+    pub(crate) kind: String,
+    pub(crate) artifact: String,
+    pub(crate) level: usize,
+}
+
+#[derive(Clone, Debug, Deserialize, Serialize)]
 pub(crate) struct Implementation {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) external_model: Option<ExternalModel>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub(crate) networks: BTreeMap<String, DenseEnsembleDefinition>,
     #[serde(default)]

@@ -35,14 +35,14 @@ int main(int argc, char **argv) {
                         for (double v : q)
                             std::printf("%.17g ", v);
                     std::putchar('\n');
-                } catch (const ptfkit::ModelError &e) {
+                } catch (const ptfkit::QrfModelError &e) {
                     if (static_cast<int>(e.status) != 5)
                         throw;
                     std::puts("error15");
                 }
             }
             return 0;
-        } catch (const ptfkit::ModelError &e) {
+        } catch (const ptfkit::QrfModelError &e) {
             return 10 + static_cast<int>(e.status);
         }
     }
@@ -56,7 +56,7 @@ int main(int argc, char **argv) {
         for (double value : model.predict(inputs))
             std::printf("%.17g\n", value);
         return 0;
-    } catch (const ptfkit::ModelError &error) {
+    } catch (const ptfkit::QrfModelError &error) {
         return 10 + static_cast<int>(error.status);
     }
 }

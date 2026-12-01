@@ -13,6 +13,7 @@ mod formula;
 mod model;
 mod neural;
 mod output;
+mod qrf;
 mod render;
 mod semantic;
 mod specs;
@@ -115,6 +116,7 @@ fn load_validated_all(root: &Path) -> Result<specs::LoadedSpecifications> {
         .into());
     }
     neural::public::validate(&loaded.entries)?;
+    qrf::validate(root, &loaded.entries)?;
     Ok(loaded)
 }
 
