@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
     R = TypeVar('R', bound=NamedTuple)
     Expected = dict[str, float]
-    VerificationCase = tuple[Mapping[str, Any], Expected]
+    VerificationCase = tuple[Mapping[str, Any], Expected] | tuple[Mapping[str, Any], Expected, Enum]
     VectorCasePart = tuple[dict[str, Any], Expected]
     VectorCaseScalar = tuple[*VectorCasePart, np.ndarray]
     VectorCaseTuple = tuple[*VectorCasePart, R]
@@ -34,7 +34,7 @@ def prepare_vector_case(
     cases: Sequence[VerificationCase],
     result_cls: type[R] | None = None,
 ) -> VectorCaseScalar | VectorCaseTuple:
-    inputs, expected = cases[0]
+    inputs, expected = cases[0][:2]
     vector_inputs = {
         name: (
             EnumArray._from_members(type(value), [value])  # noqa: SLF001

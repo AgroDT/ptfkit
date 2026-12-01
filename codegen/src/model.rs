@@ -1,6 +1,8 @@
 mod error;
+mod neural;
 pub(crate) use error::DefinitionError;
 use error::{RandomForestError, RandomForestErrorKind, TreeError, TreeErrorKind};
+pub(crate) use neural::*;
 
 use std::{
     collections::BTreeMap,
@@ -220,7 +222,8 @@ impl<'de> Deserialize<'de> for Spec {
                                         )?);
                                 }
                                 ImplementationVariable::Expression { .. }
-                                | ImplementationVariable::Forest { .. } => {}
+                                | ImplementationVariable::Forest { .. }
+                                | ImplementationVariable::Neural { .. } => {}
                             }
                         }
                         Ok::<_, DefinitionError>(implementation)
@@ -710,7 +713,8 @@ impl Spec {
                             }
                         }
                         ImplementationVariable::Expression { .. }
-                        | ImplementationVariable::Forest { .. } => {}
+                        | ImplementationVariable::Forest { .. }
+                        | ImplementationVariable::Neural { .. } => {}
                     }
                 }
             }
@@ -769,6 +773,7 @@ impl Function {
 pub(crate) struct VerificationCase {
     pub(crate) id: String,
     pub(crate) kind: VerificationKind,
+    pub(crate) estimate: Option<EstimateMode>,
     pub(crate) inputs: BTreeMap<String, VerificationInput>,
     pub(crate) expected: BTreeMap<String, f64>,
     pub(crate) source_location: Option<String>,
@@ -781,6 +786,25 @@ pub(crate) struct VerificationCase {
 pub(crate) enum VerificationKind {
     Published,
     Calculated,
+}
+
+#[derive(Clone, Copy, Debug, Default, Deserialize, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub(crate) enum EstimateMode {
+    #[default]
+    Arithmetic,
+    Log10,
+    Geometric,
+}
+
+impl EstimateMode {
+    pub(crate) fn variant(self) -> &'static str {
+        match self {
+            Self::Arithmetic => "Arithmetic",
+            Self::Log10 => "Log10",
+            Self::Geometric => "Geometric",
+        }
+    }
 }
 
 impl VerificationKind {
@@ -1066,17 +1090,29 @@ pub(crate) enum PythonGeneration {
 #[derive(Clone, Debug, Default, Deserialize, Serialize)]
 pub(crate) struct Generation {
     #[serde(default)]
+    pub(crate) model_class: Option<String>,
+    #[serde(default)]
+    pub(crate) result_aliases: BTreeMap<String, String>,
+    #[serde(default)]
     pub(crate) public_python: PythonGeneration,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub(crate) struct Implementation {
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub(crate) networks: BTreeMap<String, DenseEnsembleDefinition>,
+    #[serde(default)]
     pub(crate) variables: Vec<ImplementationVariable>,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(untagged)]
 pub(crate) enum ImplementationVariable {
+    Neural {
+        name: String,
+        #[serde(flatten)]
+        operation: Box<NeuralVariable>,
+    },
     Expression {
         name: String,
         expr: String,
@@ -1491,6 +1527,7 @@ pub(crate) struct CompiledFunction {
 
 #[derive(Clone, Debug)]
 pub(crate) struct CompiledVerificationCase {
+    pub(crate) estimate: Option<EstimateMode>,
     pub(crate) id: String,
     pub(crate) inputs: Vec<CompiledInput>,
     pub(crate) expected: Vec<f64>,
@@ -1562,6 +1599,7 @@ pub(crate) struct RawVariable {
 
 #[derive(Clone, Debug)]
 pub(crate) enum RawVariableValue {
+    Neural(Box<RawNeuralVariable>),
     Expression(RawExpression),
     Lookup(Box<RawLookup>),
     Tree(Box<RawTreeInvocation>),

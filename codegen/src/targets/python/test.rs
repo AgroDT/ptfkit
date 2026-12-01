@@ -7,23 +7,15 @@ use crate::{
 
 use super::{WRAPPER_HEADER, natural_sort_key, syntax::Module};
 
-pub(super) fn render(functions: &[CompiledFunction]) -> Vec<GeneratedFile> {
-    let mut modules: BTreeMap<String, Vec<&CompiledFunction>> = BTreeMap::new();
-    for function in functions {
-        modules
-            .entry(function.entry.slug.clone())
-            .or_default()
-            .push(function);
-    }
-
-    modules
+pub(in crate::targets) fn render(functions: &[CompiledFunction]) -> Vec<GeneratedFile> {
+    crate::targets::group_by_source(functions)
         .into_iter()
         .filter_map(|(slug, functions)| {
             (functions[0].entry.spec.generation.public_python == PythonGeneration::Generated).then(
                 || {
                     GeneratedFile::new(
                         format!("tests/test_{slug}.py").into(),
-                        module_source(&slug, &functions),
+                        module_source(slug, &functions),
                     )
                 },
             )
@@ -32,10 +24,15 @@ pub(super) fn render(functions: &[CompiledFunction]) -> Vec<GeneratedFile> {
 }
 
 fn module_source(slug: &str, functions: &[&CompiledFunction]) -> String {
+    let model_class = crate::neural::public::model_class(&functions[0].entry);
     let mut imports = Vec::new();
     for resolved in functions {
         let function = &resolved.entry.spec.functions[resolved.function_index];
-        imports.push(function.public_api.name.as_str());
+        if crate::neural::public::enabled(function) {
+            imports.extend([model_class.as_str(), "Estimate"]);
+        } else {
+            imports.push(function.public_api.name.as_str());
+        }
         if let Some(result_class) = function.result_class() {
             imports.push(result_class);
         }
@@ -75,13 +72,20 @@ fn module_source(slug: &str, functions: &[&CompiledFunction]) -> String {
             module.blank_line();
             module.blank_line();
         }
-        function_source(&mut module, resolved);
+        function_source(&mut module, resolved, &model_class);
     }
     module.into_string()
 }
 
-fn function_source(module: &mut Module, resolved: &CompiledFunction) {
+fn function_source(module: &mut Module, resolved: &CompiledFunction, model_class: &str) {
     let function = &resolved.entry.spec.functions[resolved.function_index];
+    let method = crate::neural::public::enabled(function);
+    let name = &function.public_api.name;
+    let callable = if method {
+        format!("{model_class}().{name}")
+    } else {
+        name.clone()
+    };
     let cases_name = format!("CASES_{}", function.public_api.name.to_ascii_uppercase());
     let case_ids_name = format!("{cases_name}_IDS");
     module.assignment(&cases_name, "[");
@@ -91,8 +95,20 @@ fn function_source(module: &mut Module, resolved: &CompiledFunction) {
             .iter()
             .zip(&resolved.verification_cases)
         {
+            let estimate = if method {
+                format!(
+                    ", Estimate.{}",
+                    compiled
+                        .estimate
+                        .unwrap_or_default()
+                        .variant()
+                        .to_ascii_uppercase()
+                )
+            } else {
+                String::new()
+            };
             writer.line(format_args!(
-                "({}, {}),",
+                "({}, {}{estimate}),",
                 dictionary(&case.inputs, function),
                 expected_dictionary(function, &compiled.expected),
             ));
@@ -108,7 +124,6 @@ fn function_source(module: &mut Module, resolved: &CompiledFunction) {
     module.line("]");
     module.blank_line();
     module.blank_line();
-    let name = &function.public_api.name;
     let input_value_type = if function
         .inputs
         .iter()
@@ -118,11 +133,20 @@ fn function_source(module: &mut Module, resolved: &CompiledFunction) {
     } else {
         "float"
     };
+    let (mode_param, mode_type, mode_arg) = if method {
+        (
+            ", 'estimate'",
+            ", estimate: Estimate",
+            ", estimate=estimate",
+        )
+    } else {
+        ("", "", "")
+    };
     module.line(format_args!(
-        "@pytest.mark.parametrize(('inputs', 'expected'), {cases_name}, ids={case_ids_name})"
+        "@pytest.mark.parametrize(('inputs', 'expected'{mode_param}), {cases_name}, ids={case_ids_name})"
     ));
     module.line(format_args!(
-        "def test_{name}_verification(inputs: dict[str, {input_value_type}], expected: dict[str, float]):"
+        "def test_{name}_verification(inputs: dict[str, {input_value_type}], expected: dict[str, float]{mode_type}):"
     ));
     module.indented(|writer| {
         if function
@@ -131,20 +155,31 @@ fn function_source(module: &mut Module, resolved: &CompiledFunction) {
             .any(|input| input.enum_type().is_some())
         {
             writer.line(format_args!(
-                "result = {name}(**inputs)  # ty: ignore[no-matching-overload]"
+                "result = {callable}(**inputs{mode_arg})  # ty: ignore[no-matching-overload]"
             ));
         } else {
-            writer.line(format_args!("result = {name}(**inputs)"));
+            writer.line(format_args!("result = {callable}(**inputs{mode_arg})"));
         }
         writer.blank_line();
         render_expected_assertion(writer, resolved, "");
     });
     if !function.verification_cases.is_empty() {
-        vector_test_source(module, resolved, &cases_name);
+        let mode_arg = if method {
+            format!(", estimate={cases_name}[0][2]")
+        } else {
+            String::new()
+        };
+        vector_test_source(module, resolved, &cases_name, &callable, &mode_arg);
     }
 }
 
-fn vector_test_source(module: &mut Module, resolved: &CompiledFunction, cases_name: &str) {
+fn vector_test_source(
+    module: &mut Module,
+    resolved: &CompiledFunction,
+    cases_name: &str,
+    callable: &str,
+    mode_arg: &str,
+) {
     let function = &resolved.entry.spec.functions[resolved.function_index];
     let result_cls = function
         .result_class()
@@ -158,7 +193,9 @@ fn vector_test_source(module: &mut Module, resolved: &CompiledFunction, cases_na
         writer.line(format_args!(
             "inputs, expected, _out = prepare_vector_case({cases_name}{result_cls})"
         ));
-        writer.line(format_args!("result = {name}(**inputs, out=None)"));
+        writer.line(format_args!(
+            "result = {callable}(**inputs{mode_arg}, out=None)"
+        ));
         render_expected_assertion(writer, resolved, "[0]");
     });
     module.blank_line();
@@ -168,7 +205,9 @@ fn vector_test_source(module: &mut Module, resolved: &CompiledFunction, cases_na
         writer.line(format_args!(
             "inputs, expected, out = prepare_vector_case({cases_name}{result_cls})"
         ));
-        writer.line(format_args!("result = {name}(**inputs, out=out)"));
+        writer.line(format_args!(
+            "result = {callable}(**inputs{mode_arg}, out=out)"
+        ));
         render_out_assertion(writer, function);
         render_expected_assertion(writer, resolved, "[0]");
     });

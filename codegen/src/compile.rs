@@ -141,7 +141,13 @@ fn verification_cases(function: &Function) -> Result<Vec<CompiledVerificationCas
                     })
                 })
                 .collect::<Result<Vec<_>>>()?;
+            if case.estimate.is_some() && !crate::neural::public::enabled(function) {
+                return Err(CompileError::UnexpectedEstimate {
+                    case_id: case.id.clone(),
+                });
+            }
             Ok(CompiledVerificationCase {
+                estimate: case.estimate,
                 id: case.id.clone(),
                 inputs,
                 expected,

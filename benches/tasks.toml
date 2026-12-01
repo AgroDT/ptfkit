@@ -1,4 +1,5 @@
 ["bench:native-build"]
+depends = ["models:prepare"]
 dir = "benches"
 run = [
   "cmake -S ptfkit-native -B ptfkit-native/build -GNinja -DCMAKE_BUILD_TYPE=Release",
@@ -6,10 +7,12 @@ run = [
 ]
 
 ["bench:python-build"]
+depends = ["models:prepare"]
 dir = "benches/ptfkit-py"
 run = "uv sync"
 
 ["bench:rust-build"]
+depends = ["models:prepare"]
 dir = "benches/ptfkit-rs"
 run = [
   "CARGO_TARGET_DIR=target/inline cargo build --release --locked",

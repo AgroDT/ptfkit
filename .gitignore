@@ -1,6 +1,14 @@
 # Local environment overrides
 .env*.local
+.mise.local.toml
 
 # Test coverage
 .coverage*
 coverage.xml
+
+# Python bytecode cache
+__pycache__/
+
+# Prepared exact model arrays are shipped in packages, never committed.
+targets/ptfkit-rs/src/model_data/
+targets/ptfkit-native/model_data/

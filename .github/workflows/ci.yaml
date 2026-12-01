@@ -33,6 +33,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      - name: Fetch model weights
+        run: git lfs pull --include="specs/models/*.npy"
 
       - name: Set up uv cache
         uses: astral-sh/setup-uv@v10.0.1
@@ -53,6 +55,9 @@ jobs:
 
       - name: Check ptfkit-py uv.lock
         run: uv lock --project targets/ptfkit-py --check
+
+      - name: Prepare native model arrays
+        run: mise run models:prepare
 
       - name: Sync ptfkit-py
         run: uv sync --project targets/ptfkit-py --frozen --all-groups
@@ -143,6 +148,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      - name: Fetch model weights
+        run: git lfs pull --include="specs/models/*.npy"
 
       - name: Set up uv
         uses: astral-sh/setup-uv@v10.0.1
@@ -153,6 +160,12 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           allow-prereleases: true
+
+      - name: Set up development toolchains
+        uses: jdx/mise-action@v4
+
+      - name: Prepare native model arrays
+        run: mise run models:prepare
 
       - name: Run pytest
         run: uv run --directory targets/ptfkit-py pytest --no-cov
@@ -167,20 +180,30 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      - name: Fetch model weights
+        run: git lfs pull --include="specs/models/*.npy"
 
       - name: Set up development toolchains
         uses: jdx/mise-action@v4
 
       - name: Configure ptfkit-native
-        run: >
-          cmake -S targets/ptfkit-native -B targets/ptfkit-native/build
-          -GNinja -DBUILD_TESTING=ON -DPTFKIT_BUILD_CPP_MODULES=ON
+        run: mise run native:configure
 
       - name: Build ptfkit-native
         run: cmake --build targets/ptfkit-native/build
 
       - name: Test ptfkit-native
         run: ctest --test-dir targets/ptfkit-native/build --output-on-failure
+
+      - name: Test installed SDK from a C++-only project
+        run: |
+          cmake --install targets/ptfkit-native/build --prefix "$RUNNER_TEMP/ptfkit-sdk"
+          cmake -S targets/ptfkit-native/tests/installed_cpp -B "$RUNNER_TEMP/ptfkit-client" \
+            -DCMAKE_CXX_COMPILER="$(mise where clangxx)/bin/clang++" \
+            -DCMAKE_CXX_COMPILER_CLANG_SCAN_DEPS="$(mise where clang_tools)/bin/clang-scan-deps" \
+            -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/ptfkit-sdk"
+          cmake --build "$RUNNER_TEMP/ptfkit-client"
+          ctest --test-dir "$RUNNER_TEMP/ptfkit-client" --output-on-failure
 
   docs:
     name: Build Documentation

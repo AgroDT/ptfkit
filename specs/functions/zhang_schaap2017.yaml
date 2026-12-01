@@ -1,0 +1,3910 @@
+generation:
+  model_class: Rosetta3
+  result_aliases:
+    Rosetta3ArithmeticStatistics: Rosetta3Statistics
+source:
+  summary: Rosetta3 hydraulic parameters and uncertainty from bundled CC0 neural ensembles.
+  citation_apa: >-
+    Zhang, Y., & Schaap, M. G. (2017). Weighted recalibration of the Rosetta
+    pedotransfer model with improved estimates of hydraulic parameter
+    distributions and summary statistics (Rosetta3). Journal of Hydrology,
+    547, 39-53.
+  doi:
+    identifier: 10.1016/j.jhydrol.2017.01.004
+    url: https://doi.org/10.1016/j.jhydrol.2017.01.004
+scope:
+  territory: Not independently established.
+  dataset: Original trained upstream ensembles; no retraining or replacement.
+$defs:
+  Rosetta3Statistics:
+    type: record
+    name: Rosetta3Statistics
+    fields:
+      - name: theta_r_mean
+        quantity: volumetric_water_content
+        symbol: null
+        unit: volume_fraction
+        reported_unit: "cm^3/cm^3"
+        domain: null
+        description: "Ensemble mean in the selected reporting scale. Residual volumetric water content."
+      - name: theta_s_mean
+        quantity: volumetric_water_content
+        symbol: null
+        unit: volume_fraction
+        reported_unit: "cm^3/cm^3"
+        domain: null
+        description: "Ensemble mean in the selected reporting scale. Saturated volumetric water content."
+      - name: alpha_mean
+        quantity: van_genuchten_alpha
+        symbol: null
+        unit: inverse_centimeter
+        reported_unit: "1/cm"
+        domain: null
+        description: "Ensemble mean in the selected reporting scale. van Genuchten inverse pressure-scale parameter."
+      - name: n_mean
+        quantity: van_genuchten_n
+        symbol: null
+        unit: dimensionless
+        reported_unit: "1"
+        domain: null
+        description: "Ensemble mean in the selected reporting scale. van Genuchten pore-size parameter."
+      - name: k_sat_mean
+        quantity: saturated_hydraulic_conductivity
+        symbol: null
+        unit: centimeter_per_day
+        reported_unit: "cm/day"
+        domain: null
+        description: "Ensemble mean in the selected reporting scale. Saturated hydraulic conductivity."
+      - name: k_0_mean
+        quantity: unsaturated_hydraulic_conductivity
+        symbol: null
+        unit: centimeter_per_day
+        reported_unit: "cm/day"
+        domain: null
+        description: "Ensemble mean in the selected reporting scale. Unsaturated conductivity matching-point parameter; not saturated conductivity."
+      - name: l_mean
+        quantity: conductivity_shape_parameter
+        symbol: null
+        unit: dimensionless
+        reported_unit: "1"
+        domain: null
+        description: "Ensemble mean in the selected reporting scale. Unsaturated conductivity exponent from the separate Rosetta1 ensemble."
+      - name: theta_r_std
+        quantity: volumetric_water_content
+        symbol: null
+        unit: volume_fraction
+        reported_unit: "cm^3/cm^3"
+        domain: null
+        description: "Sample standard deviation (ddof=1), in the selected reporting scale (physical units for geometric estimates). Residual volumetric water content."
+      - name: theta_s_std
+        quantity: volumetric_water_content
+        symbol: null
+        unit: volume_fraction
+        reported_unit: "cm^3/cm^3"
+        domain: null
+        description: "Sample standard deviation (ddof=1), in the selected reporting scale (physical units for geometric estimates). Saturated volumetric water content."
+      - name: alpha_std
+        quantity: van_genuchten_alpha
+        symbol: null
+        unit: inverse_centimeter
+        reported_unit: "1/cm"
+        domain: null
+        description: "Sample standard deviation (ddof=1), in the selected reporting scale (physical units for geometric estimates). van Genuchten inverse pressure-scale parameter."
+      - name: n_std
+        quantity: van_genuchten_n
+        symbol: null
+        unit: dimensionless
+        reported_unit: "1"
+        domain: null
+        description: "Sample standard deviation (ddof=1), in the selected reporting scale (physical units for geometric estimates). van Genuchten pore-size parameter."
+      - name: k_sat_std
+        quantity: saturated_hydraulic_conductivity
+        symbol: null
+        unit: centimeter_per_day
+        reported_unit: "cm/day"
+        domain: null
+        description: "Sample standard deviation (ddof=1), in the selected reporting scale (physical units for geometric estimates). Saturated hydraulic conductivity."
+      - name: k_0_std
+        quantity: unsaturated_hydraulic_conductivity
+        symbol: null
+        unit: centimeter_per_day
+        reported_unit: "cm/day"
+        domain: null
+        description: "Sample standard deviation (ddof=1), in the selected reporting scale (physical units for geometric estimates). Unsaturated conductivity matching-point parameter; not saturated conductivity."
+      - name: l_std
+        quantity: conductivity_shape_parameter
+        symbol: null
+        unit: dimensionless
+        reported_unit: "1"
+        domain: null
+        description: "Sample standard deviation (ddof=1), in the selected reporting scale (physical units for geometric estimates). Unsaturated conductivity exponent from the separate Rosetta1 ensemble."
+functions:
+  - name: calc_ptf_zhang2017_mod2
+    status: implemented
+    implementation:
+      networks:
+        retention:
+          parameters:
+            artifact: &rosetta_parameters
+              path: ../models/rosetta3.npy
+              license: CC0-1.0
+            network: 0
+          members: 1000
+          widths:
+          - 3
+          - 6
+          - 5
+          activations:
+          - tansig
+          - sigmoid
+          inputs:
+          - name: sand
+            scale: minmax
+            params:
+            - 0.0
+            - 0.01
+            - 0.0
+          - name: silt
+            scale: minmax
+            params:
+            - 0.0
+            - 0.01
+            - 0.0
+          - name: clay
+            scale: minmax
+            params:
+            - 0.0
+            - 0.01
+            - 0.0
+          outputs:
+          - name: theta_r
+            scale: linear
+            params:
+            - 1.0
+            - 0.0
+          - name: theta_s
+            scale: linear
+            params:
+            - 1.0
+            - 0.0
+          - name: alpha
+            scale: linear
+            params:
+            - -8.0
+            - 2.0
+          - name: n
+            scale: linear
+            params:
+            - 1.5
+            - 0.0
+          - name: k_sat
+            scale: linear
+            params:
+            - 8.0
+            - -2.0
+        conductivity:
+          parameters:
+            artifact: *rosetta_parameters
+            network: 4
+          members: 100
+          widths:
+          - 4
+          - 6
+          - 2
+          activations:
+          - sigmoid
+          - sigmoid
+          inputs:
+          - name: theta_r
+            scale: division
+            params:
+            - 1.0
+          - name: theta_s
+            scale: division
+            params:
+            - 1.0
+          - name: alpha
+            scale: logtr
+            params:
+            - -8.0
+            - 0.25
+          - name: n
+            scale: logtr
+            params:
+            - 1.5
+            - 0.0
+          outputs:
+          - name: k_0
+            scale: affine
+            params:
+            - 10.0
+            - -0.3
+          - name: l
+            scale: affine
+            params:
+            - 100.0
+            - -0.5
+      variables:
+      - name: texture_total
+        expr: sand + silt + clay
+      - name: required_predictors
+        require:
+        - left: sand
+          op: ge
+          right: '0'
+        - left: silt
+          op: ge
+          right: '0'
+        - left: clay
+          op: ge
+          right: '0'
+        - left: texture_total
+          op: ge
+          right: '99'
+        - left: texture_total
+          op: le
+          right: '101'
+      - name: raw
+        network:
+          definition: retention
+          arguments:
+          - sand
+          - silt
+          - clay
+      - name: physical
+        ensemble_transform:
+          source: raw
+          fields:
+            alpha: 10 ^ alpha
+            n: 10 ^ n
+            k_sat: 10 ^ k_sat
+      - name: log_statistics
+        ensemble_statistics:
+          source: raw
+          ddof: 1
+      - name: physical_statistics
+        ensemble_statistics:
+          source: physical
+          ddof: 1
+      - name: geometric_alpha
+        expr: 10 ^ log_statistics.alpha_mean
+      - name: geometric_n
+        expr: 10 ^ log_statistics.n_mean
+      - name: geometric_k_sat
+        expr: 10 ^ log_statistics.k_sat_mean
+      - name: conductivity_theta_r
+        estimate:
+          arithmetic: physical_statistics.theta_r_mean
+          log10: log_statistics.theta_r_mean
+          geometric: log_statistics.theta_r_mean
+      - name: conductivity_theta_s
+        estimate:
+          arithmetic: physical_statistics.theta_s_mean
+          log10: log_statistics.theta_s_mean
+          geometric: log_statistics.theta_s_mean
+      - name: conductivity_alpha
+        estimate:
+          arithmetic: physical_statistics.alpha_mean
+          log10: geometric_alpha
+          geometric: geometric_alpha
+      - name: conductivity_n
+        estimate:
+          arithmetic: physical_statistics.n_mean
+          log10: geometric_n
+          geometric: geometric_n
+      - name: unsaturated
+        network:
+          definition: conductivity
+          arguments:
+          - conductivity_theta_r
+          - conductivity_theta_s
+          - conductivity_alpha
+          - conductivity_n
+          when:
+          - left: '0'
+            op: le
+            right: conductivity_theta_r
+          - left: conductivity_theta_r
+            op: lt
+            right: conductivity_theta_s
+          - left: conductivity_theta_s
+            op: lt
+            right: '1'
+          - left: conductivity_alpha
+            op: gt
+            right: '0'
+          - left: conductivity_n
+            op: gt
+            right: '1'
+      - name: unsaturated_physical
+        ensemble_transform:
+          source: unsaturated
+          fields:
+            k_0: 10 ^ k_0
+      - name: conductivity_log_statistics
+        ensemble_statistics:
+          source: unsaturated
+          ddof: 1
+      - name: conductivity_physical_statistics
+        ensemble_statistics:
+          source: unsaturated_physical
+          ddof: 1
+      - name: geometric_k_0
+        expr: 10 ^ conductivity_log_statistics.k_0_mean
+      - name: theta_r_mean
+        estimate:
+          arithmetic: physical_statistics.theta_r_mean
+          log10: log_statistics.theta_r_mean
+          geometric: log_statistics.theta_r_mean
+      - name: theta_r_std
+        estimate:
+          arithmetic: physical_statistics.theta_r_std
+          log10: log_statistics.theta_r_std
+          geometric: physical_statistics.theta_r_std
+      - name: theta_s_mean
+        estimate:
+          arithmetic: physical_statistics.theta_s_mean
+          log10: log_statistics.theta_s_mean
+          geometric: log_statistics.theta_s_mean
+      - name: theta_s_std
+        estimate:
+          arithmetic: physical_statistics.theta_s_std
+          log10: log_statistics.theta_s_std
+          geometric: physical_statistics.theta_s_std
+      - name: alpha_mean
+        estimate:
+          arithmetic: physical_statistics.alpha_mean
+          log10: log_statistics.alpha_mean
+          geometric: geometric_alpha
+      - name: alpha_std
+        estimate:
+          arithmetic: physical_statistics.alpha_std
+          log10: log_statistics.alpha_std
+          geometric: physical_statistics.alpha_std
+      - name: n_mean
+        estimate:
+          arithmetic: physical_statistics.n_mean
+          log10: log_statistics.n_mean
+          geometric: geometric_n
+      - name: n_std
+        estimate:
+          arithmetic: physical_statistics.n_std
+          log10: log_statistics.n_std
+          geometric: physical_statistics.n_std
+      - name: k_sat_mean
+        estimate:
+          arithmetic: physical_statistics.k_sat_mean
+          log10: log_statistics.k_sat_mean
+          geometric: geometric_k_sat
+      - name: k_sat_std
+        estimate:
+          arithmetic: physical_statistics.k_sat_std
+          log10: log_statistics.k_sat_std
+          geometric: physical_statistics.k_sat_std
+      - name: k_0_mean
+        estimate:
+          arithmetic: conductivity_physical_statistics.k_0_mean
+          log10: conductivity_log_statistics.k_0_mean
+          geometric: geometric_k_0
+      - name: k_0_std
+        estimate:
+          arithmetic: conductivity_physical_statistics.k_0_std
+          log10: conductivity_log_statistics.k_0_std
+          geometric: conductivity_physical_statistics.k_0_std
+      - name: l_mean
+        expr: conductivity_log_statistics.l_mean
+      - name: l_std
+        expr: conductivity_log_statistics.l_std
+    public_api:
+      name: calc_ptf_zhang2017_mod2
+      result_class: Rosetta3Statistics
+      summary: Estimate Rosetta3 level 2 hydraulic means and uncertainty.
+    scope:
+      prediction_target: Seven hydraulic parameters and their bootstrap sample standard deviations.
+      models:
+        h_theta: van Genuchten retention parameters
+        k_h: Saturated conductivity and Rosetta1 unsaturated conductivity parameters
+    inputs:
+      - name: sand
+        symbol: null
+        unit: "%"
+        domain: "Nonnegative mass percentage; texture sum within [99, 101]."
+        description: "Sand mass percentage in the upstream convention; no granulometric conversion is applied."
+      - name: silt
+        symbol: null
+        unit: "%"
+        domain: "Nonnegative mass percentage; texture sum within [99, 101]."
+        description: "Silt mass percentage in the upstream convention."
+      - name: clay
+        symbol: null
+        unit: "%"
+        domain: "Nonnegative mass percentage; texture sum within [99, 101]."
+        description: "Clay mass percentage in the upstream convention."
+    outputs:
+      $ref: "#/$defs/Rosetta3Statistics"
+    verification_tolerances: &upstream_tolerances
+      theta_r_mean: &upstream_precision {absolute: 1.0e-11, relative: 1.0e-12, source_location: "Binary64 comparison with upstream rosetta-soil"}
+      theta_s_mean: *upstream_precision
+      alpha_mean: *upstream_precision
+      n_mean: *upstream_precision
+      k_sat_mean: *upstream_precision
+      k_0_mean: *upstream_precision
+      l_mean: *upstream_precision
+      theta_r_std: *upstream_precision
+      theta_s_std: *upstream_precision
+      alpha_std: *upstream_precision
+      n_std: *upstream_precision
+      k_sat_std: *upstream_precision
+      k_0_std: *upstream_precision
+      l_std: *upstream_precision
+    verification_cases:
+      - id: mod2_arith_clay_loam
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 30, silt: 30, clay: 40}
+        expected:
+          theta_r_mean: 0.11921313412479762
+          theta_s_mean: 0.4348486578079577
+          alpha_mean: 0.009109686083606867
+          n_mean: 1.3094213646469939
+          k_sat_mean: 8.74047181417013
+          k_0_mean: 1.3099307799553759
+          l_mean: -1.009187960743742
+          theta_r_std: 0.009022699466985867
+          theta_s_std: 0.010140469075525323
+          alpha_std: 0.0022509742698824248
+          n_std: 0.0366504620061113
+          k_sat_std: 2.930411333703784
+          k_0_std: 0.843530623042398
+          l_std: 1.547848314232419
+        source_location: &upstream_reference "USDA rosetta-soil 0.3.3.dev2+g6b0e3902f (6b0e3902f8a145805d41b691dc36f8e69e898f2a), rosetta(3, inputs, estimate_type=mode), Python 3.13.12, NumPy 2.4.3"
+      - id: mod2_arith_silt_loam
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 20, silt: 60, clay: 20}
+        expected:
+          theta_r_mean: 0.08994502219206942
+          theta_s_mean: 0.43013664802104007
+          alpha_mean: 0.0038032951212636354
+          n_mean: 1.499297864307672
+          k_sat_mean: 15.899549552218069
+          k_0_mean: 0.8908630387641999
+          l_mean: 0.17264425930013869
+          theta_r_std: 0.006710949117601513
+          theta_s_std: 0.008790220586404322
+          alpha_std: 0.0006666891009750211
+          n_std: 0.04539463666512193
+          k_sat_std: 3.178862086739816
+          k_0_std: 0.44897716810654265
+          l_std: 1.6118830509323787
+        source_location: *upstream_reference
+      - id: mod2_arith_sandy_loam
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 55, silt: 25, clay: 20}
+        expected:
+          theta_r_mean: 0.0861327473835594
+          theta_s_mean: 0.38885276427900967
+          alpha_mean: 0.012833098825604506
+          n_mean: 1.3641699300896382
+          k_sat_mean: 15.643324126968288
+          k_0_mean: 3.070709652242684
+          l_mean: -0.9646364368367664
+          theta_r_std: 0.006017454338800179
+          theta_s_std: 0.00627667542409898
+          alpha_std: 0.0022447429169424873
+          n_std: 0.0364227100268525
+          k_sat_std: 3.2910221359594836
+          k_0_std: 1.7090624382479274
+          l_std: 1.0950721511332286
+        source_location: *upstream_reference
+      - id: mod2_arith_sand
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 94, silt: 5, clay: 1}
+        expected:
+          theta_r_mean: 0.04941741527739158
+          theta_s_mean: 0.36607667971878693
+          alpha_mean: 0.03328819042064385
+          n_mean: 3.0497158344163475
+          k_sat_mean: 729.1850026640492
+          k_0_mean: 26.502124378529665
+          l_mean: -0.8883568418220559
+          theta_r_std: 0.004133414633370065
+          theta_s_std: 0.00576801907043028
+          alpha_std: 0.0032625414489798918
+          n_std: 0.15121423485159577
+          k_sat_std: 103.77446995213757
+          k_0_std: 16.16767953435688
+          l_std: 0.48988084251437025
+        source_location: *upstream_reference
+      - id: mod2_arith_clay
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 10, silt: 20, clay: 70}
+        expected:
+          theta_r_mean: 0.13467671222122862
+          theta_s_mean: 0.5185892245705609
+          alpha_mean: 0.015165099071387156
+          n_mean: 1.23545631076791
+          k_sat_mean: 39.240316969988584
+          k_0_mean: 2.6287780833620906
+          l_mean: -2.054835780526577
+          theta_r_std: 0.03444230479277018
+          theta_s_std: 0.040040849232343106
+          alpha_std: 0.01023659456286949
+          n_std: 0.09301968735371284
+          k_sat_std: 63.699260185567326
+          k_0_std: 2.176051288077282
+          l_std: 1.6608083005682654
+        source_location: *upstream_reference
+      - id: mod2_arith_no_sand
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 0, silt: 68, clay: 32}
+        expected:
+          theta_r_mean: 0.11558200201591169
+          theta_s_mean: 0.4730413117177971
+          alpha_mean: 0.005639858621777478
+          n_mean: 1.4122885138919266
+          k_sat_mean: 9.91890475165019
+          k_0_mean: 0.9938595058614438
+          l_mean: -0.26036862106686653
+          theta_r_std: 0.015685799421705598
+          theta_s_std: 0.02039017128290149
+          alpha_std: 0.0023165556783198457
+          n_std: 0.06876524723506686
+          k_sat_std: 5.026039315683994
+          k_0_std: 0.6377077440422322
+          l_std: 1.7215699839607344
+        source_location: *upstream_reference
+      - id: mod2_arith_density_lower
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 40, silt: 40, clay: 20}
+        expected:
+          theta_r_mean: 0.0886586283232067
+          theta_s_mean: 0.4040170191325028
+          alpha_mean: 0.00676645169657065
+          n_mean: 1.4193374497295332
+          k_sat_mean: 12.767568244611073
+          k_0_mean: 1.4395877540623665
+          l_mean: -0.34106808655546417
+          theta_r_std: 0.005975503958470785
+          theta_s_std: 0.007169438327299925
+          alpha_std: 0.0011245697597968515
+          n_std: 0.041923162545549855
+          k_sat_std: 3.0794650410401667
+          k_0_std: 0.7737291650874156
+          l_std: 1.259080279594249
+        source_location: *upstream_reference
+      - id: mod2_arith_density_upper
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 40, silt: 40, clay: 20}
+        expected:
+          theta_r_mean: 0.0886586283232067
+          theta_s_mean: 0.4040170191325028
+          alpha_mean: 0.00676645169657065
+          n_mean: 1.4193374497295332
+          k_sat_mean: 12.767568244611073
+          k_0_mean: 1.4395877540623665
+          l_mean: -0.34106808655546417
+          theta_r_std: 0.005975503958470785
+          theta_s_std: 0.007169438327299925
+          alpha_std: 0.0011245697597968515
+          n_std: 0.041923162545549855
+          k_sat_std: 3.0794650410401667
+          k_0_std: 0.7737291650874156
+          l_std: 1.259080279594249
+        source_location: *upstream_reference
+      - id: mod2_arith_sum_lower
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 39, silt: 40, clay: 20}
+        expected:
+          theta_r_mean: 0.08996155698959689
+          theta_s_mean: 0.4035827871225498
+          alpha_mean: 0.0071073422888397325
+          n_mean: 1.418614645658501
+          k_sat_mean: 25.40299716017652
+          k_0_mean: 1.4913102871764445
+          l_mean: -0.3944616422958998
+          theta_r_std: 0.02757417191040075
+          theta_s_std: 0.0170472676314279
+          alpha_std: 0.013246166208600424
+          n_std: 0.0495649974544066
+          k_sat_std: 392.86572980547294
+          k_0_std: 0.8118403584311265
+          l_std: 1.2430244964326889
+        source_location: *upstream_reference
+      - id: mod2_arith_sum_upper
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 41, silt: 40, clay: 20}
+        expected:
+          theta_r_mean: 0.0886543409547517
+          theta_s_mean: 0.40473029445691233
+          alpha_mean: 0.008526413501954724
+          n_mean: 1.4282439816642443
+          k_sat_mean: 1072.84779513473
+          k_0_mean: 1.9052668544281302
+          l_mean: -0.5025979209648549
+          theta_r_std: 0.013095476335222803
+          theta_s_std: 0.018794968558447075
+          alpha_std: 0.043491819217647915
+          n_std: 0.20011286440329795
+          k_sat_std: 26491.18048910801
+          k_0_std: 1.0623068350139218
+          l_std: 1.1426973902788455
+        source_location: *upstream_reference
+      - id: mod2_log_clay_loam
+        kind: published
+        estimate: log10
+        inputs: {sand: 30, silt: 30, clay: 40}
+        expected:
+          theta_r_mean: 0.11921313412479762
+          theta_s_mean: 0.4348486578079577
+          alpha_mean: -2.0527805694068038
+          n_mean: 0.11690895553538541
+          k_sat_mean: 0.9171924620231395
+          k_0_mean: 0.03513163240156628
+          l_mean: -0.9855544347018008
+          theta_r_std: 0.009022699466985867
+          theta_s_std: 0.010140469075525323
+          alpha_std: 0.1023175762772549
+          n_std: 0.012185008577058459
+          k_sat_std: 0.15448461490718218
+          k_0_std: 0.23682842604100682
+          l_std: 1.5655139117633885
+        source_location: *upstream_reference
+      - id: mod2_log_silt_loam
+        kind: published
+        estimate: log10
+        inputs: {sand: 20, silt: 60, clay: 20}
+        expected:
+          theta_r_mean: 0.08994502219206942
+          theta_s_mean: 0.43013664802104007
+          alpha_mean: -2.4262357492034052
+          n_mean: 0.17568732926631989
+          k_sat_mean: 1.1927311309840825
+          k_0_mean: -0.1092399473325015
+          l_mean: 0.18139309272335882
+          theta_r_std: 0.006710949117601513
+          theta_s_std: 0.008790220586404322
+          alpha_std: 0.07416848675820237
+          n_std: 0.013237303527190554
+          k_sat_std: 0.08713803940095913
+          k_0_std: 0.219476787656279
+          l_std: 1.6228128723790578
+        source_location: *upstream_reference
+      - id: mod2_log_sandy_loam
+        kind: published
+        estimate: log10
+        inputs: {sand: 55, silt: 25, clay: 20}
+        expected:
+          theta_r_mean: 0.0861327473835594
+          theta_s_mean: 0.38885276427900967
+          alpha_mean: -1.8981498377753077
+          n_mean: 0.1347135909113578
+          k_sat_mean: 1.1858005075727098
+          k_0_mean: 0.4195041419996124
+          l_mean: -0.9533282738027897
+          theta_r_std: 0.006017454338800179
+          theta_s_std: 0.00627667542409898
+          alpha_std: 0.07485046044565963
+          n_std: 0.011609995147630963
+          k_sat_std: 0.08432795777532678
+          k_0_std: 0.22757607190693938
+          l_std: 1.099101577454088
+        source_location: *upstream_reference
+      - id: mod2_log_sand
+        kind: published
+        estimate: log10
+        inputs: {sand: 94, silt: 5, clay: 1}
+        expected:
+          theta_r_mean: 0.04941741527739158
+          theta_s_mean: 0.36607667971878693
+          alpha_mean: -1.4797739626749897
+          n_mean: 0.48372159615738286
+          k_sat_mean: 2.858407218154845
+          k_0_mean: 1.3509354499044313
+          l_mean: -0.8872353523195656
+          theta_r_std: 0.004133414633370065
+          theta_s_std: 0.00576801907043028
+          alpha_std: 0.04233633045158314
+          n_std: 0.021674965648165685
+          k_sat_std: 0.0623804896175782
+          k_0_std: 0.24331246729317926
+          l_std: 0.4893638270774869
+        source_location: *upstream_reference
+      - id: mod2_log_clay
+        kind: published
+        estimate: log10
+        inputs: {sand: 10, silt: 20, clay: 70}
+        expected:
+          theta_r_mean: 0.13467671222122862
+          theta_s_mean: 0.5185892245705609
+          alpha_mean: -1.8973377719420406
+          n_mean: 0.0906191108845613
+          k_sat_mean: 1.3851325254148212
+          k_0_mean: 0.2044757844943249
+          l_mean: -1.8810146991413046
+          theta_r_std: 0.03444230479277018
+          theta_s_std: 0.040040849232343106
+          alpha_std: 0.26031863276241
+          n_std: 0.03229544334283755
+          k_sat_std: 0.409486506174814
+          k_0_std: 0.2896082700735847
+          l_std: 1.7775817259798778
+        source_location: *upstream_reference
+      - id: mod2_log_no_sand
+        kind: published
+        estimate: log10
+        inputs: {sand: 0, silt: 68, clay: 32}
+        expected:
+          theta_r_mean: 0.11558200201591169
+          theta_s_mean: 0.4730413117177971
+          alpha_mean: -2.2814320589501396
+          n_mean: 0.14941166120828
+          k_sat_mean: 0.9280894584172402
+          k_0_mean: -0.10605495720838007
+          l_mean: -0.2056970878571126
+          theta_r_std: 0.015685799421705598
+          theta_s_std: 0.02039017128290149
+          alpha_std: 0.16667948238164323
+          n_std: 0.021078759752825086
+          k_sat_std: 0.2733100541628019
+          k_0_std: 0.24474505912503436
+          l_std: 1.790348200646607
+        source_location: *upstream_reference
+      - id: mod2_log_density_lower
+        kind: published
+        estimate: log10
+        inputs: {sand: 40, silt: 40, clay: 20}
+        expected:
+          theta_r_mean: 0.0886586283232067
+          theta_s_mean: 0.4040170191325028
+          alpha_mean: -2.1756186309948267
+          n_mean: 0.15189565870582944
+          k_sat_mean: 1.0901554928402502
+          k_0_mean: 0.10054603485852048
+          l_mean: -0.3315569412435234
+          theta_r_std: 0.005975503958470785
+          theta_s_std: 0.007169438327299925
+          alpha_std: 0.07243598680392498
+          n_std: 0.01286725241216723
+          k_sat_std: 0.1278097668573642
+          k_0_std: 0.20886963358447
+          l_std: 1.266878896862977
+        source_location: *upstream_reference
+      - id: mod2_log_density_upper
+        kind: published
+        estimate: log10
+        inputs: {sand: 40, silt: 40, clay: 20}
+        expected:
+          theta_r_mean: 0.0886586283232067
+          theta_s_mean: 0.4040170191325028
+          alpha_mean: -2.1756186309948267
+          n_mean: 0.15189565870582944
+          k_sat_mean: 1.0901554928402502
+          k_0_mean: 0.10054603485852048
+          l_mean: -0.3315569412435234
+          theta_r_std: 0.005975503958470785
+          theta_s_std: 0.007169438327299925
+          alpha_std: 0.07243598680392498
+          n_std: 0.01286725241216723
+          k_sat_std: 0.1278097668573642
+          k_0_std: 0.20886963358447
+          l_std: 1.266878896862977
+        source_location: *upstream_reference
+      - id: mod2_log_sum_lower
+        kind: published
+        estimate: log10
+        inputs: {sand: 39, silt: 40, clay: 20}
+        expected:
+          theta_r_mean: 0.08996155698959689
+          theta_s_mean: 0.4035827871225498
+          alpha_mean: -2.1870880026347885
+          n_mean: 0.151594397354679
+          k_sat_mean: 1.072558931370829
+          k_0_mean: 0.07834533381712054
+          l_mean: -0.3301666289974235
+          theta_r_std: 0.02757417191040075
+          theta_s_std: 0.0170472676314279
+          alpha_std: 0.14325181893395356
+          n_std: 0.015410280143902881
+          k_sat_std: 0.24830573721906252
+          k_0_std: 0.2091302627837731
+          l_std: 1.2887923936877435
+        source_location: *upstream_reference
+      - id: mod2_log_sum_upper
+        kind: published
+        estimate: log10
+        inputs: {sand: 41, silt: 40, clay: 20}
+        expected:
+          theta_r_mean: 0.0886543409547517
+          theta_s_mean: 0.40473029445691233
+          alpha_mean: -2.163691494505639
+          n_mean: 0.15331269914847157
+          k_sat_mean: 1.1165408119780451
+          k_0_mean: 0.11590998397217625
+          l_mean: -0.3446416438902672
+          theta_r_std: 0.013095476335222803
+          theta_s_std: 0.018794968558447075
+          alpha_std: 0.14343339952767623
+          n_std: 0.028754309509078056
+          k_sat_std: 0.2893137628515044
+          k_0_std: 0.20953757788448854
+          l_std: 1.2480815389327564
+        source_location: *upstream_reference
+      - id: mod2_geo_clay_loam
+        kind: published
+        estimate: geometric
+        inputs: {sand: 30, silt: 30, clay: 40}
+        expected:
+          theta_r_mean: 0.11921313412479762
+          theta_s_mean: 0.4348486578079577
+          alpha_mean: 0.008855629342284588
+          n_mean: 1.308907497973641
+          k_sat_mean: 8.26404097833273
+          k_0_mean: 1.0842554964317905
+          l_mean: -0.9855544347018008
+          theta_r_std: 0.009022699466985867
+          theta_s_std: 0.010140469075525323
+          alpha_std: 0.0022509742698824248
+          n_std: 0.0366504620061113
+          k_sat_std: 2.930411333703784
+          k_0_std: 0.8113991845826317
+          l_std: 1.5655139117633885
+        source_location: *upstream_reference
+      - id: mod2_geo_silt_loam
+        kind: published
+        estimate: geometric
+        inputs: {sand: 20, silt: 60, clay: 20}
+        expected:
+          theta_r_mean: 0.08994502219206942
+          theta_s_mean: 0.43013664802104007
+          alpha_mean: 0.00374769509911336
+          n_mean: 1.498605524521892
+          k_sat_mean: 15.585872923690907
+          k_0_mean: 0.7776068052339968
+          l_mean: 0.18139309272335882
+          theta_r_std: 0.006710949117601513
+          theta_s_std: 0.008790220586404322
+          alpha_std: 0.0006666891009750211
+          n_std: 0.04539463666512193
+          k_sat_std: 3.178862086739816
+          k_0_std: 0.4417081207049139
+          l_std: 1.6228128723790578
+        source_location: *upstream_reference
+      - id: mod2_geo_sandy_loam
+        kind: published
+        estimate: geometric
+        inputs: {sand: 55, silt: 25, clay: 20}
+        expected:
+          theta_r_mean: 0.0861327473835594
+          theta_s_mean: 0.38885276427900967
+          alpha_mean: 0.012643000707020435
+          n_mean: 1.3636835162047847
+          k_sat_mean: 15.339122209915589
+          k_0_mean: 2.6272665833961986
+          l_mean: -0.9533282738027897
+          theta_r_std: 0.006017454338800179
+          theta_s_std: 0.00627667542409898
+          alpha_std: 0.0022447429169424873
+          n_std: 0.0364227100268525
+          k_sat_std: 3.2910221359594836
+          k_0_std: 1.6732451319337383
+          l_std: 1.099101577454088
+        source_location: *upstream_reference
+      - id: mod2_geo_sand
+        kind: published
+        estimate: geometric
+        inputs: {sand: 94, silt: 5, clay: 1}
+        expected:
+          theta_r_mean: 0.04941741527739158
+          theta_s_mean: 0.36607667971878693
+          alpha_mean: 0.03313035102130515
+          n_mean: 3.0459417671234887
+          k_sat_mean: 721.7839459182668
+          k_0_mean: 22.43548435711768
+          l_mean: -0.8872353523195656
+          theta_r_std: 0.004133414633370065
+          theta_s_std: 0.00576801907043028
+          alpha_std: 0.0032625414489798918
+          n_std: 0.15121423485159577
+          k_sat_std: 103.77446995213757
+          k_0_std: 16.034979046329997
+          l_std: 0.4893638270774869
+        source_location: *upstream_reference
+      - id: mod2_geo_clay
+        kind: published
+        estimate: geometric
+        inputs: {sand: 10, silt: 20, clay: 70}
+        expected:
+          theta_r_mean: 0.13467671222122862
+          theta_s_mean: 0.5185892245705609
+          alpha_mean: 0.012666663346424474
+          n_mean: 1.2320238378928796
+          k_sat_mean: 24.273506906788047
+          k_0_mean: 1.6013113595161352
+          l_mean: -1.8810146991413046
+          theta_r_std: 0.03444230479277018
+          theta_s_std: 0.040040849232343106
+          alpha_std: 0.01023659456286949
+          n_std: 0.09301968735371284
+          k_sat_std: 63.699260185567326
+          k_0_std: 1.734288184900528
+          l_std: 1.7775817259798778
+        source_location: *upstream_reference
+      - id: mod2_geo_no_sand
+        kind: published
+        estimate: geometric
+        inputs: {sand: 0, silt: 68, clay: 32}
+        expected:
+          theta_r_mean: 0.11558200201591169
+          theta_s_mean: 0.4730413117177971
+          alpha_mean: 0.005230797904095348
+          n_mean: 1.4106252753935231
+          k_sat_mean: 8.474019487782634
+          k_0_mean: 0.7833305109930432
+          l_mean: -0.2056970878571126
+          theta_r_std: 0.015685799421705598
+          theta_s_std: 0.02039017128290149
+          alpha_std: 0.0023165556783198457
+          n_std: 0.06876524723506686
+          k_sat_std: 5.026039315683994
+          k_0_std: 0.5930600251468364
+          l_std: 1.790348200646607
+        source_location: *upstream_reference
+      - id: mod2_geo_density_lower
+        kind: published
+        estimate: geometric
+        inputs: {sand: 40, silt: 40, clay: 20}
+        expected:
+          theta_r_mean: 0.0886586283232067
+          theta_s_mean: 0.4040170191325028
+          alpha_mean: 0.00667392572469415
+          n_mean: 1.4187166273901861
+          k_sat_mean: 12.307093295651157
+          k_0_mean: 1.2605092437581884
+          l_mean: -0.3315569412435234
+          theta_r_std: 0.005975503958470785
+          theta_s_std: 0.007169438327299925
+          alpha_std: 0.0011245697597968515
+          n_std: 0.041923162545549855
+          k_sat_std: 3.0794650410401667
+          k_0_std: 0.7592904662301254
+          l_std: 1.266878896862977
+        source_location: *upstream_reference
+      - id: mod2_geo_density_upper
+        kind: published
+        estimate: geometric
+        inputs: {sand: 40, silt: 40, clay: 20}
+        expected:
+          theta_r_mean: 0.0886586283232067
+          theta_s_mean: 0.4040170191325028
+          alpha_mean: 0.00667392572469415
+          n_mean: 1.4187166273901861
+          k_sat_mean: 12.307093295651157
+          k_0_mean: 1.2605092437581884
+          l_mean: -0.3315569412435234
+          theta_r_std: 0.005975503958470785
+          theta_s_std: 0.007169438327299925
+          alpha_std: 0.0011245697597968515
+          n_std: 0.041923162545549855
+          k_sat_std: 3.0794650410401667
+          k_0_std: 0.7592904662301254
+          l_std: 1.266878896862977
+        source_location: *upstream_reference
+      - id: mod2_geo_sum_lower
+        kind: published
+        estimate: geometric
+        inputs: {sand: 39, silt: 40, clay: 20}
+        expected:
+          theta_r_mean: 0.08996155698959689
+          theta_s_mean: 0.4035827871225498
+          alpha_mean: 0.006499979655990974
+          n_mean: 1.417732833445774
+          k_sat_mean: 11.818406709388343
+          k_0_mean: 1.1976925105437628
+          l_mean: -0.3301666289974235
+          theta_r_std: 0.02757417191040075
+          theta_s_std: 0.0170472676314279
+          alpha_std: 0.013246166208600424
+          n_std: 0.0495649974544066
+          k_sat_std: 392.86572980547294
+          k_0_std: 0.7211361528276664
+          l_std: 1.2887923936877435
+        source_location: *upstream_reference
+      - id: mod2_geo_sum_upper
+        kind: published
+        estimate: geometric
+        inputs: {sand: 41, silt: 40, clay: 20}
+        expected:
+          theta_r_mean: 0.0886543409547517
+          theta_s_mean: 0.40473029445691233
+          alpha_mean: 0.006859753429672851
+          n_mean: 1.4233532559456168
+          k_sat_mean: 13.077984309561604
+          k_0_mean: 1.3059001867166646
+          l_mean: -0.3446416438902672
+          theta_r_std: 0.013095476335222803
+          theta_s_std: 0.018794968558447075
+          alpha_std: 0.043491819217647915
+          n_std: 0.20011286440329795
+          k_sat_std: 26491.18048910801
+          k_0_std: 0.7932225241582447
+          l_std: 1.2480815389327564
+        source_location: *upstream_reference
+    documentation:
+      notes:
+        - Explicit predictor levels reject invalid predictors instead of silently falling back.
+      warnings:
+        - A model handle is required; the reviewed CC0 parameters are bundled.
+        - Trained parameters are published by USDA under CC0 and bundled unchanged.
+        - Local inference is not validation of predictive accuracy or applicability to a new soil population.
+  - name: calc_ptf_zhang2017_mod3
+    status: implemented
+    implementation:
+      networks:
+        retention:
+          parameters:
+            artifact: *rosetta_parameters
+            network: 1
+          members: 1000
+          widths:
+          - 4
+          - 6
+          - 5
+          activations:
+          - tansig
+          - sigmoid
+          inputs:
+          - name: sand
+            scale: minmax
+            params:
+            - 0.0
+            - 0.01
+            - 0.0
+          - name: silt
+            scale: minmax
+            params:
+            - 0.0
+            - 0.01
+            - 0.0
+          - name: clay
+            scale: minmax
+            params:
+            - 0.0
+            - 0.01
+            - 0.0
+          - name: bulk_density
+            scale: minmax
+            params:
+            - 0.0
+            - 1.0
+            - 0.0
+          outputs:
+          - name: theta_r
+            scale: linear
+            params:
+            - 1.0
+            - 0.0
+          - name: theta_s
+            scale: linear
+            params:
+            - 1.0
+            - 0.0
+          - name: alpha
+            scale: linear
+            params:
+            - -8.0
+            - 2.0
+          - name: n
+            scale: linear
+            params:
+            - 1.5
+            - 0.0
+          - name: k_sat
+            scale: linear
+            params:
+            - 8.0
+            - -2.0
+        conductivity:
+          parameters:
+            artifact: *rosetta_parameters
+            network: 4
+          members: 100
+          widths:
+          - 4
+          - 6
+          - 2
+          activations:
+          - sigmoid
+          - sigmoid
+          inputs:
+          - name: theta_r
+            scale: division
+            params:
+            - 1.0
+          - name: theta_s
+            scale: division
+            params:
+            - 1.0
+          - name: alpha
+            scale: logtr
+            params:
+            - -8.0
+            - 0.25
+          - name: n
+            scale: logtr
+            params:
+            - 1.5
+            - 0.0
+          outputs:
+          - name: k_0
+            scale: affine
+            params:
+            - 10.0
+            - -0.3
+          - name: l
+            scale: affine
+            params:
+            - 100.0
+            - -0.5
+      variables:
+      - name: texture_total
+        expr: sand + silt + clay
+      - name: required_predictors
+        require:
+        - left: sand
+          op: ge
+          right: '0'
+        - left: silt
+          op: ge
+          right: '0'
+        - left: clay
+          op: ge
+          right: '0'
+        - left: texture_total
+          op: ge
+          right: '99'
+        - left: texture_total
+          op: le
+          right: '101'
+        - left: bulk_density
+          op: ge
+          right: '0.5'
+        - left: bulk_density
+          op: le
+          right: '2'
+      - name: raw
+        network:
+          definition: retention
+          arguments:
+          - sand
+          - silt
+          - clay
+          - bulk_density
+      - name: physical
+        ensemble_transform:
+          source: raw
+          fields:
+            alpha: 10 ^ alpha
+            n: 10 ^ n
+            k_sat: 10 ^ k_sat
+      - name: log_statistics
+        ensemble_statistics:
+          source: raw
+          ddof: 1
+      - name: physical_statistics
+        ensemble_statistics:
+          source: physical
+          ddof: 1
+      - name: geometric_alpha
+        expr: 10 ^ log_statistics.alpha_mean
+      - name: geometric_n
+        expr: 10 ^ log_statistics.n_mean
+      - name: geometric_k_sat
+        expr: 10 ^ log_statistics.k_sat_mean
+      - name: conductivity_theta_r
+        estimate:
+          arithmetic: physical_statistics.theta_r_mean
+          log10: log_statistics.theta_r_mean
+          geometric: log_statistics.theta_r_mean
+      - name: conductivity_theta_s
+        estimate:
+          arithmetic: physical_statistics.theta_s_mean
+          log10: log_statistics.theta_s_mean
+          geometric: log_statistics.theta_s_mean
+      - name: conductivity_alpha
+        estimate:
+          arithmetic: physical_statistics.alpha_mean
+          log10: geometric_alpha
+          geometric: geometric_alpha
+      - name: conductivity_n
+        estimate:
+          arithmetic: physical_statistics.n_mean
+          log10: geometric_n
+          geometric: geometric_n
+      - name: unsaturated
+        network:
+          definition: conductivity
+          arguments:
+          - conductivity_theta_r
+          - conductivity_theta_s
+          - conductivity_alpha
+          - conductivity_n
+          when:
+          - left: '0'
+            op: le
+            right: conductivity_theta_r
+          - left: conductivity_theta_r
+            op: lt
+            right: conductivity_theta_s
+          - left: conductivity_theta_s
+            op: lt
+            right: '1'
+          - left: conductivity_alpha
+            op: gt
+            right: '0'
+          - left: conductivity_n
+            op: gt
+            right: '1'
+      - name: unsaturated_physical
+        ensemble_transform:
+          source: unsaturated
+          fields:
+            k_0: 10 ^ k_0
+      - name: conductivity_log_statistics
+        ensemble_statistics:
+          source: unsaturated
+          ddof: 1
+      - name: conductivity_physical_statistics
+        ensemble_statistics:
+          source: unsaturated_physical
+          ddof: 1
+      - name: geometric_k_0
+        expr: 10 ^ conductivity_log_statistics.k_0_mean
+      - name: theta_r_mean
+        estimate:
+          arithmetic: physical_statistics.theta_r_mean
+          log10: log_statistics.theta_r_mean
+          geometric: log_statistics.theta_r_mean
+      - name: theta_r_std
+        estimate:
+          arithmetic: physical_statistics.theta_r_std
+          log10: log_statistics.theta_r_std
+          geometric: physical_statistics.theta_r_std
+      - name: theta_s_mean
+        estimate:
+          arithmetic: physical_statistics.theta_s_mean
+          log10: log_statistics.theta_s_mean
+          geometric: log_statistics.theta_s_mean
+      - name: theta_s_std
+        estimate:
+          arithmetic: physical_statistics.theta_s_std
+          log10: log_statistics.theta_s_std
+          geometric: physical_statistics.theta_s_std
+      - name: alpha_mean
+        estimate:
+          arithmetic: physical_statistics.alpha_mean
+          log10: log_statistics.alpha_mean
+          geometric: geometric_alpha
+      - name: alpha_std
+        estimate:
+          arithmetic: physical_statistics.alpha_std
+          log10: log_statistics.alpha_std
+          geometric: physical_statistics.alpha_std
+      - name: n_mean
+        estimate:
+          arithmetic: physical_statistics.n_mean
+          log10: log_statistics.n_mean
+          geometric: geometric_n
+      - name: n_std
+        estimate:
+          arithmetic: physical_statistics.n_std
+          log10: log_statistics.n_std
+          geometric: physical_statistics.n_std
+      - name: k_sat_mean
+        estimate:
+          arithmetic: physical_statistics.k_sat_mean
+          log10: log_statistics.k_sat_mean
+          geometric: geometric_k_sat
+      - name: k_sat_std
+        estimate:
+          arithmetic: physical_statistics.k_sat_std
+          log10: log_statistics.k_sat_std
+          geometric: physical_statistics.k_sat_std
+      - name: k_0_mean
+        estimate:
+          arithmetic: conductivity_physical_statistics.k_0_mean
+          log10: conductivity_log_statistics.k_0_mean
+          geometric: geometric_k_0
+      - name: k_0_std
+        estimate:
+          arithmetic: conductivity_physical_statistics.k_0_std
+          log10: conductivity_log_statistics.k_0_std
+          geometric: conductivity_physical_statistics.k_0_std
+      - name: l_mean
+        expr: conductivity_log_statistics.l_mean
+      - name: l_std
+        expr: conductivity_log_statistics.l_std
+    public_api:
+      name: calc_ptf_zhang2017_mod3
+      result_class: Rosetta3Statistics
+      summary: Estimate Rosetta3 level 3 hydraulic means and uncertainty.
+    scope:
+      prediction_target: Seven hydraulic parameters and their bootstrap sample standard deviations.
+      models:
+        h_theta: van Genuchten retention parameters
+        k_h: Saturated conductivity and Rosetta1 unsaturated conductivity parameters
+    inputs:
+      - name: sand
+        symbol: null
+        unit: "%"
+        domain: "Nonnegative mass percentage; texture sum within [99, 101]."
+        description: "Sand mass percentage in the upstream convention; no granulometric conversion is applied."
+      - name: silt
+        symbol: null
+        unit: "%"
+        domain: "Nonnegative mass percentage; texture sum within [99, 101]."
+        description: "Silt mass percentage in the upstream convention."
+      - name: clay
+        symbol: null
+        unit: "%"
+        domain: "Nonnegative mass percentage; texture sum within [99, 101]."
+        description: "Clay mass percentage in the upstream convention."
+      - name: bulk_density
+        symbol: null
+        unit: "g/cm^3"
+        domain: "0.5 <= value <= 2.0"
+        description: "Dry bulk density."
+    outputs:
+      $ref: "#/$defs/Rosetta3Statistics"
+    verification_tolerances: *upstream_tolerances
+    verification_cases:
+      - id: mod3_arith_clay_loam
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 30, silt: 30, clay: 40, bulk_density: 1.5}
+        expected:
+          theta_r_mean: 0.11535772949344014
+          theta_s_mean: 0.41791198578232697
+          alpha_mean: 0.008722012030951673
+          n_mean: 1.2948263733663303
+          k_sat_mean: 6.954244726349499
+          k_0_mean: 1.2500613216646708
+          l_mean: -1.0485044772476382
+          theta_r_std: 0.013356793508184915
+          theta_s_std: 0.009382669158473743
+          alpha_std: 0.0016492656415753547
+          n_std: 0.03939481712482504
+          k_sat_std: 1.4702581628942792
+          k_0_std: 0.7856297363899943
+          l_std: 1.5768542193111532
+        source_location: *upstream_reference
+      - id: mod3_arith_silt_loam
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 20, silt: 60, clay: 20, bulk_density: 1.3}
+        expected:
+          theta_r_mean: 0.08778138314386277
+          theta_s_mean: 0.4337872645252521
+          alpha_mean: 0.004137391406238689
+          n_mean: 1.4929877942748093
+          k_sat_mean: 25.033275983752482
+          k_0_mean: 1.0012172383137368
+          l_mean: 0.166469513257857
+          theta_r_std: 0.010121315188858943
+          theta_s_std: 0.009033139235907567
+          alpha_std: 0.000794470121507587
+          n_std: 0.05918854398476975
+          k_sat_std: 5.800764216027608
+          k_0_std: 0.5083991664098728
+          l_std: 1.5698396159499834
+        source_location: *upstream_reference
+      - id: mod3_arith_sandy_loam
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 55, silt: 25, clay: 20, bulk_density: 1.1}
+        expected:
+          theta_r_mean: 0.09130753033144609
+          theta_s_mean: 0.485031958049669
+          alpha_mean: 0.009748718589139088
+          n_mean: 1.4171964842691995
+          k_sat_mean: 84.78337268534985
+          k_0_mean: 2.9015059553301406
+          l_mean: -0.34633786234479347
+          theta_r_std: 0.012777797583517441
+          theta_s_std: 0.013068706563916477
+          alpha_std: 0.0022148332082555537
+          n_std: 0.05767077407189314
+          k_sat_std: 27.035739850886348
+          k_0_std: 1.8202787951521022
+          l_std: 1.224819304120439
+        source_location: *upstream_reference
+      - id: mod3_arith_sand
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 94, silt: 5, clay: 1, bulk_density: 1.8}
+        expected:
+          theta_r_mean: 0.044931850631402766
+          theta_s_mean: 0.3007743733485148
+          alpha_mean: 0.03841283598061228
+          n_mean: 2.853383583912224
+          k_sat_mean: 352.3295674664311
+          k_0_mean: 60.427651504599
+          l_mean: -0.8351065583063907
+          theta_r_std: 0.009264782253200652
+          theta_s_std: 0.014700003544963137
+          alpha_std: 0.010321392988781168
+          n_std: 0.4193270587830091
+          k_sat_std: 115.96838702093915
+          k_0_std: 100.12933176038302
+          l_std: 0.7774625065057832
+        source_location: *upstream_reference
+      - id: mod3_arith_clay
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 10, silt: 20, clay: 70, bulk_density: 1.2}
+        expected:
+          theta_r_mean: 0.14889020503117759
+          theta_s_mean: 0.5526021931917884
+          alpha_mean: 0.012971951765660097
+          n_mean: 1.2556973302357186
+          k_sat_mean: 33.22616202084226
+          k_0_mean: 2.1989502110410726
+          l_mean: -1.7614629287409378
+          theta_r_std: 0.03449879412730858
+          theta_s_std: 0.03399382892441822
+          alpha_std: 0.009583175431209295
+          n_std: 0.08600803079464237
+          k_sat_std: 30.512329059303816
+          k_0_std: 2.509308440610654
+          l_std: 1.7850781727095395
+        source_location: *upstream_reference
+      - id: mod3_arith_no_sand
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 0, silt: 68, clay: 32, bulk_density: 0.625}
+        expected:
+          theta_r_mean: 0.1347217682796642
+          theta_s_mean: 0.6737717087610627
+          alpha_mean: 0.11008552249373045
+          n_mean: 1.4664417077323162
+          k_sat_mean: 934.0438935852575
+          k_0_mean: 505.88226587050923
+          l_mean: -1.953187197374989
+          theta_r_std: 0.04752311817135663
+          theta_s_std: 0.06370236201168682
+          alpha_std: 2.6702791824847796
+          n_std: 0.20229212568882218
+          k_sat_std: 4434.248111797259
+          k_0_std: 719.9172446265785
+          l_std: 2.335263665638166
+        source_location: *upstream_reference
+      - id: mod3_arith_density_lower
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 40, silt: 40, clay: 20, bulk_density: 0.5}
+        expected:
+          theta_r_mean: 0.11358639885500205
+          theta_s_mean: 0.6554410153920692
+          alpha_mean: 0.005926522558715595
+          n_mean: 1.4263575799923358
+          k_sat_mean: 802.1612654725434
+          k_0_mean: 4.43286393051241
+          l_mean: -0.13886673189878943
+          theta_r_std: 0.033119773192973614
+          theta_s_std: 0.05792313854307003
+          alpha_std: 0.0074507534175372305
+          n_std: 0.1631504168539641
+          k_sat_std: 761.202332920511
+          k_0_std: 15.76183675822286
+          l_std: 2.5801243683186352
+        source_location: *upstream_reference
+      - id: mod3_arith_density_upper
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 40, silt: 40, clay: 20, bulk_density: 2.0}
+        expected:
+          theta_r_mean: 0.07955588823893382
+          theta_s_mean: 0.272277193315801
+          alpha_mean: 0.012054610843378768
+          n_mean: 1.2264643889330737
+          k_sat_mean: 1.5475170988049562
+          k_0_mean: 5.230404752996275
+          l_mean: -2.3213309113479776
+          theta_r_std: 0.021858072225599826
+          theta_s_std: 0.027704831778650307
+          alpha_std: 0.005907068673193315
+          n_std: 0.10710762567337342
+          k_sat_std: 1.6218140887406973
+          k_0_std: 12.434599200134306
+          l_std: 2.0521574395778934
+        source_location: *upstream_reference
+      - id: mod3_arith_sum_lower
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 39, silt: 40, clay: 20, bulk_density: 1.4}
+        expected:
+          theta_r_mean: 0.08599630920055872
+          theta_s_mean: 0.40525751438945745
+          alpha_mean: 0.00757632528179858
+          n_mean: 1.41683868358929
+          k_sat_mean: 29.765239081829833
+          k_0_mean: 1.7121841934269975
+          l_mean: -0.3911787230652754
+          theta_r_std: 0.010103386966632632
+          theta_s_std: 0.023091538537470896
+          alpha_std: 0.005975906764572708
+          n_std: 0.06911885239434534
+          k_sat_std: 281.2365540424495
+          k_0_std: 0.9264458118108626
+          l_std: 1.192279180435439
+        source_location: *upstream_reference
+      - id: mod3_arith_sum_upper
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 41, silt: 40, clay: 20, bulk_density: 1.4}
+        expected:
+          theta_r_mean: 0.08582765948538738
+          theta_s_mean: 0.402671343548389
+          alpha_mean: 0.007520328128317135
+          n_mean: 1.4191448125093797
+          k_sat_mean: 17.55895782303199
+          k_0_mean: 1.6921429885711319
+          l_mean: -0.3926419589049269
+          theta_r_std: 0.012637372300428116
+          theta_s_std: 0.017464272026474242
+          alpha_std: 0.0015110351757592724
+          n_std: 0.10859381757360956
+          k_sat_std: 5.959025454748993
+          k_0_std: 0.9143597173868044
+          l_std: 1.1894906563983456
+        source_location: *upstream_reference
+      - id: mod3_log_clay_loam
+        kind: published
+        estimate: log10
+        inputs: {sand: 30, silt: 30, clay: 40, bulk_density: 1.5}
+        expected:
+          theta_r_mean: 0.11535772949344014
+          theta_s_mean: 0.41791198578232697
+          alpha_mean: -2.067138513194488
+          n_mean: 0.11201020886443978
+          k_sat_mean: 0.8325407430529266
+          k_0_mean: 0.023274435588184962
+          l_mean: -1.034973451131119
+          theta_r_std: 0.013356793508184915
+          theta_s_std: 0.009382669158473743
+          alpha_std: 0.08255270743361802
+          n_std: 0.013240753496019697
+          k_sat_std: 0.09249903048204199
+          k_0_std: 0.2317968013202846
+          l_std: 1.5881728574506129
+        source_location: *upstream_reference
+      - id: mod3_log_silt_loam
+        kind: published
+        estimate: log10
+        inputs: {sand: 20, silt: 60, clay: 20, bulk_density: 1.3}
+        expected:
+          theta_r_mean: 0.08778138314386277
+          theta_s_mean: 0.4337872645252521
+          alpha_mean: -2.39081372779639
+          n_mean: 0.17371278406277949
+          k_sat_mean: 1.3877067683334037
+          k_0_mean: -0.06031680467714323
+          l_mean: 0.17725060475193588
+          theta_r_std: 0.010121315188858943
+          theta_s_std: 0.009033139235907567
+          alpha_std: 0.08030728452605054
+          n_std: 0.017317029643403394
+          k_sat_std: 0.09595873296357604
+          k_0_std: 0.21943969017279397
+          l_std: 1.5833981462897158
+        source_location: *upstream_reference
+      - id: mod3_log_sandy_loam
+        kind: published
+        estimate: log10
+        inputs: {sand: 55, silt: 25, clay: 20, bulk_density: 1.1}
+        expected:
+          theta_r_mean: 0.09130753033144609
+          theta_s_mean: 0.485031958049669
+          alpha_mean: -2.0223880878467875
+          n_mean: 0.15107161221652393
+          k_sat_mean: 1.9060147751706142
+          k_0_mean: 0.3730201292084607
+          l_mean: -0.3253937879109766
+          theta_r_std: 0.012777797583517441
+          theta_s_std: 0.013068706563916477
+          alpha_std: 0.10025326167273346
+          n_std: 0.0176486510089044
+          k_sat_std: 0.1417065398787949
+          k_0_std: 0.2540276760631971
+          l_std: 1.2440615174994456
+        source_location: *upstream_reference
+      - id: mod3_log_sand
+        kind: published
+        estimate: log10
+        inputs: {sand: 94, silt: 5, clay: 1, bulk_density: 1.8}
+        expected:
+          theta_r_mean: 0.044931850631402766
+          theta_s_mean: 0.3007743733485148
+          alpha_mean: -1.4307605740522251
+          n_mean: 0.4502255903055289
+          k_sat_mean: 2.5208430580417494
+          k_0_mean: 1.487106613152529
+          l_mean: -0.8306721133079489
+          theta_r_std: 0.009264782253200652
+          theta_s_std: 0.014700003544963137
+          alpha_std: 0.11550195279035924
+          n_std: 0.06856923321187453
+          k_sat_std: 0.15865363782583425
+          k_0_std: 0.4247390028036156
+          l_std: 0.7650327340662991
+        source_location: *upstream_reference
+      - id: mod3_log_clay
+        kind: published
+        estimate: log10
+        inputs: {sand: 10, silt: 20, clay: 70, bulk_density: 1.2}
+        expected:
+          theta_r_mean: 0.14889020503117759
+          theta_s_mean: 0.5526021931917884
+          alpha_mean: -1.9751779976854151
+          n_mean: 0.09787383257677025
+          k_sat_mean: 1.4099843966755616
+          k_0_mean: 0.0857451581398001
+          l_mean: -1.5627476867675014
+          theta_r_std: 0.03449879412730858
+          theta_s_std: 0.03399382892441822
+          alpha_std: 0.268267080409808
+          n_std: 0.029620094393837
+          k_sat_std: 0.33004765190552
+          k_0_std: 0.3111745226242835
+          l_std: 1.9628265413421304
+        source_location: *upstream_reference
+      - id: mod3_log_no_sand
+        kind: published
+        estimate: log10
+        inputs: {sand: 0, silt: 68, clay: 32, bulk_density: 0.625}
+        expected:
+          theta_r_mean: 0.1347217682796642
+          theta_s_mean: 0.6737717087610627
+          alpha_mean: -2.4176911957495966
+          n_mean: 0.16230137008787934
+          k_sat_mean: 2.527054565575153
+          k_0_mean: -0.014874389390759446
+          l_mean: -0.19983494830004755
+          theta_r_std: 0.04752311817135663
+          theta_s_std: 0.06370236201168682
+          alpha_std: 0.5407897948662657
+          n_std: 0.05842037149297658
+          k_sat_std: 0.6673646108837713
+          k_0_std: 0.5597763843505811
+          l_std: 3.29793631227307
+        source_location: *upstream_reference
+      - id: mod3_log_density_lower
+        kind: published
+        estimate: log10
+        inputs: {sand: 40, silt: 40, clay: 20, bulk_density: 0.5}
+        expected:
+          theta_r_mean: 0.11358639885500205
+          theta_s_mean: 0.6554410153920692
+          alpha_mean: -2.329328432279996
+          n_mean: 0.15147180299043586
+          k_sat_mean: 2.754066549557124
+          k_0_mean: 0.12862409387578533
+          l_mean: -0.018299755892711253
+          theta_r_std: 0.033119773192973614
+          theta_s_std: 0.05792313854307003
+          alpha_std: 0.26115587348267827
+          n_std: 0.04875598839052181
+          k_sat_std: 0.3817589084780801
+          k_0_std: 0.4841871157287906
+          l_std: 2.950824178923386
+        source_location: *upstream_reference
+      - id: mod3_log_density_upper
+        kind: published
+        estimate: log10
+        inputs: {sand: 40, silt: 40, clay: 20, bulk_density: 2.0}
+        expected:
+          theta_r_mean: 0.07955588823893382
+          theta_s_mean: 0.272277193315801
+          alpha_mean: -1.9633620615006508
+          n_mean: 0.08697696029181172
+          k_sat_mean: 0.07395008296490287
+          k_0_mean: 0.24712781486659696
+          l_mean: -2.302161011740255
+          theta_r_std: 0.021858072225599826
+          theta_s_std: 0.027704831778650307
+          alpha_std: 0.19725502231941175
+          n_std: 0.03834827587835032
+          k_sat_std: 0.3105777952942426
+          k_0_std: 0.49949530292533856
+          l_std: 2.129149985484037
+        source_location: *upstream_reference
+      - id: mod3_log_sum_lower
+        kind: published
+        estimate: log10
+        inputs: {sand: 39, silt: 40, clay: 20, bulk_density: 1.4}
+        expected:
+          theta_r_mean: 0.08599630920055872
+          theta_s_mean: 0.40525751438945745
+          alpha_mean: -2.140574101885531
+          n_mean: 0.15086994268142573
+          k_sat_mean: 1.2236526021439036
+          k_0_mean: 0.15863725660526176
+          l_mean: -0.3577691297692283
+          theta_r_std: 0.010103386966632632
+          theta_s_std: 0.023091538537470896
+          alpha_std: 0.0995398472299183
+          n_std: 0.019286059797470927
+          k_sat_std: 0.1917812034100316
+          k_0_std: 0.20902747603154906
+          l_std: 1.2164330240019146
+        source_location: *upstream_reference
+      - id: mod3_log_sum_upper
+        kind: published
+        estimate: log10
+        inputs: {sand: 41, silt: 40, clay: 20, bulk_density: 1.4}
+        expected:
+          theta_r_mean: 0.08582765948538738
+          theta_s_mean: 0.402671343548389
+          alpha_mean: -2.1331888702049073
+          n_mean: 0.1513025992857117
+          k_sat_mean: 1.215624202847337
+          k_0_mean: 0.16582511507614472
+          l_mean: -0.3785229811448801
+          theta_r_std: 0.012637372300428116
+          theta_s_std: 0.017464272026474242
+          alpha_std: 0.1009256525159016
+          n_std: 0.02244564250581354
+          k_sat_std: 0.19060130869574332
+          k_0_std: 0.20875276538670698
+          l_std: 1.2026018060771706
+        source_location: *upstream_reference
+      - id: mod3_geo_clay_loam
+        kind: published
+        estimate: geometric
+        inputs: {sand: 30, silt: 30, clay: 40, bulk_density: 1.5}
+        expected:
+          theta_r_mean: 0.11535772949344014
+          theta_s_mean: 0.41791198578232697
+          alpha_mean: 0.008567645465219098
+          n_mean: 1.2942262641832802
+          k_sat_mean: 6.800498404420524
+          k_0_mean: 1.0550533859386526
+          l_mean: -1.034973451131119
+          theta_r_std: 0.013356793508184915
+          theta_s_std: 0.009382669158473743
+          alpha_std: 0.0016492656415753547
+          n_std: 0.03939481712482504
+          k_sat_std: 1.4702581628942792
+          k_0_std: 0.7666368885595548
+          l_std: 1.5881728574506129
+        source_location: *upstream_reference
+      - id: mod3_geo_silt_loam
+        kind: published
+        estimate: geometric
+        inputs: {sand: 20, silt: 60, clay: 20, bulk_density: 1.3}
+        expected:
+          theta_r_mean: 0.08778138314386277
+          theta_s_mean: 0.4337872645252521
+          alpha_mean: 0.004066176931881192
+          n_mean: 1.491807492594048
+          k_sat_mean: 24.417813275407777
+          k_0_mean: 0.87032848005879
+          l_mean: 0.17725060475193588
+          theta_r_std: 0.010121315188858943
+          theta_s_std: 0.009033139235907567
+          alpha_std: 0.000794470121507587
+          n_std: 0.05918854398476975
+          k_sat_std: 5.800764216027608
+          k_0_std: 0.49736009594069847
+          l_std: 1.5833981462897158
+        source_location: *upstream_reference
+      - id: mod3_geo_sandy_loam
+        kind: published
+        estimate: geometric
+        inputs: {sand: 55, silt: 25, clay: 20, bulk_density: 1.1}
+        expected:
+          theta_r_mean: 0.09130753033144609
+          theta_s_mean: 0.485031958049669
+          alpha_mean: 0.009497557076136164
+          n_mean: 1.416027254004107
+          k_sat_mean: 80.54058415156597
+          k_0_mean: 2.360587642029989
+          l_mean: -0.3253937879109766
+          theta_r_std: 0.012777797583517441
+          theta_s_std: 0.013068706563916477
+          alpha_std: 0.0022148332082555537
+          n_std: 0.05767077407189314
+          k_sat_std: 27.035739850886348
+          k_0_std: 1.742853532085949
+          l_std: 1.2440615174994456
+        source_location: *upstream_reference
+      - id: mod3_geo_sand
+        kind: published
+        estimate: geometric
+        inputs: {sand: 94, silt: 5, clay: 1, bulk_density: 1.8}
+        expected:
+          theta_r_mean: 0.044931850631402766
+          theta_s_mean: 0.3007743733485148
+          alpha_mean: 0.03708851338931762
+          n_mean: 2.819847294851551
+          k_sat_mean: 331.7745417862431
+          k_0_mean: 30.69775482362505
+          l_mean: -0.8306721133079489
+          theta_r_std: 0.009264782253200652
+          theta_s_std: 0.014700003544963137
+          alpha_std: 0.010321392988781168
+          n_std: 0.4193270587830091
+          k_sat_std: 115.96838702093915
+          k_0_std: 87.56507913177104
+          l_std: 0.7650327340662991
+        source_location: *upstream_reference
+      - id: mod3_geo_clay
+        kind: published
+        estimate: geometric
+        inputs: {sand: 10, silt: 20, clay: 70, bulk_density: 1.2}
+        expected:
+          theta_r_mean: 0.14889020503117759
+          theta_s_mean: 0.5526021931917884
+          alpha_mean: 0.010588196738906553
+          n_mean: 1.2527771762353042
+          k_sat_mean: 25.703034352937365
+          k_0_mean: 1.218274511665184
+          l_mean: -1.5627476867675014
+          theta_r_std: 0.03449879412730858
+          theta_s_std: 0.03399382892441822
+          alpha_std: 0.009583175431209295
+          n_std: 0.08600803079464237
+          k_sat_std: 30.512329059303816
+          k_0_std: 2.121014265847127
+          l_std: 1.9628265413421304
+        source_location: *upstream_reference
+      - id: mod3_geo_no_sand
+        kind: published
+        estimate: geometric
+        inputs: {sand: 0, silt: 68, clay: 32, bulk_density: 0.625}
+        expected:
+          theta_r_mean: 0.1347217682796642
+          theta_s_mean: 0.6737717087610627
+          alpha_mean: 0.0038221594815060914
+          n_mean: 1.4531196315024906
+          k_sat_mean: 336.5538519778652
+          k_0_mean: 0.9663303294425573
+          l_mean: -0.19983494830004755
+          theta_r_std: 0.04752311817135663
+          theta_s_std: 0.06370236201168682
+          alpha_std: 2.6702791824847796
+          n_std: 0.20229212568882218
+          k_sat_std: 4434.248111797259
+          k_0_std: 12.094008250058643
+          l_std: 3.29793631227307
+        source_location: *upstream_reference
+      - id: mod3_geo_density_lower
+        kind: published
+        estimate: geometric
+        inputs: {sand: 40, silt: 40, clay: 20, bulk_density: 0.5}
+        expected:
+          theta_r_mean: 0.11358639885500205
+          theta_s_mean: 0.6554410153920692
+          alpha_mean: 0.004684589792035156
+          n_mean: 1.4173326866937384
+          k_sat_mean: 567.6315803476956
+          k_0_mean: 1.3446959407744405
+          l_mean: -0.018299755892711253
+          theta_r_std: 0.033119773192973614
+          theta_s_std: 0.05792313854307003
+          alpha_std: 0.0074507534175372305
+          n_std: 0.1631504168539641
+          k_sat_std: 761.202332920511
+          k_0_std: 13.156735838089615
+          l_std: 2.950824178923386
+        source_location: *upstream_reference
+      - id: mod3_geo_density_upper
+        kind: published
+        estimate: geometric
+        inputs: {sand: 40, silt: 40, clay: 20, bulk_density: 2.0}
+        expected:
+          theta_r_mean: 0.07955588823893382
+          theta_s_mean: 0.272277193315801
+          alpha_mean: 0.010880226552169261
+          n_mean: 1.221734844326467
+          k_sat_mean: 1.1856324658490192
+          k_0_mean: 1.7665576502423908
+          l_mean: -2.302161011740255
+          theta_r_std: 0.021858072225599826
+          theta_s_std: 0.027704831778650307
+          alpha_std: 0.005907068673193315
+          n_std: 0.10710762567337342
+          k_sat_std: 1.6218140887406973
+          k_0_std: 10.197057813963868
+          l_std: 2.129149985484037
+        source_location: *upstream_reference
+      - id: mod3_geo_sum_lower
+        kind: published
+        estimate: geometric
+        inputs: {sand: 39, silt: 40, clay: 20, bulk_density: 1.4}
+        expected:
+          theta_r_mean: 0.08599630920055872
+          theta_s_mean: 0.40525751438945745
+          alpha_mean: 0.007234789475038908
+          n_mean: 1.4153698584431702
+          k_sat_mean: 16.73603602959102
+          k_0_mean: 1.4409113311322934
+          l_mean: -0.3577691297692283
+          theta_r_std: 0.010103386966632632
+          theta_s_std: 0.023091538537470896
+          alpha_std: 0.005975906764572708
+          n_std: 0.06911885239434534
+          k_sat_std: 281.2365540424495
+          k_0_std: 0.8703252365852535
+          l_std: 1.2164330240019146
+        source_location: *upstream_reference
+      - id: mod3_geo_sum_upper
+        kind: published
+        estimate: geometric
+        inputs: {sand: 41, silt: 40, clay: 20, bulk_density: 1.4}
+        expected:
+          theta_r_mean: 0.08582765948538738
+          theta_s_mean: 0.402671343548389
+          alpha_mean: 0.007358869982064635
+          n_mean: 1.4167805930332682
+          k_sat_mean: 16.429494557059922
+          k_0_mean: 1.464957802087504
+          l_mean: -0.3785229811448801
+          theta_r_std: 0.012637372300428116
+          theta_s_std: 0.017464272026474242
+          alpha_std: 0.0015110351757592724
+          n_std: 0.10859381757360956
+          k_sat_std: 5.959025454748993
+          k_0_std: 0.8862896283628481
+          l_std: 1.2026018060771706
+        source_location: *upstream_reference
+    documentation:
+      notes:
+        - Explicit predictor levels reject invalid predictors instead of silently falling back.
+      warnings:
+        - A model handle is required; the reviewed CC0 parameters are bundled.
+        - Trained parameters are published by USDA under CC0 and bundled unchanged.
+        - Local inference is not validation of predictive accuracy or applicability to a new soil population.
+  - name: calc_ptf_zhang2017_mod4
+    status: implemented
+    implementation:
+      networks:
+        retention:
+          parameters:
+            artifact: *rosetta_parameters
+            network: 2
+          members: 1000
+          widths:
+          - 5
+          - 6
+          - 5
+          activations:
+          - tansig
+          - sigmoid
+          inputs:
+          - name: sand
+            scale: minmax
+            params:
+            - 0.0
+            - 0.01
+            - 0.0
+          - name: silt
+            scale: minmax
+            params:
+            - 0.0
+            - 0.01
+            - 0.0
+          - name: clay
+            scale: minmax
+            params:
+            - 0.0
+            - 0.01
+            - 0.0
+          - name: bulk_density
+            scale: minmax
+            params:
+            - 0.0
+            - 1.0
+            - 0.0
+          - name: theta_33
+            scale: minmax
+            params:
+            - 0.0
+            - 1.0
+            - 0.0
+          outputs:
+          - name: theta_r
+            scale: linear
+            params:
+            - 1.0
+            - 0.0
+          - name: theta_s
+            scale: linear
+            params:
+            - 1.0
+            - 0.0
+          - name: alpha
+            scale: linear
+            params:
+            - -8.0
+            - 2.0
+          - name: n
+            scale: linear
+            params:
+            - 1.5
+            - 0.0
+          - name: k_sat
+            scale: linear
+            params:
+            - 8.0
+            - -2.0
+        conductivity:
+          parameters:
+            artifact: *rosetta_parameters
+            network: 4
+          members: 100
+          widths:
+          - 4
+          - 6
+          - 2
+          activations:
+          - sigmoid
+          - sigmoid
+          inputs:
+          - name: theta_r
+            scale: division
+            params:
+            - 1.0
+          - name: theta_s
+            scale: division
+            params:
+            - 1.0
+          - name: alpha
+            scale: logtr
+            params:
+            - -8.0
+            - 0.25
+          - name: n
+            scale: logtr
+            params:
+            - 1.5
+            - 0.0
+          outputs:
+          - name: k_0
+            scale: affine
+            params:
+            - 10.0
+            - -0.3
+          - name: l
+            scale: affine
+            params:
+            - 100.0
+            - -0.5
+      variables:
+      - name: texture_total
+        expr: sand + silt + clay
+      - name: required_predictors
+        require:
+        - left: sand
+          op: ge
+          right: '0'
+        - left: silt
+          op: ge
+          right: '0'
+        - left: clay
+          op: ge
+          right: '0'
+        - left: texture_total
+          op: ge
+          right: '99'
+        - left: texture_total
+          op: le
+          right: '101'
+        - left: bulk_density
+          op: ge
+          right: '0.5'
+        - left: bulk_density
+          op: le
+          right: '2'
+        - left: theta_33
+          op: gt
+          right: '0'
+        - left: theta_33
+          op: lt
+          right: '1'
+      - name: raw
+        network:
+          definition: retention
+          arguments:
+          - sand
+          - silt
+          - clay
+          - bulk_density
+          - theta_33
+      - name: physical
+        ensemble_transform:
+          source: raw
+          fields:
+            alpha: 10 ^ alpha
+            n: 10 ^ n
+            k_sat: 10 ^ k_sat
+      - name: log_statistics
+        ensemble_statistics:
+          source: raw
+          ddof: 1
+      - name: physical_statistics
+        ensemble_statistics:
+          source: physical
+          ddof: 1
+      - name: geometric_alpha
+        expr: 10 ^ log_statistics.alpha_mean
+      - name: geometric_n
+        expr: 10 ^ log_statistics.n_mean
+      - name: geometric_k_sat
+        expr: 10 ^ log_statistics.k_sat_mean
+      - name: conductivity_theta_r
+        estimate:
+          arithmetic: physical_statistics.theta_r_mean
+          log10: log_statistics.theta_r_mean
+          geometric: log_statistics.theta_r_mean
+      - name: conductivity_theta_s
+        estimate:
+          arithmetic: physical_statistics.theta_s_mean
+          log10: log_statistics.theta_s_mean
+          geometric: log_statistics.theta_s_mean
+      - name: conductivity_alpha
+        estimate:
+          arithmetic: physical_statistics.alpha_mean
+          log10: geometric_alpha
+          geometric: geometric_alpha
+      - name: conductivity_n
+        estimate:
+          arithmetic: physical_statistics.n_mean
+          log10: geometric_n
+          geometric: geometric_n
+      - name: unsaturated
+        network:
+          definition: conductivity
+          arguments:
+          - conductivity_theta_r
+          - conductivity_theta_s
+          - conductivity_alpha
+          - conductivity_n
+          when:
+          - left: '0'
+            op: le
+            right: conductivity_theta_r
+          - left: conductivity_theta_r
+            op: lt
+            right: conductivity_theta_s
+          - left: conductivity_theta_s
+            op: lt
+            right: '1'
+          - left: conductivity_alpha
+            op: gt
+            right: '0'
+          - left: conductivity_n
+            op: gt
+            right: '1'
+      - name: unsaturated_physical
+        ensemble_transform:
+          source: unsaturated
+          fields:
+            k_0: 10 ^ k_0
+      - name: conductivity_log_statistics
+        ensemble_statistics:
+          source: unsaturated
+          ddof: 1
+      - name: conductivity_physical_statistics
+        ensemble_statistics:
+          source: unsaturated_physical
+          ddof: 1
+      - name: geometric_k_0
+        expr: 10 ^ conductivity_log_statistics.k_0_mean
+      - name: theta_r_mean
+        estimate:
+          arithmetic: physical_statistics.theta_r_mean
+          log10: log_statistics.theta_r_mean
+          geometric: log_statistics.theta_r_mean
+      - name: theta_r_std
+        estimate:
+          arithmetic: physical_statistics.theta_r_std
+          log10: log_statistics.theta_r_std
+          geometric: physical_statistics.theta_r_std
+      - name: theta_s_mean
+        estimate:
+          arithmetic: physical_statistics.theta_s_mean
+          log10: log_statistics.theta_s_mean
+          geometric: log_statistics.theta_s_mean
+      - name: theta_s_std
+        estimate:
+          arithmetic: physical_statistics.theta_s_std
+          log10: log_statistics.theta_s_std
+          geometric: physical_statistics.theta_s_std
+      - name: alpha_mean
+        estimate:
+          arithmetic: physical_statistics.alpha_mean
+          log10: log_statistics.alpha_mean
+          geometric: geometric_alpha
+      - name: alpha_std
+        estimate:
+          arithmetic: physical_statistics.alpha_std
+          log10: log_statistics.alpha_std
+          geometric: physical_statistics.alpha_std
+      - name: n_mean
+        estimate:
+          arithmetic: physical_statistics.n_mean
+          log10: log_statistics.n_mean
+          geometric: geometric_n
+      - name: n_std
+        estimate:
+          arithmetic: physical_statistics.n_std
+          log10: log_statistics.n_std
+          geometric: physical_statistics.n_std
+      - name: k_sat_mean
+        estimate:
+          arithmetic: physical_statistics.k_sat_mean
+          log10: log_statistics.k_sat_mean
+          geometric: geometric_k_sat
+      - name: k_sat_std
+        estimate:
+          arithmetic: physical_statistics.k_sat_std
+          log10: log_statistics.k_sat_std
+          geometric: physical_statistics.k_sat_std
+      - name: k_0_mean
+        estimate:
+          arithmetic: conductivity_physical_statistics.k_0_mean
+          log10: conductivity_log_statistics.k_0_mean
+          geometric: geometric_k_0
+      - name: k_0_std
+        estimate:
+          arithmetic: conductivity_physical_statistics.k_0_std
+          log10: conductivity_log_statistics.k_0_std
+          geometric: conductivity_physical_statistics.k_0_std
+      - name: l_mean
+        expr: conductivity_log_statistics.l_mean
+      - name: l_std
+        expr: conductivity_log_statistics.l_std
+    public_api:
+      name: calc_ptf_zhang2017_mod4
+      result_class: Rosetta3Statistics
+      summary: Estimate Rosetta3 level 4 hydraulic means and uncertainty.
+    scope:
+      prediction_target: Seven hydraulic parameters and their bootstrap sample standard deviations.
+      models:
+        h_theta: van Genuchten retention parameters
+        k_h: Saturated conductivity and Rosetta1 unsaturated conductivity parameters
+    inputs:
+      - name: sand
+        symbol: null
+        unit: "%"
+        domain: "Nonnegative mass percentage; texture sum within [99, 101]."
+        description: "Sand mass percentage in the upstream convention; no granulometric conversion is applied."
+      - name: silt
+        symbol: null
+        unit: "%"
+        domain: "Nonnegative mass percentage; texture sum within [99, 101]."
+        description: "Silt mass percentage in the upstream convention."
+      - name: clay
+        symbol: null
+        unit: "%"
+        domain: "Nonnegative mass percentage; texture sum within [99, 101]."
+        description: "Clay mass percentage in the upstream convention."
+      - name: bulk_density
+        symbol: null
+        unit: "g/cm^3"
+        domain: "0.5 <= value <= 2.0"
+        description: "Dry bulk density."
+      - name: theta_33
+        symbol: null
+        unit: "cm^3/cm^3"
+        domain: "0 < value < 1"
+        description: "Volumetric water content at 33 kPa suction."
+    outputs:
+      $ref: "#/$defs/Rosetta3Statistics"
+    verification_tolerances: *upstream_tolerances
+    verification_cases:
+      - id: mod4_arith_clay_loam
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 30, silt: 30, clay: 40, bulk_density: 1.5, theta_33: 0.3}
+        expected:
+          theta_r_mean: 0.10564200209306918
+          theta_s_mean: 0.40653700668266984
+          alpha_mean: 0.013663808379629364
+          n_mean: 1.2628220509818735
+          k_sat_mean: 12.047632455015195
+          k_0_mean: 2.4300447795385374
+          l_mean: -1.6264113202949755
+          theta_r_std: 0.012345190806246003
+          theta_s_std: 0.009182005673579212
+          alpha_std: 0.002590348162040073
+          n_std: 0.035077462323752084
+          k_sat_std: 2.9053493324283672
+          k_0_std: 1.5549834128030902
+          l_std: 1.436361576536985
+        source_location: *upstream_reference
+      - id: mod4_arith_silt_loam
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 20, silt: 60, clay: 20, bulk_density: 1.3, theta_33: 0.35}
+        expected:
+          theta_r_mean: 0.08518446703422078
+          theta_s_mean: 0.4369108021792326
+          alpha_mean: 0.003662464135831771
+          n_mean: 1.521435827425214
+          k_sat_mean: 27.28399705726874
+          k_0_mean: 0.9576911210193694
+          l_mean: 0.2899799598579478
+          theta_r_std: 0.00909745122687917
+          theta_s_std: 0.009021375913221542
+          alpha_std: 0.0005806008339438984
+          n_std: 0.07708409715251861
+          k_sat_std: 7.048761364610013
+          k_0_std: 0.48513545861750873
+          l_std: 1.642355837043682
+        source_location: *upstream_reference
+      - id: mod4_arith_sandy_loam
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 55, silt: 25, clay: 20, bulk_density: 1.1, theta_33: 0.22}
+        expected:
+          theta_r_mean: 0.07774546978767025
+          theta_s_mean: 0.47042096662998933
+          alpha_mean: 0.020975043734510687
+          n_mean: 1.4699166329743822
+          k_sat_mean: 186.0182279875534
+          k_0_mean: 10.749871017830651
+          l_mean: -0.7756140869796275
+          theta_r_std: 0.01211571524325583
+          theta_s_std: 0.016528987567672595
+          alpha_std: 0.005900947610244413
+          n_std: 0.08382638305221701
+          k_sat_std: 69.5996152475639
+          k_0_std: 7.130959343366756
+          l_std: 0.7942229708490337
+        source_location: *upstream_reference
+      - id: mod4_arith_sand
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 94, silt: 5, clay: 1, bulk_density: 1.8, theta_33: 0.2}
+        expected:
+          theta_r_mean: 0.06551354027790328
+          theta_s_mean: 0.31943704748641016
+          alpha_mean: 0.015178445437275456
+          n_mean: 1.4240020856887396
+          k_sat_mean: 315.9984249416126
+          k_0_mean: 5.010078211467853
+          l_mean: -1.0379538499161383
+          theta_r_std: 0.011671967684369516
+          theta_s_std: 0.014195147220922695
+          alpha_std: 0.0041822630878847215
+          n_std: 0.09909787336712218
+          k_sat_std: 9335.496061583417
+          k_0_std: 3.8201910049548644
+          l_std: 1.0703399559493452
+        source_location: *upstream_reference
+      - id: mod4_arith_clay
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 10, silt: 20, clay: 70, bulk_density: 1.2, theta_33: 0.45}
+        expected:
+          theta_r_mean: 0.16344102447429035
+          theta_s_mean: 0.5491089349442122
+          alpha_mean: 0.015790654238147708
+          n_mean: 1.1902752502174232
+          k_sat_mean: 36.68651072825257
+          k_0_mean: 2.1139104050848956
+          l_mean: -3.1564513409812083
+          theta_r_std: 0.03751108342998847
+          theta_s_std: 0.031188415115329483
+          alpha_std: 0.014516607102759886
+          n_std: 0.08420865370598912
+          k_sat_std: 36.87002234304584
+          k_0_std: 2.51726212393478
+          l_std: 2.0920228253543507
+        source_location: *upstream_reference
+      - id: mod4_arith_no_sand
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 0, silt: 68, clay: 32, bulk_density: 0.625, theta_33: 0.215}
+        expected:
+          theta_r_mean: 0.09058098339277071
+          theta_s_mean: 0.5684772617224688
+          alpha_mean: 0.42422157615790096
+          n_mean: 1.464931349156062
+          k_sat_mean: 3188.121250894899
+          k_0_mean: 4101.614079497244
+          l_mean: -2.5154853609452386
+          theta_r_std: 0.06311208890547128
+          theta_s_std: 0.09400031684764
+          alpha_std: 3.0327563114843397
+          n_std: 1.0556259032806035
+          k_sat_std: 38538.4007268099
+          k_0_std: 9533.150891382887
+          l_std: 3.1889544376955477
+        source_location: *upstream_reference
+      - id: mod4_arith_density_lower
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 40, silt: 40, clay: 20, bulk_density: 0.5, theta_33: 0.3}
+        expected:
+          theta_r_mean: 0.0849473568419512
+          theta_s_mean: 0.6082625481623278
+          alpha_mean: 0.03728249733531999
+          n_mean: 1.3751287888088577
+          k_sat_mean: 1374.231814533999
+          k_0_mean: 58.44059238938666
+          l_mean: -1.3700558960087263
+          theta_r_std: 0.028532972779035996
+          theta_s_std: 0.060044892095006006
+          alpha_std: 0.0863972459737531
+          n_std: 0.20373640184914413
+          k_sat_std: 7894.8306519829575
+          k_0_std: 66.87881905659982
+          l_std: 1.3760877800364406
+        source_location: *upstream_reference
+      - id: mod4_arith_density_upper
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 40, silt: 40, clay: 20, bulk_density: 2.0, theta_33: 0.3}
+        expected:
+          theta_r_mean: 0.10768850181392099
+          theta_s_mean: 0.3025039238603754
+          alpha_mean: 0.004814125033097703
+          n_mean: 1.2841533959938007
+          k_sat_mean: 0.7353768450704581
+          k_0_mean: 0.8090071178251255
+          l_mean: -1.1891746437430661
+          theta_r_std: 0.04332534744337245
+          theta_s_std: 0.035297967627149686
+          alpha_std: 0.0038268148006104404
+          n_std: 0.23506595337410907
+          k_sat_std: 0.7609416661411554
+          k_0_std: 1.0741826239070074
+          l_std: 2.377547603748284
+        source_location: *upstream_reference
+      - id: mod4_arith_sum_lower
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 39, silt: 40, clay: 20, bulk_density: 1.4, theta_33: 0.3}
+        expected:
+          theta_r_mean: 0.08389172836135247
+          theta_s_mean: 0.407386229032198
+          alpha_mean: 0.007183923041659639
+          n_mean: 1.3737181427782206
+          k_sat_mean: 19.834138286388427
+          k_0_mean: 1.6221423746379882
+          l_mean: -0.36685288483283257
+          theta_r_std: 0.008705096687216482
+          theta_s_std: 0.011110211766568876
+          alpha_std: 0.001265481448927927
+          n_std: 0.0951351249376789
+          k_sat_std: 37.964347673979965
+          k_0_std: 0.8500301534396816
+          l_std: 1.2720109877363528
+        source_location: *upstream_reference
+      - id: mod4_arith_sum_upper
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 41, silt: 40, clay: 20, bulk_density: 1.4, theta_33: 0.3}
+        expected:
+          theta_r_mean: 0.08421873552685784
+          theta_s_mean: 0.407934972105406
+          alpha_mean: 0.0070916484363195975
+          n_mean: 1.3774149700859941
+          k_sat_mean: 18.117462265464855
+          k_0_mean: 1.5959874536608587
+          l_mean: -0.35273717008325717
+          theta_r_std: 0.010475551341758904
+          theta_s_std: 0.011245056426934581
+          alpha_std: 0.0011564914944273564
+          n_std: 0.06356050457260684
+          k_sat_std: 5.290436424082918
+          k_0_std: 0.8366778601750254
+          l_std: 1.275415629893459
+        source_location: *upstream_reference
+      - id: mod4_log_clay_loam
+        kind: published
+        estimate: log10
+        inputs: {sand: 30, silt: 30, clay: 40, bulk_density: 1.5, theta_33: 0.3}
+        expected:
+          theta_r_mean: 0.10564200209306918
+          theta_s_mean: 0.40653700668266984
+          alpha_mean: -1.8723025530027015
+          n_mean: 0.10117571669624026
+          k_sat_mean: 1.0691393643620466
+          k_0_mean: 0.30033041507046637
+          l_mean: -1.6117830299932066
+          theta_r_std: 0.012345190806246003
+          theta_s_std: 0.009182005673579212
+          alpha_std: 0.08350551132662108
+          n_std: 0.012014132896469269
+          k_sat_std: 0.1003749738014066
+          k_0_std: 0.25451054156159475
+          l_std: 1.4428774126362571
+        source_location: *upstream_reference
+      - id: mod4_log_silt_loam
+        kind: published
+        estimate: log10
+        inputs: {sand: 20, silt: 60, clay: 20, bulk_density: 1.3, theta_33: 0.35}
+        expected:
+          theta_r_mean: 0.08518446703422078
+          theta_s_mean: 0.4369108021792326
+          alpha_mean: -2.4415078157672263
+          n_mean: 0.18168992789417637
+          k_sat_mean: 1.422529943671407
+          k_0_mean: -0.07880654143042283
+          l_mean: 0.2974214007204166
+          theta_r_std: 0.00909745122687917
+          theta_s_std: 0.009021375913221542
+          alpha_std: 0.06746072644008785
+          n_std: 0.022215490331997847
+          k_sat_std: 0.10659709306674053
+          k_0_std: 0.22324884342794477
+          l_std: 1.6529063408263567
+        source_location: *upstream_reference
+      - id: mod4_log_sandy_loam
+        kind: published
+        estimate: log10
+        inputs: {sand: 55, silt: 25, clay: 20, bulk_density: 1.1, theta_33: 0.22}
+        expected:
+          theta_r_mean: 0.07774546978767025
+          theta_s_mean: 0.47042096662998933
+          alpha_mean: -1.6959091931790986
+          n_mean: 0.16660125095850367
+          k_sat_mean: 2.2418168184423797
+          k_0_mean: 0.9291678636240813
+          l_mean: -0.7487709250330282
+          theta_r_std: 0.01211571524325583
+          theta_s_std: 0.016528987567672595
+          alpha_std: 0.12601085438752677
+          n_std: 0.02440778922195491
+          k_sat_std: 0.15516076451427624
+          k_0_std: 0.24652439667196385
+          l_std: 0.8034986828056035
+        source_location: *upstream_reference
+      - id: mod4_log_sand
+        kind: published
+        estimate: log10
+        inputs: {sand: 94, silt: 5, clay: 1, bulk_density: 1.8, theta_33: 0.2}
+        expected:
+          theta_r_mean: 0.06551354027790328
+          theta_s_mean: 0.31943704748641016
+          alpha_mean: -1.836352117917976
+          n_mean: 0.15250079717066697
+          k_sat_mean: 1.1604485533779718
+          k_0_mean: 0.5794351308661707
+          l_mean: -1.01508263519203
+          theta_r_std: 0.011671967684369516
+          theta_s_std: 0.014195147220922695
+          alpha_std: 0.12733994713277916
+          n_std: 0.029370647866089943
+          k_sat_std: 0.22459553519955566
+          k_0_std: 0.2919153307523532
+          l_std: 1.077658298238845
+        source_location: *upstream_reference
+      - id: mod4_log_clay
+        kind: published
+        estimate: log10
+        inputs: {sand: 10, silt: 20, clay: 70, bulk_density: 1.2, theta_33: 0.45}
+        expected:
+          theta_r_mean: 0.16344102447429035
+          theta_s_mean: 0.5491089349442122
+          alpha_mean: -1.8826228878649258
+          n_mean: 0.07460084139970749
+          k_sat_mean: 1.4406246255904556
+          k_0_mean: 0.061531010415477996
+          l_mean: -2.9737306737103326
+          theta_r_std: 0.03751108342998847
+          theta_s_std: 0.031188415115329483
+          alpha_std: 0.24778075213838954
+          n_std: 0.02991252166703555
+          k_sat_std: 0.31793625163686995
+          k_0_std: 0.3272303747620118
+          l_std: 2.242596184548542
+        source_location: *upstream_reference
+      - id: mod4_log_no_sand
+        kind: published
+        estimate: log10
+        inputs: {sand: 0, silt: 68, clay: 32, bulk_density: 0.625, theta_33: 0.215}
+        expected:
+          theta_r_mean: 0.09058098339277071
+          theta_s_mean: 0.5684772617224688
+          alpha_mean: -1.4652713016527386
+          n_mean: 0.14409328101740604
+          k_sat_mean: 2.2692136765058337
+          k_0_mean: 1.4391487068517024
+          l_mean: -1.2956818429334467
+          theta_r_std: 0.06311208890547128
+          theta_s_std: 0.09400031684764
+          alpha_std: 0.6741198888505752
+          n_std: 0.10463579489538627
+          k_sat_std: 1.2102853049307112
+          k_0_std: 0.30924433974920895
+          l_std: 1.1899640577716735
+        source_location: *upstream_reference
+      - id: mod4_log_density_lower
+        kind: published
+        estimate: log10
+        inputs: {sand: 40, silt: 40, clay: 20, bulk_density: 0.5, theta_33: 0.3}
+        expected:
+          theta_r_mean: 0.0849473568419512
+          theta_s_mean: 0.6082625481623278
+          alpha_mean: -1.6999437191753666
+          n_mean: 0.1340498669042001
+          k_sat_mean: 2.7953035798870123
+          k_0_mean: 1.1158205090431852
+          l_mean: -0.8052818718416705
+          theta_r_std: 0.028532972779035996
+          theta_s_std: 0.060044892095006006
+          alpha_std: 0.41127388799490827
+          n_std: 0.060013716551738726
+          k_sat_std: 0.5144728667765937
+          k_0_std: 0.3683719226377376
+          l_std: 1.4281776373432762
+        source_location: *upstream_reference
+      - id: mod4_log_density_upper
+        kind: published
+        estimate: log10
+        inputs: {sand: 40, silt: 40, clay: 20, bulk_density: 2.0, theta_33: 0.3}
+        expected:
+          theta_r_mean: 0.10768850181392099
+          theta_s_mean: 0.3025039238603754
+          alpha_mean: -2.465107604272662
+          n_mean: 0.10335216388933502
+          k_sat_mean: -0.3348807822823019
+          k_0_mean: -0.4129903031645488
+          l_mean: -1.0442553104301144
+          theta_r_std: 0.04332534744337245
+          theta_s_std: 0.035297967627149686
+          alpha_std: 0.42972468814553605
+          n_std: 0.06354332658519374
+          k_sat_std: 0.4833809699088103
+          k_0_std: 0.35550759472477156
+          l_std: 2.70015682243013
+        source_location: *upstream_reference
+      - id: mod4_log_sum_lower
+        kind: published
+        estimate: log10
+        inputs: {sand: 39, silt: 40, clay: 20, bulk_density: 1.4, theta_33: 0.3}
+        expected:
+          theta_r_mean: 0.08389172836135247
+          theta_s_mean: 0.407386229032198
+          alpha_mean: -2.1493490980290884
+          n_mean: 0.13724377175106955
+          k_sat_mean: 1.2446945091930428
+          k_0_mean: 0.15278100530868882
+          l_mean: -0.35947382706159153
+          theta_r_std: 0.008705096687216482
+          theta_s_std: 0.011110211766568876
+          alpha_std: 0.06898993105627468
+          n_std: 0.021771915252242494
+          k_sat_std: 0.14211872207125018
+          k_0_std: 0.2083967027277862
+          l_std: 1.2825921364224697
+        source_location: *upstream_reference
+      - id: mod4_log_sum_upper
+        kind: published
+        estimate: log10
+        inputs: {sand: 41, silt: 40, clay: 20, bulk_density: 1.4, theta_33: 0.3}
+        expected:
+          theta_r_mean: 0.08421873552685784
+          theta_s_mean: 0.407934972105406
+          alpha_mean: -2.155541182419134
+          n_mean: 0.138639900466135
+          k_sat_mean: 1.2380542114328859
+          k_0_mean: 0.14530026883677877
+          l_mean: -0.3432137436264516
+          theta_r_std: 0.010475551341758904
+          theta_s_std: 0.011245056426934581
+          alpha_std: 0.07655155433410782
+          n_std: 0.018898524413954815
+          k_sat_std: 0.1444277390975074
+          k_0_std: 0.20831909247292282
+          l_std: 1.2854758220165317
+        source_location: *upstream_reference
+      - id: mod4_geo_clay_loam
+        kind: published
+        estimate: geometric
+        inputs: {sand: 30, silt: 30, clay: 40, bulk_density: 1.5, theta_33: 0.3}
+        expected:
+          theta_r_mean: 0.10564200209306918
+          theta_s_mean: 0.40653700668266984
+          alpha_mean: 0.013418298442754467
+          n_mean: 1.2623381766457422
+          k_sat_mean: 11.725715814114713
+          k_0_mean: 1.9967809057332246
+          l_mean: -1.6117830299932066
+          theta_r_std: 0.012345190806246003
+          theta_s_std: 0.009182005673579212
+          alpha_std: 0.002590348162040073
+          n_std: 0.035077462323752084
+          k_sat_std: 2.9053493324283672
+          k_0_std: 1.5176381544386022
+          l_std: 1.4428774126362571
+        source_location: *upstream_reference
+      - id: mod4_geo_silt_loam
+        kind: published
+        estimate: geometric
+        inputs: {sand: 20, silt: 60, clay: 20, bulk_density: 1.3, theta_33: 0.35}
+        expected:
+          theta_r_mean: 0.08518446703422078
+          theta_s_mean: 0.4369108021792326
+          alpha_mean: 0.003618196791971592
+          n_mean: 1.5194622958099302
+          k_sat_mean: 26.4563509929149
+          k_0_mean: 0.8340526346463094
+          l_mean: 0.2974214007204166
+          theta_r_std: 0.00909745122687917
+          theta_s_std: 0.009021375913221542
+          alpha_std: 0.0005806008339438984
+          n_std: 0.07708409715251861
+          k_sat_std: 7.048761364610013
+          k_0_std: 0.477320432747026
+          l_std: 1.6529063408263567
+        source_location: *upstream_reference
+      - id: mod4_geo_sandy_loam
+        kind: published
+        estimate: geometric
+        inputs: {sand: 55, silt: 25, clay: 20, bulk_density: 1.1, theta_33: 0.22}
+        expected:
+          theta_r_mean: 0.07774546978767025
+          theta_s_mean: 0.47042096662998933
+          alpha_mean: 0.02014145344357903
+          n_mean: 1.4675781966630888
+          k_sat_mean: 174.50859359083304
+          k_0_mean: 8.495087639510666
+          l_mean: -0.7487709250330282
+          theta_r_std: 0.01211571524325583
+          theta_s_std: 0.016528987567672595
+          alpha_std: 0.005900947610244413
+          n_std: 0.08382638305221701
+          k_sat_std: 69.5996152475639
+          k_0_std: 6.685185185825886
+          l_std: 0.8034986828056035
+        source_location: *upstream_reference
+      - id: mod4_geo_sand
+        kind: published
+        estimate: geometric
+        inputs: {sand: 94, silt: 5, clay: 1, bulk_density: 1.8, theta_33: 0.2}
+        expected:
+          theta_r_mean: 0.06551354027790328
+          theta_s_mean: 0.31943704748641016
+          alpha_mean: 0.014576319600648566
+          n_mean: 1.420694820618847
+          k_sat_mean: 14.46933438881563
+          k_0_mean: 3.7969522091318098
+          l_mean: -1.01508263519203
+          theta_r_std: 0.011671967684369516
+          theta_s_std: 0.014195147220922695
+          alpha_std: 0.0041822630878847215
+          n_std: 0.09909787336712218
+          k_sat_std: 9335.496061583417
+          k_0_std: 3.5261440516111917
+          l_std: 1.077658298238845
+        source_location: *upstream_reference
+      - id: mod4_geo_clay
+        kind: published
+        estimate: geometric
+        inputs: {sand: 10, silt: 20, clay: 70, bulk_density: 1.2, theta_33: 0.45}
+        expected:
+          theta_r_mean: 0.16344102447429035
+          theta_s_mean: 0.5491089349442122
+          alpha_mean: 0.013103192222845929
+          n_mean: 1.1874103808629726
+          k_sat_mean: 27.581928326406143
+          k_0_mean: 1.1522083293108625
+          l_mean: -2.9737306737103326
+          theta_r_std: 0.03751108342998847
+          theta_s_std: 0.031188415115329483
+          alpha_std: 0.014516607102759886
+          n_std: 0.08420865370598912
+          k_sat_std: 36.87002234304584
+          k_0_std: 2.1471975185335124
+          l_std: 2.242596184548542
+        source_location: *upstream_reference
+      - id: mod4_geo_no_sand
+        kind: published
+        estimate: geometric
+        inputs: {sand: 0, silt: 68, clay: 32, bulk_density: 0.625, theta_33: 0.215}
+        expected:
+          theta_r_mean: 0.09058098339277071
+          theta_s_mean: 0.5684772617224688
+          alpha_mean: 0.03425537280432152
+          n_mean: 1.3934560677224588
+          k_sat_mean: 185.87187352705146
+          k_0_mean: 27.488352211403043
+          l_mean: -1.2956818429334467
+          theta_r_std: 0.06311208890547128
+          theta_s_std: 0.09400031684764
+          alpha_std: 3.0327563114843397
+          n_std: 1.0556259032806035
+          k_sat_std: 38538.4007268099
+          k_0_std: 40.91264449470803
+          l_std: 1.1899640577716735
+        source_location: *upstream_reference
+      - id: mod4_geo_density_lower
+        kind: published
+        estimate: geometric
+        inputs: {sand: 40, silt: 40, clay: 20, bulk_density: 0.5, theta_33: 0.3}
+        expected:
+          theta_r_mean: 0.0849473568419512
+          theta_s_mean: 0.6082625481623278
+          alpha_mean: 0.019955209005362153
+          n_mean: 1.3616010163183276
+          k_sat_mean: 624.1709901077883
+          k_0_mean: 13.056311681227815
+          l_mean: -0.8052818718416705
+          theta_r_std: 0.028532972779035996
+          theta_s_std: 0.060044892095006006
+          alpha_std: 0.0863972459737531
+          n_std: 0.20373640184914413
+          k_sat_std: 7894.8306519829575
+          k_0_std: 30.013095371268083
+          l_std: 1.4281776373432762
+        source_location: *upstream_reference
+      - id: mod4_geo_density_upper
+        kind: published
+        estimate: geometric
+        inputs: {sand: 40, silt: 40, clay: 20, bulk_density: 2.0, theta_33: 0.3}
+        expected:
+          theta_r_mean: 0.10768850181392099
+          theta_s_mean: 0.3025039238603754
+          alpha_mean: 0.0034268287017972373
+          n_mean: 1.2686802055618858
+          k_sat_mean: 0.4625079665461239
+          k_0_mean: 0.38637560387062486
+          l_mean: -1.0442553104301144
+          theta_r_std: 0.04332534744337245
+          theta_s_std: 0.035297967627149686
+          alpha_std: 0.0038268148006104404
+          n_std: 0.23506595337410907
+          k_sat_std: 0.7609416661411554
+          k_0_std: 0.7126380530204888
+          l_std: 2.70015682243013
+        source_location: *upstream_reference
+      - id: mod4_geo_sum_lower
+        kind: published
+        estimate: geometric
+        inputs: {sand: 39, silt: 40, clay: 20, bulk_density: 1.4, theta_33: 0.3}
+        expected:
+          theta_r_mean: 0.08389172836135247
+          theta_s_mean: 0.407386229032198
+          alpha_mean: 0.007090076187253062
+          n_mean: 1.3716514652267666
+          k_sat_mean: 17.566874926359926
+          k_0_mean: 1.4216117530670567
+          l_mean: -0.35947382706159153
+          theta_r_std: 0.008705096687216482
+          theta_s_std: 0.011110211766568876
+          alpha_std: 0.001265481448927927
+          n_std: 0.0951351249376789
+          k_sat_std: 37.964347673979965
+          k_0_std: 0.833672762472894
+          l_std: 1.2825921364224697
+        source_location: *upstream_reference
+      - id: mod4_geo_sum_upper
+        kind: published
+        estimate: geometric
+        inputs: {sand: 41, silt: 40, clay: 20, bulk_density: 1.4, theta_33: 0.3}
+        expected:
+          theta_r_mean: 0.08421873552685784
+          theta_s_mean: 0.407934972105406
+          alpha_mean: 0.0069897045303008755
+          n_mean: 1.3760680154295157
+          k_sat_mean: 17.300322995055375
+          k_0_mean: 1.3973341363544294
+          l_mean: -0.3432137436264516
+          theta_r_std: 0.010475551341758904
+          theta_s_std: 0.011245056426934581
+          alpha_std: 0.0011564914944273564
+          n_std: 0.06356050457260684
+          k_sat_std: 5.290436424082918
+          k_0_std: 0.8196982757017977
+          l_std: 1.2854758220165317
+        source_location: *upstream_reference
+    documentation:
+      notes:
+        - Explicit predictor levels reject invalid predictors instead of silently falling back.
+      warnings:
+        - A model handle is required; the reviewed CC0 parameters are bundled.
+        - Trained parameters are published by USDA under CC0 and bundled unchanged.
+        - Local inference is not validation of predictive accuracy or applicability to a new soil population.
+  - name: calc_ptf_zhang2017_mod5
+    status: implemented
+    implementation:
+      networks:
+        retention:
+          parameters:
+            artifact: *rosetta_parameters
+            network: 3
+          members: 1000
+          widths:
+          - 6
+          - 6
+          - 5
+          activations:
+          - tansig
+          - sigmoid
+          inputs:
+          - name: sand
+            scale: minmax
+            params:
+            - 0.0
+            - 0.01
+            - 0.0
+          - name: silt
+            scale: minmax
+            params:
+            - 0.0
+            - 0.01
+            - 0.0
+          - name: clay
+            scale: minmax
+            params:
+            - 0.0
+            - 0.01
+            - 0.0
+          - name: bulk_density
+            scale: minmax
+            params:
+            - 0.0
+            - 1.0
+            - 0.0
+          - name: theta_33
+            scale: minmax
+            params:
+            - 0.0
+            - 1.0
+            - 0.0
+          - name: theta_1500
+            scale: minmax
+            params:
+            - 0.0
+            - 1.0
+            - 0.0
+          outputs:
+          - name: theta_r
+            scale: linear
+            params:
+            - 1.0
+            - 0.0
+          - name: theta_s
+            scale: linear
+            params:
+            - 1.0
+            - 0.0
+          - name: alpha
+            scale: linear
+            params:
+            - -8.0
+            - 2.0
+          - name: n
+            scale: linear
+            params:
+            - 1.5
+            - 0.0
+          - name: k_sat
+            scale: linear
+            params:
+            - 8.0
+            - -2.0
+        conductivity:
+          parameters:
+            artifact: *rosetta_parameters
+            network: 4
+          members: 100
+          widths:
+          - 4
+          - 6
+          - 2
+          activations:
+          - sigmoid
+          - sigmoid
+          inputs:
+          - name: theta_r
+            scale: division
+            params:
+            - 1.0
+          - name: theta_s
+            scale: division
+            params:
+            - 1.0
+          - name: alpha
+            scale: logtr
+            params:
+            - -8.0
+            - 0.25
+          - name: n
+            scale: logtr
+            params:
+            - 1.5
+            - 0.0
+          outputs:
+          - name: k_0
+            scale: affine
+            params:
+            - 10.0
+            - -0.3
+          - name: l
+            scale: affine
+            params:
+            - 100.0
+            - -0.5
+      variables:
+      - name: texture_total
+        expr: sand + silt + clay
+      - name: required_predictors
+        require:
+        - left: sand
+          op: ge
+          right: '0'
+        - left: silt
+          op: ge
+          right: '0'
+        - left: clay
+          op: ge
+          right: '0'
+        - left: texture_total
+          op: ge
+          right: '99'
+        - left: texture_total
+          op: le
+          right: '101'
+        - left: bulk_density
+          op: ge
+          right: '0.5'
+        - left: bulk_density
+          op: le
+          right: '2'
+        - left: theta_33
+          op: gt
+          right: '0'
+        - left: theta_33
+          op: lt
+          right: '1'
+        - left: theta_1500
+          op: gt
+          right: '0'
+        - left: theta_1500
+          op: lt
+          right: theta_33
+      - name: raw
+        network:
+          definition: retention
+          arguments:
+          - sand
+          - silt
+          - clay
+          - bulk_density
+          - theta_33
+          - theta_1500
+      - name: physical
+        ensemble_transform:
+          source: raw
+          fields:
+            alpha: 10 ^ alpha
+            n: 10 ^ n
+            k_sat: 10 ^ k_sat
+      - name: log_statistics
+        ensemble_statistics:
+          source: raw
+          ddof: 1
+      - name: physical_statistics
+        ensemble_statistics:
+          source: physical
+          ddof: 1
+      - name: geometric_alpha
+        expr: 10 ^ log_statistics.alpha_mean
+      - name: geometric_n
+        expr: 10 ^ log_statistics.n_mean
+      - name: geometric_k_sat
+        expr: 10 ^ log_statistics.k_sat_mean
+      - name: conductivity_theta_r
+        estimate:
+          arithmetic: physical_statistics.theta_r_mean
+          log10: log_statistics.theta_r_mean
+          geometric: log_statistics.theta_r_mean
+      - name: conductivity_theta_s
+        estimate:
+          arithmetic: physical_statistics.theta_s_mean
+          log10: log_statistics.theta_s_mean
+          geometric: log_statistics.theta_s_mean
+      - name: conductivity_alpha
+        estimate:
+          arithmetic: physical_statistics.alpha_mean
+          log10: geometric_alpha
+          geometric: geometric_alpha
+      - name: conductivity_n
+        estimate:
+          arithmetic: physical_statistics.n_mean
+          log10: geometric_n
+          geometric: geometric_n
+      - name: unsaturated
+        network:
+          definition: conductivity
+          arguments:
+          - conductivity_theta_r
+          - conductivity_theta_s
+          - conductivity_alpha
+          - conductivity_n
+          when:
+          - left: '0'
+            op: le
+            right: conductivity_theta_r
+          - left: conductivity_theta_r
+            op: lt
+            right: conductivity_theta_s
+          - left: conductivity_theta_s
+            op: lt
+            right: '1'
+          - left: conductivity_alpha
+            op: gt
+            right: '0'
+          - left: conductivity_n
+            op: gt
+            right: '1'
+      - name: unsaturated_physical
+        ensemble_transform:
+          source: unsaturated
+          fields:
+            k_0: 10 ^ k_0
+      - name: conductivity_log_statistics
+        ensemble_statistics:
+          source: unsaturated
+          ddof: 1
+      - name: conductivity_physical_statistics
+        ensemble_statistics:
+          source: unsaturated_physical
+          ddof: 1
+      - name: geometric_k_0
+        expr: 10 ^ conductivity_log_statistics.k_0_mean
+      - name: theta_r_mean
+        estimate:
+          arithmetic: physical_statistics.theta_r_mean
+          log10: log_statistics.theta_r_mean
+          geometric: log_statistics.theta_r_mean
+      - name: theta_r_std
+        estimate:
+          arithmetic: physical_statistics.theta_r_std
+          log10: log_statistics.theta_r_std
+          geometric: physical_statistics.theta_r_std
+      - name: theta_s_mean
+        estimate:
+          arithmetic: physical_statistics.theta_s_mean
+          log10: log_statistics.theta_s_mean
+          geometric: log_statistics.theta_s_mean
+      - name: theta_s_std
+        estimate:
+          arithmetic: physical_statistics.theta_s_std
+          log10: log_statistics.theta_s_std
+          geometric: physical_statistics.theta_s_std
+      - name: alpha_mean
+        estimate:
+          arithmetic: physical_statistics.alpha_mean
+          log10: log_statistics.alpha_mean
+          geometric: geometric_alpha
+      - name: alpha_std
+        estimate:
+          arithmetic: physical_statistics.alpha_std
+          log10: log_statistics.alpha_std
+          geometric: physical_statistics.alpha_std
+      - name: n_mean
+        estimate:
+          arithmetic: physical_statistics.n_mean
+          log10: log_statistics.n_mean
+          geometric: geometric_n
+      - name: n_std
+        estimate:
+          arithmetic: physical_statistics.n_std
+          log10: log_statistics.n_std
+          geometric: physical_statistics.n_std
+      - name: k_sat_mean
+        estimate:
+          arithmetic: physical_statistics.k_sat_mean
+          log10: log_statistics.k_sat_mean
+          geometric: geometric_k_sat
+      - name: k_sat_std
+        estimate:
+          arithmetic: physical_statistics.k_sat_std
+          log10: log_statistics.k_sat_std
+          geometric: physical_statistics.k_sat_std
+      - name: k_0_mean
+        estimate:
+          arithmetic: conductivity_physical_statistics.k_0_mean
+          log10: conductivity_log_statistics.k_0_mean
+          geometric: geometric_k_0
+      - name: k_0_std
+        estimate:
+          arithmetic: conductivity_physical_statistics.k_0_std
+          log10: conductivity_log_statistics.k_0_std
+          geometric: conductivity_physical_statistics.k_0_std
+      - name: l_mean
+        expr: conductivity_log_statistics.l_mean
+      - name: l_std
+        expr: conductivity_log_statistics.l_std
+    public_api:
+      name: calc_ptf_zhang2017_mod5
+      result_class: Rosetta3Statistics
+      summary: Estimate Rosetta3 level 5 hydraulic means and uncertainty.
+    scope:
+      prediction_target: Seven hydraulic parameters and their bootstrap sample standard deviations.
+      models:
+        h_theta: van Genuchten retention parameters
+        k_h: Saturated conductivity and Rosetta1 unsaturated conductivity parameters
+    inputs:
+      - name: sand
+        symbol: null
+        unit: "%"
+        domain: "Nonnegative mass percentage; texture sum within [99, 101]."
+        description: "Sand mass percentage in the upstream convention; no granulometric conversion is applied."
+      - name: silt
+        symbol: null
+        unit: "%"
+        domain: "Nonnegative mass percentage; texture sum within [99, 101]."
+        description: "Silt mass percentage in the upstream convention."
+      - name: clay
+        symbol: null
+        unit: "%"
+        domain: "Nonnegative mass percentage; texture sum within [99, 101]."
+        description: "Clay mass percentage in the upstream convention."
+      - name: bulk_density
+        symbol: null
+        unit: "g/cm^3"
+        domain: "0.5 <= value <= 2.0"
+        description: "Dry bulk density."
+      - name: theta_33
+        symbol: null
+        unit: "cm^3/cm^3"
+        domain: "0 < value < 1"
+        description: "Volumetric water content at 33 kPa suction."
+      - name: theta_1500
+        symbol: null
+        unit: "cm^3/cm^3"
+        domain: "0 < theta_1500 < theta_33"
+        description: "Volumetric water content at 1500 kPa suction."
+    outputs:
+      $ref: "#/$defs/Rosetta3Statistics"
+    verification_tolerances: *upstream_tolerances
+    verification_cases:
+      - id: mod5_arith_clay_loam
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 30, silt: 30, clay: 40, bulk_density: 1.5, theta_33: 0.3, theta_1500: 0.1}
+        expected:
+          theta_r_mean: 0.0687213319841933
+          theta_s_mean: 0.3839050853475144
+          alpha_mean: 0.0036914540698334396
+          n_mean: 1.5122960137476906
+          k_sat_mean: 10.452206725579414
+          k_0_mean: 1.0202837816881765
+          l_mean: 0.22415802649553598
+          theta_r_std: 0.013635805076704857
+          theta_s_std: 0.014976665455951168
+          alpha_std: 0.00120099654764296
+          n_std: 0.11756697611413275
+          k_sat_std: 4.816027639984873
+          k_0_std: 0.4967836368491003
+          l_std: 1.4016987918707078
+        source_location: *upstream_reference
+      - id: mod5_arith_silt_loam
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 20, silt: 60, clay: 20, bulk_density: 1.3, theta_33: 0.35, theta_1500: 0.15}
+        expected:
+          theta_r_mean: 0.08380049510094334
+          theta_s_mean: 0.44492606666375445
+          alpha_mean: 0.004014406222906197
+          n_mean: 1.4972049798360303
+          k_sat_mean: 24.871671299101052
+          k_0_mean: 1.070838508033133
+          l_mean: 0.29256926423090457
+          theta_r_std: 0.010442873571419764
+          theta_s_std: 0.009618465895690055
+          alpha_std: 0.0005307860768043574
+          n_std: 0.054547672266919124
+          k_sat_std: 6.673183006671617
+          k_0_std: 0.544909918147582
+          l_std: 1.6325266046430715
+        source_location: *upstream_reference
+      - id: mod5_arith_sandy_loam
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 55, silt: 25, clay: 20, bulk_density: 1.1, theta_33: 0.22, theta_1500: 0.09}
+        expected:
+          theta_r_mean: 0.04998587758829183
+          theta_s_mean: 0.4630048529720132
+          alpha_mean: 0.01928572765854872
+          n_mean: 1.3421156915993473
+          k_sat_mean: 191.26942711112585
+          k_0_mean: 11.785870269250234
+          l_mean: -0.6624582416914088
+          theta_r_std: 0.010475138743772665
+          theta_s_std: 0.01449818001297561
+          alpha_std: 0.004520697364416867
+          n_std: 0.06706607646174448
+          k_sat_std: 68.10064443920899
+          k_0_std: 5.83134873430389
+          l_std: 0.8896393676920996
+        source_location: *upstream_reference
+      - id: mod5_arith_sand
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 94, silt: 5, clay: 1, bulk_density: 1.8, theta_33: 0.2, theta_1500: 0.005}
+        expected:
+          theta_r_mean: 0.03053179754494999
+          theta_s_mean: 0.30575510016672947
+          alpha_mean: 0.005358561792685365
+          n_mean: 1.5479246103199946
+          k_sat_mean: 13.617024388930675
+          k_0_mean: 2.47722954764824
+          l_mean: 0.0921986730901828
+          theta_r_std: 0.01168720023685727
+          theta_s_std: 0.022105433832582753
+          alpha_std: 0.002639478758857654
+          n_std: 0.17817621326141161
+          k_sat_std: 8.774159319906072
+          k_0_std: 1.5740185877690085
+          l_std: 1.346951522465359
+        source_location: *upstream_reference
+      - id: mod5_arith_clay
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 10, silt: 20, clay: 70, bulk_density: 1.2, theta_33: 0.45, theta_1500: 0.25}
+        expected:
+          theta_r_mean: 0.13059802493464262
+          theta_s_mean: 0.5234803325559355
+          alpha_mean: 0.00513471070818694
+          n_mean: 1.3075598757187121
+          k_sat_mean: 31.487119020131882
+          k_0_mean: 0.8625409263221219
+          l_mean: -0.3812305611356483
+          theta_r_std: 0.032073699019043424
+          theta_s_std: 0.0305850885851197
+          alpha_std: 0.002704878470039949
+          n_std: 0.1066222608255989
+          k_sat_std: 39.67242652269442
+          k_0_std: 0.9965083700839507
+          l_std: 2.4409966319779266
+        source_location: *upstream_reference
+      - id: mod5_arith_no_sand
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 0, silt: 68, clay: 32, bulk_density: 0.625, theta_33: 0.215, theta_1500: 0.036}
+        expected:
+          theta_r_mean: 0.04269701267871971
+          theta_s_mean: 0.5155949733602685
+          alpha_mean: 0.03356217083278194
+          n_mean: 1.3963153326654156
+          k_sat_mean: 1342.6603350706541
+          k_0_mean: 41.56054555975807
+          l_mean: -0.7986357251274993
+          theta_r_std: 0.024536829523205485
+          theta_s_std: 0.0609974871690285
+          alpha_std: 0.3002788019393798
+          n_std: 0.4180627883805122
+          k_sat_std: 15159.326623832878
+          k_0_std: 23.786042820657894
+          l_std: 1.0298189859821323
+        source_location: *upstream_reference
+      - id: mod5_arith_density_lower
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 40, silt: 40, clay: 20, bulk_density: 0.5, theta_33: 0.3, theta_1500: 0.1}
+        expected:
+          theta_r_mean: 0.05430109090418657
+          theta_s_mean: 0.58191172590353
+          alpha_mean: 0.022225864144627634
+          n_mean: 1.3252064308132494
+          k_sat_mean: 1128.327342887333
+          k_0_mean: 24.705075491515064
+          l_mean: -0.7255649675900555
+          theta_r_std: 0.019971248573965344
+          theta_s_std: 0.04997068283521784
+          alpha_std: 0.10685208081698579
+          n_std: 0.13506543592537154
+          k_sat_std: 2256.7387494790582
+          k_0_std: 18.870720881911456
+          l_std: 1.3115674462954514
+        source_location: *upstream_reference
+      - id: mod5_arith_density_upper
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 40, silt: 40, clay: 20, bulk_density: 2.0, theta_33: 0.3, theta_1500: 0.1}
+        expected:
+          theta_r_mean: 0.0608835840155607
+          theta_s_mean: 0.2839056521818886
+          alpha_mean: 0.0019355727888938524
+          n_mean: 1.5150731588856734
+          k_sat_mean: 0.8791600124749447
+          k_0_mean: 0.651480254536465
+          l_mean: -0.05434599082062205
+          theta_r_std: 0.0239807863649061
+          theta_s_std: 0.03115976213620772
+          alpha_std: 0.0014810424458003367
+          n_std: 0.6902350722399883
+          k_sat_std: 0.9717846944363084
+          k_0_std: 0.6668861973748981
+          l_std: 2.394051795947463
+        source_location: *upstream_reference
+      - id: mod5_arith_sum_lower
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 39, silt: 40, clay: 20, bulk_density: 1.4, theta_33: 0.3, theta_1500: 0.1}
+        expected:
+          theta_r_mean: 0.06277372105774404
+          theta_s_mean: 0.3983154343174174
+          alpha_mean: 0.005120337850596534
+          n_mean: 1.5358132024637254
+          k_sat_mean: 64.59218266355971
+          k_0_mean: 1.6600911349532688
+          l_mean: 0.18874537308391726
+          theta_r_std: 0.00957100770115579
+          theta_s_std: 0.017306523472477558
+          alpha_std: 0.03210871346554546
+          n_std: 0.294963970229183
+          k_sat_std: 1394.8300012685932
+          k_0_std: 0.8678514180122973
+          l_std: 1.2446150376775225
+        source_location: *upstream_reference
+      - id: mod5_arith_sum_upper
+        kind: published
+        estimate: arithmetic
+        inputs: {sand: 41, silt: 40, clay: 20, bulk_density: 1.4, theta_33: 0.3, theta_1500: 0.1}
+        expected:
+          theta_r_mean: 0.06361019375021305
+          theta_s_mean: 0.39690332002701256
+          alpha_mean: 0.004086693121676866
+          n_mean: 1.5284724794800482
+          k_sat_mean: 18.161562878973992
+          k_0_mean: 1.2741877244128705
+          l_mean: 0.309630315476287
+          theta_r_std: 0.011325552771067896
+          theta_s_std: 0.01705233981171672
+          alpha_std: 0.0009451781977384255
+          n_std: 0.1670306265073029
+          k_sat_std: 28.062470672438405
+          k_0_std: 0.6303937763699007
+          l_std: 1.3797841539248543
+        source_location: *upstream_reference
+      - id: mod5_log_clay_loam
+        kind: published
+        estimate: log10
+        inputs: {sand: 30, silt: 30, clay: 40, bulk_density: 1.5, theta_33: 0.3, theta_1500: 0.1}
+        expected:
+          theta_r_mean: 0.0687213319841933
+          theta_s_mean: 0.3839050853475144
+          alpha_mean: -2.4529688715634306
+          n_mean: 0.17827394547955494
+          k_sat_mean: 0.9827227259550622
+          k_0_mean: -0.05968045488315334
+          l_mean: 0.2488566024367037
+          theta_r_std: 0.013635805076704857
+          theta_s_std: 0.014976665455951168
+          alpha_std: 0.12955183531373754
+          n_std: 0.03479132364055999
+          k_sat_std: 0.17486723039199698
+          k_0_std: 0.2066236738207536
+          l_std: 1.4279985881858506
+        source_location: *upstream_reference
+      - id: mod5_log_silt_loam
+        kind: published
+        estimate: log10
+        inputs: {sand: 20, silt: 60, clay: 20, bulk_density: 1.3, theta_33: 0.35, theta_1500: 0.15}
+        expected:
+          theta_r_mean: 0.08380049510094334
+          theta_s_mean: 0.44492606666375445
+          alpha_mean: -2.4001884744482362
+          n_mean: 0.17498662452037025
+          k_sat_mean: 1.381613427022926
+          k_0_mean: -0.02942603573043093
+          l_mean: 0.2982063409637179
+          theta_r_std: 0.010442873571419764
+          theta_s_std: 0.009618465895690055
+          alpha_std: 0.05775750466342643
+          n_std: 0.01610670964963798
+          k_sat_std: 0.10914865667270324
+          k_0_std: 0.2246231856210806
+          l_std: 1.6403471243257317
+        source_location: *upstream_reference
+      - id: mod5_log_sandy_loam
+        kind: published
+        estimate: log10
+        inputs: {sand: 55, silt: 25, clay: 20, bulk_density: 1.1, theta_33: 0.22, theta_1500: 0.09}
+        expected:
+          theta_r_mean: 0.04998587758829183
+          theta_s_mean: 0.4630048529720132
+          alpha_mean: -1.7276023530295064
+          n_mean: 0.12727688957759994
+          k_sat_mean: 2.254864500746601
+          k_0_mean: 1.0032129179521603
+          l_mean: -0.6388512828519326
+          theta_r_std: 0.010475138743772665
+          theta_s_std: 0.01449818001297561
+          alpha_std: 0.10895975350025941
+          n_std: 0.020848444333491152
+          k_sat_std: 0.15422399877494497
+          k_0_std: 0.20848794290473838
+          l_std: 0.8963985491539644
+        source_location: *upstream_reference
+      - id: mod5_log_sand
+        kind: published
+        estimate: log10
+        inputs: {sand: 94, silt: 5, clay: 1, bulk_density: 1.8, theta_33: 0.2, theta_1500: 0.005}
+        expected:
+          theta_r_mean: 0.03053179754494999
+          theta_s_mean: 0.30575510016672947
+          alpha_mean: -2.3123484801874112
+          n_mean: 0.18688565324409487
+          k_sat_mean: 1.062033481010879
+          k_0_mean: 0.27072841630341027
+          l_mean: 0.13881275567314655
+          theta_r_std: 0.01168720023685727
+          theta_s_std: 0.022105433832582753
+          alpha_std: 0.18255015447904105
+          n_std: 0.05003020136808755
+          k_sat_std: 0.24992185438932057
+          k_0_std: 0.25140880461769066
+          l_std: 1.412510265333947
+        source_location: *upstream_reference
+      - id: mod5_log_clay
+        kind: published
+        estimate: log10
+        inputs: {sand: 10, silt: 20, clay: 70, bulk_density: 1.2, theta_33: 0.45, theta_1500: 0.25}
+        expected:
+          theta_r_mean: 0.13059802493464262
+          theta_s_mean: 0.5234803325559355
+          alpha_mean: -2.342114987713739
+          n_mean: 0.11502813863513539
+          k_sat_mean: 1.3371166438381865
+          k_0_mean: -0.22860581974161942
+          l_mean: -0.28813752859989505
+          theta_r_std: 0.032073699019043424
+          theta_s_std: 0.0305850885851197
+          alpha_std: 0.2138372147485968
+          n_std: 0.03528467110605027
+          k_sat_std: 0.3504495329952971
+          k_0_std: 0.28422302234356006
+          l_std: 2.6494266199761194
+        source_location: *upstream_reference
+      - id: mod5_log_no_sand
+        kind: published
+        estimate: log10
+        inputs: {sand: 0, silt: 68, clay: 32, bulk_density: 0.625, theta_33: 0.215, theta_1500: 0.036}
+        expected:
+          theta_r_mean: 0.04269701267871971
+          theta_s_mean: 0.5155949733602685
+          alpha_mean: -1.8037158892577416
+          n_mean: 0.13827198717890626
+          k_sat_mean: 2.4480506996706137
+          k_0_mean: 1.0329604516025428
+          l_mean: -0.09849009745415233
+          theta_r_std: 0.024536829523205485
+          theta_s_std: 0.0609974871690285
+          alpha_std: 0.3442724152438591
+          n_std: 0.0643275259993771
+          k_sat_std: 1.011881989662602
+          k_0_std: 0.26397428998097816
+          l_std: 1.1176216691238154
+        source_location: *upstream_reference
+      - id: mod5_log_density_lower
+        kind: published
+        estimate: log10
+        inputs: {sand: 40, silt: 40, clay: 20, bulk_density: 0.5, theta_33: 0.3, theta_1500: 0.1}
+        expected:
+          theta_r_mean: 0.05430109090418657
+          theta_s_mean: 0.58191172590353
+          alpha_mean: -1.8020562640843378
+          n_mean: 0.12020255097125827
+          k_sat_mean: 2.841624225865241
+          k_0_mean: 1.03746987909566
+          l_mean: -0.35030688752253225
+          theta_r_std: 0.019971248573965344
+          theta_s_std: 0.04997068283521784
+          alpha_std: 0.25424442304379147
+          n_std: 0.04178970794137276
+          k_sat_std: 0.47266920101272936
+          k_0_std: 0.33852992724853187
+          l_std: 1.453860899117347
+        source_location: *upstream_reference
+      - id: mod5_log_density_upper
+        kind: published
+        estimate: log10
+        inputs: {sand: 40, silt: 40, clay: 20, bulk_density: 2.0, theta_33: 0.3, theta_1500: 0.1}
+        expected:
+          theta_r_mean: 0.0608835840155607
+          theta_s_mean: 0.2839056521818886
+          alpha_mean: -2.8664086898497714
+          n_mean: 0.16697214057965945
+          k_sat_mean: -0.26722054710181214
+          k_0_mean: -0.47006290437837156
+          l_mean: 0.06702623585927918
+          theta_r_std: 0.0239807863649061
+          theta_s_std: 0.03115976213620772
+          alpha_std: 0.44667039799529035
+          n_std: 0.09132752093301345
+          k_sat_std: 0.4917880769097687
+          k_0_std: 0.4145596723381184
+          l_std: 2.491467526043982
+        source_location: *upstream_reference
+      - id: mod5_log_sum_lower
+        kind: published
+        estimate: log10
+        inputs: {sand: 39, silt: 40, clay: 20, bulk_density: 1.4, theta_33: 0.3, theta_1500: 0.1}
+        expected:
+          theta_r_mean: 0.06277372105774404
+          theta_s_mean: 0.3983154343174174
+          alpha_mean: -2.392401961928983
+          n_mean: 0.18364670002480404
+          k_sat_mean: 1.2283918040628314
+          k_0_mean: 0.059362007359052324
+          l_mean: 0.33451291659275845
+          theta_r_std: 0.00957100770115579
+          theta_s_std: 0.017306523472477558
+          alpha_std: 0.11221554990710961
+          n_std: 0.03944465236741956
+          k_sat_std: 0.22292936089872756
+          k_0_std: 0.20805275144243443
+          l_std: 1.390684688173512
+        source_location: *upstream_reference
+      - id: mod5_log_sum_upper
+        kind: published
+        estimate: log10
+        inputs: {sand: 41, silt: 40, clay: 20, bulk_density: 1.4, theta_33: 0.3, theta_1500: 0.1}
+        expected:
+          theta_r_mean: 0.06361019375021305
+          theta_s_mean: 0.39690332002701256
+          alpha_mean: -2.3986354516908928
+          n_mean: 0.18279136943686924
+          k_sat_mean: 1.202137344552492
+          k_0_mean: 0.04519920660860763
+          l_mean: 0.3234571942510452
+          theta_r_std: 0.011325552771067896
+          theta_s_std: 0.01705233981171672
+          alpha_std: 0.09911859305373734
+          n_std: 0.03246317947548968
+          k_sat_std: 0.20626296977854444
+          k_0_std: 0.20749948879528352
+          l_std: 1.3945597154269767
+        source_location: *upstream_reference
+      - id: mod5_geo_clay_loam
+        kind: published
+        estimate: geometric
+        inputs: {sand: 30, silt: 30, clay: 40, bulk_density: 1.5, theta_33: 0.3, theta_1500: 0.1}
+        expected:
+          theta_r_mean: 0.0687213319841933
+          theta_s_mean: 0.3839050853475144
+          alpha_mean: 0.0035239612843780796
+          n_mean: 1.5075577077692253
+          k_sat_mean: 9.609985357719257
+          k_0_mean: 0.871604663207241
+          l_mean: 0.2488566024367037
+          theta_r_std: 0.013635805076704857
+          theta_s_std: 0.014976665455951168
+          alpha_std: 0.00120099654764296
+          n_std: 0.11756697611413275
+          k_sat_std: 4.816027639984873
+          k_0_std: 0.47063714048259675
+          l_std: 1.4279985881858506
+        source_location: *upstream_reference
+      - id: mod5_geo_silt_loam
+        kind: published
+        estimate: geometric
+        inputs: {sand: 20, silt: 60, clay: 20, bulk_density: 1.3, theta_33: 0.35, theta_1500: 0.15}
+        expected:
+          theta_r_mean: 0.08380049510094334
+          theta_s_mean: 0.44492606666375445
+          alpha_mean: 0.003979344381025204
+          n_mean: 1.4961895754689674
+          k_sat_mean: 24.077612848871052
+          k_0_mean: 0.9344885065315635
+          l_mean: 0.2982063409637179
+          theta_r_std: 0.010442873571419764
+          theta_s_std: 0.009618465895690055
+          alpha_std: 0.0005307860768043574
+          n_std: 0.054547672266919124
+          k_sat_std: 6.673183006671617
+          k_0_std: 0.5384632110101795
+          l_std: 1.6403471243257317
+        source_location: *upstream_reference
+      - id: mod5_geo_sandy_loam
+        kind: published
+        estimate: geometric
+        inputs: {sand: 55, silt: 25, clay: 20, bulk_density: 1.1, theta_33: 0.22, theta_1500: 0.09}
+        expected:
+          theta_r_mean: 0.04998587758829183
+          theta_s_mean: 0.4630048529720132
+          alpha_mean: 0.01872395751224272
+          n_mean: 1.3405310864618163
+          k_sat_mean: 179.8309757536597
+          k_0_mean: 10.074254499173357
+          l_mean: -0.6388512828519326
+          theta_r_std: 0.010475138743772665
+          theta_s_std: 0.01449818001297561
+          alpha_std: 0.004520697364416867
+          n_std: 0.06706607646174448
+          k_sat_std: 68.10064443920899
+          k_0_std: 5.606035999712774
+          l_std: 0.8963985491539644
+        source_location: *upstream_reference
+      - id: mod5_geo_sand
+        kind: published
+        estimate: geometric
+        inputs: {sand: 94, silt: 5, clay: 1, bulk_density: 1.8, theta_33: 0.2, theta_1500: 0.005}
+        expected:
+          theta_r_mean: 0.03053179754494999
+          theta_s_mean: 0.30575510016672947
+          alpha_mean: 0.0048713745157314015
+          n_mean: 1.5377497080550633
+          k_sat_mean: 11.535421842784556
+          k_0_mean: 1.8652129252803573
+          l_mean: 0.13881275567314655
+          theta_r_std: 0.01168720023685727
+          theta_s_std: 0.022105433832582753
+          alpha_std: 0.002639478758857654
+          n_std: 0.17817621326141161
+          k_sat_std: 8.774159319906072
+          k_0_std: 1.407973459603719
+          l_std: 1.412510265333947
+        source_location: *upstream_reference
+      - id: mod5_geo_clay
+        kind: published
+        estimate: geometric
+        inputs: {sand: 10, silt: 20, clay: 70, bulk_density: 1.2, theta_33: 0.45, theta_1500: 0.25}
+        expected:
+          theta_r_mean: 0.13059802493464262
+          theta_s_mean: 0.5234803325559355
+          alpha_mean: 0.004548676093649037
+          n_mean: 1.3032512154506624
+          k_sat_mean: 21.732848064529822
+          k_0_mean: 0.5907370096722486
+          l_mean: -0.28813752859989505
+          theta_r_std: 0.032073699019043424
+          theta_s_std: 0.0305850885851197
+          alpha_std: 0.002704878470039949
+          n_std: 0.1066222608255989
+          k_sat_std: 39.67242652269442
+          k_0_std: 0.9521199116224667
+          l_std: 2.6494266199761194
+        source_location: *upstream_reference
+      - id: mod5_geo_no_sand
+        kind: published
+        estimate: geometric
+        inputs: {sand: 0, silt: 68, clay: 32, bulk_density: 0.625, theta_33: 0.215, theta_1500: 0.036}
+        expected:
+          theta_r_mean: 0.04269701267871971
+          theta_s_mean: 0.5155949733602685
+          alpha_mean: 0.015713904547594665
+          n_mean: 1.3749027707779395
+          k_sat_mean: 280.57611642498273
+          k_0_mean: 10.788484739840554
+          l_mean: -0.09849009745415233
+          theta_r_std: 0.024536829523205485
+          theta_s_std: 0.0609974871690285
+          alpha_std: 0.3002788019393798
+          n_std: 0.4180627883805122
+          k_sat_std: 15159.326623832878
+          k_0_std: 7.474237747829659
+          l_std: 1.1176216691238154
+        source_location: *upstream_reference
+      - id: mod5_geo_density_lower
+        kind: published
+        estimate: geometric
+        inputs: {sand: 40, silt: 40, clay: 20, bulk_density: 0.5, theta_33: 0.3, theta_1500: 0.1}
+        expected:
+          theta_r_mean: 0.05430109090418657
+          theta_s_mean: 0.58191172590353
+          alpha_mean: 0.015774068989146912
+          n_mean: 1.318871704829427
+          k_sat_mean: 694.4232065565816
+          k_0_mean: 10.901088842310521
+          l_mean: -0.35030688752253225
+          theta_r_std: 0.019971248573965344
+          theta_s_std: 0.04997068283521784
+          alpha_std: 0.10685208081698579
+          n_std: 0.13506543592537154
+          k_sat_std: 2256.7387494790582
+          k_0_std: 10.781654924226045
+          l_std: 1.453860899117347
+        source_location: *upstream_reference
+      - id: mod5_geo_density_upper
+        kind: published
+        estimate: geometric
+        inputs: {sand: 40, silt: 40, clay: 20, bulk_density: 2.0, theta_33: 0.3, theta_1500: 0.1}
+        expected:
+          theta_r_mean: 0.0608835840155607
+          theta_s_mean: 0.2839056521818886
+          alpha_mean: 0.0013601641068985337
+          n_mean: 1.4688320509756516
+          k_sat_mean: 0.5404797822213869
+          k_0_mean: 0.3387950805963984
+          l_mean: 0.06702623585927918
+          theta_r_std: 0.0239807863649061
+          theta_s_std: 0.03115976213620772
+          alpha_std: 0.0014810424458003367
+          n_std: 0.6902350722399883
+          k_sat_std: 0.9717846944363084
+          k_0_std: 0.6460076786792319
+          l_std: 2.491467526043982
+        source_location: *upstream_reference
+      - id: mod5_geo_sum_lower
+        kind: published
+        estimate: geometric
+        inputs: {sand: 39, silt: 40, clay: 20, bulk_density: 1.4, theta_33: 0.3, theta_1500: 0.1}
+        expected:
+          theta_r_mean: 0.06277372105774404
+          theta_s_mean: 0.3983154343174174
+          alpha_mean: 0.004051333900316251
+          n_mean: 1.526323883600633
+          k_sat_mean: 16.919666716727477
+          k_0_mean: 1.146468184973954
+          l_mean: 0.33451291659275845
+          theta_r_std: 0.00957100770115579
+          theta_s_std: 0.017306523472477558
+          alpha_std: 0.03210871346554546
+          n_std: 0.294963970229183
+          k_sat_std: 1394.8300012685932
+          k_0_std: 0.6313387233835245
+          l_std: 1.390684688173512
+        source_location: *upstream_reference
+      - id: mod5_geo_sum_upper
+        kind: published
+        estimate: geometric
+        inputs: {sand: 41, silt: 40, clay: 20, bulk_density: 1.4, theta_33: 0.3, theta_1500: 0.1}
+        expected:
+          theta_r_mean: 0.06361019375021305
+          theta_s_mean: 0.39690332002701256
+          alpha_mean: 0.003993599858781239
+          n_mean: 1.5233207904948767
+          k_sat_mean: 15.927123387398808
+          k_0_mean: 1.1096836995452823
+          l_mean: 0.3234571942510452
+          theta_r_std: 0.011325552771067896
+          theta_s_std: 0.01705233981171672
+          alpha_std: 0.0009451781977384255
+          n_std: 0.1670306265073029
+          k_sat_std: 28.062470672438405
+          k_0_std: 0.6084373263748548
+          l_std: 1.3945597154269767
+        source_location: *upstream_reference
+    documentation:
+      notes:
+        - Explicit predictor levels reject invalid predictors instead of silently falling back.
+      warnings:
+        - A model handle is required; the reviewed CC0 parameters are bundled.
+        - Trained parameters are published by USDA under CC0 and bundled unchanged.
+        - Local inference is not validation of predictive accuracy or applicability to a new soil population.
+scientific_notes: |
+  Computational source: official rosetta-soil at commit
+  6b0e3902f8a145805d41b691dc36f8e69e898f2a. The paper is cited for model
+  identity; the complete paper has not been independently reviewed.
+
+  Dense architectures, artifact metadata, activations, and scaling are declared
+  in implementation.networks. Ordered implementation.variables describe member
+  transformations, sample statistics, estimate selection, conductivity inputs,
+  numeric conditions, and output transformations. Arithmetic uses the shared
+  expression parser and semantic model. Python and C++ reuse the C computation.
+  Explicit initialization shares immutable bundled parameters. Verification cases cover arithmetic,
+  log10, and geometric estimates from upstream rosetta-soil.
+
+  Arithmetic estimates summarize members in physical units. Log10 estimates
+  summarize alpha, n, k_sat, and k_0 in log10 of their declared numeric units;
+  theta_r, theta_s, and l retain their original scales. Geometric estimates
+  exponentiate the corresponding log10 means and retain physical-scale sample
+  standard deviations. All sample standard deviations use ddof=1, not standard
+  errors. These conventions are implemented by the declared estimate operations.
+
+  Additional conductivity parameters use the Rosetta1 network described by
+  Schaap, M. G., Leij, F. J., & van Genuchten, M. T. (2001). ROSETTA: a computer
+  program for estimating soil hydraulic parameters with hierarchical pedotransfer
+  functions. Journal of Hydrology, 251(3-4), 163-176.
+  https://doi.org/10.1016/S0022-1694(01)00466-8

@@ -113,6 +113,9 @@ fn c_header(slug: &str, functions: &[&CompiledFunction]) -> Result<String> {
     writer.write(format_args!(
         "{HEADER}\n\n#ifndef {guard}\n#define {guard}\n\n"
     ));
+    if crate::neural::public::has_model(&functions[0].entry) {
+        writer.line(format_args!("#include <ptfkit/detail/{slug}.h>"));
+    }
     for document in shared_documents(functions) {
         writer.write(format_args!("#include <ptfkit/{document}.h>\n"));
     }
@@ -201,6 +204,9 @@ fn cpp_module(slug: &str, functions: &[&CompiledFunction]) -> Result<String> {
         writer.blank_line();
     }
     writer.write(format_args!("export module ptfkit.{slug};\n\n"));
+    if crate::neural::public::has_model(&functions[0].entry) {
+        writer.line(format_args!("export import ptfkit.detail.{slug};"));
+    }
     for document in shared_documents(functions) {
         writer.write(format_args!("export import ptfkit.{document};\n"));
     }
@@ -361,6 +367,9 @@ impl Render for NativeFunction<'_> {
                 .take(self.function.ir.variables.len() - usize::from(self.terminal))
             {
                 match &variable.value {
+                    VariableValue::Neural(_) => {
+                        unreachable!("neural functions use the dense backend")
+                    }
                     VariableValue::Expression(expression) => {
                         writer.write(format_args!("const double {} = ", variable.name));
                         writer.write(c::expression(
@@ -420,6 +429,9 @@ impl NativeFunction<'_> {
                     .expect("terminal variable")
                     .value
                 {
+                    VariableValue::Neural(_) => {
+                        unreachable!("neural functions use the dense backend")
+                    }
                     VariableValue::Expression(expression) => {
                         writer.write("return ");
                         writer.write(c::expression(
@@ -530,9 +542,10 @@ fn lookup_definitions<'a>(functions: &[&'a CompiledFunction]) -> Vec<&'a RecordL
         .flat_map(|function| &function.ir.variables)
         .filter_map(|variable| match &variable.value {
             VariableValue::RecordLookup(lookup) => Some(lookup),
-            VariableValue::Expression(_) | VariableValue::Tree(_) | VariableValue::Forest(_) => {
-                None
-            }
+            VariableValue::Expression(_)
+            | VariableValue::Tree(_)
+            | VariableValue::Forest(_)
+            | VariableValue::Neural(_) => None,
         })
         .filter(|lookup| names.insert((lookup.enum_type.clone(), lookup.output.name.clone())))
         .collect()
@@ -547,7 +560,8 @@ fn tree_definitions<'a>(functions: &[&'a CompiledFunction]) -> Vec<&'a TreeDefin
             VariableValue::Tree(tree) => Some(&tree.definition),
             VariableValue::Expression(_)
             | VariableValue::RecordLookup(_)
-            | VariableValue::Forest(_) => None,
+            | VariableValue::Forest(_)
+            | VariableValue::Neural(_) => None,
         })
         .filter(|definition| names.insert(definition.name.as_str()))
         .collect()
@@ -562,7 +576,8 @@ fn forest_definitions<'a>(functions: &[&'a CompiledFunction]) -> Vec<&'a RandomF
             VariableValue::Forest(forest) => Some(&forest.definition),
             VariableValue::Expression(_)
             | VariableValue::RecordLookup(_)
-            | VariableValue::Tree(_) => None,
+            | VariableValue::Tree(_)
+            | VariableValue::Neural(_) => None,
         })
         .filter(|definition| names.insert(definition.name.as_str()))
         .collect()
@@ -688,7 +703,9 @@ fn native_value_type(value_type: &ValueType, dialect: NativeDialect) -> String {
             NativeDialect::C => c_result_name(&record.name),
             NativeDialect::Cpp => record.name.clone(),
         },
-        ValueType::Enum(_) => unreachable!("tree outputs cannot be enums"),
+        ValueType::Ensemble(_) | ValueType::Effect | ValueType::Enum(_) => {
+            unreachable!("tree outputs cannot be enums")
+        }
     }
 }
 
@@ -717,7 +734,9 @@ fn render_tree_helper(
                 writer.write(enum_type_name(enum_type, slug, dialect));
                 writer.write(" ");
             }
-            ValueType::Record(_) => unreachable!("tree inputs cannot be records"),
+            ValueType::Ensemble(_) | ValueType::Effect | ValueType::Record(_) => {
+                unreachable!("tree inputs cannot be records")
+            }
         }
         writer.write(&input.name);
     }
@@ -873,7 +892,9 @@ impl NativeTreeRenderer<'_> {
                     }
                 }
             }
-            ValueType::Enum(_) => unreachable!("tree outputs cannot be enums"),
+            ValueType::Ensemble(_) | ValueType::Effect | ValueType::Enum(_) => {
+                unreachable!("tree outputs cannot be enums")
+            }
         }
     }
 }
@@ -1399,15 +1420,19 @@ fn module_test(slug: &str, functions: &[&CompiledFunction]) -> Result<String> {
     let type_traits = functions
         .iter()
         .any(|function| matches!(function.core.output, Output::Struct(_)));
-    let mut writer = Writer::new();
-    writer.write(format_args!(
-        "{HEADER}\n\nimport ptfkit.{slug};\n\n#include \"support/close_enough.h\""
-    ));
+    let mut includes = String::from("#include \"support/close_enough.h\"");
     if type_traits {
-        writer.write("\n#include <type_traits>\n\n");
-    } else {
-        writer.blank_line();
+        includes.push_str("\n#include <type_traits>");
     }
+    let import = format!("import ptfkit.{slug};");
+    // GCC needs the standard headers before importing a bundled model's C++ types.
+    let (first, second) = if crate::neural::public::has_model(&functions[0].entry) {
+        (includes, import)
+    } else {
+        (import, includes)
+    };
+    let mut writer = Writer::new();
+    writer.line(format_args!("{HEADER}\n{first}\n\n{second}\n"));
     writer.line("int main() {");
     writer.indented(|writer| {
     for function in functions {
