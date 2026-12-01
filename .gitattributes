@@ -1,4 +1,4 @@
 * text=auto eol=lf
 *.npy -text
 benches/fixtures/soilgrids.tar.zst filter=lfs diff=lfs merge=lfs -text
-specs/models/rosetta3.npy filter=lfs diff=lfs merge=lfs -text
+specs/models/*.npy filter=lfs diff=lfs merge=lfs -text
