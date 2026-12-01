@@ -6,7 +6,6 @@ repos:
     rev: v6.0.0
     hooks:
       - id: check-added-large-files
-        exclude: '^(specs/models/rosetta3\.npy)$'
       - id: check-toml
       - id: check-yaml
       - id: end-of-file-fixer
