@@ -58,7 +58,8 @@ public:
         return result;
     }
     inline Euptf2Prediction predict(std::span<const double> inputs) const {
-        const std::array<double,5> probabilities{.05,.25,.5,.75,.95}; return predict(inputs,probabilities);
+        if(!handle_) throw QrfModelError(PTFKIT_MODEL_INPUT);
+        return predict(inputs,std::span<const double>(handle_->detail_contract->default_probabilities,handle_->detail_contract->default_count));
     }
 };
 /// Locally imported EU-PTF v2 THS_PTF01, with no bundled trained parameters.

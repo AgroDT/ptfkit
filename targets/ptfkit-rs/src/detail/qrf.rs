@@ -183,6 +183,7 @@ pub struct Euptf2Descriptor {
     pub(crate) id: usize,
     sha256: &'static str,
     transforms: &'static [u32],
+    default_probabilities: &'static [f64],
 }
 const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
     Euptf2Descriptor {
@@ -193,6 +194,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["AWC_2"],
         quantile_outputs: &["AWC_2"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 2,
@@ -202,6 +204,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["AWC_2"],
         quantile_outputs: &["AWC_2"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 3,
@@ -211,6 +214,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["AWC_2"],
         quantile_outputs: &["AWC_2"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 4,
@@ -220,6 +224,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["AWC"],
         quantile_outputs: &["AWC"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 5,
@@ -229,6 +234,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["AWC"],
         quantile_outputs: &["AWC"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 6,
@@ -238,6 +244,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC_2"],
         quantile_outputs: &["FC_2"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 7,
@@ -247,6 +254,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC_2"],
         quantile_outputs: &["FC_2"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 8,
@@ -256,6 +264,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC_2"],
         quantile_outputs: &["FC_2"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 9,
@@ -265,6 +274,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC_2"],
         quantile_outputs: &["FC_2"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 10,
@@ -274,6 +284,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC_2"],
         quantile_outputs: &["FC_2"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 11,
@@ -283,6 +294,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC_2"],
         quantile_outputs: &["FC_2"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 12,
@@ -292,6 +304,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC_2"],
         quantile_outputs: &["FC_2"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 13,
@@ -301,6 +314,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC_2"],
         quantile_outputs: &["FC_2"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 14,
@@ -310,6 +324,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC_2"],
         quantile_outputs: &["FC_2"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 15,
@@ -319,6 +334,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC_2"],
         quantile_outputs: &["FC_2"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 16,
@@ -328,6 +344,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC_2"],
         quantile_outputs: &["FC_2"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 17,
@@ -337,6 +354,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC_2"],
         quantile_outputs: &["FC_2"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 18,
@@ -348,6 +366,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC_2"],
         quantile_outputs: &["FC_2"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 19,
@@ -357,6 +376,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC"],
         quantile_outputs: &["FC"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 20,
@@ -366,6 +386,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC"],
         quantile_outputs: &["FC"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 21,
@@ -375,6 +396,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC"],
         quantile_outputs: &["FC"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 22,
@@ -384,6 +406,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC"],
         quantile_outputs: &["FC"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 23,
@@ -393,6 +416,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC"],
         quantile_outputs: &["FC"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 24,
@@ -402,6 +426,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC"],
         quantile_outputs: &["FC"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 25,
@@ -411,6 +436,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC"],
         quantile_outputs: &["FC"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 26,
@@ -420,6 +446,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC"],
         quantile_outputs: &["FC"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 27,
@@ -429,6 +456,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC"],
         quantile_outputs: &["FC"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 28,
@@ -438,6 +466,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["FC"],
         quantile_outputs: &["FC"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 29,
@@ -447,6 +476,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["KS"],
         quantile_outputs: &["KS"],
         transforms: &[1],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 30,
@@ -456,6 +486,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["KS"],
         quantile_outputs: &["KS"],
         transforms: &[1],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 31,
@@ -465,6 +496,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["KS"],
         quantile_outputs: &["KS"],
         transforms: &[1],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 32,
@@ -474,6 +506,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "K0", "L", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N", "K0", "L"],
         transforms: &[0, 2, 1, 3, 1, 0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 33,
@@ -483,6 +516,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "K0", "L", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N", "K0", "L"],
         transforms: &[0, 2, 1, 3, 1, 0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 34,
@@ -492,6 +526,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "K0", "L", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N", "K0", "L"],
         transforms: &[0, 2, 1, 3, 1, 0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 35,
@@ -501,6 +536,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "K0", "L", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N", "K0", "L"],
         transforms: &[0, 2, 1, 3, 1, 0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 36,
@@ -510,6 +546,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "K0", "L", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N", "K0", "L"],
         transforms: &[0, 2, 1, 3, 1, 0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 37,
@@ -519,6 +556,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "K0", "L", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N", "K0", "L"],
         transforms: &[0, 2, 1, 3, 1, 0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 38,
@@ -528,6 +566,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "K0", "L", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N", "K0", "L"],
         transforms: &[0, 2, 1, 3, 1, 0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 39,
@@ -539,6 +578,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "K0", "L", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N", "K0", "L"],
         transforms: &[0, 2, 1, 3, 1, 0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 40,
@@ -550,6 +590,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "K0", "L", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N", "K0", "L"],
         transforms: &[0, 2, 1, 3, 1, 0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 41,
@@ -561,6 +602,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "K0", "L", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N", "K0", "L"],
         transforms: &[0, 2, 1, 3, 1, 0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 42,
@@ -572,6 +614,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "K0", "L", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N", "K0", "L"],
         transforms: &[0, 2, 1, 3, 1, 0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 43,
@@ -583,6 +626,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "K0", "L", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N", "K0", "L"],
         transforms: &[0, 2, 1, 3, 1, 0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 44,
@@ -594,6 +638,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "K0", "L", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N", "K0", "L"],
         transforms: &[0, 2, 1, 3, 1, 0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 45,
@@ -603,6 +648,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS"],
         quantile_outputs: &["THS"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 46,
@@ -612,6 +658,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS"],
         quantile_outputs: &["THS"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 47,
@@ -621,6 +668,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS"],
         quantile_outputs: &["THS"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 48,
@@ -630,6 +678,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS"],
         quantile_outputs: &["THS"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 49,
@@ -639,6 +688,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS"],
         quantile_outputs: &["THS"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 50,
@@ -648,6 +698,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N"],
         transforms: &[0, 2, 1, 3],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 51,
@@ -657,6 +708,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N"],
         transforms: &[0, 2, 1, 3],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 52,
@@ -666,6 +718,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N"],
         transforms: &[0, 2, 1, 3],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 53,
@@ -675,6 +728,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N"],
         transforms: &[0, 2, 1, 3],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 54,
@@ -684,6 +738,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N"],
         transforms: &[0, 2, 1, 3],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 55,
@@ -693,6 +748,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N"],
         transforms: &[0, 2, 1, 3],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 56,
@@ -702,6 +758,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N"],
         transforms: &[0, 2, 1, 3],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 57,
@@ -711,6 +768,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N"],
         transforms: &[0, 2, 1, 3],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 58,
@@ -720,6 +778,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N"],
         transforms: &[0, 2, 1, 3],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 59,
@@ -729,6 +788,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N"],
         transforms: &[0, 2, 1, 3],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 60,
@@ -738,6 +798,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N"],
         transforms: &[0, 2, 1, 3],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 61,
@@ -747,6 +808,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N"],
         transforms: &[0, 2, 1, 3],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 62,
@@ -756,6 +818,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N"],
         transforms: &[0, 2, 1, 3],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 63,
@@ -765,6 +828,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N"],
         transforms: &[0, 2, 1, 3],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 64,
@@ -774,6 +838,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N"],
         transforms: &[0, 2, 1, 3],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 65,
@@ -783,6 +848,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N"],
         transforms: &[0, 2, 1, 3],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 66,
@@ -794,6 +860,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N"],
         transforms: &[0, 2, 1, 3],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 67,
@@ -805,6 +872,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N"],
         transforms: &[0, 2, 1, 3],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 68,
@@ -816,6 +884,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N"],
         transforms: &[0, 2, 1, 3],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 69,
@@ -827,6 +896,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N"],
         transforms: &[0, 2, 1, 3],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 70,
@@ -838,6 +908,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N"],
         transforms: &[0, 2, 1, 3],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 71,
@@ -847,6 +918,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["WP"],
         quantile_outputs: &["WP"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 72,
@@ -856,6 +928,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["WP"],
         quantile_outputs: &["WP"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 73,
@@ -865,6 +938,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["WP"],
         quantile_outputs: &["WP"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 74,
@@ -874,6 +948,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["WP"],
         quantile_outputs: &["WP"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 75,
@@ -883,6 +958,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["WP"],
         quantile_outputs: &["WP"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 76,
@@ -892,6 +968,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["WP"],
         quantile_outputs: &["WP"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 77,
@@ -901,6 +978,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["WP"],
         quantile_outputs: &["WP"],
         transforms: &[0],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
     Euptf2Descriptor {
         id: 78,
@@ -912,6 +990,7 @@ const EUPTF2_MODELS: &[Euptf2Descriptor] = &[
         mean_outputs: &["THS", "THR", "ALP", "N", "M"],
         quantile_outputs: &["THS", "THR", "ALP", "N"],
         transforms: &[0, 2, 1, 3],
+        default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
     },
 ];
 
@@ -934,16 +1013,6 @@ pub struct Euptf2Prediction {
 pub struct Euptf2Model {
     descriptor: &'static Euptf2Descriptor,
     forests: Vec<Euptf2Ths>,
-}
-
-fn output_transform(value: f64, transform: u32) -> f64 {
-    match transform {
-        0 => value,
-        1 => 10.0_f64.powf(value),
-        2 => 10.0_f64.powf(value) - 1.0,
-        3 => 10.0_f64.powf(value) + 1.0,
-        _ => unreachable!(),
-    }
 }
 
 impl Euptf2Model {
@@ -1006,7 +1075,7 @@ impl Euptf2Model {
     }
     /// Mean and the original default .05/.25/.5/.75/.95 conditional quantiles.
     pub fn predict(&self, inputs: &[f64]) -> Result<Euptf2Prediction, ModelError> {
-        self.predict_quantiles(inputs, &[0.05, 0.25, 0.5, 0.75, 0.95])
+        self.predict_quantiles(inputs, self.descriptor.default_probabilities)
     }
     /// Between one and 64 probabilities, each strictly inside (0,1).
     /// Back-transform aggregated means and quantiles, never individual tree means.
@@ -1021,26 +1090,6196 @@ impl Euptf2Model {
         {
             return Err(ModelError::Input);
         }
-        let mut mean = Vec::new();
-        let mut quantiles = Vec::new();
-        for (forest, transform) in self.forests.iter().zip(self.descriptor.transforms) {
-            let (m, q) = forest.statistics(inputs, probabilities)?;
-            mean.push(output_transform(m, *transform));
-            quantiles.push(
-                q.into_iter()
-                    .map(|v| output_transform(v, *transform))
-                    .collect(),
-            );
+        if inputs.len() != self.descriptor.inputs.len() || inputs.iter().any(|v| v.is_nan()) {
+            return Err(ModelError::Input);
         }
-        if self.descriptor.mean_outputs.len() > self.forests.len() {
-            mean.push(1.0 - 1.0 / mean[3]);
+        match self.descriptor.id {
+            1 => calculation_1(self, inputs, probabilities),
+            2 => calculation_2(self, inputs, probabilities),
+            3 => calculation_3(self, inputs, probabilities),
+            4 => calculation_4(self, inputs, probabilities),
+            5 => calculation_5(self, inputs, probabilities),
+            6 => calculation_6(self, inputs, probabilities),
+            7 => calculation_7(self, inputs, probabilities),
+            8 => calculation_8(self, inputs, probabilities),
+            9 => calculation_9(self, inputs, probabilities),
+            10 => calculation_10(self, inputs, probabilities),
+            11 => calculation_11(self, inputs, probabilities),
+            12 => calculation_12(self, inputs, probabilities),
+            13 => calculation_13(self, inputs, probabilities),
+            14 => calculation_14(self, inputs, probabilities),
+            15 => calculation_15(self, inputs, probabilities),
+            16 => calculation_16(self, inputs, probabilities),
+            17 => calculation_17(self, inputs, probabilities),
+            18 => calculation_18(self, inputs, probabilities),
+            19 => calculation_19(self, inputs, probabilities),
+            20 => calculation_20(self, inputs, probabilities),
+            21 => calculation_21(self, inputs, probabilities),
+            22 => calculation_22(self, inputs, probabilities),
+            23 => calculation_23(self, inputs, probabilities),
+            24 => calculation_24(self, inputs, probabilities),
+            25 => calculation_25(self, inputs, probabilities),
+            26 => calculation_26(self, inputs, probabilities),
+            27 => calculation_27(self, inputs, probabilities),
+            28 => calculation_28(self, inputs, probabilities),
+            29 => calculation_29(self, inputs, probabilities),
+            30 => calculation_30(self, inputs, probabilities),
+            31 => calculation_31(self, inputs, probabilities),
+            32 => calculation_32(self, inputs, probabilities),
+            33 => calculation_33(self, inputs, probabilities),
+            34 => calculation_34(self, inputs, probabilities),
+            35 => calculation_35(self, inputs, probabilities),
+            36 => calculation_36(self, inputs, probabilities),
+            37 => calculation_37(self, inputs, probabilities),
+            38 => calculation_38(self, inputs, probabilities),
+            39 => calculation_39(self, inputs, probabilities),
+            40 => calculation_40(self, inputs, probabilities),
+            41 => calculation_41(self, inputs, probabilities),
+            42 => calculation_42(self, inputs, probabilities),
+            43 => calculation_43(self, inputs, probabilities),
+            44 => calculation_44(self, inputs, probabilities),
+            45 => calculation_45(self, inputs, probabilities),
+            46 => calculation_46(self, inputs, probabilities),
+            47 => calculation_47(self, inputs, probabilities),
+            48 => calculation_48(self, inputs, probabilities),
+            49 => calculation_49(self, inputs, probabilities),
+            50 => calculation_50(self, inputs, probabilities),
+            51 => calculation_51(self, inputs, probabilities),
+            52 => calculation_52(self, inputs, probabilities),
+            53 => calculation_53(self, inputs, probabilities),
+            54 => calculation_54(self, inputs, probabilities),
+            55 => calculation_55(self, inputs, probabilities),
+            56 => calculation_56(self, inputs, probabilities),
+            57 => calculation_57(self, inputs, probabilities),
+            58 => calculation_58(self, inputs, probabilities),
+            59 => calculation_59(self, inputs, probabilities),
+            60 => calculation_60(self, inputs, probabilities),
+            61 => calculation_61(self, inputs, probabilities),
+            62 => calculation_62(self, inputs, probabilities),
+            63 => calculation_63(self, inputs, probabilities),
+            64 => calculation_64(self, inputs, probabilities),
+            65 => calculation_65(self, inputs, probabilities),
+            66 => calculation_66(self, inputs, probabilities),
+            67 => calculation_67(self, inputs, probabilities),
+            68 => calculation_68(self, inputs, probabilities),
+            69 => calculation_69(self, inputs, probabilities),
+            70 => calculation_70(self, inputs, probabilities),
+            71 => calculation_71(self, inputs, probabilities),
+            72 => calculation_72(self, inputs, probabilities),
+            73 => calculation_73(self, inputs, probabilities),
+            74 => calculation_74(self, inputs, probabilities),
+            75 => calculation_75(self, inputs, probabilities),
+            76 => calculation_76(self, inputs, probabilities),
+            77 => calculation_77(self, inputs, probabilities),
+            78 => calculation_78(self, inputs, probabilities),
+            _ => Err(ModelError::Input),
         }
-        Ok(Euptf2Prediction {
-            mean,
-            quantiles,
-            probabilities: probabilities.to_vec(),
-        })
     }
+}
+
+fn calculation_1(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0]
+                .statistics(&[ussand, ussilt, usclay, depth_m], _ptfkit_probabilities)?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_awc_2 = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_awc_2.mean;
+        let awc_2_quantile: f64 = fitted_awc_2.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = awc_2_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_2(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_awc_2 = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_awc_2.mean;
+        let awc_2_quantile: f64 = fitted_awc_2.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = awc_2_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_3(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let bd: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_awc_2 = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_awc_2.mean;
+        let awc_2_quantile: f64 = fitted_awc_2.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = awc_2_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_4(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0]
+                .statistics(&[ussand, ussilt, usclay, depth_m], _ptfkit_probabilities)?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_awc = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_awc.mean;
+        let awc_quantile: f64 = fitted_awc.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = awc_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_5(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let bd: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_awc = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_awc.mean;
+        let awc_quantile: f64 = fitted_awc.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = awc_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_6(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0]
+                .statistics(&[ussand, ussilt, usclay, depth_m], _ptfkit_probabilities)?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc_2 = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc_2.mean;
+        let fc_2_quantile: f64 = fitted_fc_2.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_2_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_7(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc_2 = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc_2.mean;
+        let fc_2_quantile: f64 = fitted_fc_2.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_2_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_8(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let bd: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc_2 = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc_2.mean;
+        let fc_2_quantile: f64 = fitted_fc_2.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_2_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_9(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let caco3: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc_2 = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc_2.mean;
+        let fc_2_quantile: f64 = fitted_fc_2.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_2_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_10(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let ph_h2o: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc_2 = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc_2.mean;
+        let fc_2_quantile: f64 = fitted_fc_2.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_2_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_11(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let cec: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc_2 = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc_2.mean;
+        let fc_2_quantile: f64 = fitted_fc_2.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_2_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_12(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let bd: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc_2 = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc_2.mean;
+        let fc_2_quantile: f64 = fitted_fc_2.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_2_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_13(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let caco3: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc_2 = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc_2.mean;
+        let fc_2_quantile: f64 = fitted_fc_2.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_2_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_14(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let ph_h2o: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc_2 = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc_2.mean;
+        let fc_2_quantile: f64 = fitted_fc_2.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_2_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_15(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let bd: f64 = _ptfkit_inputs[4];
+    let caco3: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc_2 = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc_2.mean;
+        let fc_2_quantile: f64 = fitted_fc_2.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_2_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_16(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let bd: f64 = _ptfkit_inputs[4];
+    let ph_h2o: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc_2 = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc_2.mean;
+        let fc_2_quantile: f64 = fitted_fc_2.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_2_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_17(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let bd: f64 = _ptfkit_inputs[4];
+    let cec: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc_2 = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc_2.mean;
+        let fc_2_quantile: f64 = fitted_fc_2.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_2_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_18(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let bd: f64 = _ptfkit_inputs[5];
+    let ph_h2o: f64 = _ptfkit_inputs[6];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc_2 = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc_2.mean;
+        let fc_2_quantile: f64 = fitted_fc_2.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_2_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_19(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0]
+                .statistics(&[ussand, ussilt, usclay, depth_m], _ptfkit_probabilities)?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc.mean;
+        let fc_quantile: f64 = fitted_fc.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_20(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc.mean;
+        let fc_quantile: f64 = fitted_fc.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_21(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let bd: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc.mean;
+        let fc_quantile: f64 = fitted_fc.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_22(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let caco3: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc.mean;
+        let fc_quantile: f64 = fitted_fc.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_23(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let cec: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc.mean;
+        let fc_quantile: f64 = fitted_fc.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_24(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let bd: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc.mean;
+        let fc_quantile: f64 = fitted_fc.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_25(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let caco3: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc.mean;
+        let fc_quantile: f64 = fitted_fc.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_26(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let ph_h2o: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc.mean;
+        let fc_quantile: f64 = fitted_fc.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_27(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let bd: f64 = _ptfkit_inputs[4];
+    let caco3: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc.mean;
+        let fc_quantile: f64 = fitted_fc.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_28(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let caco3: f64 = _ptfkit_inputs[4];
+    let ph_h2o: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_fc = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_fc.mean;
+        let fc_quantile: f64 = fitted_fc.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = fc_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_29(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0]
+                .statistics(&[ussand, ussilt, usclay, depth_m], _ptfkit_probabilities)?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ks = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = 10.0f64.powf(fitted_ks.mean);
+        let ks_quantile: f64 = 10.0f64.powf(fitted_ks.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ks_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_30(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ks = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = 10.0f64.powf(fitted_ks.mean);
+        let ks_quantile: f64 = 10.0f64.powf(fitted_ks.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ks_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_31(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let ph_h2o: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ks = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = 10.0f64.powf(fitted_ks.mean);
+        let ks_quantile: f64 = 10.0f64.powf(fitted_ks.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ks_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_32(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 7];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 6];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache12 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache15 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0]
+                .statistics(&[ussand, ussilt, usclay, depth_m], _ptfkit_probabilities)?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1]
+                .statistics(&[ussand, ussilt, usclay, depth_m], _ptfkit_probabilities)?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2]
+                .statistics(&[ussand, ussilt, usclay, depth_m], _ptfkit_probabilities)?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3]
+                .statistics(&[ussand, ussilt, usclay, depth_m], _ptfkit_probabilities)?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache12 = _ptfkit_model.forests[4]
+                .statistics(&[ussand, ussilt, usclay, depth_m], _ptfkit_probabilities)?;
+        }
+        struct Summary12 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_k0 = Summary12 {
+            mean: _ptfkit_cache12.0,
+            quantile: _ptfkit_cache12.1[_ptfkit_j],
+        };
+        let k0_mean: f64 = 10.0f64.powf(fitted_k0.mean);
+        let k0_quantile: f64 = 10.0f64.powf(fitted_k0.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache15 = _ptfkit_model.forests[5]
+                .statistics(&[ussand, ussilt, usclay, depth_m], _ptfkit_probabilities)?;
+        }
+        struct Summary15 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_l = Summary15 {
+            mean: _ptfkit_cache15.0,
+            quantile: _ptfkit_cache15.1[_ptfkit_j],
+        };
+        let l_mean: f64 = fitted_l.mean;
+        let l_quantile: f64 = fitted_l.quantile;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[5] = l_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4][_ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5][_ptfkit_j] = l_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_33(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 7];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 6];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache12 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache15 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache12 = _ptfkit_model.forests[4].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary12 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_k0 = Summary12 {
+            mean: _ptfkit_cache12.0,
+            quantile: _ptfkit_cache12.1[_ptfkit_j],
+        };
+        let k0_mean: f64 = 10.0f64.powf(fitted_k0.mean);
+        let k0_quantile: f64 = 10.0f64.powf(fitted_k0.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache15 = _ptfkit_model.forests[5].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary15 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_l = Summary15 {
+            mean: _ptfkit_cache15.0,
+            quantile: _ptfkit_cache15.1[_ptfkit_j],
+        };
+        let l_mean: f64 = fitted_l.mean;
+        let l_quantile: f64 = fitted_l.quantile;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[5] = l_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4][_ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5][_ptfkit_j] = l_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_34(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 7];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 6];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let caco3: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache12 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache15 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache12 = _ptfkit_model.forests[4].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary12 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_k0 = Summary12 {
+            mean: _ptfkit_cache12.0,
+            quantile: _ptfkit_cache12.1[_ptfkit_j],
+        };
+        let k0_mean: f64 = 10.0f64.powf(fitted_k0.mean);
+        let k0_quantile: f64 = 10.0f64.powf(fitted_k0.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache15 = _ptfkit_model.forests[5].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary15 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_l = Summary15 {
+            mean: _ptfkit_cache15.0,
+            quantile: _ptfkit_cache15.1[_ptfkit_j],
+        };
+        let l_mean: f64 = fitted_l.mean;
+        let l_quantile: f64 = fitted_l.quantile;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[5] = l_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4][_ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5][_ptfkit_j] = l_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_35(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 7];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 6];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let ph_h2o: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache12 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache15 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache12 = _ptfkit_model.forests[4].statistics(
+                &[ussand, ussilt, usclay, depth_m, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary12 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_k0 = Summary12 {
+            mean: _ptfkit_cache12.0,
+            quantile: _ptfkit_cache12.1[_ptfkit_j],
+        };
+        let k0_mean: f64 = 10.0f64.powf(fitted_k0.mean);
+        let k0_quantile: f64 = 10.0f64.powf(fitted_k0.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache15 = _ptfkit_model.forests[5].statistics(
+                &[ussand, ussilt, usclay, depth_m, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary15 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_l = Summary15 {
+            mean: _ptfkit_cache15.0,
+            quantile: _ptfkit_cache15.1[_ptfkit_j],
+        };
+        let l_mean: f64 = fitted_l.mean;
+        let l_quantile: f64 = fitted_l.quantile;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[5] = l_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4][_ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5][_ptfkit_j] = l_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_36(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 7];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 6];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let cec: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache12 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache15 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache12 = _ptfkit_model.forests[4].statistics(
+                &[ussand, ussilt, usclay, depth_m, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary12 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_k0 = Summary12 {
+            mean: _ptfkit_cache12.0,
+            quantile: _ptfkit_cache12.1[_ptfkit_j],
+        };
+        let k0_mean: f64 = 10.0f64.powf(fitted_k0.mean);
+        let k0_quantile: f64 = 10.0f64.powf(fitted_k0.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache15 = _ptfkit_model.forests[5].statistics(
+                &[ussand, ussilt, usclay, depth_m, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary15 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_l = Summary15 {
+            mean: _ptfkit_cache15.0,
+            quantile: _ptfkit_cache15.1[_ptfkit_j],
+        };
+        let l_mean: f64 = fitted_l.mean;
+        let l_quantile: f64 = fitted_l.quantile;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[5] = l_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4][_ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5][_ptfkit_j] = l_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_37(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 7];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 6];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let bd: f64 = _ptfkit_inputs[4];
+    let ph_h2o: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache12 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache15 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache12 = _ptfkit_model.forests[4].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary12 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_k0 = Summary12 {
+            mean: _ptfkit_cache12.0,
+            quantile: _ptfkit_cache12.1[_ptfkit_j],
+        };
+        let k0_mean: f64 = 10.0f64.powf(fitted_k0.mean);
+        let k0_quantile: f64 = 10.0f64.powf(fitted_k0.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache15 = _ptfkit_model.forests[5].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary15 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_l = Summary15 {
+            mean: _ptfkit_cache15.0,
+            quantile: _ptfkit_cache15.1[_ptfkit_j],
+        };
+        let l_mean: f64 = fitted_l.mean;
+        let l_quantile: f64 = fitted_l.quantile;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[5] = l_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4][_ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5][_ptfkit_j] = l_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_38(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 7];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 6];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let bd: f64 = _ptfkit_inputs[4];
+    let cec: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache12 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache15 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache12 = _ptfkit_model.forests[4].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary12 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_k0 = Summary12 {
+            mean: _ptfkit_cache12.0,
+            quantile: _ptfkit_cache12.1[_ptfkit_j],
+        };
+        let k0_mean: f64 = 10.0f64.powf(fitted_k0.mean);
+        let k0_quantile: f64 = 10.0f64.powf(fitted_k0.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache15 = _ptfkit_model.forests[5].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary15 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_l = Summary15 {
+            mean: _ptfkit_cache15.0,
+            quantile: _ptfkit_cache15.1[_ptfkit_j],
+        };
+        let l_mean: f64 = fitted_l.mean;
+        let l_quantile: f64 = fitted_l.quantile;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[5] = l_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4][_ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5][_ptfkit_j] = l_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_39(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 7];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 6];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let caco3: f64 = _ptfkit_inputs[5];
+    let ph_h2o: f64 = _ptfkit_inputs[6];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache12 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache15 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache12 = _ptfkit_model.forests[4].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary12 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_k0 = Summary12 {
+            mean: _ptfkit_cache12.0,
+            quantile: _ptfkit_cache12.1[_ptfkit_j],
+        };
+        let k0_mean: f64 = 10.0f64.powf(fitted_k0.mean);
+        let k0_quantile: f64 = 10.0f64.powf(fitted_k0.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache15 = _ptfkit_model.forests[5].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary15 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_l = Summary15 {
+            mean: _ptfkit_cache15.0,
+            quantile: _ptfkit_cache15.1[_ptfkit_j],
+        };
+        let l_mean: f64 = fitted_l.mean;
+        let l_quantile: f64 = fitted_l.quantile;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[5] = l_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4][_ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5][_ptfkit_j] = l_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_40(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 7];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 6];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let caco3: f64 = _ptfkit_inputs[5];
+    let cec: f64 = _ptfkit_inputs[6];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache12 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache15 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache12 = _ptfkit_model.forests[4].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary12 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_k0 = Summary12 {
+            mean: _ptfkit_cache12.0,
+            quantile: _ptfkit_cache12.1[_ptfkit_j],
+        };
+        let k0_mean: f64 = 10.0f64.powf(fitted_k0.mean);
+        let k0_quantile: f64 = 10.0f64.powf(fitted_k0.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache15 = _ptfkit_model.forests[5].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary15 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_l = Summary15 {
+            mean: _ptfkit_cache15.0,
+            quantile: _ptfkit_cache15.1[_ptfkit_j],
+        };
+        let l_mean: f64 = fitted_l.mean;
+        let l_quantile: f64 = fitted_l.quantile;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[5] = l_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4][_ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5][_ptfkit_j] = l_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_41(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 7];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 6];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let bd: f64 = _ptfkit_inputs[4];
+    let caco3: f64 = _ptfkit_inputs[5];
+    let ph_h2o: f64 = _ptfkit_inputs[6];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache12 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache15 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache12 = _ptfkit_model.forests[4].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary12 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_k0 = Summary12 {
+            mean: _ptfkit_cache12.0,
+            quantile: _ptfkit_cache12.1[_ptfkit_j],
+        };
+        let k0_mean: f64 = 10.0f64.powf(fitted_k0.mean);
+        let k0_quantile: f64 = 10.0f64.powf(fitted_k0.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache15 = _ptfkit_model.forests[5].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary15 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_l = Summary15 {
+            mean: _ptfkit_cache15.0,
+            quantile: _ptfkit_cache15.1[_ptfkit_j],
+        };
+        let l_mean: f64 = fitted_l.mean;
+        let l_quantile: f64 = fitted_l.quantile;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[5] = l_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4][_ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5][_ptfkit_j] = l_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_42(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 7];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 6];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let bd: f64 = _ptfkit_inputs[5];
+    let caco3: f64 = _ptfkit_inputs[6];
+    let ph_h2o: f64 = _ptfkit_inputs[7];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache12 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache15 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache12 = _ptfkit_model.forests[4].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary12 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_k0 = Summary12 {
+            mean: _ptfkit_cache12.0,
+            quantile: _ptfkit_cache12.1[_ptfkit_j],
+        };
+        let k0_mean: f64 = 10.0f64.powf(fitted_k0.mean);
+        let k0_quantile: f64 = 10.0f64.powf(fitted_k0.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache15 = _ptfkit_model.forests[5].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary15 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_l = Summary15 {
+            mean: _ptfkit_cache15.0,
+            quantile: _ptfkit_cache15.1[_ptfkit_j],
+        };
+        let l_mean: f64 = fitted_l.mean;
+        let l_quantile: f64 = fitted_l.quantile;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[5] = l_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4][_ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5][_ptfkit_j] = l_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_43(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 7];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 6];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let bd: f64 = _ptfkit_inputs[5];
+    let caco3: f64 = _ptfkit_inputs[6];
+    let cec: f64 = _ptfkit_inputs[7];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache12 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache15 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache12 = _ptfkit_model.forests[4].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary12 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_k0 = Summary12 {
+            mean: _ptfkit_cache12.0,
+            quantile: _ptfkit_cache12.1[_ptfkit_j],
+        };
+        let k0_mean: f64 = 10.0f64.powf(fitted_k0.mean);
+        let k0_quantile: f64 = 10.0f64.powf(fitted_k0.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache15 = _ptfkit_model.forests[5].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary15 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_l = Summary15 {
+            mean: _ptfkit_cache15.0,
+            quantile: _ptfkit_cache15.1[_ptfkit_j],
+        };
+        let l_mean: f64 = fitted_l.mean;
+        let l_quantile: f64 = fitted_l.quantile;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[5] = l_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4][_ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5][_ptfkit_j] = l_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_44(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 7];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 6];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let bd: f64 = _ptfkit_inputs[5];
+    let ph_h2o: f64 = _ptfkit_inputs[6];
+    let cec: f64 = _ptfkit_inputs[7];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache12 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache15 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache12 = _ptfkit_model.forests[4].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary12 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_k0 = Summary12 {
+            mean: _ptfkit_cache12.0,
+            quantile: _ptfkit_cache12.1[_ptfkit_j],
+        };
+        let k0_mean: f64 = 10.0f64.powf(fitted_k0.mean);
+        let k0_quantile: f64 = 10.0f64.powf(fitted_k0.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache15 = _ptfkit_model.forests[5].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary15 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_l = Summary15 {
+            mean: _ptfkit_cache15.0,
+            quantile: _ptfkit_cache15.1[_ptfkit_j],
+        };
+        let l_mean: f64 = fitted_l.mean;
+        let l_quantile: f64 = fitted_l.quantile;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[5] = l_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4][_ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5][_ptfkit_j] = l_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_45(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0]
+                .statistics(&[ussand, ussilt, usclay, depth_m], _ptfkit_probabilities)?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_46(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_47(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let bd: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_48(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let caco3: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_49(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let ph_h2o: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_50(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 5];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 4];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0]
+                .statistics(&[ussand, ussilt, usclay, depth_m], _ptfkit_probabilities)?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1]
+                .statistics(&[ussand, ussilt, usclay, depth_m], _ptfkit_probabilities)?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2]
+                .statistics(&[ussand, ussilt, usclay, depth_m], _ptfkit_probabilities)?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3]
+                .statistics(&[ussand, ussilt, usclay, depth_m], _ptfkit_probabilities)?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_51(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 5];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 4];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_52(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 5];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 4];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let bd: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_53(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 5];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 4];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let caco3: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_54(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 5];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 4];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let ph_h2o: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_55(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 5];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 4];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let cec: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_56(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 5];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 4];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let bd: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_57(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 5];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 4];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let caco3: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_58(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 5];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 4];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let ph_h2o: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_59(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 5];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 4];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let cec: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_60(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 5];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 4];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let bd: f64 = _ptfkit_inputs[4];
+    let caco3: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_61(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 5];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 4];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let bd: f64 = _ptfkit_inputs[4];
+    let ph_h2o: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_62(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 5];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 4];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let bd: f64 = _ptfkit_inputs[4];
+    let cec: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_63(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 5];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 4];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let caco3: f64 = _ptfkit_inputs[4];
+    let ph_h2o: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_64(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 5];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 4];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let caco3: f64 = _ptfkit_inputs[4];
+    let cec: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_65(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 5];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 4];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let ph_h2o: f64 = _ptfkit_inputs[4];
+    let cec: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_66(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 5];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 4];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let caco3: f64 = _ptfkit_inputs[5];
+    let cec: f64 = _ptfkit_inputs[6];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_67(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 5];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 4];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let ph_h2o: f64 = _ptfkit_inputs[5];
+    let cec: f64 = _ptfkit_inputs[6];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_68(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 5];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 4];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let bd: f64 = _ptfkit_inputs[4];
+    let caco3: f64 = _ptfkit_inputs[5];
+    let cec: f64 = _ptfkit_inputs[6];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, caco3, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_69(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 5];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 4];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let bd: f64 = _ptfkit_inputs[4];
+    let ph_h2o: f64 = _ptfkit_inputs[5];
+    let cec: f64 = _ptfkit_inputs[6];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, bd, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_70(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 5];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 4];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let bd: f64 = _ptfkit_inputs[5];
+    let ph_h2o: f64 = _ptfkit_inputs[6];
+    let cec: f64 = _ptfkit_inputs[7];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_71(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0]
+                .statistics(&[ussand, ussilt, usclay, depth_m], _ptfkit_probabilities)?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_wp = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_wp.mean;
+        let wp_quantile: f64 = fitted_wp.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = wp_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_72(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_wp = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_wp.mean;
+        let wp_quantile: f64 = fitted_wp.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = wp_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_73(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let ph_h2o: f64 = _ptfkit_inputs[4];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_wp = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_wp.mean;
+        let wp_quantile: f64 = fitted_wp.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = wp_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_74(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let bd: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_wp = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_wp.mean;
+        let wp_quantile: f64 = fitted_wp.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = wp_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_75(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let caco3: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_wp = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_wp.mean;
+        let wp_quantile: f64 = fitted_wp.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = wp_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_76(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let ph_h2o: f64 = _ptfkit_inputs[5];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, ph_h2o],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_wp = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_wp.mean;
+        let wp_quantile: f64 = fitted_wp.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = wp_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_77(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 1];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 1];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let oc: f64 = _ptfkit_inputs[4];
+    let bd: f64 = _ptfkit_inputs[5];
+    let caco3: f64 = _ptfkit_inputs[6];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, oc, bd, caco3],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_wp = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let mean: f64 = fitted_wp.mean;
+        let wp_quantile: f64 = fitted_wp.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = wp_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
+}
+fn calculation_78(
+    _ptfkit_model: &Euptf2Model,
+    _ptfkit_inputs: &[f64],
+    _ptfkit_probabilities: &[f64],
+) -> Result<Euptf2Prediction, ModelError> {
+    let mut _ptfkit_means = vec![f64::NAN; 5];
+    let mut _ptfkit_quantiles = vec![vec![f64::NAN; _ptfkit_probabilities.len()]; 4];
+    let ussand: f64 = _ptfkit_inputs[0];
+    let ussilt: f64 = _ptfkit_inputs[1];
+    let usclay: f64 = _ptfkit_inputs[2];
+    let depth_m: f64 = _ptfkit_inputs[3];
+    let caco3: f64 = _ptfkit_inputs[4];
+    let ph_h2o: f64 = _ptfkit_inputs[5];
+    let cec: f64 = _ptfkit_inputs[6];
+    let mut _ptfkit_cache0 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache3 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache6 = (f64::NAN, Vec::new());
+    let mut _ptfkit_cache9 = (f64::NAN, Vec::new());
+    for (_ptfkit_j, _) in _ptfkit_probabilities.iter().enumerate() {
+        if _ptfkit_j == 0 {
+            _ptfkit_cache0 = _ptfkit_model.forests[0].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary0 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_ths = Summary0 {
+            mean: _ptfkit_cache0.0,
+            quantile: _ptfkit_cache0.1[_ptfkit_j],
+        };
+        let ths_mean: f64 = fitted_ths.mean;
+        let ths_quantile: f64 = fitted_ths.quantile;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache3 = _ptfkit_model.forests[1].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary3 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_thr = Summary3 {
+            mean: _ptfkit_cache3.0,
+            quantile: _ptfkit_cache3.1[_ptfkit_j],
+        };
+        let thr_mean: f64 = 10.0f64.powf(fitted_thr.mean) - 1.0f64;
+        let thr_quantile: f64 = 10.0f64.powf(fitted_thr.quantile) - 1.0f64;
+        if _ptfkit_j == 0 {
+            _ptfkit_cache6 = _ptfkit_model.forests[2].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary6 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_alp = Summary6 {
+            mean: _ptfkit_cache6.0,
+            quantile: _ptfkit_cache6.1[_ptfkit_j],
+        };
+        let alp_mean: f64 = 10.0f64.powf(fitted_alp.mean);
+        let alp_quantile: f64 = 10.0f64.powf(fitted_alp.quantile);
+        if _ptfkit_j == 0 {
+            _ptfkit_cache9 = _ptfkit_model.forests[3].statistics(
+                &[ussand, ussilt, usclay, depth_m, caco3, ph_h2o, cec],
+                _ptfkit_probabilities,
+            )?;
+        }
+        struct Summary9 {
+            mean: f64,
+            quantile: f64,
+        }
+        let fitted_n = Summary9 {
+            mean: _ptfkit_cache9.0,
+            quantile: _ptfkit_cache9.1[_ptfkit_j],
+        };
+        let n_mean: f64 = 10.0f64.powf(fitted_n.mean) + 1.0f64;
+        let n_quantile: f64 = 10.0f64.powf(fitted_n.quantile) + 1.0f64;
+        let m_mean: f64 = 1.0f64 - 1.0f64 / n_mean;
+        if _ptfkit_j == 0 {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[3] = n_mean;
+        }
+        if _ptfkit_j == 0 {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0][_ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1][_ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2][_ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3][_ptfkit_j] = n_quantile;
+    }
+    Ok(Euptf2Prediction {
+        mean: _ptfkit_means,
+        quantiles: _ptfkit_quantiles,
+        probabilities: _ptfkit_probabilities.to_vec(),
+    })
 }
 
 #[cfg(test)]
@@ -1134,7 +7373,7 @@ mod tests {
         }
     }
     #[test]
-    fn multivariate_transforms_quantile_order_and_derived_m() {
+    fn multivariate_container_preserves_raw_forests_and_quantile_order() {
         static CONTRACT: Euptf2Descriptor = Euptf2Descriptor {
             name: "synthetic",
             id: 9,
@@ -1143,6 +7382,7 @@ mod tests {
             mean_outputs: &["THS", "THR", "ALP", "N", "K0", "L", "M"],
             quantile_outputs: &["THS", "THR", "ALP", "N", "K0", "L"],
             transforms: &[0, 2, 1, 3, 1, 0],
+            default_probabilities: &[0.05, 0.25, 0.5, 0.75, 0.95],
         };
         let mut forest = fixture();
         forest[28..32].copy_from_slice(&8u32.to_le_bytes());
@@ -1156,50 +7396,15 @@ mod tests {
         }
         let model = Euptf2Model::parse(&CONTRACT, &bytes).unwrap();
         let inputs = [0., 0., 0., 0., 0., 0., 0., 0., 30.];
-        let prediction = model.predict(&inputs).unwrap();
-        let root10 = 3.1622776601683795;
-        let means = [
-            0.5,
-            root10 - 1.,
-            root10,
-            root10 + 1.,
-            root10,
-            0.5,
-            1. - 1. / (root10 + 1.),
-        ];
-        for (actual, expected) in prediction.mean.iter().zip(means) {
-            assert!((actual - expected).abs() < 1e-14);
-        }
-        assert_eq!(prediction.quantiles.len(), 6);
-        for (a, e) in prediction.quantiles[0]
-            .iter()
-            .zip([0.23, 0.35, 0.5, 0.65, 0.77])
-        {
-            assert!((a - e).abs() < 1e-14);
-        }
-        for (a, e) in prediction.quantiles[2].iter().zip([
-            1.6982436524617444,
-            2.2387211385683394,
-            3.1622776601683795,
-            4.466835921509632,
-            5.88843655355589,
-        ]) {
-            assert!((a - e).abs() < 1e-13);
-        }
-        let custom = model
-            .predict_quantiles(&inputs, &[0.95, 0.05, 0.5])
-            .unwrap();
-        for (a, e) in custom.quantiles[0].iter().zip([0.77, 0.23, 0.5]) {
-            assert!((a - e).abs() < 1e-14);
-        }
-        for p in [vec![], vec![0.], vec![1.], vec![f64::NAN], vec![0.5; 65]] {
-            assert!(matches!(
-                model.predict_quantiles(&inputs, &p),
-                Err(ModelError::Input)
-            ));
+        for forest in &model.forests {
+            let (mean, quantiles) = forest.statistics(&inputs, &[0.95, 0.05, 0.5]).unwrap();
+            assert!((mean - 0.5).abs() < 1e-14);
+            for (a, e) in quantiles.iter().zip([0.77, 0.23, 0.5]) {
+                assert!((a - e).abs() < 1e-14);
+            }
         }
         assert!(matches!(
-            model.predict(&inputs[..8]),
+            model.forests[0].statistics(&inputs[..8], &[0.5]),
             Err(ModelError::Input)
         ));
         for offset in [8, 12, 16, 20] {

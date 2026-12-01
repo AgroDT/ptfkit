@@ -136,7 +136,10 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
     let python_tests = python::render_tests(&all_compiled);
     let compiled = all_compiled
         .into_iter()
-        .filter(|f| !crate::neural::public::enabled(&f.entry.spec.functions[f.function_index]))
+        .filter(|f| {
+            let spec = &f.entry.spec.functions[f.function_index];
+            !crate::neural::public::enabled(spec) && !crate::qrf::enabled(spec)
+        })
         .collect::<Vec<_>>();
     let reference_python = reference::python::render(&entries, &compiled);
     let mut reference_c = reference::c::render(&compiled)?;

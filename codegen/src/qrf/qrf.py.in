@@ -60,14 +60,14 @@ class Euptf2Model:
         """Ordered original-scale quantile parameter names; no derived M."""
         return _EUPTF2_CONTRACTS[self._name][2]
 
-    def predict(self, inputs: Sequence[float], probabilities: Sequence[float] = (.05,.25,.5,.75,.95)) -> Euptf2Prediction:
+    def predict(self, inputs: Sequence[float], probabilities: Sequence[float] | None = None) -> Euptf2Prediction:
         """Predict means and conditional quantiles, then apply upstream back-transforms.
 
         Pass one complete numeric row in the original predictor order. NaN is
         missing and raises ModelInputError; no imputation or clipping occurs.
         Between one and 64 probabilities strictly inside (0,1) are supported.
         """
-        p = tuple(probabilities)
+        p = tuple(_EUPTF2_CONTRACTS[self._name][3] if probabilities is None else probabilities)
         mean, quantiles = _models.euptf2_predict(self._handle, inputs, p)
         return Euptf2Prediction(mean, quantiles, p)
 

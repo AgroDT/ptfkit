@@ -4,7 +4,7 @@
 
 Szabó, B., Weynants, M., & Weber, T. K. D. (2021). Updated European hydraulic pedotransfer functions with communicated uncertainties in the predicted variables (euptfv2). Geoscientific Model Development, 14, 151-175.
 
-Load external artifacts with `Euptf2Model` / `ptfkit_euptf2_load`. Generic prediction supports 1-64 probabilities strictly inside (0,1). Named functions bind a loaded handle to its exact scientific model and return the five original default quantiles. No trained data or R runtime is bundled.
+Load external artifacts with `Euptf2Model` / `ptfkit_euptf2_load`. Generic prediction supports 1-64 probabilities strictly inside (0,1). Named functions bind a loaded handle to its exact scientific model and return the specification-defined default quantiles. No trained data or R runtime is bundled.
 
 ## `calc_ptf_szabo2021_awc_2_ptf01`
 
@@ -1302,4 +1302,3 @@ Original object `VG_PTF26`. Predictors in saved order:
 | `cec` | meq/100g | Cation exchange capacity; numerically equivalent to cmol(+)/kg. No normalization, clipping or imputation. |
 
 Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95. Complete-container SHA-256 `fe4407e2fecb8e8b7a37f30c2bc588d47d692a920ad7ec35815c3c69a762115f`.
-

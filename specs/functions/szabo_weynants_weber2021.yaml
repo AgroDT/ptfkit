@@ -891,10 +891,31 @@ functions:
 - name: calc_ptf_szabo2021_awc_2_ptf01
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 1
+      name: AWC_2_PTF01
+      c_result: ptfkit_euptf2_awc_2_statistics
+      means:
+      - name: AWC_2
+        variable: mean
+      quantiles:
+      - name: AWC_2
+        variable: awc_2_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_awc_2
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m]
+    - name: mean
+      expr: 'fitted_awc_2.mean'
+    - name: awc_2_quantile
+      expr: 'fitted_awc_2.quantile'
   public_api:
     name: calc_ptf_szabo2021_awc_2_ptf01
     result_class: Euptf2Awc2Statistics
@@ -957,10 +978,31 @@ functions:
 - name: calc_ptf_szabo2021_awc_2_ptf02
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 2
+      name: AWC_2_PTF02
+      c_result: ptfkit_euptf2_awc_2_statistics
+      means:
+      - name: AWC_2
+        variable: mean
+      quantiles:
+      - name: AWC_2
+        variable: awc_2_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_awc_2
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc]
+    - name: mean
+      expr: 'fitted_awc_2.mean'
+    - name: awc_2_quantile
+      expr: 'fitted_awc_2.quantile'
   public_api:
     name: calc_ptf_szabo2021_awc_2_ptf02
     result_class: Euptf2Awc2Statistics
@@ -1029,10 +1071,31 @@ functions:
 - name: calc_ptf_szabo2021_awc_2_ptf03
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 3
+      name: AWC_2_PTF03
+      c_result: ptfkit_euptf2_awc_2_statistics
+      means:
+      - name: AWC_2
+        variable: mean
+      quantiles:
+      - name: AWC_2
+        variable: awc_2_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_awc_2
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, bd]
+    - name: mean
+      expr: 'fitted_awc_2.mean'
+    - name: awc_2_quantile
+      expr: 'fitted_awc_2.quantile'
   public_api:
     name: calc_ptf_szabo2021_awc_2_ptf03
     result_class: Euptf2Awc2Statistics
@@ -1101,10 +1164,31 @@ functions:
 - name: calc_ptf_szabo2021_awc_ptf01
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 4
+      name: AWC_PTF01
+      c_result: ptfkit_euptf2_awc_statistics
+      means:
+      - name: AWC
+        variable: mean
+      quantiles:
+      - name: AWC
+        variable: awc_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_awc
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m]
+    - name: mean
+      expr: 'fitted_awc.mean'
+    - name: awc_quantile
+      expr: 'fitted_awc.quantile'
   public_api:
     name: calc_ptf_szabo2021_awc_ptf01
     result_class: Euptf2AwcStatistics
@@ -1167,10 +1251,31 @@ functions:
 - name: calc_ptf_szabo2021_awc_ptf03
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 5
+      name: AWC_PTF03
+      c_result: ptfkit_euptf2_awc_statistics
+      means:
+      - name: AWC
+        variable: mean
+      quantiles:
+      - name: AWC
+        variable: awc_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_awc
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, bd]
+    - name: mean
+      expr: 'fitted_awc.mean'
+    - name: awc_quantile
+      expr: 'fitted_awc.quantile'
   public_api:
     name: calc_ptf_szabo2021_awc_ptf03
     result_class: Euptf2AwcStatistics
@@ -1239,10 +1344,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_2_ptf01
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 6
+      name: FC_2_PTF01
+      c_result: ptfkit_euptf2_fc_2_statistics
+      means:
+      - name: FC_2
+        variable: mean
+      quantiles:
+      - name: FC_2
+        variable: fc_2_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc_2
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m]
+    - name: mean
+      expr: 'fitted_fc_2.mean'
+    - name: fc_2_quantile
+      expr: 'fitted_fc_2.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_2_ptf01
     result_class: Euptf2Fc2Statistics
@@ -1305,10 +1431,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_2_ptf02
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 7
+      name: FC_2_PTF02
+      c_result: ptfkit_euptf2_fc_2_statistics
+      means:
+      - name: FC_2
+        variable: mean
+      quantiles:
+      - name: FC_2
+        variable: fc_2_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc_2
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc]
+    - name: mean
+      expr: 'fitted_fc_2.mean'
+    - name: fc_2_quantile
+      expr: 'fitted_fc_2.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_2_ptf02
     result_class: Euptf2Fc2Statistics
@@ -1377,10 +1524,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_2_ptf03
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 8
+      name: FC_2_PTF03
+      c_result: ptfkit_euptf2_fc_2_statistics
+      means:
+      - name: FC_2
+        variable: mean
+      quantiles:
+      - name: FC_2
+        variable: fc_2_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc_2
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, bd]
+    - name: mean
+      expr: 'fitted_fc_2.mean'
+    - name: fc_2_quantile
+      expr: 'fitted_fc_2.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_2_ptf03
     result_class: Euptf2Fc2Statistics
@@ -1449,10 +1617,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_2_ptf04
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 9
+      name: FC_2_PTF04
+      c_result: ptfkit_euptf2_fc_2_statistics
+      means:
+      - name: FC_2
+        variable: mean
+      quantiles:
+      - name: FC_2
+        variable: fc_2_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc_2
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, caco3]
+    - name: mean
+      expr: 'fitted_fc_2.mean'
+    - name: fc_2_quantile
+      expr: 'fitted_fc_2.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_2_ptf04
     result_class: Euptf2Fc2Statistics
@@ -1521,10 +1710,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_2_ptf05
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 10
+      name: FC_2_PTF05
+      c_result: ptfkit_euptf2_fc_2_statistics
+      means:
+      - name: FC_2
+        variable: mean
+      quantiles:
+      - name: FC_2
+        variable: fc_2_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc_2
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, ph_h2o]
+    - name: mean
+      expr: 'fitted_fc_2.mean'
+    - name: fc_2_quantile
+      expr: 'fitted_fc_2.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_2_ptf05
     result_class: Euptf2Fc2Statistics
@@ -1593,10 +1803,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_2_ptf06
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 11
+      name: FC_2_PTF06
+      c_result: ptfkit_euptf2_fc_2_statistics
+      means:
+      - name: FC_2
+        variable: mean
+      quantiles:
+      - name: FC_2
+        variable: fc_2_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc_2
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, cec]
+    - name: mean
+      expr: 'fitted_fc_2.mean'
+    - name: fc_2_quantile
+      expr: 'fitted_fc_2.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_2_ptf06
     result_class: Euptf2Fc2Statistics
@@ -1666,10 +1897,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_2_ptf07
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 12
+      name: FC_2_PTF07
+      c_result: ptfkit_euptf2_fc_2_statistics
+      means:
+      - name: FC_2
+        variable: mean
+      quantiles:
+      - name: FC_2
+        variable: fc_2_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc_2
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd]
+    - name: mean
+      expr: 'fitted_fc_2.mean'
+    - name: fc_2_quantile
+      expr: 'fitted_fc_2.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_2_ptf07
     result_class: Euptf2Fc2Statistics
@@ -1744,10 +1996,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_2_ptf08
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 13
+      name: FC_2_PTF08
+      c_result: ptfkit_euptf2_fc_2_statistics
+      means:
+      - name: FC_2
+        variable: mean
+      quantiles:
+      - name: FC_2
+        variable: fc_2_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc_2
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3]
+    - name: mean
+      expr: 'fitted_fc_2.mean'
+    - name: fc_2_quantile
+      expr: 'fitted_fc_2.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_2_ptf08
     result_class: Euptf2Fc2Statistics
@@ -1822,10 +2095,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_2_ptf09
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 14
+      name: FC_2_PTF09
+      c_result: ptfkit_euptf2_fc_2_statistics
+      means:
+      - name: FC_2
+        variable: mean
+      quantiles:
+      - name: FC_2
+        variable: fc_2_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc_2
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, ph_h2o]
+    - name: mean
+      expr: 'fitted_fc_2.mean'
+    - name: fc_2_quantile
+      expr: 'fitted_fc_2.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_2_ptf09
     result_class: Euptf2Fc2Statistics
@@ -1900,10 +2194,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_2_ptf11
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 15
+      name: FC_2_PTF11
+      c_result: ptfkit_euptf2_fc_2_statistics
+      means:
+      - name: FC_2
+        variable: mean
+      quantiles:
+      - name: FC_2
+        variable: fc_2_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc_2
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, bd, caco3]
+    - name: mean
+      expr: 'fitted_fc_2.mean'
+    - name: fc_2_quantile
+      expr: 'fitted_fc_2.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_2_ptf11
     result_class: Euptf2Fc2Statistics
@@ -1978,10 +2293,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_2_ptf12
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 16
+      name: FC_2_PTF12
+      c_result: ptfkit_euptf2_fc_2_statistics
+      means:
+      - name: FC_2
+        variable: mean
+      quantiles:
+      - name: FC_2
+        variable: fc_2_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc_2
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, bd, ph_h2o]
+    - name: mean
+      expr: 'fitted_fc_2.mean'
+    - name: fc_2_quantile
+      expr: 'fitted_fc_2.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_2_ptf12
     result_class: Euptf2Fc2Statistics
@@ -2056,10 +2392,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_2_ptf13
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 17
+      name: FC_2_PTF13
+      c_result: ptfkit_euptf2_fc_2_statistics
+      means:
+      - name: FC_2
+        variable: mean
+      quantiles:
+      - name: FC_2
+        variable: fc_2_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc_2
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, bd, cec]
+    - name: mean
+      expr: 'fitted_fc_2.mean'
+    - name: fc_2_quantile
+      expr: 'fitted_fc_2.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_2_ptf13
     result_class: Euptf2Fc2Statistics
@@ -2135,10 +2492,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_2_ptf18
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 18
+      name: FC_2_PTF18
+      c_result: ptfkit_euptf2_fc_2_statistics
+      means:
+      - name: FC_2
+        variable: mean
+      quantiles:
+      - name: FC_2
+        variable: fc_2_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc_2
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o]
+    - name: mean
+      expr: 'fitted_fc_2.mean'
+    - name: fc_2_quantile
+      expr: 'fitted_fc_2.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_2_ptf18
     result_class: Euptf2Fc2Statistics
@@ -2219,10 +2597,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_ptf01
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 19
+      name: FC_PTF01
+      c_result: ptfkit_euptf2_fc_statistics
+      means:
+      - name: FC
+        variable: mean
+      quantiles:
+      - name: FC
+        variable: fc_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m]
+    - name: mean
+      expr: 'fitted_fc.mean'
+    - name: fc_quantile
+      expr: 'fitted_fc.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_ptf01
     result_class: Euptf2FcStatistics
@@ -2285,10 +2684,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_ptf02
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 20
+      name: FC_PTF02
+      c_result: ptfkit_euptf2_fc_statistics
+      means:
+      - name: FC
+        variable: mean
+      quantiles:
+      - name: FC
+        variable: fc_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc]
+    - name: mean
+      expr: 'fitted_fc.mean'
+    - name: fc_quantile
+      expr: 'fitted_fc.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_ptf02
     result_class: Euptf2FcStatistics
@@ -2357,10 +2777,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_ptf03
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 21
+      name: FC_PTF03
+      c_result: ptfkit_euptf2_fc_statistics
+      means:
+      - name: FC
+        variable: mean
+      quantiles:
+      - name: FC
+        variable: fc_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, bd]
+    - name: mean
+      expr: 'fitted_fc.mean'
+    - name: fc_quantile
+      expr: 'fitted_fc.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_ptf03
     result_class: Euptf2FcStatistics
@@ -2429,10 +2870,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_ptf04
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 22
+      name: FC_PTF04
+      c_result: ptfkit_euptf2_fc_statistics
+      means:
+      - name: FC
+        variable: mean
+      quantiles:
+      - name: FC
+        variable: fc_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, caco3]
+    - name: mean
+      expr: 'fitted_fc.mean'
+    - name: fc_quantile
+      expr: 'fitted_fc.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_ptf04
     result_class: Euptf2FcStatistics
@@ -2501,10 +2963,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_ptf06
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 23
+      name: FC_PTF06
+      c_result: ptfkit_euptf2_fc_statistics
+      means:
+      - name: FC
+        variable: mean
+      quantiles:
+      - name: FC
+        variable: fc_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, cec]
+    - name: mean
+      expr: 'fitted_fc.mean'
+    - name: fc_quantile
+      expr: 'fitted_fc.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_ptf06
     result_class: Euptf2FcStatistics
@@ -2574,10 +3057,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_ptf07
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 24
+      name: FC_PTF07
+      c_result: ptfkit_euptf2_fc_statistics
+      means:
+      - name: FC
+        variable: mean
+      quantiles:
+      - name: FC
+        variable: fc_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd]
+    - name: mean
+      expr: 'fitted_fc.mean'
+    - name: fc_quantile
+      expr: 'fitted_fc.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_ptf07
     result_class: Euptf2FcStatistics
@@ -2652,10 +3156,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_ptf08
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 25
+      name: FC_PTF08
+      c_result: ptfkit_euptf2_fc_statistics
+      means:
+      - name: FC
+        variable: mean
+      quantiles:
+      - name: FC
+        variable: fc_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3]
+    - name: mean
+      expr: 'fitted_fc.mean'
+    - name: fc_quantile
+      expr: 'fitted_fc.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_ptf08
     result_class: Euptf2FcStatistics
@@ -2730,10 +3255,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_ptf09
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 26
+      name: FC_PTF09
+      c_result: ptfkit_euptf2_fc_statistics
+      means:
+      - name: FC
+        variable: mean
+      quantiles:
+      - name: FC
+        variable: fc_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, ph_h2o]
+    - name: mean
+      expr: 'fitted_fc.mean'
+    - name: fc_quantile
+      expr: 'fitted_fc.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_ptf09
     result_class: Euptf2FcStatistics
@@ -2808,10 +3354,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_ptf11
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 27
+      name: FC_PTF11
+      c_result: ptfkit_euptf2_fc_statistics
+      means:
+      - name: FC
+        variable: mean
+      quantiles:
+      - name: FC
+        variable: fc_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, bd, caco3]
+    - name: mean
+      expr: 'fitted_fc.mean'
+    - name: fc_quantile
+      expr: 'fitted_fc.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_ptf11
     result_class: Euptf2FcStatistics
@@ -2886,10 +3453,31 @@ functions:
 - name: calc_ptf_szabo2021_fc_ptf14
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 28
+      name: FC_PTF14
+      c_result: ptfkit_euptf2_fc_statistics
+      means:
+      - name: FC
+        variable: mean
+      quantiles:
+      - name: FC
+        variable: fc_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_fc
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, caco3, ph_h2o]
+    - name: mean
+      expr: 'fitted_fc.mean'
+    - name: fc_quantile
+      expr: 'fitted_fc.quantile'
   public_api:
     name: calc_ptf_szabo2021_fc_ptf14
     result_class: Euptf2FcStatistics
@@ -2964,10 +3552,31 @@ functions:
 - name: calc_ptf_szabo2021_ks_ptf01
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 29
+      name: KS_PTF01
+      c_result: ptfkit_euptf2_ks_statistics
+      means:
+      - name: KS
+        variable: mean
+      quantiles:
+      - name: KS
+        variable: ks_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_ks
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m]
+    - name: mean
+      expr: '10 ^ fitted_ks.mean'
+    - name: ks_quantile
+      expr: '10 ^ fitted_ks.quantile'
   public_api:
     name: calc_ptf_szabo2021_ks_ptf01
     result_class: Euptf2KsStatistics
@@ -3030,10 +3639,31 @@ functions:
 - name: calc_ptf_szabo2021_ks_ptf02
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 30
+      name: KS_PTF02
+      c_result: ptfkit_euptf2_ks_statistics
+      means:
+      - name: KS
+        variable: mean
+      quantiles:
+      - name: KS
+        variable: ks_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_ks
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc]
+    - name: mean
+      expr: '10 ^ fitted_ks.mean'
+    - name: ks_quantile
+      expr: '10 ^ fitted_ks.quantile'
   public_api:
     name: calc_ptf_szabo2021_ks_ptf02
     result_class: Euptf2KsStatistics
@@ -3102,10 +3732,31 @@ functions:
 - name: calc_ptf_szabo2021_ks_ptf05
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 31
+      name: KS_PTF05
+      c_result: ptfkit_euptf2_ks_statistics
+      means:
+      - name: KS
+        variable: mean
+      quantiles:
+      - name: KS
+        variable: ks_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_ks
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, ph_h2o]
+    - name: mean
+      expr: '10 ^ fitted_ks.mean'
+    - name: ks_quantile
+      expr: '10 ^ fitted_ks.quantile'
   public_api:
     name: calc_ptf_szabo2021_ks_ptf05
     result_class: Euptf2KsStatistics
@@ -3174,10 +3825,125 @@ functions:
 - name: calc_ptf_szabo2021_mvg_ptf01
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 32
+      name: MVG_PTF01
+      c_result: ptfkit_euptf2_mvg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: K0
+        variable: k0_mean
+      - name: L
+        variable: l_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+      - name: K0
+        variable: k0_quantile
+        probabilities:
+          k0_q05: 0.05
+          k0_q25: 0.25
+          k0_q50: 0.5
+          k0_q75: 0.75
+          k0_q95: 0.95
+      - name: L
+        variable: l_quantile
+        probabilities:
+          l_q05: 0.05
+          l_q25: 0.25
+          l_q50: 0.5
+          l_q75: 0.75
+          l_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: fitted_k0
+      qrf_statistics:
+        component: 4
+        arguments: [ussand, ussilt, usclay, depth_m]
+    - name: k0_mean
+      expr: '10 ^ fitted_k0.mean'
+    - name: k0_quantile
+      expr: '10 ^ fitted_k0.quantile'
+    - name: fitted_l
+      qrf_statistics:
+        component: 5
+        arguments: [ussand, ussilt, usclay, depth_m]
+    - name: l_mean
+      expr: 'fitted_l.mean'
+    - name: l_quantile
+      expr: 'fitted_l.quantile'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_mvg_ptf01
     result_class: Euptf2MvgStatistics
@@ -3420,10 +4186,125 @@ functions:
 - name: calc_ptf_szabo2021_mvg_ptf02
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 33
+      name: MVG_PTF02
+      c_result: ptfkit_euptf2_mvg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: K0
+        variable: k0_mean
+      - name: L
+        variable: l_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+      - name: K0
+        variable: k0_quantile
+        probabilities:
+          k0_q05: 0.05
+          k0_q25: 0.25
+          k0_q50: 0.5
+          k0_q75: 0.75
+          k0_q95: 0.95
+      - name: L
+        variable: l_quantile
+        probabilities:
+          l_q05: 0.05
+          l_q25: 0.25
+          l_q50: 0.5
+          l_q75: 0.75
+          l_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, oc]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, oc]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, oc]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: fitted_k0
+      qrf_statistics:
+        component: 4
+        arguments: [ussand, ussilt, usclay, depth_m, oc]
+    - name: k0_mean
+      expr: '10 ^ fitted_k0.mean'
+    - name: k0_quantile
+      expr: '10 ^ fitted_k0.quantile'
+    - name: fitted_l
+      qrf_statistics:
+        component: 5
+        arguments: [ussand, ussilt, usclay, depth_m, oc]
+    - name: l_mean
+      expr: 'fitted_l.mean'
+    - name: l_quantile
+      expr: 'fitted_l.quantile'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_mvg_ptf02
     result_class: Euptf2MvgStatistics
@@ -3672,10 +4553,125 @@ functions:
 - name: calc_ptf_szabo2021_mvg_ptf04
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 34
+      name: MVG_PTF04
+      c_result: ptfkit_euptf2_mvg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: K0
+        variable: k0_mean
+      - name: L
+        variable: l_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+      - name: K0
+        variable: k0_quantile
+        probabilities:
+          k0_q05: 0.05
+          k0_q25: 0.25
+          k0_q50: 0.5
+          k0_q75: 0.75
+          k0_q95: 0.95
+      - name: L
+        variable: l_quantile
+        probabilities:
+          l_q05: 0.05
+          l_q25: 0.25
+          l_q50: 0.5
+          l_q75: 0.75
+          l_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, caco3]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, caco3]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, caco3]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, caco3]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: fitted_k0
+      qrf_statistics:
+        component: 4
+        arguments: [ussand, ussilt, usclay, depth_m, caco3]
+    - name: k0_mean
+      expr: '10 ^ fitted_k0.mean'
+    - name: k0_quantile
+      expr: '10 ^ fitted_k0.quantile'
+    - name: fitted_l
+      qrf_statistics:
+        component: 5
+        arguments: [ussand, ussilt, usclay, depth_m, caco3]
+    - name: l_mean
+      expr: 'fitted_l.mean'
+    - name: l_quantile
+      expr: 'fitted_l.quantile'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_mvg_ptf04
     result_class: Euptf2MvgStatistics
@@ -3924,10 +4920,125 @@ functions:
 - name: calc_ptf_szabo2021_mvg_ptf05
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 35
+      name: MVG_PTF05
+      c_result: ptfkit_euptf2_mvg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: K0
+        variable: k0_mean
+      - name: L
+        variable: l_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+      - name: K0
+        variable: k0_quantile
+        probabilities:
+          k0_q05: 0.05
+          k0_q25: 0.25
+          k0_q50: 0.5
+          k0_q75: 0.75
+          k0_q95: 0.95
+      - name: L
+        variable: l_quantile
+        probabilities:
+          l_q05: 0.05
+          l_q25: 0.25
+          l_q50: 0.5
+          l_q75: 0.75
+          l_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, ph_h2o]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, ph_h2o]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, ph_h2o]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, ph_h2o]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: fitted_k0
+      qrf_statistics:
+        component: 4
+        arguments: [ussand, ussilt, usclay, depth_m, ph_h2o]
+    - name: k0_mean
+      expr: '10 ^ fitted_k0.mean'
+    - name: k0_quantile
+      expr: '10 ^ fitted_k0.quantile'
+    - name: fitted_l
+      qrf_statistics:
+        component: 5
+        arguments: [ussand, ussilt, usclay, depth_m, ph_h2o]
+    - name: l_mean
+      expr: 'fitted_l.mean'
+    - name: l_quantile
+      expr: 'fitted_l.quantile'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_mvg_ptf05
     result_class: Euptf2MvgStatistics
@@ -4176,10 +5287,125 @@ functions:
 - name: calc_ptf_szabo2021_mvg_ptf06
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 36
+      name: MVG_PTF06
+      c_result: ptfkit_euptf2_mvg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: K0
+        variable: k0_mean
+      - name: L
+        variable: l_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+      - name: K0
+        variable: k0_quantile
+        probabilities:
+          k0_q05: 0.05
+          k0_q25: 0.25
+          k0_q50: 0.5
+          k0_q75: 0.75
+          k0_q95: 0.95
+      - name: L
+        variable: l_quantile
+        probabilities:
+          l_q05: 0.05
+          l_q25: 0.25
+          l_q50: 0.5
+          l_q75: 0.75
+          l_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, cec]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, cec]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, cec]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, cec]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: fitted_k0
+      qrf_statistics:
+        component: 4
+        arguments: [ussand, ussilt, usclay, depth_m, cec]
+    - name: k0_mean
+      expr: '10 ^ fitted_k0.mean'
+    - name: k0_quantile
+      expr: '10 ^ fitted_k0.quantile'
+    - name: fitted_l
+      qrf_statistics:
+        component: 5
+        arguments: [ussand, ussilt, usclay, depth_m, cec]
+    - name: l_mean
+      expr: 'fitted_l.mean'
+    - name: l_quantile
+      expr: 'fitted_l.quantile'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_mvg_ptf06
     result_class: Euptf2MvgStatistics
@@ -4429,10 +5655,125 @@ functions:
 - name: calc_ptf_szabo2021_mvg_ptf12
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 37
+      name: MVG_PTF12
+      c_result: ptfkit_euptf2_mvg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: K0
+        variable: k0_mean
+      - name: L
+        variable: l_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+      - name: K0
+        variable: k0_quantile
+        probabilities:
+          k0_q05: 0.05
+          k0_q25: 0.25
+          k0_q50: 0.5
+          k0_q75: 0.75
+          k0_q95: 0.95
+      - name: L
+        variable: l_quantile
+        probabilities:
+          l_q05: 0.05
+          l_q25: 0.25
+          l_q50: 0.5
+          l_q75: 0.75
+          l_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, bd, ph_h2o]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, bd, ph_h2o]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, bd, ph_h2o]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, bd, ph_h2o]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: fitted_k0
+      qrf_statistics:
+        component: 4
+        arguments: [ussand, ussilt, usclay, depth_m, bd, ph_h2o]
+    - name: k0_mean
+      expr: '10 ^ fitted_k0.mean'
+    - name: k0_quantile
+      expr: '10 ^ fitted_k0.quantile'
+    - name: fitted_l
+      qrf_statistics:
+        component: 5
+        arguments: [ussand, ussilt, usclay, depth_m, bd, ph_h2o]
+    - name: l_mean
+      expr: 'fitted_l.mean'
+    - name: l_quantile
+      expr: 'fitted_l.quantile'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_mvg_ptf12
     result_class: Euptf2MvgStatistics
@@ -4687,10 +6028,125 @@ functions:
 - name: calc_ptf_szabo2021_mvg_ptf13
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 38
+      name: MVG_PTF13
+      c_result: ptfkit_euptf2_mvg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: K0
+        variable: k0_mean
+      - name: L
+        variable: l_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+      - name: K0
+        variable: k0_quantile
+        probabilities:
+          k0_q05: 0.05
+          k0_q25: 0.25
+          k0_q50: 0.5
+          k0_q75: 0.75
+          k0_q95: 0.95
+      - name: L
+        variable: l_quantile
+        probabilities:
+          l_q05: 0.05
+          l_q25: 0.25
+          l_q50: 0.5
+          l_q75: 0.75
+          l_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, bd, cec]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, bd, cec]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, bd, cec]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, bd, cec]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: fitted_k0
+      qrf_statistics:
+        component: 4
+        arguments: [ussand, ussilt, usclay, depth_m, bd, cec]
+    - name: k0_mean
+      expr: '10 ^ fitted_k0.mean'
+    - name: k0_quantile
+      expr: '10 ^ fitted_k0.quantile'
+    - name: fitted_l
+      qrf_statistics:
+        component: 5
+        arguments: [ussand, ussilt, usclay, depth_m, bd, cec]
+    - name: l_mean
+      expr: 'fitted_l.mean'
+    - name: l_quantile
+      expr: 'fitted_l.quantile'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_mvg_ptf13
     result_class: Euptf2MvgStatistics
@@ -4946,10 +6402,125 @@ functions:
 - name: calc_ptf_szabo2021_mvg_ptf20
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 39
+      name: MVG_PTF20
+      c_result: ptfkit_euptf2_mvg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: K0
+        variable: k0_mean
+      - name: L
+        variable: l_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+      - name: K0
+        variable: k0_quantile
+        probabilities:
+          k0_q05: 0.05
+          k0_q25: 0.25
+          k0_q50: 0.5
+          k0_q75: 0.75
+          k0_q95: 0.95
+      - name: L
+        variable: l_quantile
+        probabilities:
+          l_q05: 0.05
+          l_q25: 0.25
+          l_q50: 0.5
+          l_q75: 0.75
+          l_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3, ph_h2o]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3, ph_h2o]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3, ph_h2o]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3, ph_h2o]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: fitted_k0
+      qrf_statistics:
+        component: 4
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3, ph_h2o]
+    - name: k0_mean
+      expr: '10 ^ fitted_k0.mean'
+    - name: k0_quantile
+      expr: '10 ^ fitted_k0.quantile'
+    - name: fitted_l
+      qrf_statistics:
+        component: 5
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3, ph_h2o]
+    - name: l_mean
+      expr: 'fitted_l.mean'
+    - name: l_quantile
+      expr: 'fitted_l.quantile'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_mvg_ptf20
     result_class: Euptf2MvgStatistics
@@ -5210,10 +6781,125 @@ functions:
 - name: calc_ptf_szabo2021_mvg_ptf21
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 40
+      name: MVG_PTF21
+      c_result: ptfkit_euptf2_mvg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: K0
+        variable: k0_mean
+      - name: L
+        variable: l_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+      - name: K0
+        variable: k0_quantile
+        probabilities:
+          k0_q05: 0.05
+          k0_q25: 0.25
+          k0_q50: 0.5
+          k0_q75: 0.75
+          k0_q95: 0.95
+      - name: L
+        variable: l_quantile
+        probabilities:
+          l_q05: 0.05
+          l_q25: 0.25
+          l_q50: 0.5
+          l_q75: 0.75
+          l_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3, cec]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3, cec]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3, cec]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3, cec]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: fitted_k0
+      qrf_statistics:
+        component: 4
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3, cec]
+    - name: k0_mean
+      expr: '10 ^ fitted_k0.mean'
+    - name: k0_quantile
+      expr: '10 ^ fitted_k0.quantile'
+    - name: fitted_l
+      qrf_statistics:
+        component: 5
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3, cec]
+    - name: l_mean
+      expr: 'fitted_l.mean'
+    - name: l_quantile
+      expr: 'fitted_l.quantile'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_mvg_ptf21
     result_class: Euptf2MvgStatistics
@@ -5475,10 +7161,125 @@ functions:
 - name: calc_ptf_szabo2021_mvg_ptf23
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 41
+      name: MVG_PTF23
+      c_result: ptfkit_euptf2_mvg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: K0
+        variable: k0_mean
+      - name: L
+        variable: l_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+      - name: K0
+        variable: k0_quantile
+        probabilities:
+          k0_q05: 0.05
+          k0_q25: 0.25
+          k0_q50: 0.5
+          k0_q75: 0.75
+          k0_q95: 0.95
+      - name: L
+        variable: l_quantile
+        probabilities:
+          l_q05: 0.05
+          l_q25: 0.25
+          l_q50: 0.5
+          l_q75: 0.75
+          l_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, bd, caco3, ph_h2o]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, bd, caco3, ph_h2o]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, bd, caco3, ph_h2o]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, bd, caco3, ph_h2o]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: fitted_k0
+      qrf_statistics:
+        component: 4
+        arguments: [ussand, ussilt, usclay, depth_m, bd, caco3, ph_h2o]
+    - name: k0_mean
+      expr: '10 ^ fitted_k0.mean'
+    - name: k0_quantile
+      expr: '10 ^ fitted_k0.quantile'
+    - name: fitted_l
+      qrf_statistics:
+        component: 5
+        arguments: [ussand, ussilt, usclay, depth_m, bd, caco3, ph_h2o]
+    - name: l_mean
+      expr: 'fitted_l.mean'
+    - name: l_quantile
+      expr: 'fitted_l.quantile'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_mvg_ptf23
     result_class: Euptf2MvgStatistics
@@ -5739,10 +7540,125 @@ functions:
 - name: calc_ptf_szabo2021_mvg_ptf27
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 42
+      name: MVG_PTF27
+      c_result: ptfkit_euptf2_mvg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: K0
+        variable: k0_mean
+      - name: L
+        variable: l_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+      - name: K0
+        variable: k0_quantile
+        probabilities:
+          k0_q05: 0.05
+          k0_q25: 0.25
+          k0_q50: 0.5
+          k0_q75: 0.75
+          k0_q95: 0.95
+      - name: L
+        variable: l_quantile
+        probabilities:
+          l_q05: 0.05
+          l_q25: 0.25
+          l_q50: 0.5
+          l_q75: 0.75
+          l_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, caco3, ph_h2o]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, caco3, ph_h2o]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, caco3, ph_h2o]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, caco3, ph_h2o]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: fitted_k0
+      qrf_statistics:
+        component: 4
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, caco3, ph_h2o]
+    - name: k0_mean
+      expr: '10 ^ fitted_k0.mean'
+    - name: k0_quantile
+      expr: '10 ^ fitted_k0.quantile'
+    - name: fitted_l
+      qrf_statistics:
+        component: 5
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, caco3, ph_h2o]
+    - name: l_mean
+      expr: 'fitted_l.mean'
+    - name: l_quantile
+      expr: 'fitted_l.quantile'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_mvg_ptf27
     result_class: Euptf2MvgStatistics
@@ -6009,10 +7925,125 @@ functions:
 - name: calc_ptf_szabo2021_mvg_ptf28
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 43
+      name: MVG_PTF28
+      c_result: ptfkit_euptf2_mvg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: K0
+        variable: k0_mean
+      - name: L
+        variable: l_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+      - name: K0
+        variable: k0_quantile
+        probabilities:
+          k0_q05: 0.05
+          k0_q25: 0.25
+          k0_q50: 0.5
+          k0_q75: 0.75
+          k0_q95: 0.95
+      - name: L
+        variable: l_quantile
+        probabilities:
+          l_q05: 0.05
+          l_q25: 0.25
+          l_q50: 0.5
+          l_q75: 0.75
+          l_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, caco3, cec]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, caco3, cec]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, caco3, cec]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, caco3, cec]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: fitted_k0
+      qrf_statistics:
+        component: 4
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, caco3, cec]
+    - name: k0_mean
+      expr: '10 ^ fitted_k0.mean'
+    - name: k0_quantile
+      expr: '10 ^ fitted_k0.quantile'
+    - name: fitted_l
+      qrf_statistics:
+        component: 5
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, caco3, cec]
+    - name: l_mean
+      expr: 'fitted_l.mean'
+    - name: l_quantile
+      expr: 'fitted_l.quantile'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_mvg_ptf28
     result_class: Euptf2MvgStatistics
@@ -6280,10 +8311,125 @@ functions:
 - name: calc_ptf_szabo2021_mvg_ptf29
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 44
+      name: MVG_PTF29
+      c_result: ptfkit_euptf2_mvg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: K0
+        variable: k0_mean
+      - name: L
+        variable: l_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+      - name: K0
+        variable: k0_quantile
+        probabilities:
+          k0_q05: 0.05
+          k0_q25: 0.25
+          k0_q50: 0.5
+          k0_q75: 0.75
+          k0_q95: 0.95
+      - name: L
+        variable: l_quantile
+        probabilities:
+          l_q05: 0.05
+          l_q25: 0.25
+          l_q50: 0.5
+          l_q75: 0.75
+          l_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: fitted_k0
+      qrf_statistics:
+        component: 4
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec]
+    - name: k0_mean
+      expr: '10 ^ fitted_k0.mean'
+    - name: k0_quantile
+      expr: '10 ^ fitted_k0.quantile'
+    - name: fitted_l
+      qrf_statistics:
+        component: 5
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec]
+    - name: l_mean
+      expr: 'fitted_l.mean'
+    - name: l_quantile
+      expr: 'fitted_l.quantile'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_mvg_ptf29
     result_class: Euptf2MvgStatistics
@@ -6551,10 +8697,31 @@ functions:
 - name: calc_ptf_szabo2021_ths_ptf01
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 45
+      name: THS_PTF01
+      c_result: ptfkit_euptf2_ths_statistics
+      means:
+      - name: THS
+        variable: mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m]
+    - name: mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
   public_api:
     name: calc_ptf_szabo2021_ths_ptf01
     result_class: Euptf2ThsStatistics
@@ -6617,10 +8784,31 @@ functions:
 - name: calc_ptf_szabo2021_ths_ptf02
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 46
+      name: THS_PTF02
+      c_result: ptfkit_euptf2_ths_statistics
+      means:
+      - name: THS
+        variable: mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc]
+    - name: mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
   public_api:
     name: calc_ptf_szabo2021_ths_ptf02
     result_class: Euptf2ThsStatistics
@@ -6689,10 +8877,31 @@ functions:
 - name: calc_ptf_szabo2021_ths_ptf03
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 47
+      name: THS_PTF03
+      c_result: ptfkit_euptf2_ths_statistics
+      means:
+      - name: THS
+        variable: mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, bd]
+    - name: mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
   public_api:
     name: calc_ptf_szabo2021_ths_ptf03
     result_class: Euptf2ThsStatistics
@@ -6761,10 +8970,31 @@ functions:
 - name: calc_ptf_szabo2021_ths_ptf04
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 48
+      name: THS_PTF04
+      c_result: ptfkit_euptf2_ths_statistics
+      means:
+      - name: THS
+        variable: mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, caco3]
+    - name: mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
   public_api:
     name: calc_ptf_szabo2021_ths_ptf04
     result_class: Euptf2ThsStatistics
@@ -6833,10 +9063,31 @@ functions:
 - name: calc_ptf_szabo2021_ths_ptf05
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 49
+      name: THS_PTF05
+      c_result: ptfkit_euptf2_ths_statistics
+      means:
+      - name: THS
+        variable: mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, ph_h2o]
+    - name: mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
   public_api:
     name: calc_ptf_szabo2021_ths_ptf05
     result_class: Euptf2ThsStatistics
@@ -6905,10 +9156,89 @@ functions:
 - name: calc_ptf_szabo2021_vg_ptf01
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 50
+      name: VG_PTF01
+      c_result: ptfkit_euptf2_vg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_vg_ptf01
     result_class: Euptf2VgStatistics
@@ -7091,10 +9421,89 @@ functions:
 - name: calc_ptf_szabo2021_vg_ptf02
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 51
+      name: VG_PTF02
+      c_result: ptfkit_euptf2_vg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, oc]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, oc]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, oc]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_vg_ptf02
     result_class: Euptf2VgStatistics
@@ -7283,10 +9692,89 @@ functions:
 - name: calc_ptf_szabo2021_vg_ptf03
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 52
+      name: VG_PTF03
+      c_result: ptfkit_euptf2_vg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, bd]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, bd]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, bd]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, bd]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_vg_ptf03
     result_class: Euptf2VgStatistics
@@ -7475,10 +9963,89 @@ functions:
 - name: calc_ptf_szabo2021_vg_ptf04
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 53
+      name: VG_PTF04
+      c_result: ptfkit_euptf2_vg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, caco3]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, caco3]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, caco3]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, caco3]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_vg_ptf04
     result_class: Euptf2VgStatistics
@@ -7667,10 +10234,89 @@ functions:
 - name: calc_ptf_szabo2021_vg_ptf05
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 54
+      name: VG_PTF05
+      c_result: ptfkit_euptf2_vg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, ph_h2o]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, ph_h2o]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, ph_h2o]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, ph_h2o]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_vg_ptf05
     result_class: Euptf2VgStatistics
@@ -7859,10 +10505,89 @@ functions:
 - name: calc_ptf_szabo2021_vg_ptf06
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 55
+      name: VG_PTF06
+      c_result: ptfkit_euptf2_vg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, cec]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, cec]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, cec]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, cec]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_vg_ptf06
     result_class: Euptf2VgStatistics
@@ -8052,10 +10777,89 @@ functions:
 - name: calc_ptf_szabo2021_vg_ptf07
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 56
+      name: VG_PTF07
+      c_result: ptfkit_euptf2_vg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_vg_ptf07
     result_class: Euptf2VgStatistics
@@ -8250,10 +11054,89 @@ functions:
 - name: calc_ptf_szabo2021_vg_ptf08
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 57
+      name: VG_PTF08
+      c_result: ptfkit_euptf2_vg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_vg_ptf08
     result_class: Euptf2VgStatistics
@@ -8448,10 +11331,89 @@ functions:
 - name: calc_ptf_szabo2021_vg_ptf09
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 58
+      name: VG_PTF09
+      c_result: ptfkit_euptf2_vg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, ph_h2o]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, oc, ph_h2o]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, oc, ph_h2o]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, oc, ph_h2o]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_vg_ptf09
     result_class: Euptf2VgStatistics
@@ -8646,10 +11608,89 @@ functions:
 - name: calc_ptf_szabo2021_vg_ptf10
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 59
+      name: VG_PTF10
+      c_result: ptfkit_euptf2_vg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, cec]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, oc, cec]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, oc, cec]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, oc, cec]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_vg_ptf10
     result_class: Euptf2VgStatistics
@@ -8845,10 +11886,89 @@ functions:
 - name: calc_ptf_szabo2021_vg_ptf11
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 60
+      name: VG_PTF11
+      c_result: ptfkit_euptf2_vg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, bd, caco3]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, bd, caco3]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, bd, caco3]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, bd, caco3]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_vg_ptf11
     result_class: Euptf2VgStatistics
@@ -9043,10 +12163,89 @@ functions:
 - name: calc_ptf_szabo2021_vg_ptf12
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 61
+      name: VG_PTF12
+      c_result: ptfkit_euptf2_vg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, bd, ph_h2o]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, bd, ph_h2o]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, bd, ph_h2o]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, bd, ph_h2o]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_vg_ptf12
     result_class: Euptf2VgStatistics
@@ -9241,10 +12440,89 @@ functions:
 - name: calc_ptf_szabo2021_vg_ptf13
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 62
+      name: VG_PTF13
+      c_result: ptfkit_euptf2_vg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, bd, cec]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, bd, cec]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, bd, cec]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, bd, cec]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_vg_ptf13
     result_class: Euptf2VgStatistics
@@ -9440,10 +12718,89 @@ functions:
 - name: calc_ptf_szabo2021_vg_ptf14
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 63
+      name: VG_PTF14
+      c_result: ptfkit_euptf2_vg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, caco3, ph_h2o]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, caco3, ph_h2o]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, caco3, ph_h2o]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, caco3, ph_h2o]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_vg_ptf14
     result_class: Euptf2VgStatistics
@@ -9638,10 +12995,89 @@ functions:
 - name: calc_ptf_szabo2021_vg_ptf15
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 64
+      name: VG_PTF15
+      c_result: ptfkit_euptf2_vg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, caco3, cec]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, caco3, cec]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, caco3, cec]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, caco3, cec]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_vg_ptf15
     result_class: Euptf2VgStatistics
@@ -9837,10 +13273,89 @@ functions:
 - name: calc_ptf_szabo2021_vg_ptf16
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 65
+      name: VG_PTF16
+      c_result: ptfkit_euptf2_vg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, ph_h2o, cec]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, ph_h2o, cec]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, ph_h2o, cec]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, ph_h2o, cec]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_vg_ptf16
     result_class: Euptf2VgStatistics
@@ -10036,10 +13551,89 @@ functions:
 - name: calc_ptf_szabo2021_vg_ptf21
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 66
+      name: VG_PTF21
+      c_result: ptfkit_euptf2_vg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3, cec]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3, cec]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3, cec]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3, cec]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_vg_ptf21
     result_class: Euptf2VgStatistics
@@ -10241,10 +13835,89 @@ functions:
 - name: calc_ptf_szabo2021_vg_ptf22
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 67
+      name: VG_PTF22
+      c_result: ptfkit_euptf2_vg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, ph_h2o, cec]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, oc, ph_h2o, cec]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, oc, ph_h2o, cec]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, oc, ph_h2o, cec]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_vg_ptf22
     result_class: Euptf2VgStatistics
@@ -10446,10 +14119,89 @@ functions:
 - name: calc_ptf_szabo2021_vg_ptf24
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 68
+      name: VG_PTF24
+      c_result: ptfkit_euptf2_vg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, bd, caco3, cec]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, bd, caco3, cec]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, bd, caco3, cec]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, bd, caco3, cec]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_vg_ptf24
     result_class: Euptf2VgStatistics
@@ -10651,10 +14403,89 @@ functions:
 - name: calc_ptf_szabo2021_vg_ptf25
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 69
+      name: VG_PTF25
+      c_result: ptfkit_euptf2_vg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, bd, ph_h2o, cec]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, bd, ph_h2o, cec]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, bd, ph_h2o, cec]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, bd, ph_h2o, cec]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_vg_ptf25
     result_class: Euptf2VgStatistics
@@ -10856,10 +14687,89 @@ functions:
 - name: calc_ptf_szabo2021_vg_ptf29
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 70
+      name: VG_PTF29
+      c_result: ptfkit_euptf2_vg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_vg_ptf29
     result_class: Euptf2VgStatistics
@@ -11067,10 +14977,31 @@ functions:
 - name: calc_ptf_szabo2021_wp_ptf01
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 71
+      name: WP_PTF01
+      c_result: ptfkit_euptf2_wp_statistics
+      means:
+      - name: WP
+        variable: mean
+      quantiles:
+      - name: WP
+        variable: wp_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_wp
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m]
+    - name: mean
+      expr: 'fitted_wp.mean'
+    - name: wp_quantile
+      expr: 'fitted_wp.quantile'
   public_api:
     name: calc_ptf_szabo2021_wp_ptf01
     result_class: Euptf2WpStatistics
@@ -11133,10 +15064,31 @@ functions:
 - name: calc_ptf_szabo2021_wp_ptf02
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 72
+      name: WP_PTF02
+      c_result: ptfkit_euptf2_wp_statistics
+      means:
+      - name: WP
+        variable: mean
+      quantiles:
+      - name: WP
+        variable: wp_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_wp
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc]
+    - name: mean
+      expr: 'fitted_wp.mean'
+    - name: wp_quantile
+      expr: 'fitted_wp.quantile'
   public_api:
     name: calc_ptf_szabo2021_wp_ptf02
     result_class: Euptf2WpStatistics
@@ -11205,10 +15157,31 @@ functions:
 - name: calc_ptf_szabo2021_wp_ptf05
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 73
+      name: WP_PTF05
+      c_result: ptfkit_euptf2_wp_statistics
+      means:
+      - name: WP
+        variable: mean
+      quantiles:
+      - name: WP
+        variable: wp_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_wp
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, ph_h2o]
+    - name: mean
+      expr: 'fitted_wp.mean'
+    - name: wp_quantile
+      expr: 'fitted_wp.quantile'
   public_api:
     name: calc_ptf_szabo2021_wp_ptf05
     result_class: Euptf2WpStatistics
@@ -11277,10 +15250,31 @@ functions:
 - name: calc_ptf_szabo2021_wp_ptf07
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 74
+      name: WP_PTF07
+      c_result: ptfkit_euptf2_wp_statistics
+      means:
+      - name: WP
+        variable: mean
+      quantiles:
+      - name: WP
+        variable: wp_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_wp
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd]
+    - name: mean
+      expr: 'fitted_wp.mean'
+    - name: wp_quantile
+      expr: 'fitted_wp.quantile'
   public_api:
     name: calc_ptf_szabo2021_wp_ptf07
     result_class: Euptf2WpStatistics
@@ -11355,10 +15349,31 @@ functions:
 - name: calc_ptf_szabo2021_wp_ptf08
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 75
+      name: WP_PTF08
+      c_result: ptfkit_euptf2_wp_statistics
+      means:
+      - name: WP
+        variable: mean
+      quantiles:
+      - name: WP
+        variable: wp_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_wp
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, caco3]
+    - name: mean
+      expr: 'fitted_wp.mean'
+    - name: wp_quantile
+      expr: 'fitted_wp.quantile'
   public_api:
     name: calc_ptf_szabo2021_wp_ptf08
     result_class: Euptf2WpStatistics
@@ -11433,10 +15448,31 @@ functions:
 - name: calc_ptf_szabo2021_wp_ptf09
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 76
+      name: WP_PTF09
+      c_result: ptfkit_euptf2_wp_statistics
+      means:
+      - name: WP
+        variable: mean
+      quantiles:
+      - name: WP
+        variable: wp_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_wp
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, ph_h2o]
+    - name: mean
+      expr: 'fitted_wp.mean'
+    - name: wp_quantile
+      expr: 'fitted_wp.quantile'
   public_api:
     name: calc_ptf_szabo2021_wp_ptf09
     result_class: Euptf2WpStatistics
@@ -11511,10 +15547,31 @@ functions:
 - name: calc_ptf_szabo2021_wp_ptf17
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 77
+      name: WP_PTF17
+      c_result: ptfkit_euptf2_wp_statistics
+      means:
+      - name: WP
+        variable: mean
+      quantiles:
+      - name: WP
+        variable: wp_quantile
+        probabilities:
+          q05: 0.05
+          q25: 0.25
+          q50: 0.5
+          q75: 0.75
+          q95: 0.95
+    variables:
+    - name: fitted_wp
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, oc, bd, caco3]
+    - name: mean
+      expr: 'fitted_wp.mean'
+    - name: wp_quantile
+      expr: 'fitted_wp.quantile'
   public_api:
     name: calc_ptf_szabo2021_wp_ptf17
     result_class: Euptf2WpStatistics
@@ -11595,10 +15652,89 @@ functions:
 - name: calc_ptf_szabo2021_vg_ptf26
   status: implemented
   implementation:
-    external_model:
-      kind: euptf2
+    qrf_model:
       artifact: ../models/euptf2/collection.json
-      level: 78
+      name: VG_PTF26
+      c_result: ptfkit_euptf2_vg_statistics
+      means:
+      - name: THS
+        variable: ths_mean
+      - name: THR
+        variable: thr_mean
+      - name: ALP
+        variable: alp_mean
+      - name: N
+        variable: n_mean
+      - name: M
+        variable: m_mean
+      quantiles:
+      - name: THS
+        variable: ths_quantile
+        probabilities:
+          ths_q05: 0.05
+          ths_q25: 0.25
+          ths_q50: 0.5
+          ths_q75: 0.75
+          ths_q95: 0.95
+      - name: THR
+        variable: thr_quantile
+        probabilities:
+          thr_q05: 0.05
+          thr_q25: 0.25
+          thr_q50: 0.5
+          thr_q75: 0.75
+          thr_q95: 0.95
+      - name: ALP
+        variable: alp_quantile
+        probabilities:
+          alp_q05: 0.05
+          alp_q25: 0.25
+          alp_q50: 0.5
+          alp_q75: 0.75
+          alp_q95: 0.95
+      - name: N
+        variable: n_quantile
+        probabilities:
+          n_q05: 0.05
+          n_q25: 0.25
+          n_q50: 0.5
+          n_q75: 0.75
+          n_q95: 0.95
+    variables:
+    - name: fitted_ths
+      qrf_statistics:
+        component: 0
+        arguments: [ussand, ussilt, usclay, depth_m, caco3, ph_h2o, cec]
+    - name: ths_mean
+      expr: 'fitted_ths.mean'
+    - name: ths_quantile
+      expr: 'fitted_ths.quantile'
+    - name: fitted_thr
+      qrf_statistics:
+        component: 1
+        arguments: [ussand, ussilt, usclay, depth_m, caco3, ph_h2o, cec]
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_alp
+      qrf_statistics:
+        component: 2
+        arguments: [ussand, ussilt, usclay, depth_m, caco3, ph_h2o, cec]
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_n
+      qrf_statistics:
+        component: 3
+        arguments: [ussand, ussilt, usclay, depth_m, caco3, ph_h2o, cec]
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
   public_api:
     name: calc_ptf_szabo2021_vg_ptf26
     result_class: Euptf2VgStatistics

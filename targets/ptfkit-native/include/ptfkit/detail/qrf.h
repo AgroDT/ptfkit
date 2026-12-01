@@ -235,6 +235,8 @@ typedef struct {
     size_t inputs, components, means;
     const char *input_names[9], *output_names[7];
     unsigned transforms[6];
+    size_t default_count;
+    double default_probabilities[64];
 } ptfkit_euptf2_contract;
 PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t *count) {
     static const ptfkit_euptf2_contract models[] = {
@@ -246,7 +248,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M"},
          {"AWC_2"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {2,
          "AWC_2_PTF02",
          "ed6378d4fe35845b014e6a736fcbb9bae17474abcb4915154603e17f95e57ab2",
@@ -255,7 +259,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC"},
          {"AWC_2"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {3,
          "AWC_2_PTF03",
          "41927bb0ac26799d5aba8408e122987c6d6f5da836b3a69e394bec2b6b451712",
@@ -264,7 +270,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "BD"},
          {"AWC_2"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {4,
          "AWC_PTF01",
          "067967083cd57c0094169e34d384f2ff5d45bb1b559ba68584d69de96e106142",
@@ -273,7 +281,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M"},
          {"AWC"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {5,
          "AWC_PTF03",
          "536b3f78b061c35e2ac1b4681db430fdc6613f0c9b88ea9414cccc54463357f6",
@@ -282,7 +292,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "BD"},
          {"AWC"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {6,
          "FC_2_PTF01",
          "5137cb2fdf356e83452e4e38e985bf292c65481929717c21a6ae4ac68aafb88c",
@@ -291,7 +303,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M"},
          {"FC_2"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {7,
          "FC_2_PTF02",
          "526cc46ae02975ab02517d468236195ab446ff28d5f064cf8fdb6980dac4d26b",
@@ -300,7 +314,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC"},
          {"FC_2"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {8,
          "FC_2_PTF03",
          "d69cbfb6a343cd56d2d3a6100e780fd352b0bda40e1d00480302feaef6471f4a",
@@ -309,7 +325,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "BD"},
          {"FC_2"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {9,
          "FC_2_PTF04",
          "9c65eb9c2b5b7319a11fa11737a40697b03b6b41bb1d4bf7775519415c10ac6b",
@@ -318,7 +336,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "CACO3"},
          {"FC_2"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {10,
          "FC_2_PTF05",
          "6f28243063eac0825c38409d30163bb25ec8223a1fd4baa71aec94bd1959ff5b",
@@ -327,7 +347,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "PH_H2O"},
          {"FC_2"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {11,
          "FC_2_PTF06",
          "1f27f81a7496cac3f9953b284a0645facfd0f77844724d411514e5941b1704b5",
@@ -336,7 +358,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "CEC"},
          {"FC_2"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {12,
          "FC_2_PTF07",
          "f5f57150ebb61db738c76af95947e37385d6500d69d91ef516aa9b2281502ed5",
@@ -345,7 +369,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "BD"},
          {"FC_2"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {13,
          "FC_2_PTF08",
          "adbfdffa2f31d6fbf0d798c69e7cc4c5526f46599ad9900a71bc1fddcc663aba",
@@ -354,7 +380,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "CACO3"},
          {"FC_2"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {14,
          "FC_2_PTF09",
          "691e86de14e7d881e12d299d78caf87fef3e918f982533cbae7859ab71ec3225",
@@ -363,7 +391,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "PH_H2O"},
          {"FC_2"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {15,
          "FC_2_PTF11",
          "432dcde50925c4efd51e262d3fd9e838da4b25d449f1d518eefa2677d6e04248",
@@ -372,7 +402,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "BD", "CACO3"},
          {"FC_2"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {16,
          "FC_2_PTF12",
          "cdba5160c8a35084ae644cc07304e7db0f8edf23b91913d6396a0b5eb287d651",
@@ -381,7 +413,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "BD", "PH_H2O"},
          {"FC_2"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {17,
          "FC_2_PTF13",
          "9b8e0a094770f9bd42789423b1a7bbd9567b125b5ca0b0ce374240ff619007b7",
@@ -390,7 +424,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "BD", "CEC"},
          {"FC_2"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {18,
          "FC_2_PTF18",
          "327a1ad8749ccb1fa734de2b42b1c48ef2f45cf0fc668997579f28aecad3461a",
@@ -399,7 +435,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "BD", "PH_H2O"},
          {"FC_2"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {19,
          "FC_PTF01",
          "e8d25c5eddfe12f62a4b592458aa72ab61c38b5271375e85a143a31daf4c7873",
@@ -408,7 +446,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M"},
          {"FC"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {20,
          "FC_PTF02",
          "37c792ddfd000cb6506f9c6d3a72c9f95eabe940b30daf8a4b0f2136706f76a0",
@@ -417,7 +457,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC"},
          {"FC"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {21,
          "FC_PTF03",
          "fcb9784f036978c2965150de222920529715f92f5333f219717865b24064c3aa",
@@ -426,7 +468,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "BD"},
          {"FC"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {22,
          "FC_PTF04",
          "69bee3bdc0f80fada15fa1b184e80edf0f9e88c87fed526e73fc5a3f18c8ab32",
@@ -435,7 +479,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "CACO3"},
          {"FC"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {23,
          "FC_PTF06",
          "ec574dce9a6d47fb14589942a469c2ab6ca8d0488d5074fdf3191a72f22ff9f0",
@@ -444,7 +490,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "CEC"},
          {"FC"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {24,
          "FC_PTF07",
          "0398950aa552dfebce310f82778e12bac655c2aecd0ca7debcce945b1e707268",
@@ -453,7 +501,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "BD"},
          {"FC"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {25,
          "FC_PTF08",
          "8d06b181f574e72f6597fe6c9d5bf0f4cbb180dab4b07a12435305130312860c",
@@ -462,7 +512,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "CACO3"},
          {"FC"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {26,
          "FC_PTF09",
          "eb37012d35eae975ad30685810e0c978c30b918b44596fc96db6fbcdb7998ab9",
@@ -471,7 +523,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "PH_H2O"},
          {"FC"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {27,
          "FC_PTF11",
          "58cbbbd380efc8a670fd3390931d1dcb0ec0a144091e38cf82bb15534dc6dbdb",
@@ -480,7 +534,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "BD", "CACO3"},
          {"FC"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {28,
          "FC_PTF14",
          "db0c67ed313ca6a54df813395ea584640c4d7e6cb02c9f6b35b8d61651c5ac71",
@@ -489,7 +545,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "CACO3", "PH_H2O"},
          {"FC"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {29,
          "KS_PTF01",
          "7ad1764905f05325bb416490385f59ea9a78d8b4c4f6fb7de999cdb116dbc6d2",
@@ -498,7 +556,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M"},
          {"KS"},
-         {1}},
+         {1},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {30,
          "KS_PTF02",
          "9d44a4183651af2d5418e3adc71c2abca8bfd20b28ff92583dfd23fba63b73b0",
@@ -507,7 +567,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC"},
          {"KS"},
-         {1}},
+         {1},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {31,
          "KS_PTF05",
          "2b275861485a1a02401b4477dfc10ac619ea122f7e66f9df6e9a0f82f89d6460",
@@ -516,7 +578,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "PH_H2O"},
          {"KS"},
-         {1}},
+         {1},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {32,
          "MVG_PTF01",
          "32c03e6b59ee704b0602368e40b1007eea6a2595c0c81f5fe25a333711f9e5f3",
@@ -525,7 +589,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          7,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M"},
          {"THS", "THR", "ALP", "N", "K0", "L", "M"},
-         {0, 2, 1, 3, 1, 0}},
+         {0, 2, 1, 3, 1, 0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {33,
          "MVG_PTF02",
          "00fa52880c66421dbdc23a0c0bb65b4a617fc878825d9b6b47f08c52056390ac",
@@ -534,7 +600,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          7,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC"},
          {"THS", "THR", "ALP", "N", "K0", "L", "M"},
-         {0, 2, 1, 3, 1, 0}},
+         {0, 2, 1, 3, 1, 0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {34,
          "MVG_PTF04",
          "0652b722f64b3ba2cd275347385645253ef348a50fd610aa71700deb3e66d8a4",
@@ -543,7 +611,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          7,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "CACO3"},
          {"THS", "THR", "ALP", "N", "K0", "L", "M"},
-         {0, 2, 1, 3, 1, 0}},
+         {0, 2, 1, 3, 1, 0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {35,
          "MVG_PTF05",
          "9035273def9ff456f50c8712c2da496a175e9b6d0cd25f59fc7c637a2f338095",
@@ -552,7 +622,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          7,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "PH_H2O"},
          {"THS", "THR", "ALP", "N", "K0", "L", "M"},
-         {0, 2, 1, 3, 1, 0}},
+         {0, 2, 1, 3, 1, 0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {36,
          "MVG_PTF06",
          "9eacf858cf779150a9fac6cd0532bea30e244fb3a5a698cba715aadd624f9a6f",
@@ -561,7 +633,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          7,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "CEC"},
          {"THS", "THR", "ALP", "N", "K0", "L", "M"},
-         {0, 2, 1, 3, 1, 0}},
+         {0, 2, 1, 3, 1, 0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {37,
          "MVG_PTF12",
          "564a582915ec71a28baaf868c0ddff2788d042497e45891f0edbe8762af9c3e2",
@@ -570,7 +644,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          7,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "BD", "PH_H2O"},
          {"THS", "THR", "ALP", "N", "K0", "L", "M"},
-         {0, 2, 1, 3, 1, 0}},
+         {0, 2, 1, 3, 1, 0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {38,
          "MVG_PTF13",
          "450d476d839af4cd679b9eaa63cf256268a99032f59d768fb79b6b327bd8aeda",
@@ -579,7 +655,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          7,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "BD", "CEC"},
          {"THS", "THR", "ALP", "N", "K0", "L", "M"},
-         {0, 2, 1, 3, 1, 0}},
+         {0, 2, 1, 3, 1, 0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {39,
          "MVG_PTF20",
          "6341eb27731efeffc97263a39fed973ca3b5cb1afbecc189f26b53cf01707d20",
@@ -588,7 +666,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          7,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "CACO3", "PH_H2O"},
          {"THS", "THR", "ALP", "N", "K0", "L", "M"},
-         {0, 2, 1, 3, 1, 0}},
+         {0, 2, 1, 3, 1, 0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {40,
          "MVG_PTF21",
          "3f50ec8a258be6979dc1a042ed7eb87042471457a31aa0604801dc5a0c67960f",
@@ -597,7 +677,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          7,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "CACO3", "CEC"},
          {"THS", "THR", "ALP", "N", "K0", "L", "M"},
-         {0, 2, 1, 3, 1, 0}},
+         {0, 2, 1, 3, 1, 0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {41,
          "MVG_PTF23",
          "09e2d498b3d30767fc06bd4dc77375317e659881949b7827c8adb14050d5d303",
@@ -606,7 +688,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          7,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "BD", "CACO3", "PH_H2O"},
          {"THS", "THR", "ALP", "N", "K0", "L", "M"},
-         {0, 2, 1, 3, 1, 0}},
+         {0, 2, 1, 3, 1, 0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {42,
          "MVG_PTF27",
          "9c75b0d62362b257aff57254184e0eeab36a7bb2c258a1352d1b3404d767a517",
@@ -615,7 +699,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          7,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "BD", "CACO3", "PH_H2O"},
          {"THS", "THR", "ALP", "N", "K0", "L", "M"},
-         {0, 2, 1, 3, 1, 0}},
+         {0, 2, 1, 3, 1, 0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {43,
          "MVG_PTF28",
          "8f27ebca2fe5fe97e187d93f9952657db7b42bf2e9871c658d7ea0252192b5a6",
@@ -624,7 +710,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          7,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "BD", "CACO3", "CEC"},
          {"THS", "THR", "ALP", "N", "K0", "L", "M"},
-         {0, 2, 1, 3, 1, 0}},
+         {0, 2, 1, 3, 1, 0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {44,
          "MVG_PTF29",
          "6075435709e53cf759899308569779ce1cfea3a5f42e199dab8230f5601a8e91",
@@ -633,7 +721,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          7,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "BD", "PH_H2O", "CEC"},
          {"THS", "THR", "ALP", "N", "K0", "L", "M"},
-         {0, 2, 1, 3, 1, 0}},
+         {0, 2, 1, 3, 1, 0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {45,
          "THS_PTF01",
          "37d21692c4d3ff49f3f991d50143feab76420ded451392daaa82da70ea944f76",
@@ -642,7 +732,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M"},
          {"THS"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {46,
          "THS_PTF02",
          "180c1b8c51e7cc40fb5c4640aad09d85f57521182a8e833d90eace80f83b207c",
@@ -651,7 +743,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC"},
          {"THS"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {47,
          "THS_PTF03",
          "ab6e72685a7b7b8a531c88f601c4590dcb6eb19ae76f575a015cc080969ae44f",
@@ -660,7 +754,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "BD"},
          {"THS"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {48,
          "THS_PTF04",
          "e8c59dad14e3343f8b78bd74de95a1a0333d3d6d439a4a97b5e93e79a9c576aa",
@@ -669,7 +765,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "CACO3"},
          {"THS"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {49,
          "THS_PTF05",
          "3bb5db54d7953624878151ce991e9ec688b15aaa455a2c14223a753b1dd435e1",
@@ -678,7 +776,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "PH_H2O"},
          {"THS"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {50,
          "VG_PTF01",
          "0c32bd11a8209d4cffd7e08faeb43dd5218e73dab970af68e08d0bdfd54a8041",
@@ -687,7 +787,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          5,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M"},
          {"THS", "THR", "ALP", "N", "M"},
-         {0, 2, 1, 3}},
+         {0, 2, 1, 3},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {51,
          "VG_PTF02",
          "86267746db8e4359b8753137416f2c193746b1c808fb1f57e689f889bf73d221",
@@ -696,7 +798,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          5,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC"},
          {"THS", "THR", "ALP", "N", "M"},
-         {0, 2, 1, 3}},
+         {0, 2, 1, 3},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {52,
          "VG_PTF03",
          "521a3964c76907766b1e4e78b8d8274d100b97fa68e573f42b099a27f5e334a2",
@@ -705,7 +809,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          5,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "BD"},
          {"THS", "THR", "ALP", "N", "M"},
-         {0, 2, 1, 3}},
+         {0, 2, 1, 3},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {53,
          "VG_PTF04",
          "2d02440e32a355162d918e86a2f3facbd592bc7c74b16c9c4515bee963e3dda6",
@@ -714,7 +820,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          5,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "CACO3"},
          {"THS", "THR", "ALP", "N", "M"},
-         {0, 2, 1, 3}},
+         {0, 2, 1, 3},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {54,
          "VG_PTF05",
          "e0e7ccab39bb17752ca7ae394f8364a2c929fc4895291a7dc7f7a2362966df2f",
@@ -723,7 +831,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          5,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "PH_H2O"},
          {"THS", "THR", "ALP", "N", "M"},
-         {0, 2, 1, 3}},
+         {0, 2, 1, 3},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {55,
          "VG_PTF06",
          "c80a4c6b58967287b78350e6d11b95739fc2f6da85de1e1dc402067b4173717e",
@@ -732,7 +842,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          5,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "CEC"},
          {"THS", "THR", "ALP", "N", "M"},
-         {0, 2, 1, 3}},
+         {0, 2, 1, 3},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {56,
          "VG_PTF07",
          "d79c3cd956b1cf4fc7b172599a490cf0ec6e9876e3817fd6c7afed8d04c45e27",
@@ -741,7 +853,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          5,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "BD"},
          {"THS", "THR", "ALP", "N", "M"},
-         {0, 2, 1, 3}},
+         {0, 2, 1, 3},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {57,
          "VG_PTF08",
          "f14ce3ff46c3f4ba320f972d2a068133ebb54ba6fb2dc9503f511daa505d6067",
@@ -750,7 +864,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          5,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "CACO3"},
          {"THS", "THR", "ALP", "N", "M"},
-         {0, 2, 1, 3}},
+         {0, 2, 1, 3},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {58,
          "VG_PTF09",
          "faf3c85bd78753f92e5a604c26a4a62705763f69879e1b20a4465d02f9c4bf6a",
@@ -759,7 +875,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          5,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "PH_H2O"},
          {"THS", "THR", "ALP", "N", "M"},
-         {0, 2, 1, 3}},
+         {0, 2, 1, 3},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {59,
          "VG_PTF10",
          "ee04b8df6443471178071b705b9ca4a31102aa0b8d615cc775adff959b9e81c3",
@@ -768,7 +886,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          5,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "CEC"},
          {"THS", "THR", "ALP", "N", "M"},
-         {0, 2, 1, 3}},
+         {0, 2, 1, 3},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {60,
          "VG_PTF11",
          "be970ba38c327d236cfc868c47adb53478ee1ce033efed79ed4570ddac40fb99",
@@ -777,7 +897,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          5,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "BD", "CACO3"},
          {"THS", "THR", "ALP", "N", "M"},
-         {0, 2, 1, 3}},
+         {0, 2, 1, 3},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {61,
          "VG_PTF12",
          "1980852d5e428bc810e5f4470f292f9cbd15e98cdc3c14b0df755cabffe60165",
@@ -786,7 +908,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          5,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "BD", "PH_H2O"},
          {"THS", "THR", "ALP", "N", "M"},
-         {0, 2, 1, 3}},
+         {0, 2, 1, 3},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {62,
          "VG_PTF13",
          "3e267e528dd278d308575637d4cb1dc1803a7770a745a120a3040e7825500d22",
@@ -795,7 +919,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          5,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "BD", "CEC"},
          {"THS", "THR", "ALP", "N", "M"},
-         {0, 2, 1, 3}},
+         {0, 2, 1, 3},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {63,
          "VG_PTF14",
          "e6d8a5736d38d52f1c552d21054556d2528697dd2ed48f22d1059a352ac3d66a",
@@ -804,7 +930,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          5,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "CACO3", "PH_H2O"},
          {"THS", "THR", "ALP", "N", "M"},
-         {0, 2, 1, 3}},
+         {0, 2, 1, 3},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {64,
          "VG_PTF15",
          "a28fd7e33925650006d215ae74d88fb50e6a8278494e4c8abb49047e2320ed73",
@@ -813,7 +941,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          5,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "CACO3", "CEC"},
          {"THS", "THR", "ALP", "N", "M"},
-         {0, 2, 1, 3}},
+         {0, 2, 1, 3},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {65,
          "VG_PTF16",
          "6a8f3d5dad991f44cfa57384d90d788f13f16ae8a08bb71b5badcf01cae0f01d",
@@ -822,7 +952,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          5,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "PH_H2O", "CEC"},
          {"THS", "THR", "ALP", "N", "M"},
-         {0, 2, 1, 3}},
+         {0, 2, 1, 3},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {66,
          "VG_PTF21",
          "97bebedc28549744dfdbbe62028c18fe7e166362cee9b1a67ab0a4f1c028b5b2",
@@ -831,7 +963,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          5,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "CACO3", "CEC"},
          {"THS", "THR", "ALP", "N", "M"},
-         {0, 2, 1, 3}},
+         {0, 2, 1, 3},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {67,
          "VG_PTF22",
          "31644c667a99143608842c124018e2c9514bac1825da5b6cc588ab2819b8e985",
@@ -840,7 +974,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          5,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "PH_H2O", "CEC"},
          {"THS", "THR", "ALP", "N", "M"},
-         {0, 2, 1, 3}},
+         {0, 2, 1, 3},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {68,
          "VG_PTF24",
          "a629e007f80b8c9a7d003822d1c6a7d481894e59e3497398a778d683497639a6",
@@ -849,7 +985,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          5,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "BD", "CACO3", "CEC"},
          {"THS", "THR", "ALP", "N", "M"},
-         {0, 2, 1, 3}},
+         {0, 2, 1, 3},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {69,
          "VG_PTF25",
          "26ae2d57377cbb99daaefbe50e3cfc8cd2dbf54b4d804f80676892d2e393ada5",
@@ -858,7 +996,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          5,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "BD", "PH_H2O", "CEC"},
          {"THS", "THR", "ALP", "N", "M"},
-         {0, 2, 1, 3}},
+         {0, 2, 1, 3},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {70,
          "VG_PTF29",
          "e81961ec534408681c4cebbeab36ce14350c5fb4f66469cfdc2d211bbafb4fc8",
@@ -867,7 +1007,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          5,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "BD", "PH_H2O", "CEC"},
          {"THS", "THR", "ALP", "N", "M"},
-         {0, 2, 1, 3}},
+         {0, 2, 1, 3},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {71,
          "WP_PTF01",
          "699d60ab2ba894571e17bfc4bf6033ecfc5eabd6a4b048303321fed38c484935",
@@ -876,7 +1018,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M"},
          {"WP"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {72,
          "WP_PTF02",
          "419667fbab48bcc3790f54120ccbe991c0bc1345c37cc35fbc5b42bf21f15f01",
@@ -885,7 +1029,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC"},
          {"WP"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {73,
          "WP_PTF05",
          "c7c36ebb4bb29515a832c09dce603b5fdc9ca56fdc86f195fb9fd73075ec4aef",
@@ -894,7 +1040,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "PH_H2O"},
          {"WP"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {74,
          "WP_PTF07",
          "4f3b1f21379e0e6f86b5caed325f1c97804054dbd7bbb2cd0261e0cf48efe3d1",
@@ -903,7 +1051,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "BD"},
          {"WP"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {75,
          "WP_PTF08",
          "34f3f97b19fdff948de68c2bbfd2853fa40e91ca3fc2f1260c7423522b310de5",
@@ -912,7 +1062,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "CACO3"},
          {"WP"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {76,
          "WP_PTF09",
          "ee48580e9bdb2ac679703901aaef47543c2322af4f1e81481a7f8aaf1d865f63",
@@ -921,7 +1073,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "PH_H2O"},
          {"WP"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {77,
          "WP_PTF17",
          "bfd0cc4d10ed57f316cfbec5cd0f96f98871cbbb1e29d35d8ef508ef29b32b3b",
@@ -930,7 +1084,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          1,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "OC", "BD", "CACO3"},
          {"WP"},
-         {0}},
+         {0},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
         {78,
          "VG_PTF26",
          "fe4407e2fecb8e8b7a37f30c2bc588d47d692a920ad7ec35815c3c69a762115f",
@@ -939,7 +1095,9 @@ PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t
          5,
          {"USSAND", "USSILT", "USCLAY", "DEPTH_M", "CACO3", "PH_H2O", "CEC"},
          {"THS", "THR", "ALP", "N", "M"},
-         {0, 2, 1, 3}},
+         {0, 2, 1, 3},
+         5,
+         {0.05, 0.25, 0.5, 0.75, 0.95}},
     };
     if (count)
         *count = sizeof(models) / sizeof(models[0]);
@@ -1023,20 +1181,5178 @@ PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_euptf2_load(const char *name, con
     free(bytes);
     return status;
 }
-PTFKIT_MODEL_INLINE double ptfkit_detail_euptf2_transform(double value, unsigned transform) {
-    switch (transform) {
-    case 0:
-        return value;
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_1(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 4, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_awc_2 = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_awc_2.mean;
+        const double awc_2_quantile = fitted_awc_2.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = awc_2_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_2(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_awc_2 = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_awc_2.mean;
+        const double awc_2_quantile = fitted_awc_2.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = awc_2_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_3(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double bd = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, bd};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_awc_2 = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_awc_2.mean;
+        const double awc_2_quantile = fitted_awc_2.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = awc_2_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_4(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 4, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_awc = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_awc.mean;
+        const double awc_quantile = fitted_awc.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = awc_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_5(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double bd = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, bd};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_awc = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_awc.mean;
+        const double awc_quantile = fitted_awc.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = awc_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_6(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 4, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc_2 = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc_2.mean;
+        const double fc_2_quantile = fitted_fc_2.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_2_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_7(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc_2 = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc_2.mean;
+        const double fc_2_quantile = fitted_fc_2.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_2_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_8(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double bd = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, bd};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc_2 = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc_2.mean;
+        const double fc_2_quantile = fitted_fc_2.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_2_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_9(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double caco3 = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc_2 = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc_2.mean;
+        const double fc_2_quantile = fitted_fc_2.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_2_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_10(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double ph_h2o = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc_2 = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc_2.mean;
+        const double fc_2_quantile = fitted_fc_2.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_2_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_11(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double cec = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc_2 = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc_2.mean;
+        const double fc_2_quantile = fitted_fc_2.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_2_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_12(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double bd = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc, bd};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc_2 = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc_2.mean;
+        const double fc_2_quantile = fitted_fc_2.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_2_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_13(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double caco3 = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc_2 = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc_2.mean;
+        const double fc_2_quantile = fitted_fc_2.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_2_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_14(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double ph_h2o = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc_2 = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc_2.mean;
+        const double fc_2_quantile = fitted_fc_2.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_2_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_15(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double bd = _ptfkit_inputs[4];
+    const double caco3 = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, bd, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc_2 = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc_2.mean;
+        const double fc_2_quantile = fitted_fc_2.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_2_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_16(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double bd = _ptfkit_inputs[4];
+    const double ph_h2o = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, bd, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc_2 = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc_2.mean;
+        const double fc_2_quantile = fitted_fc_2.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_2_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_17(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double bd = _ptfkit_inputs[4];
+    const double cec = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, bd, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc_2 = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc_2.mean;
+        const double fc_2_quantile = fitted_fc_2.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_2_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_18(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double bd = _ptfkit_inputs[5];
+    const double ph_h2o = _ptfkit_inputs[6];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc_2 = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc_2.mean;
+        const double fc_2_quantile = fitted_fc_2.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_2_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_19(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 4, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc.mean;
+        const double fc_quantile = fitted_fc.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_20(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc.mean;
+        const double fc_quantile = fitted_fc.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_21(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double bd = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, bd};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc.mean;
+        const double fc_quantile = fitted_fc.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_22(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double caco3 = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc.mean;
+        const double fc_quantile = fitted_fc.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_23(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double cec = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc.mean;
+        const double fc_quantile = fitted_fc.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_24(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double bd = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc, bd};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc.mean;
+        const double fc_quantile = fitted_fc.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_25(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double caco3 = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc.mean;
+        const double fc_quantile = fitted_fc.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_26(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double ph_h2o = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc.mean;
+        const double fc_quantile = fitted_fc.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_27(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double bd = _ptfkit_inputs[4];
+    const double caco3 = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, bd, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc.mean;
+        const double fc_quantile = fitted_fc.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_28(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double caco3 = _ptfkit_inputs[4];
+    const double ph_h2o = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, caco3, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_fc = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_fc.mean;
+        const double fc_quantile = fitted_fc.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = fc_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_29(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 4, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ks = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = pow(10.0, fitted_ks.mean);
+        const double ks_quantile = pow(10.0, fitted_ks.quantile);
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ks_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_30(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ks = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = pow(10.0, fitted_ks.mean);
+        const double ks_quantile = pow(10.0, fitted_ks.quantile);
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ks_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_31(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double ph_h2o = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ks = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = pow(10.0, fitted_ks.mean);
+        const double ks_quantile = pow(10.0, fitted_ks.quantile);
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ks_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_32(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    double _ptfkit_mean12 = NAN, _ptfkit_quantiles12[64];
+    double _ptfkit_mean15 = NAN, _ptfkit_quantiles15[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 4, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 4, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 4, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 4, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments12[] = {ussand, ussilt, usclay, depth_m};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[4], _ptfkit_arguments12, 4, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean12, _ptfkit_quantiles12);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_k0 = {_ptfkit_mean12, _ptfkit_quantiles12[_ptfkit_j]};
+        const double k0_mean = pow(10.0, fitted_k0.mean);
+        const double k0_quantile = pow(10.0, fitted_k0.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments15[] = {ussand, ussilt, usclay, depth_m};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[5], _ptfkit_arguments15, 4, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean15, _ptfkit_quantiles15);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_l = {_ptfkit_mean15, _ptfkit_quantiles15[_ptfkit_j]};
+        const double l_mean = fitted_l.mean;
+        const double l_quantile = fitted_l.quantile;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[5] = l_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4 * _ptfkit_nq + _ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5 * _ptfkit_nq + _ptfkit_j] = l_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_33(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    double _ptfkit_mean12 = NAN, _ptfkit_quantiles12[64];
+    double _ptfkit_mean15 = NAN, _ptfkit_quantiles15[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, oc};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, oc};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, oc};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments12[] = {ussand, ussilt, usclay, depth_m, oc};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[4], _ptfkit_arguments12, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean12, _ptfkit_quantiles12);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_k0 = {_ptfkit_mean12, _ptfkit_quantiles12[_ptfkit_j]};
+        const double k0_mean = pow(10.0, fitted_k0.mean);
+        const double k0_quantile = pow(10.0, fitted_k0.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments15[] = {ussand, ussilt, usclay, depth_m, oc};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[5], _ptfkit_arguments15, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean15, _ptfkit_quantiles15);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_l = {_ptfkit_mean15, _ptfkit_quantiles15[_ptfkit_j]};
+        const double l_mean = fitted_l.mean;
+        const double l_quantile = fitted_l.quantile;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[5] = l_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4 * _ptfkit_nq + _ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5 * _ptfkit_nq + _ptfkit_j] = l_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_34(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double caco3 = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    double _ptfkit_mean12 = NAN, _ptfkit_quantiles12[64];
+    double _ptfkit_mean15 = NAN, _ptfkit_quantiles15[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments12[] = {ussand, ussilt, usclay, depth_m, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[4], _ptfkit_arguments12, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean12, _ptfkit_quantiles12);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_k0 = {_ptfkit_mean12, _ptfkit_quantiles12[_ptfkit_j]};
+        const double k0_mean = pow(10.0, fitted_k0.mean);
+        const double k0_quantile = pow(10.0, fitted_k0.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments15[] = {ussand, ussilt, usclay, depth_m, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[5], _ptfkit_arguments15, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean15, _ptfkit_quantiles15);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_l = {_ptfkit_mean15, _ptfkit_quantiles15[_ptfkit_j]};
+        const double l_mean = fitted_l.mean;
+        const double l_quantile = fitted_l.quantile;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[5] = l_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4 * _ptfkit_nq + _ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5 * _ptfkit_nq + _ptfkit_j] = l_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_35(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double ph_h2o = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    double _ptfkit_mean12 = NAN, _ptfkit_quantiles12[64];
+    double _ptfkit_mean15 = NAN, _ptfkit_quantiles15[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments12[] = {ussand, ussilt, usclay, depth_m, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[4], _ptfkit_arguments12, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean12, _ptfkit_quantiles12);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_k0 = {_ptfkit_mean12, _ptfkit_quantiles12[_ptfkit_j]};
+        const double k0_mean = pow(10.0, fitted_k0.mean);
+        const double k0_quantile = pow(10.0, fitted_k0.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments15[] = {ussand, ussilt, usclay, depth_m, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[5], _ptfkit_arguments15, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean15, _ptfkit_quantiles15);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_l = {_ptfkit_mean15, _ptfkit_quantiles15[_ptfkit_j]};
+        const double l_mean = fitted_l.mean;
+        const double l_quantile = fitted_l.quantile;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[5] = l_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4 * _ptfkit_nq + _ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5 * _ptfkit_nq + _ptfkit_j] = l_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_36(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double cec = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    double _ptfkit_mean12 = NAN, _ptfkit_quantiles12[64];
+    double _ptfkit_mean15 = NAN, _ptfkit_quantiles15[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments12[] = {ussand, ussilt, usclay, depth_m, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[4], _ptfkit_arguments12, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean12, _ptfkit_quantiles12);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_k0 = {_ptfkit_mean12, _ptfkit_quantiles12[_ptfkit_j]};
+        const double k0_mean = pow(10.0, fitted_k0.mean);
+        const double k0_quantile = pow(10.0, fitted_k0.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments15[] = {ussand, ussilt, usclay, depth_m, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[5], _ptfkit_arguments15, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean15, _ptfkit_quantiles15);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_l = {_ptfkit_mean15, _ptfkit_quantiles15[_ptfkit_j]};
+        const double l_mean = fitted_l.mean;
+        const double l_quantile = fitted_l.quantile;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[5] = l_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4 * _ptfkit_nq + _ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5 * _ptfkit_nq + _ptfkit_j] = l_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_37(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double bd = _ptfkit_inputs[4];
+    const double ph_h2o = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    double _ptfkit_mean12 = NAN, _ptfkit_quantiles12[64];
+    double _ptfkit_mean15 = NAN, _ptfkit_quantiles15[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, bd, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, bd, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, bd, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, bd, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments12[] = {ussand, ussilt, usclay, depth_m, bd, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[4], _ptfkit_arguments12, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean12, _ptfkit_quantiles12);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_k0 = {_ptfkit_mean12, _ptfkit_quantiles12[_ptfkit_j]};
+        const double k0_mean = pow(10.0, fitted_k0.mean);
+        const double k0_quantile = pow(10.0, fitted_k0.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments15[] = {ussand, ussilt, usclay, depth_m, bd, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[5], _ptfkit_arguments15, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean15, _ptfkit_quantiles15);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_l = {_ptfkit_mean15, _ptfkit_quantiles15[_ptfkit_j]};
+        const double l_mean = fitted_l.mean;
+        const double l_quantile = fitted_l.quantile;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[5] = l_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4 * _ptfkit_nq + _ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5 * _ptfkit_nq + _ptfkit_j] = l_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_38(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double bd = _ptfkit_inputs[4];
+    const double cec = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    double _ptfkit_mean12 = NAN, _ptfkit_quantiles12[64];
+    double _ptfkit_mean15 = NAN, _ptfkit_quantiles15[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, bd, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, bd, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, bd, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, bd, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments12[] = {ussand, ussilt, usclay, depth_m, bd, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[4], _ptfkit_arguments12, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean12, _ptfkit_quantiles12);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_k0 = {_ptfkit_mean12, _ptfkit_quantiles12[_ptfkit_j]};
+        const double k0_mean = pow(10.0, fitted_k0.mean);
+        const double k0_quantile = pow(10.0, fitted_k0.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments15[] = {ussand, ussilt, usclay, depth_m, bd, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[5], _ptfkit_arguments15, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean15, _ptfkit_quantiles15);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_l = {_ptfkit_mean15, _ptfkit_quantiles15[_ptfkit_j]};
+        const double l_mean = fitted_l.mean;
+        const double l_quantile = fitted_l.quantile;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[5] = l_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4 * _ptfkit_nq + _ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5 * _ptfkit_nq + _ptfkit_j] = l_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_39(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double caco3 = _ptfkit_inputs[5];
+    const double ph_h2o = _ptfkit_inputs[6];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    double _ptfkit_mean12 = NAN, _ptfkit_quantiles12[64];
+    double _ptfkit_mean15 = NAN, _ptfkit_quantiles15[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m,
+                                                 oc,     caco3,  ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m,
+                                                 oc,     caco3,  ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m,
+                                                 oc,     caco3,  ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m,
+                                                 oc,     caco3,  ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments12[] = {ussand, ussilt, usclay, depth_m,
+                                                  oc,     caco3,  ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[4], _ptfkit_arguments12, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean12, _ptfkit_quantiles12);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_k0 = {_ptfkit_mean12, _ptfkit_quantiles12[_ptfkit_j]};
+        const double k0_mean = pow(10.0, fitted_k0.mean);
+        const double k0_quantile = pow(10.0, fitted_k0.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments15[] = {ussand, ussilt, usclay, depth_m,
+                                                  oc,     caco3,  ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[5], _ptfkit_arguments15, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean15, _ptfkit_quantiles15);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_l = {_ptfkit_mean15, _ptfkit_quantiles15[_ptfkit_j]};
+        const double l_mean = fitted_l.mean;
+        const double l_quantile = fitted_l.quantile;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[5] = l_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4 * _ptfkit_nq + _ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5 * _ptfkit_nq + _ptfkit_j] = l_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_40(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double caco3 = _ptfkit_inputs[5];
+    const double cec = _ptfkit_inputs[6];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    double _ptfkit_mean12 = NAN, _ptfkit_quantiles12[64];
+    double _ptfkit_mean15 = NAN, _ptfkit_quantiles15[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc, caco3, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, oc, caco3, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, oc, caco3, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, oc, caco3, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments12[] = {ussand, ussilt, usclay, depth_m, oc, caco3, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[4], _ptfkit_arguments12, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean12, _ptfkit_quantiles12);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_k0 = {_ptfkit_mean12, _ptfkit_quantiles12[_ptfkit_j]};
+        const double k0_mean = pow(10.0, fitted_k0.mean);
+        const double k0_quantile = pow(10.0, fitted_k0.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments15[] = {ussand, ussilt, usclay, depth_m, oc, caco3, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[5], _ptfkit_arguments15, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean15, _ptfkit_quantiles15);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_l = {_ptfkit_mean15, _ptfkit_quantiles15[_ptfkit_j]};
+        const double l_mean = fitted_l.mean;
+        const double l_quantile = fitted_l.quantile;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[5] = l_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4 * _ptfkit_nq + _ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5 * _ptfkit_nq + _ptfkit_j] = l_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_41(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double bd = _ptfkit_inputs[4];
+    const double caco3 = _ptfkit_inputs[5];
+    const double ph_h2o = _ptfkit_inputs[6];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    double _ptfkit_mean12 = NAN, _ptfkit_quantiles12[64];
+    double _ptfkit_mean15 = NAN, _ptfkit_quantiles15[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m,
+                                                 bd,     caco3,  ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m,
+                                                 bd,     caco3,  ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m,
+                                                 bd,     caco3,  ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m,
+                                                 bd,     caco3,  ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments12[] = {ussand, ussilt, usclay, depth_m,
+                                                  bd,     caco3,  ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[4], _ptfkit_arguments12, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean12, _ptfkit_quantiles12);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_k0 = {_ptfkit_mean12, _ptfkit_quantiles12[_ptfkit_j]};
+        const double k0_mean = pow(10.0, fitted_k0.mean);
+        const double k0_quantile = pow(10.0, fitted_k0.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments15[] = {ussand, ussilt, usclay, depth_m,
+                                                  bd,     caco3,  ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[5], _ptfkit_arguments15, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean15, _ptfkit_quantiles15);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_l = {_ptfkit_mean15, _ptfkit_quantiles15[_ptfkit_j]};
+        const double l_mean = fitted_l.mean;
+        const double l_quantile = fitted_l.quantile;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[5] = l_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4 * _ptfkit_nq + _ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5 * _ptfkit_nq + _ptfkit_j] = l_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_42(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double bd = _ptfkit_inputs[5];
+    const double caco3 = _ptfkit_inputs[6];
+    const double ph_h2o = _ptfkit_inputs[7];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    double _ptfkit_mean12 = NAN, _ptfkit_quantiles12[64];
+    double _ptfkit_mean15 = NAN, _ptfkit_quantiles15[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m,
+                                                 oc,     bd,     caco3,  ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 8, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m,
+                                                 oc,     bd,     caco3,  ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 8, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m,
+                                                 oc,     bd,     caco3,  ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 8, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m,
+                                                 oc,     bd,     caco3,  ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 8, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments12[] = {ussand, ussilt, usclay, depth_m,
+                                                  oc,     bd,     caco3,  ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[4], _ptfkit_arguments12, 8, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean12, _ptfkit_quantiles12);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_k0 = {_ptfkit_mean12, _ptfkit_quantiles12[_ptfkit_j]};
+        const double k0_mean = pow(10.0, fitted_k0.mean);
+        const double k0_quantile = pow(10.0, fitted_k0.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments15[] = {ussand, ussilt, usclay, depth_m,
+                                                  oc,     bd,     caco3,  ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[5], _ptfkit_arguments15, 8, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean15, _ptfkit_quantiles15);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_l = {_ptfkit_mean15, _ptfkit_quantiles15[_ptfkit_j]};
+        const double l_mean = fitted_l.mean;
+        const double l_quantile = fitted_l.quantile;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[5] = l_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4 * _ptfkit_nq + _ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5 * _ptfkit_nq + _ptfkit_j] = l_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_43(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double bd = _ptfkit_inputs[5];
+    const double caco3 = _ptfkit_inputs[6];
+    const double cec = _ptfkit_inputs[7];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    double _ptfkit_mean12 = NAN, _ptfkit_quantiles12[64];
+    double _ptfkit_mean15 = NAN, _ptfkit_quantiles15[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m,
+                                                 oc,     bd,     caco3,  cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 8, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m,
+                                                 oc,     bd,     caco3,  cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 8, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m,
+                                                 oc,     bd,     caco3,  cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 8, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m,
+                                                 oc,     bd,     caco3,  cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 8, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments12[] = {ussand, ussilt, usclay, depth_m,
+                                                  oc,     bd,     caco3,  cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[4], _ptfkit_arguments12, 8, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean12, _ptfkit_quantiles12);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_k0 = {_ptfkit_mean12, _ptfkit_quantiles12[_ptfkit_j]};
+        const double k0_mean = pow(10.0, fitted_k0.mean);
+        const double k0_quantile = pow(10.0, fitted_k0.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments15[] = {ussand, ussilt, usclay, depth_m,
+                                                  oc,     bd,     caco3,  cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[5], _ptfkit_arguments15, 8, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean15, _ptfkit_quantiles15);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_l = {_ptfkit_mean15, _ptfkit_quantiles15[_ptfkit_j]};
+        const double l_mean = fitted_l.mean;
+        const double l_quantile = fitted_l.quantile;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[5] = l_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4 * _ptfkit_nq + _ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5 * _ptfkit_nq + _ptfkit_j] = l_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_44(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double bd = _ptfkit_inputs[5];
+    const double ph_h2o = _ptfkit_inputs[6];
+    const double cec = _ptfkit_inputs[7];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    double _ptfkit_mean12 = NAN, _ptfkit_quantiles12[64];
+    double _ptfkit_mean15 = NAN, _ptfkit_quantiles15[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m,
+                                                 oc,     bd,     ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 8, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m,
+                                                 oc,     bd,     ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 8, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m,
+                                                 oc,     bd,     ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 8, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m,
+                                                 oc,     bd,     ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 8, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments12[] = {ussand, ussilt, usclay, depth_m,
+                                                  oc,     bd,     ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[4], _ptfkit_arguments12, 8, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean12, _ptfkit_quantiles12);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_k0 = {_ptfkit_mean12, _ptfkit_quantiles12[_ptfkit_j]};
+        const double k0_mean = pow(10.0, fitted_k0.mean);
+        const double k0_quantile = pow(10.0, fitted_k0.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments15[] = {ussand, ussilt, usclay, depth_m,
+                                                  oc,     bd,     ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[5], _ptfkit_arguments15, 8, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean15, _ptfkit_quantiles15);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_l = {_ptfkit_mean15, _ptfkit_quantiles15[_ptfkit_j]};
+        const double l_mean = fitted_l.mean;
+        const double l_quantile = fitted_l.quantile;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = k0_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[5] = l_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[6] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+        _ptfkit_quantiles[4 * _ptfkit_nq + _ptfkit_j] = k0_quantile;
+        _ptfkit_quantiles[5 * _ptfkit_nq + _ptfkit_j] = l_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_45(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 4, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_46(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_47(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double bd = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, bd};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_48(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double caco3 = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_49(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double ph_h2o = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_50(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 4, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 4, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 4, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 4, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_51(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, oc};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, oc};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, oc};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_52(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double bd = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, bd};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, bd};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, bd};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, bd};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_53(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double caco3 = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_54(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double ph_h2o = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_55(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double cec = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_56(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double bd = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc, bd};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, oc, bd};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, oc, bd};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, oc, bd};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_57(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double caco3 = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, oc, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, oc, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, oc, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_58(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double ph_h2o = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, oc, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, oc, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, oc, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_59(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double cec = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, oc, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, oc, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, oc, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_60(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double bd = _ptfkit_inputs[4];
+    const double caco3 = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, bd, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, bd, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, bd, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, bd, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_61(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double bd = _ptfkit_inputs[4];
+    const double ph_h2o = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, bd, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, bd, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, bd, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, bd, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_62(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double bd = _ptfkit_inputs[4];
+    const double cec = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, bd, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, bd, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, bd, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, bd, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_63(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double caco3 = _ptfkit_inputs[4];
+    const double ph_h2o = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, caco3, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, caco3, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, caco3, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, caco3, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_64(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double caco3 = _ptfkit_inputs[4];
+    const double cec = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, caco3, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, caco3, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, caco3, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, caco3, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_65(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double ph_h2o = _ptfkit_inputs[4];
+    const double cec = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_66(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double caco3 = _ptfkit_inputs[5];
+    const double cec = _ptfkit_inputs[6];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc, caco3, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, oc, caco3, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, oc, caco3, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, oc, caco3, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_67(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double ph_h2o = _ptfkit_inputs[5];
+    const double cec = _ptfkit_inputs[6];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc, ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, oc, ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, oc, ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, oc, ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_68(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double bd = _ptfkit_inputs[4];
+    const double caco3 = _ptfkit_inputs[5];
+    const double cec = _ptfkit_inputs[6];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, bd, caco3, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, bd, caco3, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, bd, caco3, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, bd, caco3, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_69(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double bd = _ptfkit_inputs[4];
+    const double ph_h2o = _ptfkit_inputs[5];
+    const double cec = _ptfkit_inputs[6];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, bd, ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m, bd, ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m, bd, ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m, bd, ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_70(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double bd = _ptfkit_inputs[5];
+    const double ph_h2o = _ptfkit_inputs[6];
+    const double cec = _ptfkit_inputs[7];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m,
+                                                 oc,     bd,     ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 8, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m,
+                                                 oc,     bd,     ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 8, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m,
+                                                 oc,     bd,     ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 8, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m,
+                                                 oc,     bd,     ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 8, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_71(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 4, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_wp = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_wp.mean;
+        const double wp_quantile = fitted_wp.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = wp_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_72(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_wp = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_wp.mean;
+        const double wp_quantile = fitted_wp.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = wp_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_73(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double ph_h2o = _ptfkit_inputs[4];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 5, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_wp = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_wp.mean;
+        const double wp_quantile = fitted_wp.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = wp_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_74(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double bd = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc, bd};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_wp = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_wp.mean;
+        const double wp_quantile = fitted_wp.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = wp_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_75(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double caco3 = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_wp = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_wp.mean;
+        const double wp_quantile = fitted_wp.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = wp_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_76(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double ph_h2o = _ptfkit_inputs[5];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc, ph_h2o};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 6, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_wp = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_wp.mean;
+        const double wp_quantile = fitted_wp.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = wp_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_77(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double oc = _ptfkit_inputs[4];
+    const double bd = _ptfkit_inputs[5];
+    const double caco3 = _ptfkit_inputs[6];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m, oc, bd, caco3};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_wp = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double mean = fitted_wp.mean;
+        const double wp_quantile = fitted_wp.quantile;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = wp_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_78(
+    const ptfkit_euptf2_model *_ptfkit_model, const double *_ptfkit_inputs,
+    const double *_ptfkit_probabilities, size_t _ptfkit_nq, double *_ptfkit_means,
+    double *_ptfkit_quantiles) {
+    const double ussand = _ptfkit_inputs[0];
+    const double ussilt = _ptfkit_inputs[1];
+    const double usclay = _ptfkit_inputs[2];
+    const double depth_m = _ptfkit_inputs[3];
+    const double caco3 = _ptfkit_inputs[4];
+    const double ph_h2o = _ptfkit_inputs[5];
+    const double cec = _ptfkit_inputs[6];
+    double _ptfkit_mean0 = NAN, _ptfkit_quantiles0[64];
+    double _ptfkit_mean3 = NAN, _ptfkit_quantiles3[64];
+    double _ptfkit_mean6 = NAN, _ptfkit_quantiles6[64];
+    double _ptfkit_mean9 = NAN, _ptfkit_quantiles9[64];
+    for (size_t _ptfkit_j = 0; _ptfkit_j < _ptfkit_nq; ++_ptfkit_j) {
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments0[] = {ussand, ussilt, usclay, depth_m,
+                                                 caco3,  ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[0], _ptfkit_arguments0, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean0, _ptfkit_quantiles0);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_ths = {_ptfkit_mean0, _ptfkit_quantiles0[_ptfkit_j]};
+        const double ths_mean = fitted_ths.mean;
+        const double ths_quantile = fitted_ths.quantile;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments3[] = {ussand, ussilt, usclay, depth_m,
+                                                 caco3,  ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[1], _ptfkit_arguments3, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean3, _ptfkit_quantiles3);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_thr = {_ptfkit_mean3, _ptfkit_quantiles3[_ptfkit_j]};
+        const double thr_mean = pow(10.0, fitted_thr.mean) - 1.0;
+        const double thr_quantile = pow(10.0, fitted_thr.quantile) - 1.0;
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments6[] = {ussand, ussilt, usclay, depth_m,
+                                                 caco3,  ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[2], _ptfkit_arguments6, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean6, _ptfkit_quantiles6);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_alp = {_ptfkit_mean6, _ptfkit_quantiles6[_ptfkit_j]};
+        const double alp_mean = pow(10.0, fitted_alp.mean);
+        const double alp_quantile = pow(10.0, fitted_alp.quantile);
+        if (_ptfkit_j == 0) {
+            const double _ptfkit_arguments9[] = {ussand, ussilt, usclay, depth_m,
+                                                 caco3,  ph_h2o, cec};
+            ptfkit_model_status _ptfkit_status = ptfkit_detail_qrf_statistics(
+                _ptfkit_model->detail_forests[3], _ptfkit_arguments9, 7, _ptfkit_probabilities,
+                _ptfkit_nq, &_ptfkit_mean9, _ptfkit_quantiles9);
+            if (_ptfkit_status != PTFKIT_MODEL_OK)
+                return _ptfkit_status;
+        }
+        const struct {
+            double mean, quantile;
+        } fitted_n = {_ptfkit_mean9, _ptfkit_quantiles9[_ptfkit_j]};
+        const double n_mean = pow(10.0, fitted_n.mean) + 1.0;
+        const double n_quantile = pow(10.0, fitted_n.quantile) + 1.0;
+        const double m_mean = 1.0 - 1.0 / n_mean;
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[0] = ths_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[1] = thr_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[2] = alp_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[3] = n_mean;
+        }
+        if (_ptfkit_j == 0) {
+            _ptfkit_means[4] = m_mean;
+        }
+        _ptfkit_quantiles[0 * _ptfkit_nq + _ptfkit_j] = ths_quantile;
+        _ptfkit_quantiles[1 * _ptfkit_nq + _ptfkit_j] = thr_quantile;
+        _ptfkit_quantiles[2 * _ptfkit_nq + _ptfkit_j] = alp_quantile;
+        _ptfkit_quantiles[3 * _ptfkit_nq + _ptfkit_j] = n_quantile;
+    }
+    return PTFKIT_MODEL_OK;
+}
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_dispatch(const ptfkit_euptf2_model *model,
+                                                                   const double *inputs,
+                                                                   const double *probabilities,
+                                                                   size_t nq, double *means,
+                                                                   double *quantiles) {
+    switch (model->detail_contract->id) {
     case 1:
-        return pow(10, value);
+        return ptfkit_detail_qrf_calculation_1(model, inputs, probabilities, nq, means, quantiles);
     case 2:
-        return pow(10, value) - 1;
+        return ptfkit_detail_qrf_calculation_2(model, inputs, probabilities, nq, means, quantiles);
+    case 3:
+        return ptfkit_detail_qrf_calculation_3(model, inputs, probabilities, nq, means, quantiles);
+    case 4:
+        return ptfkit_detail_qrf_calculation_4(model, inputs, probabilities, nq, means, quantiles);
+    case 5:
+        return ptfkit_detail_qrf_calculation_5(model, inputs, probabilities, nq, means, quantiles);
+    case 6:
+        return ptfkit_detail_qrf_calculation_6(model, inputs, probabilities, nq, means, quantiles);
+    case 7:
+        return ptfkit_detail_qrf_calculation_7(model, inputs, probabilities, nq, means, quantiles);
+    case 8:
+        return ptfkit_detail_qrf_calculation_8(model, inputs, probabilities, nq, means, quantiles);
+    case 9:
+        return ptfkit_detail_qrf_calculation_9(model, inputs, probabilities, nq, means, quantiles);
+    case 10:
+        return ptfkit_detail_qrf_calculation_10(model, inputs, probabilities, nq, means, quantiles);
+    case 11:
+        return ptfkit_detail_qrf_calculation_11(model, inputs, probabilities, nq, means, quantiles);
+    case 12:
+        return ptfkit_detail_qrf_calculation_12(model, inputs, probabilities, nq, means, quantiles);
+    case 13:
+        return ptfkit_detail_qrf_calculation_13(model, inputs, probabilities, nq, means, quantiles);
+    case 14:
+        return ptfkit_detail_qrf_calculation_14(model, inputs, probabilities, nq, means, quantiles);
+    case 15:
+        return ptfkit_detail_qrf_calculation_15(model, inputs, probabilities, nq, means, quantiles);
+    case 16:
+        return ptfkit_detail_qrf_calculation_16(model, inputs, probabilities, nq, means, quantiles);
+    case 17:
+        return ptfkit_detail_qrf_calculation_17(model, inputs, probabilities, nq, means, quantiles);
+    case 18:
+        return ptfkit_detail_qrf_calculation_18(model, inputs, probabilities, nq, means, quantiles);
+    case 19:
+        return ptfkit_detail_qrf_calculation_19(model, inputs, probabilities, nq, means, quantiles);
+    case 20:
+        return ptfkit_detail_qrf_calculation_20(model, inputs, probabilities, nq, means, quantiles);
+    case 21:
+        return ptfkit_detail_qrf_calculation_21(model, inputs, probabilities, nq, means, quantiles);
+    case 22:
+        return ptfkit_detail_qrf_calculation_22(model, inputs, probabilities, nq, means, quantiles);
+    case 23:
+        return ptfkit_detail_qrf_calculation_23(model, inputs, probabilities, nq, means, quantiles);
+    case 24:
+        return ptfkit_detail_qrf_calculation_24(model, inputs, probabilities, nq, means, quantiles);
+    case 25:
+        return ptfkit_detail_qrf_calculation_25(model, inputs, probabilities, nq, means, quantiles);
+    case 26:
+        return ptfkit_detail_qrf_calculation_26(model, inputs, probabilities, nq, means, quantiles);
+    case 27:
+        return ptfkit_detail_qrf_calculation_27(model, inputs, probabilities, nq, means, quantiles);
+    case 28:
+        return ptfkit_detail_qrf_calculation_28(model, inputs, probabilities, nq, means, quantiles);
+    case 29:
+        return ptfkit_detail_qrf_calculation_29(model, inputs, probabilities, nq, means, quantiles);
+    case 30:
+        return ptfkit_detail_qrf_calculation_30(model, inputs, probabilities, nq, means, quantiles);
+    case 31:
+        return ptfkit_detail_qrf_calculation_31(model, inputs, probabilities, nq, means, quantiles);
+    case 32:
+        return ptfkit_detail_qrf_calculation_32(model, inputs, probabilities, nq, means, quantiles);
+    case 33:
+        return ptfkit_detail_qrf_calculation_33(model, inputs, probabilities, nq, means, quantiles);
+    case 34:
+        return ptfkit_detail_qrf_calculation_34(model, inputs, probabilities, nq, means, quantiles);
+    case 35:
+        return ptfkit_detail_qrf_calculation_35(model, inputs, probabilities, nq, means, quantiles);
+    case 36:
+        return ptfkit_detail_qrf_calculation_36(model, inputs, probabilities, nq, means, quantiles);
+    case 37:
+        return ptfkit_detail_qrf_calculation_37(model, inputs, probabilities, nq, means, quantiles);
+    case 38:
+        return ptfkit_detail_qrf_calculation_38(model, inputs, probabilities, nq, means, quantiles);
+    case 39:
+        return ptfkit_detail_qrf_calculation_39(model, inputs, probabilities, nq, means, quantiles);
+    case 40:
+        return ptfkit_detail_qrf_calculation_40(model, inputs, probabilities, nq, means, quantiles);
+    case 41:
+        return ptfkit_detail_qrf_calculation_41(model, inputs, probabilities, nq, means, quantiles);
+    case 42:
+        return ptfkit_detail_qrf_calculation_42(model, inputs, probabilities, nq, means, quantiles);
+    case 43:
+        return ptfkit_detail_qrf_calculation_43(model, inputs, probabilities, nq, means, quantiles);
+    case 44:
+        return ptfkit_detail_qrf_calculation_44(model, inputs, probabilities, nq, means, quantiles);
+    case 45:
+        return ptfkit_detail_qrf_calculation_45(model, inputs, probabilities, nq, means, quantiles);
+    case 46:
+        return ptfkit_detail_qrf_calculation_46(model, inputs, probabilities, nq, means, quantiles);
+    case 47:
+        return ptfkit_detail_qrf_calculation_47(model, inputs, probabilities, nq, means, quantiles);
+    case 48:
+        return ptfkit_detail_qrf_calculation_48(model, inputs, probabilities, nq, means, quantiles);
+    case 49:
+        return ptfkit_detail_qrf_calculation_49(model, inputs, probabilities, nq, means, quantiles);
+    case 50:
+        return ptfkit_detail_qrf_calculation_50(model, inputs, probabilities, nq, means, quantiles);
+    case 51:
+        return ptfkit_detail_qrf_calculation_51(model, inputs, probabilities, nq, means, quantiles);
+    case 52:
+        return ptfkit_detail_qrf_calculation_52(model, inputs, probabilities, nq, means, quantiles);
+    case 53:
+        return ptfkit_detail_qrf_calculation_53(model, inputs, probabilities, nq, means, quantiles);
+    case 54:
+        return ptfkit_detail_qrf_calculation_54(model, inputs, probabilities, nq, means, quantiles);
+    case 55:
+        return ptfkit_detail_qrf_calculation_55(model, inputs, probabilities, nq, means, quantiles);
+    case 56:
+        return ptfkit_detail_qrf_calculation_56(model, inputs, probabilities, nq, means, quantiles);
+    case 57:
+        return ptfkit_detail_qrf_calculation_57(model, inputs, probabilities, nq, means, quantiles);
+    case 58:
+        return ptfkit_detail_qrf_calculation_58(model, inputs, probabilities, nq, means, quantiles);
+    case 59:
+        return ptfkit_detail_qrf_calculation_59(model, inputs, probabilities, nq, means, quantiles);
+    case 60:
+        return ptfkit_detail_qrf_calculation_60(model, inputs, probabilities, nq, means, quantiles);
+    case 61:
+        return ptfkit_detail_qrf_calculation_61(model, inputs, probabilities, nq, means, quantiles);
+    case 62:
+        return ptfkit_detail_qrf_calculation_62(model, inputs, probabilities, nq, means, quantiles);
+    case 63:
+        return ptfkit_detail_qrf_calculation_63(model, inputs, probabilities, nq, means, quantiles);
+    case 64:
+        return ptfkit_detail_qrf_calculation_64(model, inputs, probabilities, nq, means, quantiles);
+    case 65:
+        return ptfkit_detail_qrf_calculation_65(model, inputs, probabilities, nq, means, quantiles);
+    case 66:
+        return ptfkit_detail_qrf_calculation_66(model, inputs, probabilities, nq, means, quantiles);
+    case 67:
+        return ptfkit_detail_qrf_calculation_67(model, inputs, probabilities, nq, means, quantiles);
+    case 68:
+        return ptfkit_detail_qrf_calculation_68(model, inputs, probabilities, nq, means, quantiles);
+    case 69:
+        return ptfkit_detail_qrf_calculation_69(model, inputs, probabilities, nq, means, quantiles);
+    case 70:
+        return ptfkit_detail_qrf_calculation_70(model, inputs, probabilities, nq, means, quantiles);
+    case 71:
+        return ptfkit_detail_qrf_calculation_71(model, inputs, probabilities, nq, means, quantiles);
+    case 72:
+        return ptfkit_detail_qrf_calculation_72(model, inputs, probabilities, nq, means, quantiles);
+    case 73:
+        return ptfkit_detail_qrf_calculation_73(model, inputs, probabilities, nq, means, quantiles);
+    case 74:
+        return ptfkit_detail_qrf_calculation_74(model, inputs, probabilities, nq, means, quantiles);
+    case 75:
+        return ptfkit_detail_qrf_calculation_75(model, inputs, probabilities, nq, means, quantiles);
+    case 76:
+        return ptfkit_detail_qrf_calculation_76(model, inputs, probabilities, nq, means, quantiles);
+    case 77:
+        return ptfkit_detail_qrf_calculation_77(model, inputs, probabilities, nq, means, quantiles);
+    case 78:
+        return ptfkit_detail_qrf_calculation_78(model, inputs, probabilities, nq, means, quantiles);
     default:
-        return pow(10, value) + 1;
+        return PTFKIT_MODEL_INPUT;
     }
 }
-/* Quantiles are parameter-major. NULL probabilities selects the five defaults,
-   with nq=5. Counts must match the contract and supplied storage exactly. */
+
+/* Quantiles are parameter-major. NULL selects the specification defaults; nq
+   must match their count. All counts must match the contract and storage. */
 PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_euptf2_predict(const ptfkit_euptf2_model *model,
                                                               const double *inputs, size_t nin,
                                                               const double *probabilities,
@@ -1051,30 +6367,19 @@ PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_euptf2_predict(const ptfkit_euptf
     if (!model || nq < 1 || nq > 64)
         return PTFKIT_MODEL_INPUT;
     const ptfkit_euptf2_contract *c = model->detail_contract;
-    if (nin != c->inputs || nm != c->means || nv != c->components * nq)
+    if (!inputs || nin != c->inputs || nm != c->means || nv != c->components * nq)
         return PTFKIT_MODEL_INPUT;
-    const double defaults[5] = {.05, .25, .5, .75, .95};
     if (!probabilities) {
-        if (nq != 5)
+        if (nq != c->default_count)
             return PTFKIT_MODEL_INPUT;
-        probabilities = defaults;
+        probabilities = c->default_probabilities;
     }
+    for (size_t i = 0; i < nin; ++i)
+        if (isnan(inputs[i]))
+            return PTFKIT_MODEL_INPUT;
     for (size_t i = 0; i < nq; ++i)
         if (!(probabilities[i] > 0 && probabilities[i] < 1))
             return PTFKIT_MODEL_INPUT;
-    for (size_t i = 0; i < c->components; ++i) {
-        ptfkit_model_status status =
-            ptfkit_detail_qrf_statistics(model->detail_forests[i], inputs, nin, probabilities, nq,
-                                         means + i, quantiles + i * nq);
-        if (status != PTFKIT_MODEL_OK)
-            return status;
-        means[i] = ptfkit_detail_euptf2_transform(means[i], c->transforms[i]);
-        for (size_t j = 0; j < nq; ++j)
-            quantiles[i * nq + j] =
-                ptfkit_detail_euptf2_transform(quantiles[i * nq + j], c->transforms[i]);
-    }
-    if (c->means > c->components)
-        means[c->components] = 1 - 1 / means[3];
-    return PTFKIT_MODEL_OK;
+    return ptfkit_detail_qrf_dispatch(model, inputs, probabilities, nq, means, quantiles);
 }
 #endif

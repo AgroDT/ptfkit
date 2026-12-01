@@ -19,7 +19,7 @@ static void put_u32(unsigned char *bytes, uint32_t value) {
     for (size_t i = 0; i < 4; ++i)
         bytes[i] = (unsigned char)(value >> (8 * i));
 }
-static void check_multivariate(void) {
+static void check_multivariate_container(void) {
     const ptfkit_euptf2_contract contract = {9,
                                              "synthetic",
                                              "",
@@ -45,25 +45,16 @@ static void check_multivariate(void) {
     assert(offset == sizeof(bytes));
     ptfkit_euptf2_model *model = NULL;
     assert(ptfkit_detail_euptf2_parse(&contract, bytes, sizeof(bytes), &model) == PTFKIT_MODEL_OK);
-    double inputs[9] = {0, 0, 0, 0, 0, 0, 0, 0, 30}, means[7], q[30];
-    assert(ptfkit_euptf2_predict(model, inputs, 9, NULL, 5, means, 7, q, 30) == PTFKIT_MODEL_OK);
-    const double root10 = 3.1622776601683795;
-    const double expected_means[] = {.5, root10 - 1,          root10, root10 + 1, root10,
-                                     .5, 1 - 1 / (root10 + 1)};
-    const double expected_q[] = {.23, .35, .5, .65, .77};
-    for (size_t i = 0; i < 7; ++i)
-        assert(fabs(means[i] - expected_means[i]) < 1e-14);
-    for (size_t i = 0; i < 5; ++i)
-        assert(fabs(q[i] - expected_q[i]) < 1e-14);
-    assert(fabs(q[10] - 1.6982436524617444) < 1e-13);
+    double inputs[9] = {0, 0, 0, 0, 0, 0, 0, 0, 30};
     const double custom[] = {.95, .05, .5};
-    assert(ptfkit_euptf2_predict(model, inputs, 9, custom, 3, means, 7, q, 18) == PTFKIT_MODEL_OK);
-    assert(fabs(q[0] - .77) < 1e-14 && fabs(q[1] - .23) < 1e-14 && fabs(q[2] - .5) < 1e-14);
-    const double invalid[] = {0, .5};
-    assert(ptfkit_euptf2_predict(model, inputs, 9, invalid, 2, means, 7, q, 12) ==
-           PTFKIT_MODEL_INPUT);
-    inputs[8] = NAN;
-    assert(ptfkit_euptf2_predict(model, inputs, 9, NULL, 5, means, 7, q, 30) == PTFKIT_MODEL_INPUT);
+    for (size_t component = 0; component < 6; ++component) {
+        double mean, quantiles[3];
+        assert(ptfkit_detail_qrf_statistics(model->detail_forests[component], inputs, 9, custom, 3,
+                                            &mean, quantiles) == PTFKIT_MODEL_OK);
+        assert(fabs(mean - .5) < 1e-14);
+        assert(fabs(quantiles[0] - .77) < 1e-14 && fabs(quantiles[1] - .23) < 1e-14 &&
+               fabs(quantiles[2] - .5) < 1e-14);
+    }
     ptfkit_euptf2_free(model);
     for (size_t i = 8; i <= 20; i += 4) {
         bytes[i] ^= 1;
@@ -87,7 +78,7 @@ static void reject_authenticated(unsigned char *bytes, size_t size) {
 }
 
 int main(void) {
-    check_multivariate();
+    check_multivariate_container();
     assert(sizeof(fixture) == 136);
     ptfkit_euptf2_ths *model = NULL;
     assert(ptfkit_euptf2_ths_from_bytes(fixture, sizeof(fixture), &model) ==

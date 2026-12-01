@@ -205,7 +205,8 @@ fn module_tokens(
                 VariableValue::Expression(_)
                 | VariableValue::Tree(_)
                 | VariableValue::Forest(_)
-                | VariableValue::Neural(_) => None,
+                | VariableValue::Neural(_)
+                | VariableValue::Qrf(_) => None,
             }
         }
         ResultBinding::Fields | ResultBinding::RecordVariable(_) => None,
@@ -220,7 +221,9 @@ fn module_tokens(
         .map(|variable| {
             let name = format_ident!("{}", variable.name);
             match &variable.value {
-                VariableValue::Neural(_) => unreachable!("neural functions use the dense backend"),
+                VariableValue::Neural(_) | VariableValue::Qrf(_) => {
+                    unreachable!("neural functions use the dense backend")
+                }
                 VariableValue::Expression(expression) => {
                     let expression = expression_tokens(expression, &inputs, &ir.variables)?.tokens;
                     Ok(quote!(let #name = #expression;))
@@ -313,7 +316,7 @@ fn output_tokens(
                 .name;
             let expression = match terminal_output {
                 Some(variable) => match &variable.value {
-                    VariableValue::Neural(_) => {
+                    VariableValue::Neural(_) | VariableValue::Qrf(_) => {
                         unreachable!("neural functions use the dense backend")
                     }
                     VariableValue::Expression(expression) => {
@@ -489,7 +492,8 @@ fn tree_definitions<'a>(functions: &[&'a CompiledFunction]) -> Vec<&'a TreeDefin
             VariableValue::Expression(_)
             | VariableValue::RecordLookup(_)
             | VariableValue::Forest(_)
-            | VariableValue::Neural(_) => None,
+            | VariableValue::Neural(_)
+            | VariableValue::Qrf(_) => None,
         })
         .filter(|definition| names.insert(definition.name.as_str()))
         .collect()
@@ -549,7 +553,8 @@ fn forest_definitions<'a>(functions: &[&'a CompiledFunction]) -> Vec<&'a RandomF
             VariableValue::Expression(_)
             | VariableValue::RecordLookup(_)
             | VariableValue::Tree(_)
-            | VariableValue::Neural(_) => None,
+            | VariableValue::Neural(_)
+            | VariableValue::Qrf(_) => None,
         })
         .filter(|definition| names.insert(definition.name.as_str()))
         .collect()
@@ -618,7 +623,8 @@ fn lookup_conversion_tokens(functions: &[&CompiledFunction]) -> Vec<TokenStream>
             VariableValue::Expression(_)
             | VariableValue::Tree(_)
             | VariableValue::Forest(_)
-            | VariableValue::Neural(_) => None,
+            | VariableValue::Neural(_)
+            | VariableValue::Qrf(_) => None,
         })
         .filter(|lookup| names.insert((lookup.enum_type.clone(), lookup.output.name.clone())))
         .map(|lookup| {

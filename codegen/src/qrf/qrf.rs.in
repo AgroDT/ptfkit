@@ -116,6 +116,7 @@ pub struct Euptf2Descriptor {
     pub(crate) id: usize,
     sha256: &'static str,
     transforms: &'static [u32],
+    default_probabilities: &'static [f64],
 }
 @EUPTF2_RUST_CONTRACTS@
 
@@ -136,13 +137,6 @@ pub struct Euptf2Prediction {
 pub struct Euptf2Model {
     descriptor: &'static Euptf2Descriptor,
     forests: Vec<Euptf2Ths>,
-}
-
-fn output_transform(value: f64, transform: u32) -> f64 {
-    match transform {
-        0 => value, 1 => 10.0_f64.powf(value), 2 => 10.0_f64.powf(value)-1.0,
-        3 => 10.0_f64.powf(value)+1.0, _ => unreachable!(),
-    }
 }
 
 impl Euptf2Model {
@@ -177,7 +171,7 @@ impl Euptf2Model {
     }
     /// Mean and the original default .05/.25/.5/.75/.95 conditional quantiles.
     pub fn predict(&self, inputs: &[f64]) -> Result<Euptf2Prediction, ModelError> {
-        self.predict_quantiles(inputs, &[0.05,0.25,0.5,0.75,0.95])
+        self.predict_quantiles(inputs, self.descriptor.default_probabilities)
     }
     /// Between one and 64 probabilities, each strictly inside (0,1).
     /// Back-transform aggregated means and quantiles, never individual tree means.
@@ -185,19 +179,13 @@ impl Euptf2Model {
         if probabilities.is_empty() || probabilities.len()>64 || probabilities.iter().any(|p| !(*p>0.0 && *p<1.0)) {
             return Err(ModelError::Input);
         }
-        let mut mean = Vec::new();
-        let mut quantiles = Vec::new();
-        for (forest, transform) in self.forests.iter().zip(self.descriptor.transforms) {
-            let (m, q) = forest.statistics(inputs, probabilities)?;
-            mean.push(output_transform(m, *transform));
-            quantiles.push(q.into_iter().map(|v| output_transform(v, *transform)).collect());
-        }
-        if self.descriptor.mean_outputs.len() > self.forests.len() {
-            mean.push(1.0-1.0/mean[3]);
-        }
-        Ok(Euptf2Prediction { mean, quantiles, probabilities: probabilities.to_vec() })
+        if inputs.len()!=self.descriptor.inputs.len() || inputs.iter().any(|v|v.is_nan()) {return Err(ModelError::Input);}
+        match self.descriptor.id { @QRF_DISPATCH@ _=>Err(ModelError::Input) }
+
     }
 }
+
+@QRF_CALCULATIONS@
 
 #[cfg(test)]
 mod tests {
@@ -250,11 +238,11 @@ mod tests {
         for bytes in bad { assert!(matches!(decode(&bytes), Err(ModelError::Format))); }
     }
     #[test]
-    fn multivariate_transforms_quantile_order_and_derived_m() {
+    fn multivariate_container_preserves_raw_forests_and_quantile_order() {
         static CONTRACT: Euptf2Descriptor = Euptf2Descriptor {
             name:"synthetic", id:9, sha256:"", inputs:&["a","b","c","d","e","f","g","h","i"],
             mean_outputs:&["THS","THR","ALP","N","K0","L","M"],
-            quantile_outputs:&["THS","THR","ALP","N","K0","L"], transforms:&[0,2,1,3,1,0],
+            quantile_outputs:&["THS","THR","ALP","N","K0","L"], transforms:&[0,2,1,3,1,0],default_probabilities:&[0.05,0.25,0.5,0.75,0.95],
         };
         let mut forest=fixture();
         forest[28..32].copy_from_slice(&8u32.to_le_bytes());
@@ -263,17 +251,12 @@ mod tests {
         for transform in CONTRACT.transforms { bytes.extend(transform.to_le_bytes()); bytes.extend(&forest[12..]); }
         let model=Euptf2Model::parse(&CONTRACT,&bytes).unwrap();
         let inputs=[0.,0.,0.,0.,0.,0.,0.,0.,30.];
-        let prediction=model.predict(&inputs).unwrap();
-        let root10=3.1622776601683795;
-        let means=[0.5,root10-1.,root10,root10+1.,root10,0.5,1.-1./(root10+1.)];
-        for (actual,expected) in prediction.mean.iter().zip(means) {assert!((actual-expected).abs()<1e-14);}
-        assert_eq!(prediction.quantiles.len(),6);
-        for (a,e) in prediction.quantiles[0].iter().zip([0.23,0.35,0.5,0.65,0.77]) {assert!((a-e).abs()<1e-14);}
-        for (a,e) in prediction.quantiles[2].iter().zip([1.6982436524617444,2.2387211385683394,3.1622776601683795,4.466835921509632,5.88843655355589]) {assert!((a-e).abs()<1e-13);}
-        let custom=model.predict_quantiles(&inputs,&[0.95,0.05,0.5]).unwrap();
-        for (a,e) in custom.quantiles[0].iter().zip([0.77,0.23,0.5]) {assert!((a-e).abs()<1e-14);}
-        for p in [vec![],vec![0.],vec![1.],vec![f64::NAN],vec![0.5;65]] {assert!(matches!(model.predict_quantiles(&inputs,&p),Err(ModelError::Input)));}
-        assert!(matches!(model.predict(&inputs[..8]),Err(ModelError::Input)));
+        for forest in &model.forests {
+            let (mean, quantiles)=forest.statistics(&inputs,&[0.95,0.05,0.5]).unwrap();
+            assert!((mean-0.5).abs()<1e-14);
+            for (a,e) in quantiles.iter().zip([0.77,0.23,0.5]) {assert!((a-e).abs()<1e-14);}
+        }
+        assert!(matches!(model.forests[0].statistics(&inputs[..8],&[0.5]),Err(ModelError::Input)));
         for offset in [8,12,16,20] {let mut changed=bytes.clone(); changed[offset]^=1; assert!(matches!(Euptf2Model::parse(&CONTRACT,&changed),Err(ModelError::Format)));}
     }
 }

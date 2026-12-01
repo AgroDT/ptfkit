@@ -367,7 +367,7 @@ impl Render for NativeFunction<'_> {
                 .take(self.function.ir.variables.len() - usize::from(self.terminal))
             {
                 match &variable.value {
-                    VariableValue::Neural(_) => {
+                    VariableValue::Neural(_) | VariableValue::Qrf(_) => {
                         unreachable!("neural functions use the dense backend")
                     }
                     VariableValue::Expression(expression) => {
@@ -429,7 +429,7 @@ impl NativeFunction<'_> {
                     .expect("terminal variable")
                     .value
                 {
-                    VariableValue::Neural(_) => {
+                    VariableValue::Neural(_) | VariableValue::Qrf(_) => {
                         unreachable!("neural functions use the dense backend")
                     }
                     VariableValue::Expression(expression) => {
@@ -545,7 +545,8 @@ fn lookup_definitions<'a>(functions: &[&'a CompiledFunction]) -> Vec<&'a RecordL
             VariableValue::Expression(_)
             | VariableValue::Tree(_)
             | VariableValue::Forest(_)
-            | VariableValue::Neural(_) => None,
+            | VariableValue::Neural(_)
+            | VariableValue::Qrf(_) => None,
         })
         .filter(|lookup| names.insert((lookup.enum_type.clone(), lookup.output.name.clone())))
         .collect()
@@ -561,7 +562,8 @@ fn tree_definitions<'a>(functions: &[&'a CompiledFunction]) -> Vec<&'a TreeDefin
             VariableValue::Expression(_)
             | VariableValue::RecordLookup(_)
             | VariableValue::Forest(_)
-            | VariableValue::Neural(_) => None,
+            | VariableValue::Neural(_)
+            | VariableValue::Qrf(_) => None,
         })
         .filter(|definition| names.insert(definition.name.as_str()))
         .collect()
@@ -577,7 +579,8 @@ fn forest_definitions<'a>(functions: &[&'a CompiledFunction]) -> Vec<&'a RandomF
             VariableValue::Expression(_)
             | VariableValue::RecordLookup(_)
             | VariableValue::Tree(_)
-            | VariableValue::Neural(_) => None,
+            | VariableValue::Neural(_)
+            | VariableValue::Qrf(_) => None,
         })
         .filter(|definition| names.insert(definition.name.as_str()))
         .collect()

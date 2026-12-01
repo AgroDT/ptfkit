@@ -1,0 +1,72 @@
+{
+  "format_version": 2,
+  "format": "PTFKQF02",
+  "distribution": "external-only",
+  "models": [
+    {
+      "id": 17,
+      "name": "controlled",
+      "family": "controlled",
+      "status": "implemented",
+      "features": [
+        "X",
+        "DEPTH"
+      ],
+      "mean_outputs": [
+        "N",
+        "ALP",
+        "THR",
+        "M"
+      ],
+      "quantile_outputs": [
+        "N",
+        "ALP",
+        "THR"
+      ],
+      "components": [
+        {
+          "parameter": "N",
+          "transform": 0
+        },
+        {
+          "parameter": "ALP",
+          "transform": 0
+        },
+        {
+          "parameter": "THR",
+          "transform": 0
+        }
+      ],
+      "artifact": {
+        "sha256": "676d23483c4de4cf65bc45248bb9591938767285a63678fec356b674d987dfc4",
+        "bytes": 404
+      }
+    },
+    {
+      "id": 23,
+      "name": "scalar",
+      "family": "controlled",
+      "status": "implemented",
+      "features": [
+        "X",
+        "DEPTH"
+      ],
+      "mean_outputs": [
+        "VALUE"
+      ],
+      "quantile_outputs": [
+        "VALUE"
+      ],
+      "components": [
+        {
+          "parameter": "VALUE",
+          "transform": 0
+        }
+      ],
+      "artifact": {
+        "sha256": "718169710b59f6e5aa73640807ee854d1a20974f72899690aacfe0d80cd771a0",
+        "bytes": 148
+      }
+    }
+  ]
+}

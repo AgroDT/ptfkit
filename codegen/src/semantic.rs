@@ -1,4 +1,5 @@
 pub(crate) mod neural;
+pub(crate) mod qrf;
 use std::{
     collections::{BTreeMap, HashMap},
     fmt,
@@ -57,6 +58,7 @@ pub(crate) struct RecordType {
 
 #[derive(Clone, Debug, PartialEq)]
 pub(crate) enum VariableValue {
+    Qrf(Box<qrf::Statistics>),
     Neural(Box<neural::Operation>),
     Expression(Expr),
     RecordLookup(RecordLookup),
@@ -68,7 +70,11 @@ impl VariableValue {
     pub(crate) fn as_expression(&self) -> Option<&Expr> {
         match self {
             Self::Expression(expression) => Some(expression),
-            Self::RecordLookup(_) | Self::Tree(_) | Self::Forest(_) | Self::Neural(_) => None,
+            Self::RecordLookup(_)
+            | Self::Tree(_)
+            | Self::Forest(_)
+            | Self::Neural(_)
+            | Self::Qrf(_) => None,
         }
     }
 
@@ -298,6 +304,8 @@ impl MathFunction {
 #[derive(Clone, Debug, Eq, PartialEq, thiserror::Error)]
 pub(crate) enum SemanticErrorKind {
     #[error(transparent)]
+    Qrf(#[from] qrf::QrfErrorKind),
+    #[error(transparent)]
     Neural(#[from] neural::NeuralErrorKind),
     #[error("duplicate name `{name}`")]
     DuplicateName { name: String },
@@ -501,6 +509,11 @@ pub(crate) fn compile(raw: &RawFunction) -> Result<Function, Box<Error>> {
             ));
         }
         let (value, value_type) = match &variable.value {
+            RawVariableValue::Qrf(invocation) => {
+                let (operation, ty) =
+                    qrf::compile(raw, invocation, &scope, &variable_names, index)?;
+                (VariableValue::Qrf(Box::new(operation)), ty)
+            }
             RawVariableValue::Neural(invocation) => {
                 let (operation, ty) =
                     neural::compile(raw, invocation, &scope, &variable_names, index)?;

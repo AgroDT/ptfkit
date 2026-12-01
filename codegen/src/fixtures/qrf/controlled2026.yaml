@@ -1,0 +1,80 @@
+source:
+  summary: Independently calculated QRF example.
+  citation_apa: Example (2026).
+  doi: null
+functions:
+- name: calc_ptf_controlled2026
+  status: implemented
+  public_api:
+    name: calc_ptf_controlled2026
+    result_class: ControlledStatistics
+    summary: Evaluate the controlled two-tree forests.
+  scope:
+    prediction_target: Synthetic test values.
+    models: {h_theta: null, k_h: null}
+  inputs:
+  - {name: x, symbol: null, unit: '1', domain: null, description: Unused first predictor.}
+  - {name: depth, symbol: null, unit: '1', domain: null, description: Inclusive split predictor.}
+  outputs:
+    type: record
+    name: ControlledStatistics
+    fields:
+    - {name: n_mean, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Synthetic value.}
+    - {name: alp_mean, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Synthetic value.}
+    - {name: thr_mean, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Synthetic value.}
+    - {name: m_mean, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Synthetic value.}
+    - {name: n_q05, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Synthetic value.}
+    - {name: n_q50, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Synthetic value.}
+    - {name: n_q95, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Synthetic value.}
+    - {name: alp_q05, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Synthetic value.}
+    - {name: alp_q50, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Synthetic value.}
+    - {name: alp_q95, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Synthetic value.}
+    - {name: thr_q05, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Synthetic value.}
+    - {name: thr_q50, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Synthetic value.}
+    - {name: thr_q95, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Synthetic value.}
+  implementation:
+    qrf_model:
+      artifact: ../models/controlled/collection.json
+      name: controlled
+      means:
+      - {name: N, variable: n_mean}
+      - {name: ALP, variable: alp_mean}
+      - {name: THR, variable: thr_mean}
+      - {name: M, variable: m_mean}
+      quantiles:
+      - name: N
+        variable: n_quantile
+        probabilities: {n_q05: 0.05, n_q50: 0.5, n_q95: 0.95}
+      - name: ALP
+        variable: alp_quantile
+        probabilities: {alp_q05: 0.05, alp_q50: 0.5, alp_q95: 0.95}
+      - name: THR
+        variable: thr_quantile
+        probabilities: {thr_q05: 0.05, thr_q50: 0.5, thr_q95: 0.95}
+    variables:
+    - name: fitted_alp
+      qrf_statistics: {component: 1, arguments: [x, depth]}
+    - name: alp_mean
+      expr: '10 ^ fitted_alp.mean'
+    - name: alp_quantile
+      expr: '10 ^ fitted_alp.quantile'
+    - name: fitted_thr
+      qrf_statistics: {component: 2, arguments: [x, depth]}
+    - name: thr_mean
+      expr: '10 ^ fitted_thr.mean - 1'
+    - name: thr_quantile
+      expr: '10 ^ fitted_thr.quantile - 1'
+    - name: fitted_n
+      qrf_statistics: {component: 0, arguments: [x, depth + 1]}
+    - name: n_mean
+      expr: '10 ^ fitted_n.mean + 1'
+    - name: n_quantile
+      expr: '10 ^ fitted_n.quantile + 1'
+    - name: m_mean
+      expr: '1 - 1 / n_mean'
+  verification_cases:
+  - id: inclusive_boundary
+    kind: calculated
+    inputs: {x: 0, depth: 29}
+    expected: {"n_mean": 4.16227766016838, "alp_mean": 3.1622776601683795, "thr_mean": 2.1622776601683795, "m_mean": 0.759746926647958, "n_q05": 2.6982436524617444, "n_q50": 4.16227766016838, "n_q95": 6.88843655355589, "alp_q05": 1.6982436524617444, "alp_q50": 3.1622776601683795, "alp_q95": 5.88843655355589, "thr_q05": 0.6982436524617444, "thr_q50": 2.1622776601683795, "thr_q95": 4.88843655355589}
+    rationale: Two terminal means .4 and .6 average to .5; distinct samples .2 and .8 give type-7 quantiles .23, .5 and .77. Transforms follow aggregation.

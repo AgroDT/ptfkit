@@ -1,0 +1,48 @@
+source:
+  summary: Independently calculated QRF example.
+  citation_apa: Example (2026).
+  doi: null
+functions:
+- name: calc_ptf_scalar2026
+  status: implemented
+  public_api:
+    name: calc_ptf_scalar2026
+    result_class: ScalarStatistics
+    summary: Evaluate the controlled two-tree forests.
+  scope:
+    prediction_target: Synthetic test values.
+    models: {h_theta: null, k_h: null}
+  inputs:
+  - {name: inputs, symbol: null, unit: '1', domain: null, description: Unused first predictor.}
+  - {name: depth, symbol: null, unit: '1', domain: null, description: Inclusive split predictor.}
+  outputs:
+    type: record
+    name: ScalarStatistics
+    fields:
+    - {name: mean, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Synthetic value.}
+    - {name: q05, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Synthetic value.}
+    - {name: q50, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Synthetic value.}
+    - {name: q95, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Synthetic value.}
+  implementation:
+    qrf_model:
+      artifact: ../models/controlled/collection.json
+      name: scalar
+      means:
+      - {name: VALUE, variable: mean}
+      quantiles:
+      - name: VALUE
+        variable: value_quantile
+        probabilities: {q05: 0.05, q50: 0.5, q95: 0.95}
+    variables:
+    - name: fitted_value
+      qrf_statistics: {component: 0, arguments: [inputs, depth]}
+    - name: mean
+      expr: 'fitted_value.mean'
+    - name: value_quantile
+      expr: 'fitted_value.quantile'
+  verification_cases:
+  - id: inclusive_boundary
+    kind: calculated
+    inputs: {inputs: 0, depth: 30}
+    expected: {"mean": 0.5, "q05": 0.23, "q50": 0.5, "q95": 0.77}
+    rationale: Two terminal means .4 and .6 average to .5; distinct samples .2 and .8 give type-7 quantiles .23, .5 and .77. Transforms follow aggregation.

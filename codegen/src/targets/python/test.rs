@@ -8,19 +8,25 @@ use crate::{
 use super::{WRAPPER_HEADER, natural_sort_key, syntax::Module};
 
 pub(in crate::targets) fn render(functions: &[CompiledFunction]) -> Vec<GeneratedFile> {
-    crate::targets::group_by_source(functions)
-        .into_iter()
-        .filter_map(|(slug, functions)| {
-            (functions[0].entry.spec.generation.public_python == PythonGeneration::Generated).then(
-                || {
-                    GeneratedFile::new(
-                        format!("tests/test_{slug}.py").into(),
-                        module_source(slug, &functions),
-                    )
-                },
-            )
-        })
-        .collect()
+    crate::targets::group_by_source(
+        &functions
+            .iter()
+            .filter(|f| !crate::qrf::enabled(&f.entry.spec.functions[f.function_index]))
+            .cloned()
+            .collect::<Vec<_>>(),
+    )
+    .into_iter()
+    .filter_map(|(slug, functions)| {
+        (functions[0].entry.spec.generation.public_python == PythonGeneration::Generated).then(
+            || {
+                GeneratedFile::new(
+                    format!("tests/test_{slug}.py").into(),
+                    module_source(slug, &functions),
+                )
+            },
+        )
+    })
+    .collect()
 }
 
 fn module_source(slug: &str, functions: &[&CompiledFunction]) -> String {

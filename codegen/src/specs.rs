@@ -158,10 +158,10 @@ pub(crate) fn load_all(root: &Path) -> Result<LoadedSpecifications> {
             .functions
             .iter()
             .map(|function| match &function.implementation {
-                Some(implementation) if implementation.external_model.is_none() => {
+                Some(implementation) => {
                     compile(&path, function, implementation, &mut expression_locations).map(Some)
                 }
-                Some(_) | None => Ok(None),
+                None => Ok(None),
             })
             .collect::<Result<Vec<_>, _>>();
         match implementations {
@@ -496,6 +496,18 @@ fn compile(
             .iter()
             .enumerate()
             .map(|(index, variable)| match variable {
+                ImplementationVariable::Qrf {
+                    name,
+                    qrf_statistics,
+                } => Ok(RawVariable {
+                    name: name.clone(),
+                    value: RawVariableValue::Qrf(Box::new(crate::model::RawQrfStatistics {
+                        implementation_path: format!(
+                            "implementation.variables[{index}].qrf_statistics"
+                        ),
+                        invocation: *qrf_statistics.clone(),
+                    })),
+                }),
                 ImplementationVariable::Neural { name, operation } => Ok(RawVariable {
                     name: name.clone(),
                     value: RawVariableValue::Neural(Box::new(crate::model::RawNeuralVariable {
@@ -608,7 +620,8 @@ fn expression_locations(
             ImplementationVariable::Lookup { .. }
             | ImplementationVariable::Tree { .. }
             | ImplementationVariable::Forest { .. }
-            | ImplementationVariable::Neural { .. } => None,
+            | ImplementationVariable::Neural { .. }
+            | ImplementationVariable::Qrf { .. } => None,
         });
     let mut cursor = 0;
     let mut locations = Vec::new();
@@ -676,7 +689,8 @@ fn validate_output(
                 },
                 semantic::VariableValue::Expression(_)
                 | semantic::VariableValue::Forest(_)
-                | semantic::VariableValue::Neural(_) => None,
+                | semantic::VariableValue::Neural(_)
+                | semantic::VariableValue::Qrf(_) => None,
             };
             if actual == Some(&expected) {
                 return Ok(semantic::ResultBinding::RecordVariable(index));
@@ -697,6 +711,17 @@ fn validate_output(
         .iter()
         .map(|output| &output.name)
         .collect::<Vec<_>>();
+    let quantile_fields = function
+        .implementation
+        .as_ref()
+        .and_then(|i| i.qrf_model.as_ref())
+        .map(|m| {
+            m.quantiles
+                .iter()
+                .flat_map(|q| q.probabilities.keys().map(String::as_str))
+                .collect::<Vec<_>>()
+        })
+        .unwrap_or_default();
     let output_sources = compiled
         .inputs
         .iter()
@@ -708,6 +733,10 @@ fn validate_output(
                 .filter(|variable| variable.value.is_number())
                 .map(|variable| variable.name.as_str()),
         )
+        .collect::<std::collections::BTreeSet<_>>();
+    let output_sources = output_sources
+        .into_iter()
+        .chain(quantile_fields)
         .collect::<std::collections::BTreeSet<_>>();
     let missing = output_names
         .into_iter()

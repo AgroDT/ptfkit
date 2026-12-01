@@ -1,8 +1,10 @@
 mod error;
 mod neural;
+mod qrf;
 pub(crate) use error::DefinitionError;
 use error::{RandomForestError, RandomForestErrorKind, TreeError, TreeErrorKind};
 pub(crate) use neural::*;
+pub(crate) use qrf::*;
 
 use std::{
     collections::BTreeMap,
@@ -223,7 +225,8 @@ impl<'de> Deserialize<'de> for Spec {
                                 }
                                 ImplementationVariable::Expression { .. }
                                 | ImplementationVariable::Forest { .. }
-                                | ImplementationVariable::Neural { .. } => {}
+                                | ImplementationVariable::Neural { .. }
+                                | ImplementationVariable::Qrf { .. } => {}
                             }
                         }
                         Ok::<_, DefinitionError>(implementation)
@@ -714,7 +717,8 @@ impl Spec {
                         }
                         ImplementationVariable::Expression { .. }
                         | ImplementationVariable::Forest { .. }
-                        | ImplementationVariable::Neural { .. } => {}
+                        | ImplementationVariable::Neural { .. }
+                        | ImplementationVariable::Qrf { .. } => {}
                     }
                 }
             }
@@ -1098,16 +1102,9 @@ pub(crate) struct Generation {
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
-pub(crate) struct ExternalModel {
-    pub(crate) kind: String,
-    pub(crate) artifact: String,
-    pub(crate) level: usize,
-}
-
-#[derive(Clone, Debug, Deserialize, Serialize)]
 pub(crate) struct Implementation {
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub(crate) external_model: Option<ExternalModel>,
+    pub(crate) qrf_model: Option<QrfModel>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub(crate) networks: BTreeMap<String, DenseEnsembleDefinition>,
     #[serde(default)]
@@ -1117,6 +1114,10 @@ pub(crate) struct Implementation {
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(untagged)]
 pub(crate) enum ImplementationVariable {
+    Qrf {
+        name: String,
+        qrf_statistics: Box<QrfStatistics>,
+    },
     Neural {
         name: String,
         #[serde(flatten)]
@@ -1608,6 +1609,7 @@ pub(crate) struct RawVariable {
 
 #[derive(Clone, Debug)]
 pub(crate) enum RawVariableValue {
+    Qrf(Box<RawQrfStatistics>),
     Neural(Box<RawNeuralVariable>),
     Expression(RawExpression),
     Lookup(Box<RawLookup>),

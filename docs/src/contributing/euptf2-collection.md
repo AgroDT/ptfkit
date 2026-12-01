@@ -12,6 +12,49 @@ immutable parameters and exposes its named methods from `zhang_schaap2017`.
 C++ QRF failures use `ptfkit::QrfModelError`, whose `status` records the loading
 or input error, independently of Rosetta3's `ptfkit::ModelError`.
 
+## Specification-defined computation
+
+Each function selects its external parameter identity with
+`implementation.qrf_model`. Its `artifact` is a local collection-metadata
+reference resolved relative to the specification, and `name` selects the
+authenticated trained object. Backend selection follows the declared
+`qrf_statistics` operations, independently of publication names.
+
+Each `qrf_statistics` variable calls one zero-based component of the loaded
+object. Its numeric `arguments` use the ordinary expression parser, in the
+forest's saved predictor order. The result has two numeric fields:
+
+- `mean` is the arithmetic mean of terminal-node means on the fitted scale.
+- `quantile` is the type-7 quantile of saved terminal response samples at the
+  currently requested probability, also on the fitted scale.
+
+Ordinary expression variables define the original-scale results. For example,
+a log10-fitted parameter uses `10 ^ fitted.mean` and
+`10 ^ fitted.quantile`. The transforms run after aggregation; they do not
+transform individual tree values. VG/MVG derive `m_mean` through the explicit
+expression `1 - 1 / n_mean`, rather than a positional rule in the runtime.
+
+The model's `means` list binds public parameter labels to scalar variables.
+Its `quantiles` list binds each parameter to a scalar quantile expression and
+maps named result fields to default probabilities. All parameters in a
+function must declare the same ordered default probabilities. Explicit
+probabilities passed to generic prediction retain their requested order.
+The optional `c_result` declaration preserves an established public C result
+type name.
+
+Validation rejects mean outputs and forest arguments that depend on a
+quantile. The generator caches fitted-scale summaries for each forest call
+and emits Rust/C composition from the shared semantic model. Python and C++
+use those implementations. Transformation tags in the external binary remain
+integrity/format metadata; they do not select executable formulas.
+
+`mise run codegen:verify` generates, compiles, and executes independent scalar
+and multivariate examples through public C and Rust APIs. Their two-tree
+forests have different terminal means and response samples, so averaging or
+interpolating the wrong values cannot pass. These fixtures require no external
+trained models. Full upstream parity remains available through
+`mise run euptf2:verify-collection .euptf2-local/models`.
+
 The pinned euptf2 1.0.0 package contains **77 distinct trained objects** and
 **205 ranger regression forests**. The original scientific archive additionally
 contains four forests forming **VG_PTF26**, omitted from the package registry.

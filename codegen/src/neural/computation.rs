@@ -96,6 +96,7 @@ pub(super) fn render_function(
                     writeln!(text, "const double {name}={value};")?;
                 }
             }
+            VariableValue::Qrf(_) => anyhow::bail!("QRF functions use the QRF backend"),
             VariableValue::Neural(op) => match op.as_ref() {
                 Operation::Network {
                     definition,

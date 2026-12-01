@@ -234,6 +234,8 @@ typedef struct {
     size_t inputs, components, means;
     const char *input_names[9], *output_names[7];
     unsigned transforms[6];
+    size_t default_count;
+    double default_probabilities[64];
 } ptfkit_euptf2_contract;
 PTFKIT_MODEL_INLINE const ptfkit_euptf2_contract *ptfkit_euptf2_contracts(size_t *count) {
     static const ptfkit_euptf2_contract models[] = {/* @EUPTF2_C_CONTRACTS@ */};
@@ -319,20 +321,9 @@ PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_euptf2_load(const char *name, con
     free(bytes);
     return status;
 }
-PTFKIT_MODEL_INLINE double ptfkit_detail_euptf2_transform(double value, unsigned transform) {
-    switch (transform) {
-    case 0:
-        return value;
-    case 1:
-        return pow(10, value);
-    case 2:
-        return pow(10, value) - 1;
-    default:
-        return pow(10, value) + 1;
-    }
-}
-/* Quantiles are parameter-major. NULL probabilities selects the five defaults,
-   with nq=5. Counts must match the contract and supplied storage exactly. */
+/* @QRF_CALCULATIONS@ */
+/* Quantiles are parameter-major. NULL selects the specification defaults; nq
+   must match their count. All counts must match the contract and storage. */
 PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_euptf2_predict(const ptfkit_euptf2_model *model,
                                                               const double *inputs, size_t nin,
                                                               const double *probabilities,
@@ -347,30 +338,19 @@ PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_euptf2_predict(const ptfkit_euptf
     if (!model || nq < 1 || nq > 64)
         return PTFKIT_MODEL_INPUT;
     const ptfkit_euptf2_contract *c = model->detail_contract;
-    if (nin != c->inputs || nm != c->means || nv != c->components * nq)
+    if (!inputs || nin != c->inputs || nm != c->means || nv != c->components * nq)
         return PTFKIT_MODEL_INPUT;
-    const double defaults[5] = {.05, .25, .5, .75, .95};
     if (!probabilities) {
-        if (nq != 5)
+        if (nq != c->default_count)
             return PTFKIT_MODEL_INPUT;
-        probabilities = defaults;
+        probabilities = c->default_probabilities;
     }
+    for (size_t i = 0; i < nin; ++i)
+        if (isnan(inputs[i]))
+            return PTFKIT_MODEL_INPUT;
     for (size_t i = 0; i < nq; ++i)
         if (!(probabilities[i] > 0 && probabilities[i] < 1))
             return PTFKIT_MODEL_INPUT;
-    for (size_t i = 0; i < c->components; ++i) {
-        ptfkit_model_status status =
-            ptfkit_detail_qrf_statistics(model->detail_forests[i], inputs, nin, probabilities, nq,
-                                         means + i, quantiles + i * nq);
-        if (status != PTFKIT_MODEL_OK)
-            return status;
-        means[i] = ptfkit_detail_euptf2_transform(means[i], c->transforms[i]);
-        for (size_t j = 0; j < nq; ++j)
-            quantiles[i * nq + j] =
-                ptfkit_detail_euptf2_transform(quantiles[i * nq + j], c->transforms[i]);
-    }
-    if (c->means > c->components)
-        means[c->components] = 1 - 1 / means[3];
-    return PTFKIT_MODEL_OK;
+    return ptfkit_detail_qrf_dispatch(model, inputs, probabilities, nq, means, quantiles);
 }
 #endif

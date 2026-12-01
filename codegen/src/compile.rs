@@ -18,12 +18,6 @@ pub(super) fn functions(entries: Vec<Entry>) -> Result<Vec<CompiledFunction>> {
             ) {
                 continue;
             }
-            if crate::qrf::enabled(function) {
-                let cases = verification_cases(function)?;
-                let tolerances = output_tolerances(&entry, function)?;
-                validate_discriminating_tolerances(function, &cases, &tolerances)?;
-                continue;
-            }
             let ir = entry.implementations[function_index]
                 .clone()
                 .ok_or_else(|| CompileError::MissingImplementation {
