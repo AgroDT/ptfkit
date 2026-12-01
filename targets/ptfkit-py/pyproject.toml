@@ -66,6 +66,7 @@ input = "src/ptfkit/_version.py"
 [tool.pytest.ini_options]
 addopts = "--cov=ptfkit"
 testpaths = ["tests"]
+markers = ["qrf: verification requiring externally imported QRF models"]
 
 [tool.scikit-build]
 minimum-version = "build-system.requires"

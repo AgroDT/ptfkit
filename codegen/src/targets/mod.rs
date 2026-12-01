@@ -134,6 +134,7 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
     let catalog = catalog::render(&entries, &definitions);
     let all_compiled = compile::functions(entries.clone())?;
     let python_tests = python::render_tests(&all_compiled);
+    let verification = crate::qrf::verification::render(&all_compiled);
     let compiled = all_compiled
         .into_iter()
         .filter(|f| {
@@ -226,6 +227,15 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
         }
     }
 
+    for tests in verification.rust {
+        rust.iter_mut()
+            .find(|f| f.path == tests.path)
+            .unwrap()
+            .contents
+            .push_str(&tests.contents);
+    }
+    native.c_tests.extend(verification.c_tests);
+    native.cpp_tests.extend(verification.cpp_tests);
     output::commit(
         root,
         &[

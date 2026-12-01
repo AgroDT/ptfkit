@@ -29,6 +29,12 @@ description = "Remove code generator Cargo build artifacts"
 dir = "codegen"
 run = "cargo clean"
 
+["qrf:verify"]
+description = "Run generated YAML QRF verification tests with external models"
+depends = ["native:build", "python:test"]
+usage = 'arg "<models>" help="Directory containing authenticated imported QRF models"'
+run = 'uv run --project targets/ptfkit-py --frozen python codegen/scripts/verify_qrf_tests.py --models "{{ usage.models }}"'
+
 ["euptf2:import"]
 description = "Authenticate and import THS_PTF01 locally with offline R"
 usage = 'arg "<upstream>" help="Path to the pinned euptf2 1.0.0 source"'

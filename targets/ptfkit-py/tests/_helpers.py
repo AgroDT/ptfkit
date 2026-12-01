@@ -1,9 +1,13 @@
 from __future__ import annotations
 
+import os
 from enum import Enum
+from functools import lru_cache
+from pathlib import Path
 from typing import TYPE_CHECKING, NamedTuple, TypeVar, overload
 
 import numpy as np
+import pytest
 
 from ptfkit.enums import EnumArray
 
@@ -12,12 +16,52 @@ if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
     from typing import Any
 
+    from ptfkit.models import Euptf2Model
+
     R = TypeVar('R', bound=NamedTuple)
     Expected = dict[str, float]
     VerificationCase = tuple[Mapping[str, Any], Expected] | tuple[Mapping[str, Any], Expected, Enum]
     VectorCasePart = tuple[dict[str, Any], Expected]
     VectorCaseScalar = tuple[*VectorCasePart, np.ndarray]
     VectorCaseTuple = tuple[*VectorCasePart, R]
+
+
+def load_qrf_model(name: str) -> Euptf2Model:
+    directory = os.environ.get('PTFKIT_QRF_MODELS')
+    if directory is None:
+        pytest.skip('QRF verification requires PTFKIT_QRF_MODELS; run mise run qrf:verify <models>')
+    return _load_qrf_model(name, directory)
+
+
+@lru_cache(maxsize=1)
+def _load_qrf_model(name: str, directory: str) -> Euptf2Model:
+    from ptfkit.models import Euptf2Model  # noqa: PLC0415
+
+    return Euptf2Model.load(name, Path(directory) / f'{name}.ptfq')
+
+
+def assert_qrf_record(
+    result: object,
+    expected: Mapping[str, float],
+    tolerances: Mapping[str, tuple[float, float, str, str, str]],
+    *,
+    index: int | None = None,
+) -> None:
+    assert expected.keys() == tolerances.keys()
+    for name, value in expected.items():
+        actual = getattr(result, name)
+        if index is not None:
+            actual = actual[index]
+        absolute, relative, quantity, unit, source = tolerances[name]
+        assert_close(
+            actual,
+            value,
+            absolute=absolute,
+            relative=relative,
+            quantity=quantity,
+            unit=unit,
+            source=source,
+        )
 
 
 @overload

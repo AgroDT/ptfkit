@@ -1,4 +1,4 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use crate::{
     model::{CompiledFunction, Function, Outputs, PythonGeneration, VerificationInput},
@@ -8,25 +8,19 @@ use crate::{
 use super::{WRAPPER_HEADER, natural_sort_key, syntax::Module};
 
 pub(in crate::targets) fn render(functions: &[CompiledFunction]) -> Vec<GeneratedFile> {
-    crate::targets::group_by_source(
-        &functions
-            .iter()
-            .filter(|f| !crate::qrf::enabled(&f.entry.spec.functions[f.function_index]))
-            .cloned()
-            .collect::<Vec<_>>(),
-    )
-    .into_iter()
-    .filter_map(|(slug, functions)| {
-        (functions[0].entry.spec.generation.public_python == PythonGeneration::Generated).then(
-            || {
-                GeneratedFile::new(
-                    format!("tests/test_{slug}.py").into(),
-                    module_source(slug, &functions),
-                )
-            },
-        )
-    })
-    .collect()
+    crate::targets::group_by_source(functions)
+        .into_iter()
+        .filter_map(|(slug, functions)| {
+            (functions[0].entry.spec.generation.public_python == PythonGeneration::Generated).then(
+                || {
+                    GeneratedFile::new(
+                        format!("tests/test_{slug}.py").into(),
+                        module_source(slug, &functions),
+                    )
+                },
+            )
+        })
+        .collect()
 }
 
 fn module_source(slug: &str, functions: &[&CompiledFunction]) -> String {
@@ -36,7 +30,7 @@ fn module_source(slug: &str, functions: &[&CompiledFunction]) -> String {
         let function = &resolved.entry.spec.functions[resolved.function_index];
         if crate::neural::public::enabled(function) {
             imports.extend([model_class.as_str(), "Estimate"]);
-        } else {
+        } else if !crate::qrf::enabled(function) {
             imports.push(function.public_api.name.as_str());
         }
         if let Some(result_class) = function.result_class() {
@@ -57,7 +51,22 @@ fn module_source(slug: &str, functions: &[&CompiledFunction]) -> String {
     module.blank_line();
     module.line("import pytest");
     module.blank_line();
-    module.import("_helpers", "assert_close, prepare_vector_case");
+    let qrf = functions
+        .iter()
+        .any(|f| crate::qrf::enabled(&f.entry.spec.functions[f.function_index]));
+    let formula = functions
+        .iter()
+        .any(|f| !crate::qrf::enabled(&f.entry.spec.functions[f.function_index]));
+    module.import(
+        "_helpers",
+        if qrf && formula {
+            "assert_close, assert_qrf_record, load_qrf_model, prepare_vector_case"
+        } else if qrf {
+            "assert_qrf_record, load_qrf_model, prepare_vector_case"
+        } else {
+            "assert_close, prepare_vector_case"
+        },
+    );
     let shared = functions
         .iter()
         .flat_map(|resolved| &resolved.entry.spec.functions[resolved.function_index].inputs)
@@ -73,21 +82,49 @@ fn module_source(slug: &str, functions: &[&CompiledFunction]) -> String {
     module.import(&format!("ptfkit.{slug}"), imports.join(", "));
     module.blank_line();
     module.blank_line();
+    let tables = functions
+        .iter()
+        .filter(|f| crate::qrf::enabled(&f.entry.spec.functions[f.function_index]))
+        .map(|f| qrf_tolerances(f))
+        .collect::<BTreeSet<_>>()
+        .into_iter()
+        .enumerate()
+        .map(|(index, table)| (table, format!("QRF_TOLERANCES_{index}")))
+        .collect::<BTreeMap<_, _>>();
+    for (table, name) in &tables {
+        module.assignment(name, table);
+        module.blank_line();
+        module.blank_line();
+    }
     for (index, resolved) in functions.iter().enumerate() {
         if index > 0 {
             module.blank_line();
             module.blank_line();
         }
-        function_source(&mut module, resolved, &model_class);
+        let tolerance_name =
+            crate::qrf::enabled(&resolved.entry.spec.functions[resolved.function_index])
+                .then(|| tables[&qrf_tolerances(resolved)].as_str());
+        function_source(&mut module, resolved, &model_class, tolerance_name);
     }
     module.into_string()
 }
 
-fn function_source(module: &mut Module, resolved: &CompiledFunction, model_class: &str) {
+fn function_source(
+    module: &mut Module,
+    resolved: &CompiledFunction,
+    model_class: &str,
+    tolerance_name: Option<&str>,
+) {
     let function = &resolved.entry.spec.functions[resolved.function_index];
     let method = crate::neural::public::enabled(function);
     let name = &function.public_api.name;
-    let callable = if method {
+    let qrf = crate::qrf::enabled(function);
+    let callable = if qrf {
+        format!(
+            "load_qrf_model({:?}).{name}",
+            crate::qrf::model_name(function)
+        )
+    } else if method {
         format!("{model_class}().{name}")
     } else {
         name.clone()
@@ -148,6 +185,9 @@ fn function_source(module: &mut Module, resolved: &CompiledFunction, model_class
     } else {
         ("", "", "")
     };
+    if qrf {
+        module.line("@pytest.mark.qrf");
+    }
     module.line(format_args!(
         "@pytest.mark.parametrize(('inputs', 'expected'{mode_param}), {cases_name}, ids={case_ids_name})"
     ));
@@ -155,7 +195,15 @@ fn function_source(module: &mut Module, resolved: &CompiledFunction, model_class
         "def test_{name}_verification(inputs: dict[str, {input_value_type}], expected: dict[str, float]{mode_type}):"
     ));
     module.indented(|writer| {
-        if function
+        if qrf {
+            let arguments = function
+                .inputs
+                .iter()
+                .map(|input| format!("{}=inputs[{:?}]", input.name(), input.name()))
+                .collect::<Vec<_>>()
+                .join(", ");
+            writer.line(format_args!("result = {callable}({arguments})"));
+        } else if function
             .inputs
             .iter()
             .any(|input| input.enum_type().is_some())
@@ -167,7 +215,7 @@ fn function_source(module: &mut Module, resolved: &CompiledFunction, model_class
             writer.line(format_args!("result = {callable}(**inputs{mode_arg})"));
         }
         writer.blank_line();
-        render_expected_assertion(writer, resolved, "");
+        render_expected_assertion(writer, resolved, "", tolerance_name);
     });
     if !function.verification_cases.is_empty() {
         let mode_arg = if method {
@@ -175,7 +223,14 @@ fn function_source(module: &mut Module, resolved: &CompiledFunction, model_class
         } else {
             String::new()
         };
-        vector_test_source(module, resolved, &cases_name, &callable, &mode_arg);
+        vector_test_source(
+            module,
+            resolved,
+            &cases_name,
+            &callable,
+            &mode_arg,
+            tolerance_name,
+        );
     }
 }
 
@@ -185,6 +240,7 @@ fn vector_test_source(
     cases_name: &str,
     callable: &str,
     mode_arg: &str,
+    tolerance_name: Option<&str>,
 ) {
     let function = &resolved.entry.spec.functions[resolved.function_index];
     let result_cls = function
@@ -194,6 +250,9 @@ fn vector_test_source(
     let name = &function.public_api.name;
     module.blank_line();
     module.blank_line();
+    if crate::qrf::enabled(function) {
+        module.line("@pytest.mark.qrf");
+    }
     module.line(format_args!("def test_{name}_array():"));
     module.indented(|writer| {
         writer.line(format_args!(
@@ -202,10 +261,13 @@ fn vector_test_source(
         writer.line(format_args!(
             "result = {callable}(**inputs{mode_arg}, out=None)"
         ));
-        render_expected_assertion(writer, resolved, "[0]");
+        render_expected_assertion(writer, resolved, "[0]", tolerance_name);
     });
     module.blank_line();
     module.blank_line();
+    if crate::qrf::enabled(function) {
+        module.line("@pytest.mark.qrf");
+    }
     module.line(format_args!("def test_{name}_out():"));
     module.indented(|writer| {
         writer.line(format_args!(
@@ -215,7 +277,7 @@ fn vector_test_source(
             "result = {callable}(**inputs{mode_arg}, out=out)"
         ));
         render_out_assertion(writer, function);
-        render_expected_assertion(writer, resolved, "[0]");
+        render_expected_assertion(writer, resolved, "[0]", tolerance_name);
     });
 }
 
@@ -223,7 +285,15 @@ fn render_expected_assertion(
     writer: &mut crate::render::Writer,
     resolved: &CompiledFunction,
     index: &str,
+    tolerance_name: Option<&str>,
 ) {
+    if let Some(name) = tolerance_name {
+        writer.line(format_args!(
+            "assert_qrf_record(result, expected, {name}, index={})",
+            if index.is_empty() { "None" } else { "0" }
+        ));
+        return;
+    }
     let function = &resolved.entry.spec.functions[resolved.function_index];
     match &function.outputs {
         Outputs::Scalar { field } => writer.line(assertion(
@@ -241,6 +311,41 @@ fn render_expected_assertion(
             }
         }
     }
+}
+
+fn qrf_tolerances(resolved: &CompiledFunction) -> String {
+    let function = &resolved.entry.spec.functions[resolved.function_index];
+    let fields = function
+        .outputs
+        .fields()
+        .iter()
+        .zip(&resolved.output_tolerances)
+        .map(|(field, tolerance)| {
+            let source = match &tolerance.source {
+                crate::model::ToleranceSource::Registry => "registry".to_owned(),
+                crate::model::ToleranceSource::SourceOverride(location) => {
+                    format!("source override: {location}")
+                }
+            };
+            let source = source
+                .chars()
+                .collect::<Vec<_>>()
+                .chunks(60)
+                .map(|chunk| format!("{:?}", chunk.iter().collect::<String>()))
+                .collect::<Vec<_>>()
+                .join("\n");
+            format!(
+                "    {:?}: ({:?}, {:?}, {:?}, {:?}, ({source})),",
+                field.name,
+                tolerance.absolute,
+                tolerance.relative,
+                tolerance.quantity,
+                tolerance.unit
+            )
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
+    format!("{{\n{fields}\n}}")
 }
 
 fn assertion(actual: &str, field: &str, tolerance: &crate::model::CompiledTolerance) -> String {

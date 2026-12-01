@@ -1,17 +1,20 @@
 # ruff: noqa: ANN001, ANN201, ANN202, ANN206, D102, E402, INP001, PT009, PT027, S603, SLF001
 """Exercise generated public wrappers against independently specified tiny forests."""
 
+import os
 import subprocess
 import sys
 import sysconfig
 import threading
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from unittest.mock import patch
 
 
 # Avoid installed editable-package finders shadowing the generated fixture.
-sys.path.insert(0, sys.argv.pop())
+purelib = sys.argv.pop()
+sys.path.insert(0, purelib)
 import numpy as np
 
 
@@ -52,6 +55,57 @@ class BatchTests(unittest.TestCase):
     def check_fields(self, result, expected):
         for field, value in zip(result, expected, strict=True):
             np.testing.assert_allclose(field, value, rtol=1e-12, atol=1e-14)
+
+    def test_generated_yaml_cases_use_real_models_or_explicitly_skip(self):
+        code = """import sys
+sys.path[:0]=sys.argv[1:3]
+import pytest
+options=[sys.argv[3],'-q','-o','addopts=','-o',
+         'markers=qrf: external model verification','--junitxml='+sys.argv[4]]
+raise SystemExit(pytest.main(options))
+"""
+        for mode in ('valid', 'unset', 'missing'):
+            environment = dict(os.environ)
+            environment.pop('PTFKIT_QRF_MODELS', None)
+            if mode != 'unset':
+                environment['PTFKIT_QRF_MODELS'] = str(
+                    root / ('specs/models/controlled' if mode == 'valid' else 'missing-models')
+                )
+            report = root / f'pytest-{mode}.xml'
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    '-S',
+                    '-c',
+                    code,
+                    str(package.parent),
+                    purelib,
+                    str(root / 'targets/ptfkit-py/tests'),
+                    str(report),
+                ],
+                env=environment,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            cases = list(ET.parse(report).iter('testcase'))  # noqa: S314
+            self.assertEqual(len(cases), 6, result.stdout + result.stderr)
+            if mode == 'missing':
+                self.assertNotEqual(result.returncode, 0)
+                self.assertTrue(all(case.find('failure') is not None for case in cases))
+            elif mode == 'valid' and 'PTFKIT_QRF_EXPECT_MUTATION' in os.environ:
+                self.assertNotEqual(result.returncode, 0)
+                failures = [
+                    case.find('failure') for case in cases if case.find('failure') is not None
+                ]
+                self.assertEqual(len(failures), 3, result.stdout + result.stderr)
+                self.assertTrue(all('expected=100' in failure.text for failure in failures))
+            else:
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(
+                    sum(case.find('skipped') is not None for case in cases),
+                    6 if mode == 'unset' else 0,
+                )
 
     def test_scalars_and_broadcast(self):
         self.check_fields(

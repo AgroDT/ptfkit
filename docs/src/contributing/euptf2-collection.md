@@ -299,6 +299,13 @@ thresholds, means or response-sample arrays are embedded in generated targets.
 
 ## Independent verification
 
+The representative `verification_cases` in the YAML source are included in the
+standard target test suites. Run `mise run qrf:verify .euptf2-local/models` to
+execute their scalar, Python array and `out` checks with the imported models.
+This complements the larger R reference corpus below; it does not replace it.
+See the [external-model verification policy](verification.md#external-qrf-models)
+for explicit skip behavior and the strict complete-suite command.
+
 `codegen/scripts/reference_euptf2_collection.R` executes the actual installed
 upstream `euptf2::euptfFun` for the 77 packaged objects' means, default quantiles
 and custom 0.1/0.9 quantiles, and inspects every original saved object.

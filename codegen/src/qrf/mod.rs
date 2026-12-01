@@ -2,6 +2,7 @@
 mod computation;
 mod public_euptf2;
 mod public_euptf2_named;
+pub(crate) mod verification;
 use crate::{
     model::{Entry, Function},
     neural::public::{Files, file},
@@ -39,6 +40,16 @@ pub(crate) fn enabled(function: &Function) -> bool {
             .iter()
             .any(|v| matches!(v, crate::model::ImplementationVariable::Qrf { .. }))
     })
+}
+pub(crate) fn model_name(function: &Function) -> &str {
+    &function
+        .implementation
+        .as_ref()
+        .unwrap()
+        .qrf_model
+        .as_ref()
+        .unwrap()
+        .name
 }
 pub(crate) fn validate(_root: &Path, entries: &[Entry]) -> Result<()> {
     if entries.iter().any(|e| e.spec.functions.iter().any(enabled)) {

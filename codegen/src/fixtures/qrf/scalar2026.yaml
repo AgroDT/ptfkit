@@ -40,6 +40,11 @@ functions:
       expr: 'fitted_value.mean'
     - name: value_quantile
       expr: 'fitted_value.quantile'
+  verification_tolerances:
+    mean:
+      absolute: 1.0e-12
+      relative: 0.0
+      source_location: 'Independent two-tree arithmetic example with distinct terminal means and response samples, including inclusive split routing and default type-7 conditional quantiles.'
   verification_cases:
   - id: inclusive_boundary
     kind: calculated

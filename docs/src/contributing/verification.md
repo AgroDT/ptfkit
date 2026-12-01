@@ -8,6 +8,31 @@ Verification cases fix representative inputs and expected outputs in each PTF
 specification. They test generated implementations; they do not replace model
 evaluation against observations.
 
+## External QRF models
+
+QRF verification cases use the same YAML expectations, resolved output tolerances
+and comparison helpers as formula and neural cases. The generated Rust, Python,
+C11, C++ fallback and C++ module tests invoke the public named scientific API.
+Python also checks array and `out` calls against the YAML values.
+
+Trained QRF parameters remain external. Without `PTFKIT_QRF_MODELS`, Python and
+CTest report explicit skips; Rust marks these tests ignored. Set the variable
+to the directory of imported `<model-name>.ptfq` files to run Python and native
+cases. Rust additionally requires `cargo test qrf_verification -- --ignored`.
+Once configured, missing or invalid model files fail verification.
+
+Run the complete external-model suite with:
+
+```sh
+mise run qrf:verify .euptf2-local/models
+```
+
+This command builds the targets, checks the model inventory and requires all
+generated Rust, Python and native QRF suites to run. Missing tests or skipped
+cases fail the command. Codegen's controlled forests exercise these same test
+generators without downloading trained parameters. An altered YAML expectation
+must fail the generated numerical checks.
+
 ## Provenance
 
 Only two provenance kinds are supported:
