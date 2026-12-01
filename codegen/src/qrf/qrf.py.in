@@ -30,13 +30,13 @@ class Euptf2Model:
         self._name = name
 
     @classmethod
-    def load(cls, name: str, path: str | Path) -> 'Euptf2Model':
+    def load(cls, name: str, path: str | Path) -> Euptf2Model:
         """Load the selected external PTFKQF02 model."""
         with Path(path).open('rb') as source:
             return cls(name, source.read(64*1024*1024+1))
 
     @classmethod
-    def from_bytes(cls, name: str, data: bytes) -> 'Euptf2Model':
+    def from_bytes(cls, name: str, data: bytes) -> Euptf2Model:
         """Copy and authenticate model bytes against the selected identity."""
         return cls(name, data)
 
@@ -59,6 +59,41 @@ class Euptf2Model:
     def quantile_outputs(self) -> tuple[str, ...]:
         """Ordered original-scale quantile parameter names; no derived M."""
         return _EUPTF2_CONTRACTS[self._name][2]
+
+    def _predict_fields(self, name: str, inputs: Sequence[ArrayLike], out: tuple[NDArray[floating], ...] | None) -> tuple[float, ...] | tuple[NDArray[floating], ...]:
+        """Evaluate default statistics with native broadcasting and optional buffers."""
+        if self.name != name:
+            message = 'loaded model does not match the requested scientific function'
+            raise ModelInputError(message)
+        if out is None and all(isinstance(value, Real) for value in inputs):
+            prediction = self.predict(cast('Sequence[float]', inputs))
+            return (*prediction.mean, *(value for row in prediction.quantiles for value in row))
+        import numpy as np  # noqa: PLC0415
+
+        arrays = np.broadcast_arrays(*(np.asarray(value, dtype=np.float64) for value in inputs))
+        shape = arrays[0].shape
+        probabilities = _EUPTF2_CONTRACTS[name][3]
+        size = len(self.mean_outputs) + len(self.quantile_outputs) * len(probabilities)
+        if out is None:
+            out = tuple(np.empty(shape, dtype=np.float64) for _ in range(size))
+        elif len(out) != size or any(not isinstance(a, np.ndarray) or a.shape != shape for a in out):
+            message = 'out must contain arrays with the broadcast shape'
+            raise ValueError(message)
+        if any(not np.issubdtype(a.dtype, np.floating) or not a.flags.writeable for a in out):
+            message = 'out arrays must be writable floating-point arrays'
+            raise ValueError(message)
+        if any(np.shares_memory(a, b) for i, a in enumerate(out) for b in out[i + 1:]):
+            message = 'out arrays must not overlap each other'
+            raise ValueError(message)
+        arrays = [a.copy() if any(np.may_share_memory(a, target) for target in out) else a for a in arrays]
+        native_out = tuple(a if a.dtype == np.float64 else np.empty(shape, dtype=np.float64) for a in out)
+        _models.euptf2_batch(self._handle, arrays, native_out, probabilities)
+        for target, value in zip(out, native_out, strict=True):
+            if target is not value:
+                np.copyto(target, value)
+        return out
+
+@NAMED_METHODS@
 
     def predict(self, inputs: Sequence[float], probabilities: Sequence[float] | None = None) -> Euptf2Prediction:
         """Predict means and conditional quantiles, then apply upstream back-transforms.
@@ -86,13 +121,13 @@ class Euptf2Ths:
         self._handle = _models.euptf2_ths_from_bytes(data)
 
     @classmethod
-    def load(cls, path: str | Path) -> 'Euptf2Ths':
+    def load(cls, path: str | Path) -> Euptf2Ths:
         """Load the externally imported, authenticated THS_PTF01 container."""
         with Path(path).open('rb') as source:
             return cls(source.read(64 * 1024 * 1024 + 1))
 
     @classmethod
-    def from_bytes(cls, data: bytes) -> 'Euptf2Ths':
+    def from_bytes(cls, data: bytes) -> Euptf2Ths:
         """Copy and authenticate a PTFKQF01 container."""
         return cls(data)
 

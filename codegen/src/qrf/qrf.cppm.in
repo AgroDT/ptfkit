@@ -15,6 +15,7 @@ class Euptf2Model {
     ::ptfkit_euptf2_model *handle_=nullptr;
     inline explicit Euptf2Model(::ptfkit_euptf2_model *handle):handle_(handle) {}
 public:
+@NAMED_METHODS@
     inline ~Euptf2Model() { ::ptfkit_euptf2_free(handle_); }
     Euptf2Model(const Euptf2Model&)=delete;
     Euptf2Model& operator=(const Euptf2Model&)=delete;

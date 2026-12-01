@@ -1,10 +1,20 @@
 """Owned external EU-PTF v2 forests with native SHA-256 and structural validation."""
-from collections.abc import Sequence
+from __future__ import annotations
+
+from numbers import Real
 from pathlib import Path
-from typing import NamedTuple
+from typing import TYPE_CHECKING, NamedTuple, cast, overload
 
 from ptfkit import _models
 from ptfkit._models import ModelFormatError, ModelInputError, ModelIntegrityError
 
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+
+    from numpy import floating
+    from numpy.typing import ArrayLike, NDArray
+
+@NAMED_IMPORTS@
 
 __all__ = ['Euptf2Model', 'Euptf2Prediction', 'Euptf2Ths', 'ModelFormatError', 'ModelInputError', 'ModelIntegrityError', 'euptf2_models']

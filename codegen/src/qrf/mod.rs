@@ -52,6 +52,7 @@ pub(crate) fn render(root: &Path, entries: &[Entry]) -> Result<Option<Files>> {
         return Ok(None);
     }
     let mut files = Files::default();
+    let named = public_euptf2_named::methods(entries)?;
     if !entries.iter().any(crate::neural::public::has_model) {
         files.c.push(file(
             "ptfkit/detail/model_api.h",
@@ -68,9 +69,18 @@ pub(crate) fn render(root: &Path, entries: &[Entry]) -> Result<Option<Files>> {
     stub.push_str("\ndef euptf2_ths_from_bytes(data: bytes) -> object: ...\ndef euptf2_ths_predict(handle: object, inputs: Sequence[float]) -> tuple[float, float, float, float]: ...\n");
     methods.push_str("\n{\"euptf2_load\",ptfkit_python_euptf2_load,METH_VARARGS,NULL},\n{\"euptf2_predict\",ptfkit_python_euptf2_predict,METH_VARARGS,NULL},\n");
     stub.push_str("\ndef euptf2_load(name: str, data: bytes) -> object: ...\ndef euptf2_predict(handle: object, inputs: Sequence[float], probabilities: Sequence[float]) -> tuple[tuple[float, ...], tuple[tuple[float, ...], ...]]: ...\n");
+    methods.push_str("\n{\"euptf2_batch\",ptfkit_python_euptf2_batch,METH_VARARGS,NULL},\n");
+    stub.push_str("\ndef euptf2_batch(handle: object, inputs: Sequence[object], outputs: Sequence[object], probabilities: Sequence[float]) -> None: ...\n");
     let bridge = include_str!("python.c.in")
         .replace("@ADAPTER_HEADERS@", "")
-        .replace("@ADAPTER_FUNCTIONS@", include_str!("qrf_python.c"))
+        .replace(
+            "@ADAPTER_FUNCTIONS@",
+            &format!(
+                "{}\n{}",
+                include_str!("qrf_python.c"),
+                include_str!("batch_python.c")
+            ),
+        )
         .replace("@ADAPTER_METHODS@", &methods);
     files
         .extension
@@ -85,7 +95,9 @@ pub(crate) fn render(root: &Path, entries: &[Entry]) -> Result<Option<Files>> {
             "{}\n{}",
             include_str!("models.py.in"),
             include_str!("qrf.py.in")
-        ),
+        )
+        .replace("@NAMED_METHODS@", &named.python)
+        .replace("@NAMED_IMPORTS@", &named.imports),
     ));
     files
         .c
@@ -102,7 +114,9 @@ pub(crate) fn render(root: &Path, entries: &[Entry]) -> Result<Option<Files>> {
             "{}\n{}",
             include_str!("models.cppm.in"),
             include_str!("qrf.cppm.in")
-        ),
+        )
+        .replace("@NAMED_METHODS@", &named.cpp)
+        .replace("@NAMED_HEADERS@", &named.headers),
     ));
     // The original single-forest container remains an optional compatibility API.
     let sha = legacy_sha256(root)?;
@@ -152,6 +166,7 @@ pub(crate) fn render(root: &Path, entries: &[Entry]) -> Result<Option<Files>> {
         "detail/qrf.rs",
         RS_HEADER,
         include_str!("qrf.rs.in")
+            .replace("@NAMED_METHODS@", &named.rust)
             .replace("@QRF_SHA256@", &sha)
             .replace("@EUPTF2_RUST_CONTRACTS@", &rs_contracts)
             .replace("@QRF_CALCULATIONS@", &rs_calculations)

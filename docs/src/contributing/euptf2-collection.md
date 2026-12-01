@@ -236,18 +236,20 @@ Runtime inference requires no R, NumPy inference API or ML framework.
 
 ```python
 from ptfkit.models import Euptf2Model
-from ptfkit.szabo_weynants_weber2021 import calc_ptf_szabo2021_fc_2_ptf03
 
 model = Euptf2Model.load('FC_2_PTF03', '.euptf2-local/models/FC_2_PTF03.ptfq')
 prediction = model.predict([40, 40, 20, 30, 1.3])
 custom = model.predict([40, 40, 20, 30, 1.3], [0.1, 0.9])
-named = calc_ptf_szabo2021_fc_2_ptf03(model, ussand=40, ussilt=40, usclay=20, depth_m=30, bd=1.3)
+named = model.calc_ptf_szabo2021_fc_2_ptf03(ussand=40, ussilt=40, usclay=20, depth_m=30, bd=1.3)
+batch = model.calc_ptf_szabo2021_fc_2_ptf03(ussand=[40, 50], ussilt=40, usclay=20, depth_m=30, bd=1.3)
 ```
 
 Rust exposes `models::Euptf2Model`, `euptf2_models()` and `descriptor()`;
 `predict(&inputs)` uses the five defaults and
 `predict_quantiles(&inputs, &probabilities)` selects custom quantiles.
-The scientific functions live in `szabo_weynants_weber2021`.
+Named scientific methods are available on the loaded model in Rust, Python and
+C++; calling a method for another model rejects the request. The existing free
+functions in `szabo_weynants_weber2021` remain available.
 C11 exposes `ptfkit_euptf2_contracts`, `ptfkit_euptf2_load`,
 `ptfkit_euptf2_from_bytes`, `ptfkit_euptf2_predict` and `ptfkit_euptf2_free`
 through `<ptfkit/ptfkit.h>`. The prediction function accepts explicit storage
@@ -262,6 +264,17 @@ mean and quantile output counts. Quantile rows follow `quantile_outputs` and
 columns follow the supplied probability order. The native interface permits
 1-64 probabilities strictly inside (0,1), including repeated or unsorted
 probabilities. Model handles own their decoded state and use read-only metadata.
+
+Python named methods return scalar fields for scalar predictors and NumPy
+arrays for array predictors, using NumPy broadcasting. Pass `out` as the same
+named result type containing writable floating arrays with the broadcast shape.
+The call returns that exact result object. Output fields must not overlap each
+other; predictors that share memory with outputs are copied before evaluation.
+The native loop supports strided buffers and releases the GIL. Native binary64
+outputs are filled directly; other floating dtypes use binary64 temporary
+buffers followed by conversion. Empty batches and zero-dimensional arrays are
+supported. A batch that encounters invalid predictors raises `ModelInputError`;
+earlier rows may already have been written into `out`.
 
 ## Versioned collection format
 

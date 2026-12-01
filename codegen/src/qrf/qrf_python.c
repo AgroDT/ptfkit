@@ -67,8 +67,10 @@ static PyObject *ptfkit_python_euptf2_predict(PyObject *module, PyObject *args) 
     if (!ptfkit_python_inputs(inputs, x, &nin) || !ptfkit_python_inputs(probabilities, p, &nq))
         return NULL;
     size_t nm = model->detail_contract->means, nc = model->detail_contract->components;
+    PyThreadState *thread_state = PyEval_SaveThread();
     ptfkit_model_status status =
         ptfkit_euptf2_predict(model, x, nin, p, nq, mean, nm, quantiles, nc * nq);
+    PyEval_RestoreThread(thread_state);
     if (status != PTFKIT_MODEL_OK)
         return ptfkit_python_failure(module, status);
     PyObject *means = PyTuple_New((Py_ssize_t)nm), *rows = PyTuple_New((Py_ssize_t)nc);

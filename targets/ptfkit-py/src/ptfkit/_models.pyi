@@ -13,3 +13,9 @@ def euptf2_load(name: str, data: bytes) -> object: ...
 def euptf2_predict(
     handle: object, inputs: Sequence[float], probabilities: Sequence[float]
 ) -> tuple[tuple[float, ...], tuple[tuple[float, ...], ...]]: ...
+def euptf2_batch(
+    handle: object,
+    inputs: Sequence[object],
+    outputs: Sequence[object],
+    probabilities: Sequence[float],
+) -> None: ...

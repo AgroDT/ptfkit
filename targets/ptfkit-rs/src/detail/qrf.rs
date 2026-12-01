@@ -7282,6 +7282,1072 @@ fn calculation_78(
     })
 }
 
+impl Euptf2Model {
+    /// Predict AWC_2_PTF01 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_awc_2_ptf01(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2Awc2Statistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_awc_2_ptf01(
+            self, ussand, ussilt, usclay, depth_m,
+        )
+    }
+    /// Predict AWC_2_PTF02 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_awc_2_ptf02(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2Awc2Statistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_awc_2_ptf02(
+            self, ussand, ussilt, usclay, depth_m, oc,
+        )
+    }
+    /// Predict AWC_2_PTF03 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_awc_2_ptf03(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        bd: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2Awc2Statistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_awc_2_ptf03(
+            self, ussand, ussilt, usclay, depth_m, bd,
+        )
+    }
+    /// Predict AWC_PTF01 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_awc_ptf01(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2AwcStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_awc_ptf01(
+            self, ussand, ussilt, usclay, depth_m,
+        )
+    }
+    /// Predict AWC_PTF03 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_awc_ptf03(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        bd: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2AwcStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_awc_ptf03(
+            self, ussand, ussilt, usclay, depth_m, bd,
+        )
+    }
+    /// Predict FC_2_PTF01 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_2_ptf01(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2Fc2Statistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf01(
+            self, ussand, ussilt, usclay, depth_m,
+        )
+    }
+    /// Predict FC_2_PTF02 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_2_ptf02(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2Fc2Statistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf02(
+            self, ussand, ussilt, usclay, depth_m, oc,
+        )
+    }
+    /// Predict FC_2_PTF03 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_2_ptf03(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        bd: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2Fc2Statistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf03(
+            self, ussand, ussilt, usclay, depth_m, bd,
+        )
+    }
+    /// Predict FC_2_PTF04 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_2_ptf04(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        caco3: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2Fc2Statistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf04(
+            self, ussand, ussilt, usclay, depth_m, caco3,
+        )
+    }
+    /// Predict FC_2_PTF05 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_2_ptf05(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        ph_h2o: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2Fc2Statistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf05(
+            self, ussand, ussilt, usclay, depth_m, ph_h2o,
+        )
+    }
+    /// Predict FC_2_PTF06 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_2_ptf06(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        cec: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2Fc2Statistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf06(
+            self, ussand, ussilt, usclay, depth_m, cec,
+        )
+    }
+    /// Predict FC_2_PTF07 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_2_ptf07(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        bd: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2Fc2Statistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf07(
+            self, ussand, ussilt, usclay, depth_m, oc, bd,
+        )
+    }
+    /// Predict FC_2_PTF08 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_2_ptf08(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        caco3: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2Fc2Statistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf08(
+            self, ussand, ussilt, usclay, depth_m, oc, caco3,
+        )
+    }
+    /// Predict FC_2_PTF09 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_2_ptf09(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        ph_h2o: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2Fc2Statistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf09(
+            self, ussand, ussilt, usclay, depth_m, oc, ph_h2o,
+        )
+    }
+    /// Predict FC_2_PTF11 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_2_ptf11(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        bd: f64,
+        caco3: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2Fc2Statistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf11(
+            self, ussand, ussilt, usclay, depth_m, bd, caco3,
+        )
+    }
+    /// Predict FC_2_PTF12 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_2_ptf12(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        bd: f64,
+        ph_h2o: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2Fc2Statistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf12(
+            self, ussand, ussilt, usclay, depth_m, bd, ph_h2o,
+        )
+    }
+    /// Predict FC_2_PTF13 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_2_ptf13(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        bd: f64,
+        cec: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2Fc2Statistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf13(
+            self, ussand, ussilt, usclay, depth_m, bd, cec,
+        )
+    }
+    /// Predict FC_2_PTF18 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_2_ptf18(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        bd: f64,
+        ph_h2o: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2Fc2Statistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf18(
+            self, ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o,
+        )
+    }
+    /// Predict FC_PTF01 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_ptf01(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2FcStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_ptf01(
+            self, ussand, ussilt, usclay, depth_m,
+        )
+    }
+    /// Predict FC_PTF02 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_ptf02(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2FcStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_ptf02(
+            self, ussand, ussilt, usclay, depth_m, oc,
+        )
+    }
+    /// Predict FC_PTF03 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_ptf03(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        bd: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2FcStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_ptf03(
+            self, ussand, ussilt, usclay, depth_m, bd,
+        )
+    }
+    /// Predict FC_PTF04 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_ptf04(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        caco3: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2FcStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_ptf04(
+            self, ussand, ussilt, usclay, depth_m, caco3,
+        )
+    }
+    /// Predict FC_PTF06 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_ptf06(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        cec: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2FcStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_ptf06(
+            self, ussand, ussilt, usclay, depth_m, cec,
+        )
+    }
+    /// Predict FC_PTF07 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_ptf07(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        bd: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2FcStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_ptf07(
+            self, ussand, ussilt, usclay, depth_m, oc, bd,
+        )
+    }
+    /// Predict FC_PTF08 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_ptf08(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        caco3: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2FcStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_ptf08(
+            self, ussand, ussilt, usclay, depth_m, oc, caco3,
+        )
+    }
+    /// Predict FC_PTF09 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_ptf09(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        ph_h2o: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2FcStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_ptf09(
+            self, ussand, ussilt, usclay, depth_m, oc, ph_h2o,
+        )
+    }
+    /// Predict FC_PTF11 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_ptf11(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        bd: f64,
+        caco3: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2FcStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_ptf11(
+            self, ussand, ussilt, usclay, depth_m, bd, caco3,
+        )
+    }
+    /// Predict FC_PTF14 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_fc_ptf14(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        caco3: f64,
+        ph_h2o: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2FcStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_fc_ptf14(
+            self, ussand, ussilt, usclay, depth_m, caco3, ph_h2o,
+        )
+    }
+    /// Predict KS_PTF01 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_ks_ptf01(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2KsStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_ks_ptf01(
+            self, ussand, ussilt, usclay, depth_m,
+        )
+    }
+    /// Predict KS_PTF02 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_ks_ptf02(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2KsStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_ks_ptf02(
+            self, ussand, ussilt, usclay, depth_m, oc,
+        )
+    }
+    /// Predict KS_PTF05 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_ks_ptf05(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        ph_h2o: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2KsStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_ks_ptf05(
+            self, ussand, ussilt, usclay, depth_m, ph_h2o,
+        )
+    }
+    /// Predict MVG_PTF01 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_mvg_ptf01(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2MvgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf01(
+            self, ussand, ussilt, usclay, depth_m,
+        )
+    }
+    /// Predict MVG_PTF02 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_mvg_ptf02(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2MvgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf02(
+            self, ussand, ussilt, usclay, depth_m, oc,
+        )
+    }
+    /// Predict MVG_PTF04 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_mvg_ptf04(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        caco3: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2MvgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf04(
+            self, ussand, ussilt, usclay, depth_m, caco3,
+        )
+    }
+    /// Predict MVG_PTF05 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_mvg_ptf05(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        ph_h2o: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2MvgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf05(
+            self, ussand, ussilt, usclay, depth_m, ph_h2o,
+        )
+    }
+    /// Predict MVG_PTF06 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_mvg_ptf06(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        cec: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2MvgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf06(
+            self, ussand, ussilt, usclay, depth_m, cec,
+        )
+    }
+    /// Predict MVG_PTF12 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_mvg_ptf12(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        bd: f64,
+        ph_h2o: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2MvgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf12(
+            self, ussand, ussilt, usclay, depth_m, bd, ph_h2o,
+        )
+    }
+    /// Predict MVG_PTF13 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_mvg_ptf13(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        bd: f64,
+        cec: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2MvgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf13(
+            self, ussand, ussilt, usclay, depth_m, bd, cec,
+        )
+    }
+    /// Predict MVG_PTF20 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_mvg_ptf20(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        caco3: f64,
+        ph_h2o: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2MvgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf20(
+            self, ussand, ussilt, usclay, depth_m, oc, caco3, ph_h2o,
+        )
+    }
+    /// Predict MVG_PTF21 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_mvg_ptf21(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        caco3: f64,
+        cec: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2MvgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf21(
+            self, ussand, ussilt, usclay, depth_m, oc, caco3, cec,
+        )
+    }
+    /// Predict MVG_PTF23 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_mvg_ptf23(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        bd: f64,
+        caco3: f64,
+        ph_h2o: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2MvgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf23(
+            self, ussand, ussilt, usclay, depth_m, bd, caco3, ph_h2o,
+        )
+    }
+    /// Predict MVG_PTF27 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_mvg_ptf27(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        bd: f64,
+        caco3: f64,
+        ph_h2o: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2MvgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf27(
+            self, ussand, ussilt, usclay, depth_m, oc, bd, caco3, ph_h2o,
+        )
+    }
+    /// Predict MVG_PTF28 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_mvg_ptf28(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        bd: f64,
+        caco3: f64,
+        cec: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2MvgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf28(
+            self, ussand, ussilt, usclay, depth_m, oc, bd, caco3, cec,
+        )
+    }
+    /// Predict MVG_PTF29 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_mvg_ptf29(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        bd: f64,
+        ph_h2o: f64,
+        cec: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2MvgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf29(
+            self, ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec,
+        )
+    }
+    /// Predict THS_PTF01 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_ths_ptf01(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2ThsStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_ths_ptf01(
+            self, ussand, ussilt, usclay, depth_m,
+        )
+    }
+    /// Predict THS_PTF02 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_ths_ptf02(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2ThsStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_ths_ptf02(
+            self, ussand, ussilt, usclay, depth_m, oc,
+        )
+    }
+    /// Predict THS_PTF03 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_ths_ptf03(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        bd: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2ThsStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_ths_ptf03(
+            self, ussand, ussilt, usclay, depth_m, bd,
+        )
+    }
+    /// Predict THS_PTF04 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_ths_ptf04(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        caco3: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2ThsStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_ths_ptf04(
+            self, ussand, ussilt, usclay, depth_m, caco3,
+        )
+    }
+    /// Predict THS_PTF05 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_ths_ptf05(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        ph_h2o: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2ThsStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_ths_ptf05(
+            self, ussand, ussilt, usclay, depth_m, ph_h2o,
+        )
+    }
+    /// Predict VG_PTF01 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_vg_ptf01(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2VgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf01(
+            self, ussand, ussilt, usclay, depth_m,
+        )
+    }
+    /// Predict VG_PTF02 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_vg_ptf02(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2VgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf02(
+            self, ussand, ussilt, usclay, depth_m, oc,
+        )
+    }
+    /// Predict VG_PTF03 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_vg_ptf03(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        bd: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2VgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf03(
+            self, ussand, ussilt, usclay, depth_m, bd,
+        )
+    }
+    /// Predict VG_PTF04 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_vg_ptf04(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        caco3: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2VgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf04(
+            self, ussand, ussilt, usclay, depth_m, caco3,
+        )
+    }
+    /// Predict VG_PTF05 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_vg_ptf05(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        ph_h2o: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2VgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf05(
+            self, ussand, ussilt, usclay, depth_m, ph_h2o,
+        )
+    }
+    /// Predict VG_PTF06 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_vg_ptf06(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        cec: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2VgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf06(
+            self, ussand, ussilt, usclay, depth_m, cec,
+        )
+    }
+    /// Predict VG_PTF07 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_vg_ptf07(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        bd: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2VgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf07(
+            self, ussand, ussilt, usclay, depth_m, oc, bd,
+        )
+    }
+    /// Predict VG_PTF08 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_vg_ptf08(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        caco3: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2VgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf08(
+            self, ussand, ussilt, usclay, depth_m, oc, caco3,
+        )
+    }
+    /// Predict VG_PTF09 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_vg_ptf09(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        ph_h2o: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2VgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf09(
+            self, ussand, ussilt, usclay, depth_m, oc, ph_h2o,
+        )
+    }
+    /// Predict VG_PTF10 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_vg_ptf10(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        cec: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2VgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf10(
+            self, ussand, ussilt, usclay, depth_m, oc, cec,
+        )
+    }
+    /// Predict VG_PTF11 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_vg_ptf11(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        bd: f64,
+        caco3: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2VgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf11(
+            self, ussand, ussilt, usclay, depth_m, bd, caco3,
+        )
+    }
+    /// Predict VG_PTF12 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_vg_ptf12(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        bd: f64,
+        ph_h2o: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2VgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf12(
+            self, ussand, ussilt, usclay, depth_m, bd, ph_h2o,
+        )
+    }
+    /// Predict VG_PTF13 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_vg_ptf13(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        bd: f64,
+        cec: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2VgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf13(
+            self, ussand, ussilt, usclay, depth_m, bd, cec,
+        )
+    }
+    /// Predict VG_PTF14 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_vg_ptf14(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        caco3: f64,
+        ph_h2o: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2VgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf14(
+            self, ussand, ussilt, usclay, depth_m, caco3, ph_h2o,
+        )
+    }
+    /// Predict VG_PTF15 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_vg_ptf15(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        caco3: f64,
+        cec: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2VgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf15(
+            self, ussand, ussilt, usclay, depth_m, caco3, cec,
+        )
+    }
+    /// Predict VG_PTF16 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_vg_ptf16(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        ph_h2o: f64,
+        cec: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2VgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf16(
+            self, ussand, ussilt, usclay, depth_m, ph_h2o, cec,
+        )
+    }
+    /// Predict VG_PTF21 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_vg_ptf21(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        caco3: f64,
+        cec: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2VgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf21(
+            self, ussand, ussilt, usclay, depth_m, oc, caco3, cec,
+        )
+    }
+    /// Predict VG_PTF22 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_vg_ptf22(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        ph_h2o: f64,
+        cec: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2VgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf22(
+            self, ussand, ussilt, usclay, depth_m, oc, ph_h2o, cec,
+        )
+    }
+    /// Predict VG_PTF24 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_vg_ptf24(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        bd: f64,
+        caco3: f64,
+        cec: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2VgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf24(
+            self, ussand, ussilt, usclay, depth_m, bd, caco3, cec,
+        )
+    }
+    /// Predict VG_PTF25 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_vg_ptf25(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        bd: f64,
+        ph_h2o: f64,
+        cec: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2VgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf25(
+            self, ussand, ussilt, usclay, depth_m, bd, ph_h2o, cec,
+        )
+    }
+    /// Predict VG_PTF29 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_vg_ptf29(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        bd: f64,
+        ph_h2o: f64,
+        cec: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2VgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf29(
+            self, ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec,
+        )
+    }
+    /// Predict WP_PTF01 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_wp_ptf01(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2WpStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_wp_ptf01(
+            self, ussand, ussilt, usclay, depth_m,
+        )
+    }
+    /// Predict WP_PTF02 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_wp_ptf02(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2WpStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_wp_ptf02(
+            self, ussand, ussilt, usclay, depth_m, oc,
+        )
+    }
+    /// Predict WP_PTF05 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_wp_ptf05(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        ph_h2o: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2WpStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_wp_ptf05(
+            self, ussand, ussilt, usclay, depth_m, ph_h2o,
+        )
+    }
+    /// Predict WP_PTF07 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_wp_ptf07(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        bd: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2WpStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_wp_ptf07(
+            self, ussand, ussilt, usclay, depth_m, oc, bd,
+        )
+    }
+    /// Predict WP_PTF08 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_wp_ptf08(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        caco3: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2WpStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_wp_ptf08(
+            self, ussand, ussilt, usclay, depth_m, oc, caco3,
+        )
+    }
+    /// Predict WP_PTF09 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_wp_ptf09(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        ph_h2o: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2WpStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_wp_ptf09(
+            self, ussand, ussilt, usclay, depth_m, oc, ph_h2o,
+        )
+    }
+    /// Predict WP_PTF17 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_wp_ptf17(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        oc: f64,
+        bd: f64,
+        caco3: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2WpStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_wp_ptf17(
+            self, ussand, ussilt, usclay, depth_m, oc, bd, caco3,
+        )
+    }
+    /// Predict VG_PTF26 original-scale point estimates and five conditional quantiles.
+    pub fn calc_ptf_szabo2021_vg_ptf26(
+        &self,
+        ussand: f64,
+        ussilt: f64,
+        usclay: f64,
+        depth_m: f64,
+        caco3: f64,
+        ph_h2o: f64,
+        cec: f64,
+    ) -> Result<crate::szabo_weynants_weber2021::Euptf2VgStatistics, ModelError> {
+        crate::szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf26(
+            self, ussand, ussilt, usclay, depth_m, caco3, ph_h2o, cec,
+        )
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

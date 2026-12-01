@@ -40,7 +40,6 @@ def run(args: argparse.Namespace) -> dict:
         'cpp23': args.build / f'euptf2_public_cpp{suffix}',
     }
     if 'python' in args.targets:
-        from ptfkit import szabo_weynants_weber2021 as scientific
         from ptfkit.models import Euptf2Model, ModelInputError, ModelIntegrityError, euptf2_models
 
         if set(euptf2_models()) != {m['name'] for m in selected}:
@@ -98,9 +97,8 @@ def run(args: argparse.Namespace) -> dict:
                             v for row in prediction.quantiles for v in row
                         ]
                         if group == 'cases':
-                            function = getattr(scientific, f'calc_ptf_szabo2021_{name.lower()}')
+                            function = getattr(loaded, f'calc_ptf_szabo2021_{name.lower()}')
                             named = function(
-                                loaded,
                                 **dict(
                                     zip(
                                         (f.lower() for f in model['features']),
@@ -115,6 +113,27 @@ def run(args: argparse.Namespace) -> dict:
                                 )
                             flat = list(named)
                         rows.append(flat)
+                    if group == 'cases':
+                        batch = function(
+                            **dict(
+                                zip(
+                                    (f.lower() for f in model['features']),
+                                    zip(*(case['inputs'] for case in current), strict=True),
+                                    strict=True,
+                                )
+                            )
+                        )
+                        for index, (actual, case) in enumerate(
+                            zip(zip(*batch, strict=True), current, strict=True)
+                        ):
+                            means = case['mean']
+                            if isinstance(means, (float, int)):
+                                means = [means]
+                            compare(
+                                list(actual),
+                                list(means) + case['quantiles'],
+                                f'python-batch/{name}/{index}',
+                            )
                 else:
                     command = [str(executables[target]), '--collection', name, str(path)]
                     if group == 'custom_cases':

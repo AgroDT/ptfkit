@@ -126,6 +126,9 @@ Release CI prepares them before packaging. Published crates, sdists and SDKs bui
 without the generator or files outside their own package. Codegen verification
 requires both Rust and C compilers because its neural example compiles and executes
 both emitted implementations.
+The QRF example also compiles a C++23 module and a Python extension, then checks
+array broadcasting and output buffers using NumPy from the synchronized Python
+development environment. Run `mise run python:sync` before codegen verification.
 
 ### Generation conventions
 

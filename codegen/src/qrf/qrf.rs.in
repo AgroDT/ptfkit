@@ -187,6 +187,8 @@ impl Euptf2Model {
 
 @QRF_CALCULATIONS@
 
+@NAMED_METHODS@
+
 #[cfg(test)]
 mod tests {
     use super::*;
