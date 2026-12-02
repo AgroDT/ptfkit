@@ -33,7 +33,7 @@ class ForestModel:
     ) -> tuple[float, ...] | tuple[NDArray[floating], ...]:
         """Evaluate default statistics with native broadcasting and optional buffers."""
         if self._name != name:
-            message = 'loaded model does not match the requested scientific function'
+            message = 'selected model does not match the requested scientific function'
             raise ModelInputError(message)
         if out is None and all(isinstance(value, Real) for value in inputs):
             mean, quantiles = _models.euptf2_predict(self._handle, cast('Sequence[float]', inputs))

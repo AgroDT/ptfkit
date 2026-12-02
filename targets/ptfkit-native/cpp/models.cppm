@@ -6,8 +6,7 @@ export module ptfkit.models;
 export namespace ptfkit {
 class QrfModelError : public std::invalid_argument {
   public:
-    explicit QrfModelError(ptfkit_model_status)
-        : std::invalid_argument("invalid model or predictors") {}
+    QrfModelError() : std::invalid_argument("invalid model or predictors") {}
 };
 } // namespace ptfkit
 
@@ -20,7 +19,7 @@ class Euptf2Model {
     static Euptf2Model builtin(const char *name) {
         auto handle = ::ptfkit_euptf2_builtin(name);
         if (!handle)
-            throw QrfModelError(PTFKIT_MODEL_INPUT);
+            throw QrfModelError();
         return Euptf2Model(handle);
     }
 #include <ptfkit/detail/euptf2_methods.inc>

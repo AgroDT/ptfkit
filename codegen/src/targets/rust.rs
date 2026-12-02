@@ -222,7 +222,7 @@ fn module_tokens(
             let name = format_ident!("{}", variable.name);
             match &variable.value {
                 VariableValue::Neural(_) | VariableValue::Qrf(_) => {
-                    unreachable!("neural functions use the dense backend")
+                    unreachable!("model functions use dedicated backends")
                 }
                 VariableValue::Expression(expression) => {
                     let expression = expression_tokens(expression, &inputs, &ir.variables)?.tokens;
@@ -317,7 +317,7 @@ fn output_tokens(
             let expression = match terminal_output {
                 Some(variable) => match &variable.value {
                     VariableValue::Neural(_) | VariableValue::Qrf(_) => {
-                        unreachable!("neural functions use the dense backend")
+                        unreachable!("model functions use dedicated backends")
                     }
                     VariableValue::Expression(expression) => {
                         expression_tokens(expression, inputs, variables)?.tokens

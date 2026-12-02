@@ -1,0 +1,53 @@
+source:
+  summary: Synthetic publication with a forest and a formula.
+  citation_apa: Example (2026).
+  doi: null
+functions:
+- name: calc_ptf_scalar2026
+  status: implemented
+  public_api:
+    name: calc_ptf_scalar2026
+    result_class: ScalarStatistics
+    summary: Predict a mean and median.
+  scope:
+    prediction_target: Synthetic test values.
+    models: {h_theta: null, k_h: null}
+  inputs:
+  - {name: depth, symbol: null, unit: '1', domain: null, description: Predictor depth.}
+  outputs:
+    type: record
+    name: ScalarStatistics
+    fields:
+    - {name: mean, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Synthetic value.}
+    - {name: q50, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Synthetic value.}
+  implementation:
+    qrf_model:
+      artifact: ../models/scalar.npz
+      trees: 1
+      name: scalar
+      means:
+      - {name: VALUE, variable: mean}
+      quantiles:
+      - name: VALUE
+        variable: value_quantile
+        probabilities: {q50: 0.5}
+    variables:
+    - name: fitted_value
+      qrf_statistics: {component: 0, arguments: [depth]}
+    - name: mean
+      expr: 'fitted_value.mean'
+    - name: value_quantile
+      expr: 'fitted_value.quantile'
+  verification_cases:
+  - {id: constant_leaf, kind: calculated, inputs: {depth: 30}, expected: {mean: 0.5, q50: 0.5}, rationale: A single leaf with response 0.5 predicts 0.5 for both statistics.}
+- name: calc_ptf_example_scalar
+  status: implemented
+  public_api: {name: calc_ptf_example_scalar, summary: Return the input value.}
+  scope: {prediction_target: Test fraction., models: {h_theta: null, k_h: null}}
+  inputs:
+  - {name: x, symbol: null, unit: '1', domain: null, description: Input value.}
+  outputs: {type: scalar, name: value, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Input fraction.}
+  implementation:
+    variables: [{name: value, expr: x}]
+  verification_cases:
+  - {id: identity, kind: calculated, inputs: {x: 0.5}, expected: {value: 0.5}, rationale: The identity function returns its input.}

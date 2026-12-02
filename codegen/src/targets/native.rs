@@ -368,7 +368,7 @@ impl Render for NativeFunction<'_> {
             {
                 match &variable.value {
                     VariableValue::Neural(_) | VariableValue::Qrf(_) => {
-                        unreachable!("neural functions use the dense backend")
+                        unreachable!("model functions use dedicated backends")
                     }
                     VariableValue::Expression(expression) => {
                         writer.write(format_args!("const double {} = ", variable.name));
@@ -430,7 +430,7 @@ impl NativeFunction<'_> {
                     .value
                 {
                     VariableValue::Neural(_) | VariableValue::Qrf(_) => {
-                        unreachable!("neural functions use the dense backend")
+                        unreachable!("model functions use dedicated backends")
                     }
                     VariableValue::Expression(expression) => {
                         writer.write("return ");

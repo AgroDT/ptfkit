@@ -239,9 +239,6 @@ pub(crate) fn prepare(root: &Path, entries: &[Entry]) -> anyhow::Result<()> {
         prepared.insert(rs_path);
     }
     for directory in [
-        // Remove arrays left by earlier checkouts before packaging src/**.
-        root.join("targets/ptfkit-rs/src/prepared"),
-        root.join("targets/ptfkit-native/prepared"),
         root.join("targets/ptfkit-native/model_data"),
         root.join("targets/ptfkit-rs/src/model_data"),
     ] {

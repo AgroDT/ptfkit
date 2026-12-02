@@ -4,7 +4,7 @@
 
 Szabó, B., Weynants, M., & Weber, T. K. D. (2021). Updated European hydraulic pedotransfer functions with communicated uncertainties in the predicted variables (euptfv2). Geoscientific Model Development, 14, 151-175.
 
-Select a bundled model with `Euptf2Model::builtin` or `ptfkit_euptf2_builtin`, then call the named calculation method.
+Select a model with `ptfkit::Euptf2Model::builtin` and call its named calculation method.
 
 ## `calc_ptf_szabo2021_awc_2_ptf01`
 
@@ -19,7 +19,7 @@ Original object `AWC_2_PTF01`. Predictors in saved order:
 | `usclay` | % | USDA clay, below 2 micrometres; mass percentage. No normalization, clipping or imputation. |
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 
-Result `Euptf2Awc2Statistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_awc_2_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_awc_2_ptf02`
 
@@ -35,7 +35,7 @@ Original object `AWC_2_PTF02`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `oc` | % | Soil organic carbon mass percentage. No normalization, clipping or imputation. |
 
-Result `Euptf2Awc2Statistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_awc_2_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_awc_2_ptf03`
 
@@ -51,7 +51,7 @@ Original object `AWC_2_PTF03`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `bd` | g/cm^3 | Dry soil bulk density. No normalization, clipping or imputation. |
 
-Result `Euptf2Awc2Statistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_awc_2_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_awc_ptf01`
 
@@ -66,7 +66,7 @@ Original object `AWC_PTF01`. Predictors in saved order:
 | `usclay` | % | USDA clay, below 2 micrometres; mass percentage. No normalization, clipping or imputation. |
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 
-Result `Euptf2AwcStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_awc_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_awc_ptf03`
 
@@ -82,7 +82,7 @@ Original object `AWC_PTF03`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `bd` | g/cm^3 | Dry soil bulk density. No normalization, clipping or imputation. |
 
-Result `Euptf2AwcStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_awc_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_2_ptf01`
 
@@ -97,7 +97,7 @@ Original object `FC_2_PTF01`. Predictors in saved order:
 | `usclay` | % | USDA clay, below 2 micrometres; mass percentage. No normalization, clipping or imputation. |
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 
-Result `Euptf2Fc2Statistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_2_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_2_ptf02`
 
@@ -113,7 +113,7 @@ Original object `FC_2_PTF02`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `oc` | % | Soil organic carbon mass percentage. No normalization, clipping or imputation. |
 
-Result `Euptf2Fc2Statistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_2_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_2_ptf03`
 
@@ -129,7 +129,7 @@ Original object `FC_2_PTF03`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `bd` | g/cm^3 | Dry soil bulk density. No normalization, clipping or imputation. |
 
-Result `Euptf2Fc2Statistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_2_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_2_ptf04`
 
@@ -145,7 +145,7 @@ Original object `FC_2_PTF04`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 
-Result `Euptf2Fc2Statistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_2_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_2_ptf05`
 
@@ -161,7 +161,7 @@ Original object `FC_2_PTF05`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 
-Result `Euptf2Fc2Statistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_2_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_2_ptf06`
 
@@ -177,7 +177,7 @@ Original object `FC_2_PTF06`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `cec` | meq/100g | Cation exchange capacity; numerically equivalent to cmol(+)/kg. No normalization, clipping or imputation. |
 
-Result `Euptf2Fc2Statistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_2_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_2_ptf07`
 
@@ -194,7 +194,7 @@ Original object `FC_2_PTF07`. Predictors in saved order:
 | `oc` | % | Soil organic carbon mass percentage. No normalization, clipping or imputation. |
 | `bd` | g/cm^3 | Dry soil bulk density. No normalization, clipping or imputation. |
 
-Result `Euptf2Fc2Statistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_2_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_2_ptf08`
 
@@ -211,7 +211,7 @@ Original object `FC_2_PTF08`. Predictors in saved order:
 | `oc` | % | Soil organic carbon mass percentage. No normalization, clipping or imputation. |
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 
-Result `Euptf2Fc2Statistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_2_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_2_ptf09`
 
@@ -228,7 +228,7 @@ Original object `FC_2_PTF09`. Predictors in saved order:
 | `oc` | % | Soil organic carbon mass percentage. No normalization, clipping or imputation. |
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 
-Result `Euptf2Fc2Statistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_2_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_2_ptf11`
 
@@ -245,7 +245,7 @@ Original object `FC_2_PTF11`. Predictors in saved order:
 | `bd` | g/cm^3 | Dry soil bulk density. No normalization, clipping or imputation. |
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 
-Result `Euptf2Fc2Statistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_2_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_2_ptf12`
 
@@ -262,7 +262,7 @@ Original object `FC_2_PTF12`. Predictors in saved order:
 | `bd` | g/cm^3 | Dry soil bulk density. No normalization, clipping or imputation. |
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 
-Result `Euptf2Fc2Statistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_2_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_2_ptf13`
 
@@ -279,7 +279,7 @@ Original object `FC_2_PTF13`. Predictors in saved order:
 | `bd` | g/cm^3 | Dry soil bulk density. No normalization, clipping or imputation. |
 | `cec` | meq/100g | Cation exchange capacity; numerically equivalent to cmol(+)/kg. No normalization, clipping or imputation. |
 
-Result `Euptf2Fc2Statistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_2_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_2_ptf18`
 
@@ -297,7 +297,7 @@ Original object `FC_2_PTF18`. Predictors in saved order:
 | `bd` | g/cm^3 | Dry soil bulk density. No normalization, clipping or imputation. |
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 
-Result `Euptf2Fc2Statistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_2_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_ptf01`
 
@@ -312,7 +312,7 @@ Original object `FC_PTF01`. Predictors in saved order:
 | `usclay` | % | USDA clay, below 2 micrometres; mass percentage. No normalization, clipping or imputation. |
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 
-Result `Euptf2FcStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_ptf02`
 
@@ -328,7 +328,7 @@ Original object `FC_PTF02`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `oc` | % | Soil organic carbon mass percentage. No normalization, clipping or imputation. |
 
-Result `Euptf2FcStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_ptf03`
 
@@ -344,7 +344,7 @@ Original object `FC_PTF03`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `bd` | g/cm^3 | Dry soil bulk density. No normalization, clipping or imputation. |
 
-Result `Euptf2FcStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_ptf04`
 
@@ -360,7 +360,7 @@ Original object `FC_PTF04`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 
-Result `Euptf2FcStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_ptf06`
 
@@ -376,7 +376,7 @@ Original object `FC_PTF06`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `cec` | meq/100g | Cation exchange capacity; numerically equivalent to cmol(+)/kg. No normalization, clipping or imputation. |
 
-Result `Euptf2FcStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_ptf07`
 
@@ -393,7 +393,7 @@ Original object `FC_PTF07`. Predictors in saved order:
 | `oc` | % | Soil organic carbon mass percentage. No normalization, clipping or imputation. |
 | `bd` | g/cm^3 | Dry soil bulk density. No normalization, clipping or imputation. |
 
-Result `Euptf2FcStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_ptf08`
 
@@ -410,7 +410,7 @@ Original object `FC_PTF08`. Predictors in saved order:
 | `oc` | % | Soil organic carbon mass percentage. No normalization, clipping or imputation. |
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 
-Result `Euptf2FcStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_ptf09`
 
@@ -427,7 +427,7 @@ Original object `FC_PTF09`. Predictors in saved order:
 | `oc` | % | Soil organic carbon mass percentage. No normalization, clipping or imputation. |
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 
-Result `Euptf2FcStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_ptf11`
 
@@ -444,7 +444,7 @@ Original object `FC_PTF11`. Predictors in saved order:
 | `bd` | g/cm^3 | Dry soil bulk density. No normalization, clipping or imputation. |
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 
-Result `Euptf2FcStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_fc_ptf14`
 
@@ -461,7 +461,7 @@ Original object `FC_PTF14`. Predictors in saved order:
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 
-Result `Euptf2FcStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_fc_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_ks_ptf01`
 
@@ -476,7 +476,7 @@ Original object `KS_PTF01`. Predictors in saved order:
 | `usclay` | % | USDA clay, below 2 micrometres; mass percentage. No normalization, clipping or imputation. |
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 
-Result `Euptf2KsStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_ks_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_ks_ptf02`
 
@@ -492,7 +492,7 @@ Original object `KS_PTF02`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `oc` | % | Soil organic carbon mass percentage. No normalization, clipping or imputation. |
 
-Result `Euptf2KsStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_ks_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_ks_ptf05`
 
@@ -508,7 +508,7 @@ Original object `KS_PTF05`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 
-Result `Euptf2KsStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_ks_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_mvg_ptf01`
 
@@ -523,7 +523,7 @@ Original object `MVG_PTF01`. Predictors in saved order:
 | `usclay` | % | USDA clay, below 2 micrometres; mass percentage. No normalization, clipping or imputation. |
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 
-Result `Euptf2MvgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
+Result `ptfkit_euptf2_mvg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
 
 ## `calc_ptf_szabo2021_mvg_ptf02`
 
@@ -539,7 +539,7 @@ Original object `MVG_PTF02`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `oc` | % | Soil organic carbon mass percentage. No normalization, clipping or imputation. |
 
-Result `Euptf2MvgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
+Result `ptfkit_euptf2_mvg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
 
 ## `calc_ptf_szabo2021_mvg_ptf04`
 
@@ -555,7 +555,7 @@ Original object `MVG_PTF04`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 
-Result `Euptf2MvgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
+Result `ptfkit_euptf2_mvg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
 
 ## `calc_ptf_szabo2021_mvg_ptf05`
 
@@ -571,7 +571,7 @@ Original object `MVG_PTF05`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 
-Result `Euptf2MvgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
+Result `ptfkit_euptf2_mvg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
 
 ## `calc_ptf_szabo2021_mvg_ptf06`
 
@@ -587,7 +587,7 @@ Original object `MVG_PTF06`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `cec` | meq/100g | Cation exchange capacity; numerically equivalent to cmol(+)/kg. No normalization, clipping or imputation. |
 
-Result `Euptf2MvgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
+Result `ptfkit_euptf2_mvg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
 
 ## `calc_ptf_szabo2021_mvg_ptf12`
 
@@ -604,7 +604,7 @@ Original object `MVG_PTF12`. Predictors in saved order:
 | `bd` | g/cm^3 | Dry soil bulk density. No normalization, clipping or imputation. |
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 
-Result `Euptf2MvgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
+Result `ptfkit_euptf2_mvg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
 
 ## `calc_ptf_szabo2021_mvg_ptf13`
 
@@ -621,7 +621,7 @@ Original object `MVG_PTF13`. Predictors in saved order:
 | `bd` | g/cm^3 | Dry soil bulk density. No normalization, clipping or imputation. |
 | `cec` | meq/100g | Cation exchange capacity; numerically equivalent to cmol(+)/kg. No normalization, clipping or imputation. |
 
-Result `Euptf2MvgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
+Result `ptfkit_euptf2_mvg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
 
 ## `calc_ptf_szabo2021_mvg_ptf20`
 
@@ -639,7 +639,7 @@ Original object `MVG_PTF20`. Predictors in saved order:
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 
-Result `Euptf2MvgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
+Result `ptfkit_euptf2_mvg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
 
 ## `calc_ptf_szabo2021_mvg_ptf21`
 
@@ -657,7 +657,7 @@ Original object `MVG_PTF21`. Predictors in saved order:
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 | `cec` | meq/100g | Cation exchange capacity; numerically equivalent to cmol(+)/kg. No normalization, clipping or imputation. |
 
-Result `Euptf2MvgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
+Result `ptfkit_euptf2_mvg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
 
 ## `calc_ptf_szabo2021_mvg_ptf23`
 
@@ -675,7 +675,7 @@ Original object `MVG_PTF23`. Predictors in saved order:
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 
-Result `Euptf2MvgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
+Result `ptfkit_euptf2_mvg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
 
 ## `calc_ptf_szabo2021_mvg_ptf27`
 
@@ -694,7 +694,7 @@ Original object `MVG_PTF27`. Predictors in saved order:
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 
-Result `Euptf2MvgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
+Result `ptfkit_euptf2_mvg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
 
 ## `calc_ptf_szabo2021_mvg_ptf28`
 
@@ -713,7 +713,7 @@ Original object `MVG_PTF28`. Predictors in saved order:
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 | `cec` | meq/100g | Cation exchange capacity; numerically equivalent to cmol(+)/kg. No normalization, clipping or imputation. |
 
-Result `Euptf2MvgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
+Result `ptfkit_euptf2_mvg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
 
 ## `calc_ptf_szabo2021_mvg_ptf29`
 
@@ -732,7 +732,7 @@ Original object `MVG_PTF29`. Predictors in saved order:
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 | `cec` | meq/100g | Cation exchange capacity; numerically equivalent to cmol(+)/kg. No normalization, clipping or imputation. |
 
-Result `Euptf2MvgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
+Result `ptfkit_euptf2_mvg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, k0_mean, l_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95, k0_q05, k0_q25, k0_q50, k0_q75, k0_q95, l_q05, l_q25, l_q50, l_q75, l_q95.
 
 ## `calc_ptf_szabo2021_ths_ptf01`
 
@@ -747,7 +747,7 @@ Original object `THS_PTF01`. Predictors in saved order:
 | `usclay` | % | USDA clay, below 2 micrometres; mass percentage. No normalization, clipping or imputation. |
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 
-Result `Euptf2ThsStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_ths_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_ths_ptf02`
 
@@ -763,7 +763,7 @@ Original object `THS_PTF02`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `oc` | % | Soil organic carbon mass percentage. No normalization, clipping or imputation. |
 
-Result `Euptf2ThsStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_ths_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_ths_ptf03`
 
@@ -779,7 +779,7 @@ Original object `THS_PTF03`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `bd` | g/cm^3 | Dry soil bulk density. No normalization, clipping or imputation. |
 
-Result `Euptf2ThsStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_ths_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_ths_ptf04`
 
@@ -795,7 +795,7 @@ Original object `THS_PTF04`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 
-Result `Euptf2ThsStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_ths_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_ths_ptf05`
 
@@ -811,7 +811,7 @@ Original object `THS_PTF05`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 
-Result `Euptf2ThsStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_ths_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_vg_ptf01`
 
@@ -826,7 +826,7 @@ Original object `VG_PTF01`. Predictors in saved order:
 | `usclay` | % | USDA clay, below 2 micrometres; mass percentage. No normalization, clipping or imputation. |
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 
-Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
+Result `ptfkit_euptf2_vg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
 
 ## `calc_ptf_szabo2021_vg_ptf02`
 
@@ -842,7 +842,7 @@ Original object `VG_PTF02`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `oc` | % | Soil organic carbon mass percentage. No normalization, clipping or imputation. |
 
-Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
+Result `ptfkit_euptf2_vg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
 
 ## `calc_ptf_szabo2021_vg_ptf03`
 
@@ -858,7 +858,7 @@ Original object `VG_PTF03`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `bd` | g/cm^3 | Dry soil bulk density. No normalization, clipping or imputation. |
 
-Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
+Result `ptfkit_euptf2_vg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
 
 ## `calc_ptf_szabo2021_vg_ptf04`
 
@@ -874,7 +874,7 @@ Original object `VG_PTF04`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 
-Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
+Result `ptfkit_euptf2_vg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
 
 ## `calc_ptf_szabo2021_vg_ptf05`
 
@@ -890,7 +890,7 @@ Original object `VG_PTF05`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 
-Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
+Result `ptfkit_euptf2_vg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
 
 ## `calc_ptf_szabo2021_vg_ptf06`
 
@@ -906,7 +906,7 @@ Original object `VG_PTF06`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `cec` | meq/100g | Cation exchange capacity; numerically equivalent to cmol(+)/kg. No normalization, clipping or imputation. |
 
-Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
+Result `ptfkit_euptf2_vg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
 
 ## `calc_ptf_szabo2021_vg_ptf07`
 
@@ -923,7 +923,7 @@ Original object `VG_PTF07`. Predictors in saved order:
 | `oc` | % | Soil organic carbon mass percentage. No normalization, clipping or imputation. |
 | `bd` | g/cm^3 | Dry soil bulk density. No normalization, clipping or imputation. |
 
-Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
+Result `ptfkit_euptf2_vg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
 
 ## `calc_ptf_szabo2021_vg_ptf08`
 
@@ -940,7 +940,7 @@ Original object `VG_PTF08`. Predictors in saved order:
 | `oc` | % | Soil organic carbon mass percentage. No normalization, clipping or imputation. |
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 
-Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
+Result `ptfkit_euptf2_vg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
 
 ## `calc_ptf_szabo2021_vg_ptf09`
 
@@ -957,7 +957,7 @@ Original object `VG_PTF09`. Predictors in saved order:
 | `oc` | % | Soil organic carbon mass percentage. No normalization, clipping or imputation. |
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 
-Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
+Result `ptfkit_euptf2_vg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
 
 ## `calc_ptf_szabo2021_vg_ptf10`
 
@@ -974,7 +974,7 @@ Original object `VG_PTF10`. Predictors in saved order:
 | `oc` | % | Soil organic carbon mass percentage. No normalization, clipping or imputation. |
 | `cec` | meq/100g | Cation exchange capacity; numerically equivalent to cmol(+)/kg. No normalization, clipping or imputation. |
 
-Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
+Result `ptfkit_euptf2_vg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
 
 ## `calc_ptf_szabo2021_vg_ptf11`
 
@@ -991,7 +991,7 @@ Original object `VG_PTF11`. Predictors in saved order:
 | `bd` | g/cm^3 | Dry soil bulk density. No normalization, clipping or imputation. |
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 
-Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
+Result `ptfkit_euptf2_vg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
 
 ## `calc_ptf_szabo2021_vg_ptf12`
 
@@ -1008,7 +1008,7 @@ Original object `VG_PTF12`. Predictors in saved order:
 | `bd` | g/cm^3 | Dry soil bulk density. No normalization, clipping or imputation. |
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 
-Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
+Result `ptfkit_euptf2_vg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
 
 ## `calc_ptf_szabo2021_vg_ptf13`
 
@@ -1025,7 +1025,7 @@ Original object `VG_PTF13`. Predictors in saved order:
 | `bd` | g/cm^3 | Dry soil bulk density. No normalization, clipping or imputation. |
 | `cec` | meq/100g | Cation exchange capacity; numerically equivalent to cmol(+)/kg. No normalization, clipping or imputation. |
 
-Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
+Result `ptfkit_euptf2_vg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
 
 ## `calc_ptf_szabo2021_vg_ptf14`
 
@@ -1042,7 +1042,7 @@ Original object `VG_PTF14`. Predictors in saved order:
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 
-Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
+Result `ptfkit_euptf2_vg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
 
 ## `calc_ptf_szabo2021_vg_ptf15`
 
@@ -1059,7 +1059,7 @@ Original object `VG_PTF15`. Predictors in saved order:
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 | `cec` | meq/100g | Cation exchange capacity; numerically equivalent to cmol(+)/kg. No normalization, clipping or imputation. |
 
-Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
+Result `ptfkit_euptf2_vg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
 
 ## `calc_ptf_szabo2021_vg_ptf16`
 
@@ -1076,7 +1076,7 @@ Original object `VG_PTF16`. Predictors in saved order:
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 | `cec` | meq/100g | Cation exchange capacity; numerically equivalent to cmol(+)/kg. No normalization, clipping or imputation. |
 
-Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
+Result `ptfkit_euptf2_vg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
 
 ## `calc_ptf_szabo2021_vg_ptf21`
 
@@ -1094,7 +1094,7 @@ Original object `VG_PTF21`. Predictors in saved order:
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 | `cec` | meq/100g | Cation exchange capacity; numerically equivalent to cmol(+)/kg. No normalization, clipping or imputation. |
 
-Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
+Result `ptfkit_euptf2_vg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
 
 ## `calc_ptf_szabo2021_vg_ptf22`
 
@@ -1112,7 +1112,7 @@ Original object `VG_PTF22`. Predictors in saved order:
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 | `cec` | meq/100g | Cation exchange capacity; numerically equivalent to cmol(+)/kg. No normalization, clipping or imputation. |
 
-Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
+Result `ptfkit_euptf2_vg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
 
 ## `calc_ptf_szabo2021_vg_ptf24`
 
@@ -1130,7 +1130,7 @@ Original object `VG_PTF24`. Predictors in saved order:
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 | `cec` | meq/100g | Cation exchange capacity; numerically equivalent to cmol(+)/kg. No normalization, clipping or imputation. |
 
-Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
+Result `ptfkit_euptf2_vg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
 
 ## `calc_ptf_szabo2021_vg_ptf25`
 
@@ -1148,7 +1148,7 @@ Original object `VG_PTF25`. Predictors in saved order:
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 | `cec` | meq/100g | Cation exchange capacity; numerically equivalent to cmol(+)/kg. No normalization, clipping or imputation. |
 
-Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
+Result `ptfkit_euptf2_vg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
 
 ## `calc_ptf_szabo2021_vg_ptf29`
 
@@ -1167,7 +1167,7 @@ Original object `VG_PTF29`. Predictors in saved order:
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 | `cec` | meq/100g | Cation exchange capacity; numerically equivalent to cmol(+)/kg. No normalization, clipping or imputation. |
 
-Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
+Result `ptfkit_euptf2_vg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
 
 ## `calc_ptf_szabo2021_wp_ptf01`
 
@@ -1182,7 +1182,7 @@ Original object `WP_PTF01`. Predictors in saved order:
 | `usclay` | % | USDA clay, below 2 micrometres; mass percentage. No normalization, clipping or imputation. |
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 
-Result `Euptf2WpStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_wp_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_wp_ptf02`
 
@@ -1198,7 +1198,7 @@ Original object `WP_PTF02`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `oc` | % | Soil organic carbon mass percentage. No normalization, clipping or imputation. |
 
-Result `Euptf2WpStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_wp_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_wp_ptf05`
 
@@ -1214,7 +1214,7 @@ Original object `WP_PTF05`. Predictors in saved order:
 | `depth_m` | cm | Mean soil horizon depth in centimetres, despite the variable suffix. No normalization, clipping or imputation. |
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 
-Result `Euptf2WpStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_wp_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_wp_ptf07`
 
@@ -1231,7 +1231,7 @@ Original object `WP_PTF07`. Predictors in saved order:
 | `oc` | % | Soil organic carbon mass percentage. No normalization, clipping or imputation. |
 | `bd` | g/cm^3 | Dry soil bulk density. No normalization, clipping or imputation. |
 
-Result `Euptf2WpStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_wp_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_wp_ptf08`
 
@@ -1248,7 +1248,7 @@ Original object `WP_PTF08`. Predictors in saved order:
 | `oc` | % | Soil organic carbon mass percentage. No normalization, clipping or imputation. |
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 
-Result `Euptf2WpStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_wp_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_wp_ptf09`
 
@@ -1265,7 +1265,7 @@ Original object `WP_PTF09`. Predictors in saved order:
 | `oc` | % | Soil organic carbon mass percentage. No normalization, clipping or imputation. |
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 
-Result `Euptf2WpStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_wp_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_wp_ptf17`
 
@@ -1283,7 +1283,7 @@ Original object `WP_PTF17`. Predictors in saved order:
 | `bd` | g/cm^3 | Dry soil bulk density. No normalization, clipping or imputation. |
 | `caco3` | % | Calcium carbonate mass percentage. No normalization, clipping or imputation. |
 
-Result `Euptf2WpStatistics`: mean, q05, q25, q50, q75, q95.
+Result `ptfkit_euptf2_wp_statistics`: mean, q05, q25, q50, q75, q95.
 
 ## `calc_ptf_szabo2021_vg_ptf26`
 
@@ -1301,4 +1301,4 @@ Original object `VG_PTF26`. Predictors in saved order:
 | `ph_h2o` | 1 | Soil pH measured in water. No normalization, clipping or imputation. |
 | `cec` | meq/100g | Cation exchange capacity; numerically equivalent to cmol(+)/kg. No normalization, clipping or imputation. |
 
-Result `Euptf2VgStatistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.
+Result `ptfkit_euptf2_vg_statistics`: ths_mean, thr_mean, alp_mean, n_mean, m_mean, ths_q05, ths_q25, ths_q50, ths_q75, ths_q95, thr_q05, thr_q25, thr_q50, thr_q75, thr_q95, alp_q05, alp_q25, alp_q50, alp_q75, alp_q95, n_q05, n_q25, n_q50, n_q75, n_q95.

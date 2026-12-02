@@ -3,9 +3,9 @@
 inline ::ptfkit_euptf2_awc_2_statistics
 calc_ptf_szabo2021_awc_2_ptf01(double ussand, double ussilt, double usclay, double depth_m) const {
     ptfkit_euptf2_awc_2_statistics out;
-    auto status = ::calc_ptf_szabo2021_awc_2_ptf01(handle_, ussand, ussilt, usclay, depth_m, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_awc_2_ptf01(handle_, ussand, ussilt, usclay, depth_m, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict AWC_2_PTF02 original-scale point estimates and five conditional quantiles.
@@ -14,10 +14,9 @@ inline ::ptfkit_euptf2_awc_2_statistics calc_ptf_szabo2021_awc_2_ptf02(double us
                                                                        double depth_m,
                                                                        double oc) const {
     ptfkit_euptf2_awc_2_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_awc_2_ptf02(handle_, ussand, ussilt, usclay, depth_m, oc, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_awc_2_ptf02(handle_, ussand, ussilt, usclay, depth_m, oc, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict AWC_2_PTF03 original-scale point estimates and five conditional quantiles.
@@ -26,19 +25,18 @@ inline ::ptfkit_euptf2_awc_2_statistics calc_ptf_szabo2021_awc_2_ptf03(double us
                                                                        double depth_m,
                                                                        double bd) const {
     ptfkit_euptf2_awc_2_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_awc_2_ptf03(handle_, ussand, ussilt, usclay, depth_m, bd, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_awc_2_ptf03(handle_, ussand, ussilt, usclay, depth_m, bd, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict AWC_PTF01 original-scale point estimates and five conditional quantiles.
 inline ::ptfkit_euptf2_awc_statistics
 calc_ptf_szabo2021_awc_ptf01(double ussand, double ussilt, double usclay, double depth_m) const {
     ptfkit_euptf2_awc_statistics out;
-    auto status = ::calc_ptf_szabo2021_awc_ptf01(handle_, ussand, ussilt, usclay, depth_m, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_awc_ptf01(handle_, ussand, ussilt, usclay, depth_m, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict AWC_PTF03 original-scale point estimates and five conditional quantiles.
@@ -46,19 +44,18 @@ inline ::ptfkit_euptf2_awc_statistics calc_ptf_szabo2021_awc_ptf03(double ussand
                                                                    double usclay, double depth_m,
                                                                    double bd) const {
     ptfkit_euptf2_awc_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_awc_ptf03(handle_, ussand, ussilt, usclay, depth_m, bd, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_awc_ptf03(handle_, ussand, ussilt, usclay, depth_m, bd, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_2_PTF01 original-scale point estimates and five conditional quantiles.
 inline ::ptfkit_euptf2_fc_2_statistics
 calc_ptf_szabo2021_fc_2_ptf01(double ussand, double ussilt, double usclay, double depth_m) const {
     ptfkit_euptf2_fc_2_statistics out;
-    auto status = ::calc_ptf_szabo2021_fc_2_ptf01(handle_, ussand, ussilt, usclay, depth_m, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_2_ptf01(handle_, ussand, ussilt, usclay, depth_m, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_2_PTF02 original-scale point estimates and five conditional quantiles.
@@ -66,10 +63,9 @@ inline ::ptfkit_euptf2_fc_2_statistics calc_ptf_szabo2021_fc_2_ptf02(double ussa
                                                                      double usclay, double depth_m,
                                                                      double oc) const {
     ptfkit_euptf2_fc_2_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_fc_2_ptf02(handle_, ussand, ussilt, usclay, depth_m, oc, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_2_ptf02(handle_, ussand, ussilt, usclay, depth_m, oc, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_2_PTF03 original-scale point estimates and five conditional quantiles.
@@ -77,10 +73,9 @@ inline ::ptfkit_euptf2_fc_2_statistics calc_ptf_szabo2021_fc_2_ptf03(double ussa
                                                                      double usclay, double depth_m,
                                                                      double bd) const {
     ptfkit_euptf2_fc_2_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_fc_2_ptf03(handle_, ussand, ussilt, usclay, depth_m, bd, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_2_ptf03(handle_, ussand, ussilt, usclay, depth_m, bd, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_2_PTF04 original-scale point estimates and five conditional quantiles.
@@ -88,10 +83,9 @@ inline ::ptfkit_euptf2_fc_2_statistics calc_ptf_szabo2021_fc_2_ptf04(double ussa
                                                                      double usclay, double depth_m,
                                                                      double caco3) const {
     ptfkit_euptf2_fc_2_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_fc_2_ptf04(handle_, ussand, ussilt, usclay, depth_m, caco3, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_2_ptf04(handle_, ussand, ussilt, usclay, depth_m, caco3, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_2_PTF05 original-scale point estimates and five conditional quantiles.
@@ -99,10 +93,9 @@ inline ::ptfkit_euptf2_fc_2_statistics calc_ptf_szabo2021_fc_2_ptf05(double ussa
                                                                      double usclay, double depth_m,
                                                                      double ph_h2o) const {
     ptfkit_euptf2_fc_2_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_fc_2_ptf05(handle_, ussand, ussilt, usclay, depth_m, ph_h2o, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_2_ptf05(handle_, ussand, ussilt, usclay, depth_m, ph_h2o, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_2_PTF06 original-scale point estimates and five conditional quantiles.
@@ -110,10 +103,9 @@ inline ::ptfkit_euptf2_fc_2_statistics calc_ptf_szabo2021_fc_2_ptf06(double ussa
                                                                      double usclay, double depth_m,
                                                                      double cec) const {
     ptfkit_euptf2_fc_2_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_fc_2_ptf06(handle_, ussand, ussilt, usclay, depth_m, cec, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_2_ptf06(handle_, ussand, ussilt, usclay, depth_m, cec, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_2_PTF07 original-scale point estimates and five conditional quantiles.
@@ -121,10 +113,9 @@ inline ::ptfkit_euptf2_fc_2_statistics calc_ptf_szabo2021_fc_2_ptf07(double ussa
                                                                      double usclay, double depth_m,
                                                                      double oc, double bd) const {
     ptfkit_euptf2_fc_2_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_fc_2_ptf07(handle_, ussand, ussilt, usclay, depth_m, oc, bd, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_2_ptf07(handle_, ussand, ussilt, usclay, depth_m, oc, bd, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_2_PTF08 original-scale point estimates and five conditional quantiles.
@@ -133,10 +124,9 @@ inline ::ptfkit_euptf2_fc_2_statistics calc_ptf_szabo2021_fc_2_ptf08(double ussa
                                                                      double oc,
                                                                      double caco3) const {
     ptfkit_euptf2_fc_2_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_fc_2_ptf08(handle_, ussand, ussilt, usclay, depth_m, oc, caco3, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_2_ptf08(handle_, ussand, ussilt, usclay, depth_m, oc, caco3,
+                                        &out) != PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_2_PTF09 original-scale point estimates and five conditional quantiles.
@@ -145,10 +135,9 @@ inline ::ptfkit_euptf2_fc_2_statistics calc_ptf_szabo2021_fc_2_ptf09(double ussa
                                                                      double oc,
                                                                      double ph_h2o) const {
     ptfkit_euptf2_fc_2_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_fc_2_ptf09(handle_, ussand, ussilt, usclay, depth_m, oc, ph_h2o, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_2_ptf09(handle_, ussand, ussilt, usclay, depth_m, oc, ph_h2o,
+                                        &out) != PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_2_PTF11 original-scale point estimates and five conditional quantiles.
@@ -157,10 +146,9 @@ inline ::ptfkit_euptf2_fc_2_statistics calc_ptf_szabo2021_fc_2_ptf11(double ussa
                                                                      double bd,
                                                                      double caco3) const {
     ptfkit_euptf2_fc_2_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_fc_2_ptf11(handle_, ussand, ussilt, usclay, depth_m, bd, caco3, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_2_ptf11(handle_, ussand, ussilt, usclay, depth_m, bd, caco3,
+                                        &out) != PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_2_PTF12 original-scale point estimates and five conditional quantiles.
@@ -169,10 +157,9 @@ inline ::ptfkit_euptf2_fc_2_statistics calc_ptf_szabo2021_fc_2_ptf12(double ussa
                                                                      double bd,
                                                                      double ph_h2o) const {
     ptfkit_euptf2_fc_2_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_fc_2_ptf12(handle_, ussand, ussilt, usclay, depth_m, bd, ph_h2o, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_2_ptf12(handle_, ussand, ussilt, usclay, depth_m, bd, ph_h2o,
+                                        &out) != PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_2_PTF13 original-scale point estimates and five conditional quantiles.
@@ -180,10 +167,9 @@ inline ::ptfkit_euptf2_fc_2_statistics calc_ptf_szabo2021_fc_2_ptf13(double ussa
                                                                      double usclay, double depth_m,
                                                                      double bd, double cec) const {
     ptfkit_euptf2_fc_2_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_fc_2_ptf13(handle_, ussand, ussilt, usclay, depth_m, bd, cec, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_2_ptf13(handle_, ussand, ussilt, usclay, depth_m, bd, cec, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_2_PTF18 original-scale point estimates and five conditional quantiles.
@@ -192,19 +178,18 @@ inline ::ptfkit_euptf2_fc_2_statistics calc_ptf_szabo2021_fc_2_ptf18(double ussa
                                                                      double oc, double bd,
                                                                      double ph_h2o) const {
     ptfkit_euptf2_fc_2_statistics out;
-    auto status = ::calc_ptf_szabo2021_fc_2_ptf18(handle_, ussand, ussilt, usclay, depth_m, oc, bd,
-                                                  ph_h2o, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_2_ptf18(handle_, ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o,
+                                        &out) != PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_PTF01 original-scale point estimates and five conditional quantiles.
 inline ::ptfkit_euptf2_fc_statistics
 calc_ptf_szabo2021_fc_ptf01(double ussand, double ussilt, double usclay, double depth_m) const {
     ptfkit_euptf2_fc_statistics out;
-    auto status = ::calc_ptf_szabo2021_fc_ptf01(handle_, ussand, ussilt, usclay, depth_m, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_ptf01(handle_, ussand, ussilt, usclay, depth_m, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_PTF02 original-scale point estimates and five conditional quantiles.
@@ -212,9 +197,9 @@ inline ::ptfkit_euptf2_fc_statistics calc_ptf_szabo2021_fc_ptf02(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double oc) const {
     ptfkit_euptf2_fc_statistics out;
-    auto status = ::calc_ptf_szabo2021_fc_ptf02(handle_, ussand, ussilt, usclay, depth_m, oc, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_ptf02(handle_, ussand, ussilt, usclay, depth_m, oc, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_PTF03 original-scale point estimates and five conditional quantiles.
@@ -222,9 +207,9 @@ inline ::ptfkit_euptf2_fc_statistics calc_ptf_szabo2021_fc_ptf03(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double bd) const {
     ptfkit_euptf2_fc_statistics out;
-    auto status = ::calc_ptf_szabo2021_fc_ptf03(handle_, ussand, ussilt, usclay, depth_m, bd, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_ptf03(handle_, ussand, ussilt, usclay, depth_m, bd, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_PTF04 original-scale point estimates and five conditional quantiles.
@@ -232,10 +217,9 @@ inline ::ptfkit_euptf2_fc_statistics calc_ptf_szabo2021_fc_ptf04(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double caco3) const {
     ptfkit_euptf2_fc_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_fc_ptf04(handle_, ussand, ussilt, usclay, depth_m, caco3, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_ptf04(handle_, ussand, ussilt, usclay, depth_m, caco3, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_PTF06 original-scale point estimates and five conditional quantiles.
@@ -243,10 +227,9 @@ inline ::ptfkit_euptf2_fc_statistics calc_ptf_szabo2021_fc_ptf06(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double cec) const {
     ptfkit_euptf2_fc_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_fc_ptf06(handle_, ussand, ussilt, usclay, depth_m, cec, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_ptf06(handle_, ussand, ussilt, usclay, depth_m, cec, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_PTF07 original-scale point estimates and five conditional quantiles.
@@ -254,10 +237,9 @@ inline ::ptfkit_euptf2_fc_statistics calc_ptf_szabo2021_fc_ptf07(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double oc, double bd) const {
     ptfkit_euptf2_fc_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_fc_ptf07(handle_, ussand, ussilt, usclay, depth_m, oc, bd, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_ptf07(handle_, ussand, ussilt, usclay, depth_m, oc, bd, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_PTF08 original-scale point estimates and five conditional quantiles.
@@ -265,10 +247,9 @@ inline ::ptfkit_euptf2_fc_statistics calc_ptf_szabo2021_fc_ptf08(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double oc, double caco3) const {
     ptfkit_euptf2_fc_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_fc_ptf08(handle_, ussand, ussilt, usclay, depth_m, oc, caco3, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_ptf08(handle_, ussand, ussilt, usclay, depth_m, oc, caco3, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_PTF09 original-scale point estimates and five conditional quantiles.
@@ -276,10 +257,9 @@ inline ::ptfkit_euptf2_fc_statistics calc_ptf_szabo2021_fc_ptf09(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double oc, double ph_h2o) const {
     ptfkit_euptf2_fc_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_fc_ptf09(handle_, ussand, ussilt, usclay, depth_m, oc, ph_h2o, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_ptf09(handle_, ussand, ussilt, usclay, depth_m, oc, ph_h2o, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_PTF11 original-scale point estimates and five conditional quantiles.
@@ -287,10 +267,9 @@ inline ::ptfkit_euptf2_fc_statistics calc_ptf_szabo2021_fc_ptf11(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double bd, double caco3) const {
     ptfkit_euptf2_fc_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_fc_ptf11(handle_, ussand, ussilt, usclay, depth_m, bd, caco3, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_ptf11(handle_, ussand, ussilt, usclay, depth_m, bd, caco3, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict FC_PTF14 original-scale point estimates and five conditional quantiles.
@@ -299,19 +278,18 @@ inline ::ptfkit_euptf2_fc_statistics calc_ptf_szabo2021_fc_ptf14(double ussand, 
                                                                  double caco3,
                                                                  double ph_h2o) const {
     ptfkit_euptf2_fc_statistics out;
-    auto status = ::calc_ptf_szabo2021_fc_ptf14(handle_, ussand, ussilt, usclay, depth_m, caco3,
-                                                ph_h2o, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_fc_ptf14(handle_, ussand, ussilt, usclay, depth_m, caco3, ph_h2o,
+                                      &out) != PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict KS_PTF01 original-scale point estimates and five conditional quantiles.
 inline ::ptfkit_euptf2_ks_statistics
 calc_ptf_szabo2021_ks_ptf01(double ussand, double ussilt, double usclay, double depth_m) const {
     ptfkit_euptf2_ks_statistics out;
-    auto status = ::calc_ptf_szabo2021_ks_ptf01(handle_, ussand, ussilt, usclay, depth_m, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_ks_ptf01(handle_, ussand, ussilt, usclay, depth_m, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict KS_PTF02 original-scale point estimates and five conditional quantiles.
@@ -319,9 +297,9 @@ inline ::ptfkit_euptf2_ks_statistics calc_ptf_szabo2021_ks_ptf02(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double oc) const {
     ptfkit_euptf2_ks_statistics out;
-    auto status = ::calc_ptf_szabo2021_ks_ptf02(handle_, ussand, ussilt, usclay, depth_m, oc, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_ks_ptf02(handle_, ussand, ussilt, usclay, depth_m, oc, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict KS_PTF05 original-scale point estimates and five conditional quantiles.
@@ -329,19 +307,18 @@ inline ::ptfkit_euptf2_ks_statistics calc_ptf_szabo2021_ks_ptf05(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double ph_h2o) const {
     ptfkit_euptf2_ks_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_ks_ptf05(handle_, ussand, ussilt, usclay, depth_m, ph_h2o, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_ks_ptf05(handle_, ussand, ussilt, usclay, depth_m, ph_h2o, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict MVG_PTF01 original-scale point estimates and five conditional quantiles.
 inline ::ptfkit_euptf2_mvg_statistics
 calc_ptf_szabo2021_mvg_ptf01(double ussand, double ussilt, double usclay, double depth_m) const {
     ptfkit_euptf2_mvg_statistics out;
-    auto status = ::calc_ptf_szabo2021_mvg_ptf01(handle_, ussand, ussilt, usclay, depth_m, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_mvg_ptf01(handle_, ussand, ussilt, usclay, depth_m, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict MVG_PTF02 original-scale point estimates and five conditional quantiles.
@@ -349,10 +326,9 @@ inline ::ptfkit_euptf2_mvg_statistics calc_ptf_szabo2021_mvg_ptf02(double ussand
                                                                    double usclay, double depth_m,
                                                                    double oc) const {
     ptfkit_euptf2_mvg_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_mvg_ptf02(handle_, ussand, ussilt, usclay, depth_m, oc, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_mvg_ptf02(handle_, ussand, ussilt, usclay, depth_m, oc, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict MVG_PTF04 original-scale point estimates and five conditional quantiles.
@@ -360,10 +336,9 @@ inline ::ptfkit_euptf2_mvg_statistics calc_ptf_szabo2021_mvg_ptf04(double ussand
                                                                    double usclay, double depth_m,
                                                                    double caco3) const {
     ptfkit_euptf2_mvg_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_mvg_ptf04(handle_, ussand, ussilt, usclay, depth_m, caco3, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_mvg_ptf04(handle_, ussand, ussilt, usclay, depth_m, caco3, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict MVG_PTF05 original-scale point estimates and five conditional quantiles.
@@ -371,10 +346,9 @@ inline ::ptfkit_euptf2_mvg_statistics calc_ptf_szabo2021_mvg_ptf05(double ussand
                                                                    double usclay, double depth_m,
                                                                    double ph_h2o) const {
     ptfkit_euptf2_mvg_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_mvg_ptf05(handle_, ussand, ussilt, usclay, depth_m, ph_h2o, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_mvg_ptf05(handle_, ussand, ussilt, usclay, depth_m, ph_h2o, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict MVG_PTF06 original-scale point estimates and five conditional quantiles.
@@ -382,10 +356,9 @@ inline ::ptfkit_euptf2_mvg_statistics calc_ptf_szabo2021_mvg_ptf06(double ussand
                                                                    double usclay, double depth_m,
                                                                    double cec) const {
     ptfkit_euptf2_mvg_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_mvg_ptf06(handle_, ussand, ussilt, usclay, depth_m, cec, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_mvg_ptf06(handle_, ussand, ussilt, usclay, depth_m, cec, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict MVG_PTF12 original-scale point estimates and five conditional quantiles.
@@ -393,10 +366,9 @@ inline ::ptfkit_euptf2_mvg_statistics calc_ptf_szabo2021_mvg_ptf12(double ussand
                                                                    double usclay, double depth_m,
                                                                    double bd, double ph_h2o) const {
     ptfkit_euptf2_mvg_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_mvg_ptf12(handle_, ussand, ussilt, usclay, depth_m, bd, ph_h2o, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_mvg_ptf12(handle_, ussand, ussilt, usclay, depth_m, bd, ph_h2o,
+                                       &out) != PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict MVG_PTF13 original-scale point estimates and five conditional quantiles.
@@ -404,10 +376,9 @@ inline ::ptfkit_euptf2_mvg_statistics calc_ptf_szabo2021_mvg_ptf13(double ussand
                                                                    double usclay, double depth_m,
                                                                    double bd, double cec) const {
     ptfkit_euptf2_mvg_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_mvg_ptf13(handle_, ussand, ussilt, usclay, depth_m, bd, cec, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_mvg_ptf13(handle_, ussand, ussilt, usclay, depth_m, bd, cec, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict MVG_PTF20 original-scale point estimates and five conditional quantiles.
@@ -416,10 +387,9 @@ inline ::ptfkit_euptf2_mvg_statistics calc_ptf_szabo2021_mvg_ptf20(double ussand
                                                                    double oc, double caco3,
                                                                    double ph_h2o) const {
     ptfkit_euptf2_mvg_statistics out;
-    auto status = ::calc_ptf_szabo2021_mvg_ptf20(handle_, ussand, ussilt, usclay, depth_m, oc,
-                                                 caco3, ph_h2o, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_mvg_ptf20(handle_, ussand, ussilt, usclay, depth_m, oc, caco3, ph_h2o,
+                                       &out) != PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict MVG_PTF21 original-scale point estimates and five conditional quantiles.
@@ -428,10 +398,9 @@ inline ::ptfkit_euptf2_mvg_statistics calc_ptf_szabo2021_mvg_ptf21(double ussand
                                                                    double oc, double caco3,
                                                                    double cec) const {
     ptfkit_euptf2_mvg_statistics out;
-    auto status = ::calc_ptf_szabo2021_mvg_ptf21(handle_, ussand, ussilt, usclay, depth_m, oc,
-                                                 caco3, cec, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_mvg_ptf21(handle_, ussand, ussilt, usclay, depth_m, oc, caco3, cec,
+                                       &out) != PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict MVG_PTF23 original-scale point estimates and five conditional quantiles.
@@ -440,10 +409,9 @@ inline ::ptfkit_euptf2_mvg_statistics calc_ptf_szabo2021_mvg_ptf23(double ussand
                                                                    double bd, double caco3,
                                                                    double ph_h2o) const {
     ptfkit_euptf2_mvg_statistics out;
-    auto status = ::calc_ptf_szabo2021_mvg_ptf23(handle_, ussand, ussilt, usclay, depth_m, bd,
-                                                 caco3, ph_h2o, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_mvg_ptf23(handle_, ussand, ussilt, usclay, depth_m, bd, caco3, ph_h2o,
+                                       &out) != PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict MVG_PTF27 original-scale point estimates and five conditional quantiles.
@@ -451,10 +419,9 @@ inline ::ptfkit_euptf2_mvg_statistics
 calc_ptf_szabo2021_mvg_ptf27(double ussand, double ussilt, double usclay, double depth_m, double oc,
                              double bd, double caco3, double ph_h2o) const {
     ptfkit_euptf2_mvg_statistics out;
-    auto status = ::calc_ptf_szabo2021_mvg_ptf27(handle_, ussand, ussilt, usclay, depth_m, oc, bd,
-                                                 caco3, ph_h2o, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_mvg_ptf27(handle_, ussand, ussilt, usclay, depth_m, oc, bd, caco3,
+                                       ph_h2o, &out) != PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict MVG_PTF28 original-scale point estimates and five conditional quantiles.
@@ -463,10 +430,9 @@ inline ::ptfkit_euptf2_mvg_statistics calc_ptf_szabo2021_mvg_ptf28(double ussand
                                                                    double oc, double bd,
                                                                    double caco3, double cec) const {
     ptfkit_euptf2_mvg_statistics out;
-    auto status = ::calc_ptf_szabo2021_mvg_ptf28(handle_, ussand, ussilt, usclay, depth_m, oc, bd,
-                                                 caco3, cec, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_mvg_ptf28(handle_, ussand, ussilt, usclay, depth_m, oc, bd, caco3, cec,
+                                       &out) != PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict MVG_PTF29 original-scale point estimates and five conditional quantiles.
@@ -474,19 +440,18 @@ inline ::ptfkit_euptf2_mvg_statistics
 calc_ptf_szabo2021_mvg_ptf29(double ussand, double ussilt, double usclay, double depth_m, double oc,
                              double bd, double ph_h2o, double cec) const {
     ptfkit_euptf2_mvg_statistics out;
-    auto status = ::calc_ptf_szabo2021_mvg_ptf29(handle_, ussand, ussilt, usclay, depth_m, oc, bd,
-                                                 ph_h2o, cec, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_mvg_ptf29(handle_, ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o,
+                                       cec, &out) != PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict THS_PTF01 original-scale point estimates and five conditional quantiles.
 inline ::ptfkit_euptf2_ths_statistics
 calc_ptf_szabo2021_ths_ptf01(double ussand, double ussilt, double usclay, double depth_m) const {
     ptfkit_euptf2_ths_statistics out;
-    auto status = ::calc_ptf_szabo2021_ths_ptf01(handle_, ussand, ussilt, usclay, depth_m, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_ths_ptf01(handle_, ussand, ussilt, usclay, depth_m, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict THS_PTF02 original-scale point estimates and five conditional quantiles.
@@ -494,10 +459,9 @@ inline ::ptfkit_euptf2_ths_statistics calc_ptf_szabo2021_ths_ptf02(double ussand
                                                                    double usclay, double depth_m,
                                                                    double oc) const {
     ptfkit_euptf2_ths_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_ths_ptf02(handle_, ussand, ussilt, usclay, depth_m, oc, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_ths_ptf02(handle_, ussand, ussilt, usclay, depth_m, oc, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict THS_PTF03 original-scale point estimates and five conditional quantiles.
@@ -505,10 +469,9 @@ inline ::ptfkit_euptf2_ths_statistics calc_ptf_szabo2021_ths_ptf03(double ussand
                                                                    double usclay, double depth_m,
                                                                    double bd) const {
     ptfkit_euptf2_ths_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_ths_ptf03(handle_, ussand, ussilt, usclay, depth_m, bd, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_ths_ptf03(handle_, ussand, ussilt, usclay, depth_m, bd, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict THS_PTF04 original-scale point estimates and five conditional quantiles.
@@ -516,10 +479,9 @@ inline ::ptfkit_euptf2_ths_statistics calc_ptf_szabo2021_ths_ptf04(double ussand
                                                                    double usclay, double depth_m,
                                                                    double caco3) const {
     ptfkit_euptf2_ths_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_ths_ptf04(handle_, ussand, ussilt, usclay, depth_m, caco3, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_ths_ptf04(handle_, ussand, ussilt, usclay, depth_m, caco3, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict THS_PTF05 original-scale point estimates and five conditional quantiles.
@@ -527,19 +489,18 @@ inline ::ptfkit_euptf2_ths_statistics calc_ptf_szabo2021_ths_ptf05(double ussand
                                                                    double usclay, double depth_m,
                                                                    double ph_h2o) const {
     ptfkit_euptf2_ths_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_ths_ptf05(handle_, ussand, ussilt, usclay, depth_m, ph_h2o, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_ths_ptf05(handle_, ussand, ussilt, usclay, depth_m, ph_h2o, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict VG_PTF01 original-scale point estimates and five conditional quantiles.
 inline ::ptfkit_euptf2_vg_statistics
 calc_ptf_szabo2021_vg_ptf01(double ussand, double ussilt, double usclay, double depth_m) const {
     ptfkit_euptf2_vg_statistics out;
-    auto status = ::calc_ptf_szabo2021_vg_ptf01(handle_, ussand, ussilt, usclay, depth_m, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_vg_ptf01(handle_, ussand, ussilt, usclay, depth_m, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict VG_PTF02 original-scale point estimates and five conditional quantiles.
@@ -547,9 +508,9 @@ inline ::ptfkit_euptf2_vg_statistics calc_ptf_szabo2021_vg_ptf02(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double oc) const {
     ptfkit_euptf2_vg_statistics out;
-    auto status = ::calc_ptf_szabo2021_vg_ptf02(handle_, ussand, ussilt, usclay, depth_m, oc, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_vg_ptf02(handle_, ussand, ussilt, usclay, depth_m, oc, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict VG_PTF03 original-scale point estimates and five conditional quantiles.
@@ -557,9 +518,9 @@ inline ::ptfkit_euptf2_vg_statistics calc_ptf_szabo2021_vg_ptf03(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double bd) const {
     ptfkit_euptf2_vg_statistics out;
-    auto status = ::calc_ptf_szabo2021_vg_ptf03(handle_, ussand, ussilt, usclay, depth_m, bd, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_vg_ptf03(handle_, ussand, ussilt, usclay, depth_m, bd, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict VG_PTF04 original-scale point estimates and five conditional quantiles.
@@ -567,10 +528,9 @@ inline ::ptfkit_euptf2_vg_statistics calc_ptf_szabo2021_vg_ptf04(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double caco3) const {
     ptfkit_euptf2_vg_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_vg_ptf04(handle_, ussand, ussilt, usclay, depth_m, caco3, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_vg_ptf04(handle_, ussand, ussilt, usclay, depth_m, caco3, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict VG_PTF05 original-scale point estimates and five conditional quantiles.
@@ -578,10 +538,9 @@ inline ::ptfkit_euptf2_vg_statistics calc_ptf_szabo2021_vg_ptf05(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double ph_h2o) const {
     ptfkit_euptf2_vg_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_vg_ptf05(handle_, ussand, ussilt, usclay, depth_m, ph_h2o, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_vg_ptf05(handle_, ussand, ussilt, usclay, depth_m, ph_h2o, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict VG_PTF06 original-scale point estimates and five conditional quantiles.
@@ -589,10 +548,9 @@ inline ::ptfkit_euptf2_vg_statistics calc_ptf_szabo2021_vg_ptf06(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double cec) const {
     ptfkit_euptf2_vg_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_vg_ptf06(handle_, ussand, ussilt, usclay, depth_m, cec, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_vg_ptf06(handle_, ussand, ussilt, usclay, depth_m, cec, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict VG_PTF07 original-scale point estimates and five conditional quantiles.
@@ -600,10 +558,9 @@ inline ::ptfkit_euptf2_vg_statistics calc_ptf_szabo2021_vg_ptf07(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double oc, double bd) const {
     ptfkit_euptf2_vg_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_vg_ptf07(handle_, ussand, ussilt, usclay, depth_m, oc, bd, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_vg_ptf07(handle_, ussand, ussilt, usclay, depth_m, oc, bd, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict VG_PTF08 original-scale point estimates and five conditional quantiles.
@@ -611,10 +568,9 @@ inline ::ptfkit_euptf2_vg_statistics calc_ptf_szabo2021_vg_ptf08(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double oc, double caco3) const {
     ptfkit_euptf2_vg_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_vg_ptf08(handle_, ussand, ussilt, usclay, depth_m, oc, caco3, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_vg_ptf08(handle_, ussand, ussilt, usclay, depth_m, oc, caco3, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict VG_PTF09 original-scale point estimates and five conditional quantiles.
@@ -622,10 +578,9 @@ inline ::ptfkit_euptf2_vg_statistics calc_ptf_szabo2021_vg_ptf09(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double oc, double ph_h2o) const {
     ptfkit_euptf2_vg_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_vg_ptf09(handle_, ussand, ussilt, usclay, depth_m, oc, ph_h2o, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_vg_ptf09(handle_, ussand, ussilt, usclay, depth_m, oc, ph_h2o, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict VG_PTF10 original-scale point estimates and five conditional quantiles.
@@ -633,10 +588,9 @@ inline ::ptfkit_euptf2_vg_statistics calc_ptf_szabo2021_vg_ptf10(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double oc, double cec) const {
     ptfkit_euptf2_vg_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_vg_ptf10(handle_, ussand, ussilt, usclay, depth_m, oc, cec, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_vg_ptf10(handle_, ussand, ussilt, usclay, depth_m, oc, cec, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict VG_PTF11 original-scale point estimates and five conditional quantiles.
@@ -644,10 +598,9 @@ inline ::ptfkit_euptf2_vg_statistics calc_ptf_szabo2021_vg_ptf11(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double bd, double caco3) const {
     ptfkit_euptf2_vg_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_vg_ptf11(handle_, ussand, ussilt, usclay, depth_m, bd, caco3, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_vg_ptf11(handle_, ussand, ussilt, usclay, depth_m, bd, caco3, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict VG_PTF12 original-scale point estimates and five conditional quantiles.
@@ -655,10 +608,9 @@ inline ::ptfkit_euptf2_vg_statistics calc_ptf_szabo2021_vg_ptf12(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double bd, double ph_h2o) const {
     ptfkit_euptf2_vg_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_vg_ptf12(handle_, ussand, ussilt, usclay, depth_m, bd, ph_h2o, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_vg_ptf12(handle_, ussand, ussilt, usclay, depth_m, bd, ph_h2o, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict VG_PTF13 original-scale point estimates and five conditional quantiles.
@@ -666,10 +618,9 @@ inline ::ptfkit_euptf2_vg_statistics calc_ptf_szabo2021_vg_ptf13(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double bd, double cec) const {
     ptfkit_euptf2_vg_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_vg_ptf13(handle_, ussand, ussilt, usclay, depth_m, bd, cec, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_vg_ptf13(handle_, ussand, ussilt, usclay, depth_m, bd, cec, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict VG_PTF14 original-scale point estimates and five conditional quantiles.
@@ -678,10 +629,9 @@ inline ::ptfkit_euptf2_vg_statistics calc_ptf_szabo2021_vg_ptf14(double ussand, 
                                                                  double caco3,
                                                                  double ph_h2o) const {
     ptfkit_euptf2_vg_statistics out;
-    auto status = ::calc_ptf_szabo2021_vg_ptf14(handle_, ussand, ussilt, usclay, depth_m, caco3,
-                                                ph_h2o, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_vg_ptf14(handle_, ussand, ussilt, usclay, depth_m, caco3, ph_h2o,
+                                      &out) != PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict VG_PTF15 original-scale point estimates and five conditional quantiles.
@@ -689,10 +639,9 @@ inline ::ptfkit_euptf2_vg_statistics calc_ptf_szabo2021_vg_ptf15(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double caco3, double cec) const {
     ptfkit_euptf2_vg_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_vg_ptf15(handle_, ussand, ussilt, usclay, depth_m, caco3, cec, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_vg_ptf15(handle_, ussand, ussilt, usclay, depth_m, caco3, cec, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict VG_PTF16 original-scale point estimates and five conditional quantiles.
@@ -700,10 +649,9 @@ inline ::ptfkit_euptf2_vg_statistics calc_ptf_szabo2021_vg_ptf16(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double ph_h2o, double cec) const {
     ptfkit_euptf2_vg_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_vg_ptf16(handle_, ussand, ussilt, usclay, depth_m, ph_h2o, cec, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_vg_ptf16(handle_, ussand, ussilt, usclay, depth_m, ph_h2o, cec,
+                                      &out) != PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict VG_PTF21 original-scale point estimates and five conditional quantiles.
@@ -712,10 +660,9 @@ inline ::ptfkit_euptf2_vg_statistics calc_ptf_szabo2021_vg_ptf21(double ussand, 
                                                                  double oc, double caco3,
                                                                  double cec) const {
     ptfkit_euptf2_vg_statistics out;
-    auto status = ::calc_ptf_szabo2021_vg_ptf21(handle_, ussand, ussilt, usclay, depth_m, oc, caco3,
-                                                cec, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_vg_ptf21(handle_, ussand, ussilt, usclay, depth_m, oc, caco3, cec,
+                                      &out) != PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict VG_PTF22 original-scale point estimates and five conditional quantiles.
@@ -724,10 +671,9 @@ inline ::ptfkit_euptf2_vg_statistics calc_ptf_szabo2021_vg_ptf22(double ussand, 
                                                                  double oc, double ph_h2o,
                                                                  double cec) const {
     ptfkit_euptf2_vg_statistics out;
-    auto status = ::calc_ptf_szabo2021_vg_ptf22(handle_, ussand, ussilt, usclay, depth_m, oc,
-                                                ph_h2o, cec, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_vg_ptf22(handle_, ussand, ussilt, usclay, depth_m, oc, ph_h2o, cec,
+                                      &out) != PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict VG_PTF24 original-scale point estimates and five conditional quantiles.
@@ -736,10 +682,9 @@ inline ::ptfkit_euptf2_vg_statistics calc_ptf_szabo2021_vg_ptf24(double ussand, 
                                                                  double bd, double caco3,
                                                                  double cec) const {
     ptfkit_euptf2_vg_statistics out;
-    auto status = ::calc_ptf_szabo2021_vg_ptf24(handle_, ussand, ussilt, usclay, depth_m, bd, caco3,
-                                                cec, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_vg_ptf24(handle_, ussand, ussilt, usclay, depth_m, bd, caco3, cec,
+                                      &out) != PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict VG_PTF25 original-scale point estimates and five conditional quantiles.
@@ -748,10 +693,9 @@ inline ::ptfkit_euptf2_vg_statistics calc_ptf_szabo2021_vg_ptf25(double ussand, 
                                                                  double bd, double ph_h2o,
                                                                  double cec) const {
     ptfkit_euptf2_vg_statistics out;
-    auto status = ::calc_ptf_szabo2021_vg_ptf25(handle_, ussand, ussilt, usclay, depth_m, bd,
-                                                ph_h2o, cec, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_vg_ptf25(handle_, ussand, ussilt, usclay, depth_m, bd, ph_h2o, cec,
+                                      &out) != PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict VG_PTF29 original-scale point estimates and five conditional quantiles.
@@ -760,19 +704,18 @@ inline ::ptfkit_euptf2_vg_statistics calc_ptf_szabo2021_vg_ptf29(double ussand, 
                                                                  double oc, double bd,
                                                                  double ph_h2o, double cec) const {
     ptfkit_euptf2_vg_statistics out;
-    auto status = ::calc_ptf_szabo2021_vg_ptf29(handle_, ussand, ussilt, usclay, depth_m, oc, bd,
-                                                ph_h2o, cec, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_vg_ptf29(handle_, ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec,
+                                      &out) != PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict WP_PTF01 original-scale point estimates and five conditional quantiles.
 inline ::ptfkit_euptf2_wp_statistics
 calc_ptf_szabo2021_wp_ptf01(double ussand, double ussilt, double usclay, double depth_m) const {
     ptfkit_euptf2_wp_statistics out;
-    auto status = ::calc_ptf_szabo2021_wp_ptf01(handle_, ussand, ussilt, usclay, depth_m, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_wp_ptf01(handle_, ussand, ussilt, usclay, depth_m, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict WP_PTF02 original-scale point estimates and five conditional quantiles.
@@ -780,9 +723,9 @@ inline ::ptfkit_euptf2_wp_statistics calc_ptf_szabo2021_wp_ptf02(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double oc) const {
     ptfkit_euptf2_wp_statistics out;
-    auto status = ::calc_ptf_szabo2021_wp_ptf02(handle_, ussand, ussilt, usclay, depth_m, oc, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_wp_ptf02(handle_, ussand, ussilt, usclay, depth_m, oc, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict WP_PTF05 original-scale point estimates and five conditional quantiles.
@@ -790,10 +733,9 @@ inline ::ptfkit_euptf2_wp_statistics calc_ptf_szabo2021_wp_ptf05(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double ph_h2o) const {
     ptfkit_euptf2_wp_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_wp_ptf05(handle_, ussand, ussilt, usclay, depth_m, ph_h2o, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_wp_ptf05(handle_, ussand, ussilt, usclay, depth_m, ph_h2o, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict WP_PTF07 original-scale point estimates and five conditional quantiles.
@@ -801,10 +743,9 @@ inline ::ptfkit_euptf2_wp_statistics calc_ptf_szabo2021_wp_ptf07(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double oc, double bd) const {
     ptfkit_euptf2_wp_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_wp_ptf07(handle_, ussand, ussilt, usclay, depth_m, oc, bd, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_wp_ptf07(handle_, ussand, ussilt, usclay, depth_m, oc, bd, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict WP_PTF08 original-scale point estimates and five conditional quantiles.
@@ -812,10 +753,9 @@ inline ::ptfkit_euptf2_wp_statistics calc_ptf_szabo2021_wp_ptf08(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double oc, double caco3) const {
     ptfkit_euptf2_wp_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_wp_ptf08(handle_, ussand, ussilt, usclay, depth_m, oc, caco3, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_wp_ptf08(handle_, ussand, ussilt, usclay, depth_m, oc, caco3, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict WP_PTF09 original-scale point estimates and five conditional quantiles.
@@ -823,10 +763,9 @@ inline ::ptfkit_euptf2_wp_statistics calc_ptf_szabo2021_wp_ptf09(double ussand, 
                                                                  double usclay, double depth_m,
                                                                  double oc, double ph_h2o) const {
     ptfkit_euptf2_wp_statistics out;
-    auto status =
-        ::calc_ptf_szabo2021_wp_ptf09(handle_, ussand, ussilt, usclay, depth_m, oc, ph_h2o, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_wp_ptf09(handle_, ussand, ussilt, usclay, depth_m, oc, ph_h2o, &out) !=
+        PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict WP_PTF17 original-scale point estimates and five conditional quantiles.
@@ -835,10 +774,9 @@ inline ::ptfkit_euptf2_wp_statistics calc_ptf_szabo2021_wp_ptf17(double ussand, 
                                                                  double oc, double bd,
                                                                  double caco3) const {
     ptfkit_euptf2_wp_statistics out;
-    auto status = ::calc_ptf_szabo2021_wp_ptf17(handle_, ussand, ussilt, usclay, depth_m, oc, bd,
-                                                caco3, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_wp_ptf17(handle_, ussand, ussilt, usclay, depth_m, oc, bd, caco3,
+                                      &out) != PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
 /// Predict VG_PTF26 original-scale point estimates and five conditional quantiles.
@@ -847,9 +785,8 @@ inline ::ptfkit_euptf2_vg_statistics calc_ptf_szabo2021_vg_ptf26(double ussand, 
                                                                  double caco3, double ph_h2o,
                                                                  double cec) const {
     ptfkit_euptf2_vg_statistics out;
-    auto status = ::calc_ptf_szabo2021_vg_ptf26(handle_, ussand, ussilt, usclay, depth_m, caco3,
-                                                ph_h2o, cec, &out);
-    if (status != PTFKIT_MODEL_OK)
-        throw QrfModelError(status);
+    if (::calc_ptf_szabo2021_vg_ptf26(handle_, ussand, ussilt, usclay, depth_m, caco3, ph_h2o, cec,
+                                      &out) != PTFKIT_MODEL_OK)
+        throw QrfModelError();
     return out;
 }
