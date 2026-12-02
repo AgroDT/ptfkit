@@ -3,6 +3,7 @@
 mod catalog;
 mod native;
 mod python;
+mod qrf_mixed;
 mod reference;
 pub(crate) mod rust;
 
@@ -134,9 +135,13 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
     let catalog = catalog::render(&entries, &definitions);
     let all_compiled = compile::functions(entries.clone())?;
     let python_tests = python::render_tests(&all_compiled);
+    let verification = crate::qrf::verification::render(&all_compiled);
     let compiled = all_compiled
         .into_iter()
-        .filter(|f| !crate::neural::public::enabled(&f.entry.spec.functions[f.function_index]))
+        .filter(|f| {
+            let spec = &f.entry.spec.functions[f.function_index];
+            !crate::neural::public::enabled(spec) && !crate::qrf::enabled(spec)
+        })
         .collect::<Vec<_>>();
     let reference_python = reference::python::render(&entries, &compiled);
     let mut reference_c = reference::c::render(&compiled)?;
@@ -145,22 +150,52 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
     let mut python = python::render_with_definitions(&compiled, &definitions)?;
     let mut native = native::render_with_definitions(&compiled, &definitions)?;
     let formula_sources = compiled.iter().map(|f| f.entry.slug.as_str()).collect();
-    if let Some(dense) = crate::neural::public::render(&entries, &formula_sources)? {
+    if let Some(models) = {
+        let mut files = crate::neural::public::render(&entries, &formula_sources)?;
+        if let Some(mut qrf) = crate::qrf::render(&entries)? {
+            for entry in entries.iter().filter(|e| {
+                formula_sources.contains(e.slug.as_str())
+                    && e.spec.functions.iter().any(crate::qrf::enabled)
+            }) {
+                qrf_mixed::combine(
+                    entry,
+                    &mut qrf,
+                    &mut rust,
+                    &mut native,
+                    &mut python.wrappers,
+                    &mut reference_c,
+                    &mut reference_cpp,
+                );
+            }
+            files.get_or_insert_with(Default::default).append(qrf);
+        }
+        files
+    } {
         let sources = entries
             .iter()
             .filter(|e| {
-                !formula_sources.contains(e.slug.as_str()) && crate::neural::public::has_model(e)
+                !formula_sources.contains(e.slug.as_str())
+                    && (crate::neural::public::has_model(e)
+                        || e.spec.functions.iter().any(crate::qrf::enabled))
             })
             .collect::<Vec<_>>();
         let lib = rust
             .iter_mut()
             .find(|f| f.path == Path::new("lib.rs"))
             .unwrap();
-        lib.contents.push_str("\nmod models;\n");
+        if entries.iter().any(crate::neural::public::has_model) {
+            lib.contents.push_str("\nmod dense_models;\n");
+        }
+        if entries
+            .iter()
+            .any(|e| e.spec.functions.iter().any(crate::qrf::enabled))
+        {
+            lib.contents.push_str("\npub mod models;\n");
+        }
         for entry in &sources {
             lib.contents.push_str(&format!("pub mod {};\n", entry.slug));
         }
-        rust.extend(dense.rust);
+        rust.extend(models.rust);
         let includes = sources
             .iter()
             .map(|e| format!("#include <ptfkit/{}.h>\n", e.slug))
@@ -183,15 +218,15 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
                 .contents
                 .push_str(&format!("\nexport import ptfkit.{};\n", entry.slug));
         }
-        native.c_tests.extend(dense.c_tests);
-        native.cpp_tests.extend(dense.cpp_tests);
-        native.c_headers.extend(dense.c);
-        native.cpp_modules.extend(dense.cpp);
-        python.extension.extend(dense.extension);
-        python.wrappers.extend(dense.python);
+        native.c_tests.extend(models.c_tests);
+        native.cpp_tests.extend(models.cpp_tests);
+        native.c_headers.extend(models.c);
+        native.cpp_modules.extend(models.cpp);
+        python.extension.extend(models.extension);
+        python.wrappers.extend(models.python);
         for (files, extra, directory) in [
-            (&mut reference_c, dense.c_docs, "headers"),
-            (&mut reference_cpp, dense.cpp_docs, "modules"),
+            (&mut reference_c, models.c_docs, "headers"),
+            (&mut reference_cpp, models.cpp_docs, "modules"),
         ] {
             let index = files
                 .iter_mut()
@@ -207,6 +242,15 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
         }
     }
 
+    for tests in verification.rust {
+        rust.iter_mut()
+            .find(|f| f.path == tests.path)
+            .unwrap()
+            .contents
+            .push_str(&tests.contents);
+    }
+    native.c_tests.extend(verification.c_tests);
+    native.cpp_tests.extend(verification.cpp_tests);
     output::commit(
         root,
         &[

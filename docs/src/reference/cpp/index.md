@@ -61,4 +61,6 @@ ptfkit's C++ API is organized around C++23 modules.
 
 See the [function index](functions.md) for all public C++ functions.
 
+- [szabo_weynants_weber2021](modules/szabo_weynants_weber2021.md)
+
 - [zhang_schaap2017](modules/zhang_schaap2017.md)

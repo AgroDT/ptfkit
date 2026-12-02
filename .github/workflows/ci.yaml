@@ -34,7 +34,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Fetch model weights
-        run: git lfs pull --include="specs/models/*.npy"
+        run: git lfs pull --include="specs/models/*.npy,specs/models/*.npz"
 
       - name: Set up uv cache
         uses: astral-sh/setup-uv@v10.0.1
@@ -149,7 +149,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Fetch model weights
-        run: git lfs pull --include="specs/models/*.npy"
+        run: git lfs pull --include="specs/models/*.npy,specs/models/*.npz"
 
       - name: Set up uv
         uses: astral-sh/setup-uv@v10.0.1
@@ -181,7 +181,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Fetch model weights
-        run: git lfs pull --include="specs/models/*.npy"
+        run: git lfs pull --include="specs/models/*.npy,specs/models/*.npz"
 
       - name: Set up development toolchains
         uses: jdx/mise-action@v4

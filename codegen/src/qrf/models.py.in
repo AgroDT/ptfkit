@@ -1,0 +1,19 @@
+"""Bundled EU-PTF v2 models."""
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast, overload
+
+from ptfkit import @NAMED_IMPORTS@
+from ptfkit._models import ModelInputError
+from ptfkit._qrf import ForestModel
+
+
+if TYPE_CHECKING:
+    from numpy import floating
+    from numpy.typing import ArrayLike, NDArray
+
+__all__ = ['Euptf2Model', 'ModelInputError']
+
+class Euptf2Model(ForestModel):
+    """Select bundled parameters by scientific model name."""
+@NAMED_METHODS@

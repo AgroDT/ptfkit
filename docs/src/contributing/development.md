@@ -104,28 +104,25 @@ mise run generate-check
 The command regenerates the targets through the normal pipeline and reports
 added, removed, or modified generated files.
 
-### Preparing neural parameters
+### Preparing bundled models
 
-The canonical binary for each model lives under `specs/models/`, with artifact metadata in the YAML source specification. Before a local Rust, Python, or native build, run:
+Rosetta3 uses a NumPy array. EU-PTF v2 uses one compressed NumPy archive
+with an array per published model. Both live under `specs/models/`.
+The publication YAML defines the calculation and its verification cases.
 
 ```sh
 mise run models:prepare
 ```
 
-The target build/test tasks depend on this step. Direct `cargo`, `uv`, or CMake
-builds in a checkout require the step explicitly. It reads the NumPy parameters and writes
-typed arrays under
-`targets/ptfkit-rs/src/model_data/` and `targets/ptfkit-native/model_data/`,
-using the artifact filename stem. `generate` writes the reviewable calculation
-code and wrappers;
-`generate-check` checks those committed products rather than large prepared arrays.
+The target build and test tasks run preparation automatically. Run it explicitly
+before direct Cargo, Python or CMake builds in a checkout. Preparation writes
+model arrays, target-specific verification tables and the EU-PTF v2 license into
+the target directories. The native C and C++ tests use the same tables.
+`generate-check` verifies the committed APIs and test harnesses.
 
-Run preparation before `cargo package`, `uv build`, or SDK staging. The crate's
-explicit inclusion rules and the sdist's vendoring rules include prepared sources.
-Release CI prepares them before packaging. Published crates, sdists and SDKs build
-without the generator or files outside their own package. Codegen verification
-requires both Rust and C compilers because its neural example compiles and executes
-both emitted implementations.
+Release CI runs preparation before packaging. The crate, sdist and native SDK
+include the data and license needed to build independently. Codegen's neural
+verification example requires both Rust and C compilers.
 
 ### Generation conventions
 
