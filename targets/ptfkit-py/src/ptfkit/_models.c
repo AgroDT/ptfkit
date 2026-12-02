@@ -3,25 +3,22 @@
 #include <Python.h>
 #include <ptfkit/models.h>
 
-static PyObject *ptfkit_python_failure(PyObject *module, ptfkit_model_status status) {
-    if (status == PTFKIT_MODEL_MEMORY)
-        return PyErr_NoMemory();
-    const char *name = "ModelInputError";
-    PyObject *error = PyObject_GetAttrString(module, name);
+static PyObject *ptfkit_python_failure(PyObject *module) {
+    PyObject *error = PyObject_GetAttrString(module, "ModelInputError");
     if (error) {
         PyErr_SetString(error, "invalid model or predictors");
         Py_DECREF(error);
     }
     return NULL;
 }
-static int ptfkit_python_inputs(PyObject *values, double x[64], size_t *count) {
+static int ptfkit_python_inputs(PyObject *module, PyObject *values, double *x, size_t count) {
     PyObject *seq = PySequence_Fast(values, "predictors must be a sequence");
     if (!seq)
         return 0;
     Py_ssize_t n = PySequence_Fast_GET_SIZE(seq);
-    if (n < 1 || n > 64) {
+    if (n != (Py_ssize_t)count) {
         Py_DECREF(seq);
-        PyErr_SetString(PyExc_ValueError, "expected 1 to 64 predictors");
+        ptfkit_python_failure(module);
         return 0;
     }
     for (Py_ssize_t i = 0; i < n; ++i) {
@@ -32,7 +29,6 @@ static int ptfkit_python_inputs(PyObject *values, double x[64], size_t *count) {
         }
     }
     Py_DECREF(seq);
-    *count = (size_t)n;
     return 1;
 }
 static PyObject *ptfkit_python_euptf2_builtin(PyObject *module, PyObject *args) {
@@ -41,7 +37,7 @@ static PyObject *ptfkit_python_euptf2_builtin(PyObject *module, PyObject *args) 
         return NULL;
     const ptfkit_euptf2_model *model = ptfkit_euptf2_builtin(name);
     if (!model)
-        return ptfkit_python_failure(module, PTFKIT_MODEL_INPUT);
+        return ptfkit_python_failure(module);
     return PyCapsule_New((void *)model, "ptfkit.Euptf2Model", NULL);
 }
 static PyObject *ptfkit_python_euptf2_predict(PyObject *module, PyObject *args) {
@@ -52,18 +48,17 @@ static PyObject *ptfkit_python_euptf2_predict(PyObject *module, PyObject *args) 
         (ptfkit_euptf2_model *)PyCapsule_GetPointer(capsule, "ptfkit.Euptf2Model");
     if (!model)
         return NULL;
-    double x[64], mean[7], quantiles[384];
-    size_t nin, nq = model->default_count;
-    if (!ptfkit_python_inputs(inputs, x, &nin))
+    double x[PTFKIT_QRF_MAX_INPUTS], mean[PTFKIT_QRF_MAX_MEANS],
+        quantiles[PTFKIT_QRF_MAX_QUANTILES];
+    size_t nq = model->default_count;
+    if (!ptfkit_python_inputs(module, inputs, x, model->inputs))
         return NULL;
-    if (nin != model->inputs)
-        return ptfkit_python_failure(module, PTFKIT_MODEL_INPUT);
     size_t nm = model->means, nc = model->components;
     PyThreadState *thread_state = PyEval_SaveThread();
     ptfkit_model_status status = ptfkit_detail_qrf_predict(model, x, mean, quantiles);
     PyEval_RestoreThread(thread_state);
     if (status != PTFKIT_MODEL_OK)
-        return ptfkit_python_failure(module, status);
+        return ptfkit_python_failure(module);
     PyObject *means = PyTuple_New((Py_ssize_t)nm), *rows = PyTuple_New((Py_ssize_t)nc);
     if (!means || !rows) {
         Py_XDECREF(means);
@@ -122,14 +117,12 @@ static PyObject *ptfkit_python_euptf2_batch(PyObject *module, PyObject *args) {
         Py_DECREF(in);
         return NULL;
     }
-    const ptfkit_euptf2_model *contract = model;
-    Py_ssize_t count = (Py_ssize_t)contract->inputs;
-    Py_ssize_t size = (Py_ssize_t)(contract->means + contract->components * nq);
-    Py_buffer buffers[9 + 391] = {{0}};
+    Py_ssize_t count = (Py_ssize_t)model->inputs;
+    Py_ssize_t size = (Py_ssize_t)(model->means + model->components * nq);
+    Py_buffer buffers[PTFKIT_QRF_MAX_BUFFERS] = {{0}};
     Py_ssize_t acquired = 0, total = 1;
     ptfkit_model_status status = PTFKIT_MODEL_INPUT;
-    if (count < 1 || count > 9 || size > 391 || PySequence_Fast_GET_SIZE(in) != count ||
-        PySequence_Fast_GET_SIZE(out) != size)
+    if (PySequence_Fast_GET_SIZE(in) != count || PySequence_Fast_GET_SIZE(out) != size)
         goto cleanup;
     for (Py_ssize_t i = 0; i < count + size; ++i) {
         PyObject *array =
@@ -155,8 +148,9 @@ static PyObject *ptfkit_python_euptf2_batch(PyObject *module, PyObject *args) {
     status = PTFKIT_MODEL_OK;
     PyThreadState *thread_state = PyEval_SaveThread();
     for (Py_ssize_t sample = 0; sample < total; ++sample) {
-        double x[9], mean[7], quantiles[384];
-        char *addresses[9 + 391];
+        double x[PTFKIT_QRF_MAX_INPUTS], mean[PTFKIT_QRF_MAX_MEANS],
+            quantiles[PTFKIT_QRF_MAX_QUANTILES];
+        char *addresses[PTFKIT_QRF_MAX_BUFFERS];
         for (Py_ssize_t i = 0; i < acquired; ++i) {
             addresses[i] = (char *)buffers[i].buf;
             Py_ssize_t remainder = sample;
@@ -171,7 +165,7 @@ static PyObject *ptfkit_python_euptf2_batch(PyObject *module, PyObject *args) {
         if (status != PTFKIT_MODEL_OK)
             break;
         for (Py_ssize_t i = 0; i < size; ++i) {
-            double value = (size_t)i < contract->means ? mean[i] : quantiles[i - contract->means];
+            double value = (size_t)i < model->means ? mean[i] : quantiles[i - model->means];
             memcpy(addresses[count + i], &value, sizeof(value));
         }
     }
@@ -184,7 +178,7 @@ cleanup:
     if (PyErr_Occurred())
         return NULL;
     if (status != PTFKIT_MODEL_OK)
-        return ptfkit_python_failure(module, status);
+        return ptfkit_python_failure(module);
     Py_RETURN_NONE;
 }
 
@@ -201,20 +195,11 @@ PyMODINIT_FUNC PyInit__models(void) {
     PyObject *module = PyModule_Create(&ptfkit_models_module);
     if (!module)
         return NULL;
-    const char *names[] = {"ModelInputError"};
-    for (size_t i = 0; i < 1; ++i) {
-        char full[80];
-        snprintf(full, sizeof(full), "ptfkit.models.%s", names[i]);
-        PyObject *e = PyErr_NewException(full, PyExc_ValueError, NULL);
-        if (!e) {
-            Py_DECREF(module);
-            return NULL;
-        }
-        if (PyModule_AddObject(module, names[i], e) < 0) {
-            Py_DECREF(e);
-            Py_DECREF(module);
-            return NULL;
-        }
+    PyObject *error = PyErr_NewException("ptfkit.models.ModelInputError", PyExc_ValueError, NULL);
+    if (!error || PyModule_AddObject(module, "ModelInputError", error) < 0) {
+        Py_XDECREF(error);
+        Py_DECREF(module);
+        return NULL;
     }
     return module;
 }

@@ -131,7 +131,7 @@ fn load_validated_all(root: &Path) -> Result<specs::LoadedSpecifications> {
         .into());
     }
     neural::public::validate(&loaded.entries)?;
-    qrf::validate(root, &loaded.entries)?;
+    qrf::validate(&loaded.entries)?;
     Ok(loaded)
 }
 

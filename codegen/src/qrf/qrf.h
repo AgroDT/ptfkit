@@ -1,12 +1,13 @@
 #ifndef PTFKIT_DETAIL_QRF_H
 #define PTFKIT_DETAIL_QRF_H
+@QRF_LIMITS@
 typedef struct {
     size_t id;
     const char *name;
     size_t inputs, components, means, trees;
     const unsigned char (*data)[897];
     size_t default_count;
-    double default_probabilities[64];
+    double default_probabilities[PTFKIT_QRF_MAX_LEVELS];
 } ptfkit_euptf2_model;
 #ifdef __cplusplus
 extern "C" {
@@ -35,7 +36,7 @@ PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_statistics(
  const ptfkit_euptf2_model *model,size_t component,const double *inputs,size_t nin,
  const double *probabilities,size_t nq,double *mean,double *quantiles) {
     for(size_t i=0;i<nin;i++)if(isnan(inputs[i]))return PTFKIT_MODEL_INPUT;
-    double sum=0,samples[1000];
+    double sum=0,samples[PTFKIT_QRF_MAX_TREES];
     for(size_t t=0;t<model->trees;t++){
         size_t index=component*model->trees+t;
         for(;;){
@@ -58,9 +59,4 @@ PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_statistics(
 }
 
 /* @QRF_CALCULATIONS@ */
-PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_predict(
-    const ptfkit_euptf2_model *model, const double *inputs, double *means, double *quantiles) {
-    return ptfkit_detail_qrf_dispatch(model, inputs, model->default_probabilities,
-                                     model->default_count, means, quantiles);
-}
 #endif

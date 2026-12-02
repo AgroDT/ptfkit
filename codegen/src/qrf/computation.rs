@@ -72,9 +72,9 @@ pub(super) fn validate(
             .flat_map(|q| q.probabilities.keys().map(String::as_str)),
     );
     if declaration.name != contract.name
-        || !(1..=9).contains(&contract.inputs)
-        || !(1..=7).contains(&contract.means)
-        || !(1..=6).contains(&contract.components)
+        || contract.inputs == 0
+        || contract.means == 0
+        || contract.components == 0
         || function.inputs.len() != contract.inputs
         || function
             .inputs
@@ -92,7 +92,6 @@ pub(super) fn validate(
             .iter()
             .any(|q| q.probabilities.values().ne(defaults.values()))
         || defaults.is_empty()
-        || defaults.len() > 64
         || defaults.values().any(|p| !(*p > 0.0 && *p < 1.0))
     {
         return Err(invalid());
@@ -182,13 +181,14 @@ pub(super) fn render(
     let id = contract.id;
     let nm = declaration.means.len();
     let nc = declaration.quantiles.len();
+    let nq = declaration.quantiles[0].probabilities.len();
     let mut text = if rust {
         format!(
             "fn calculation_{id}(_ptfkit_model:&Euptf2Model, _ptfkit_inputs:&[f64], _ptfkit_probabilities:&[f64])->Result<Euptf2Prediction,ModelError>{{\nlet mut _ptfkit_means=vec![f64::NAN;{nm}];let mut _ptfkit_quantiles=vec![vec![f64::NAN;_ptfkit_probabilities.len()];{nc}];\n"
         )
     } else {
         format!(
-            "PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_{id}(const ptfkit_euptf2_model *_ptfkit_model,const double *_ptfkit_inputs,const double *_ptfkit_probabilities,size_t _ptfkit_nq,double *_ptfkit_means,double *_ptfkit_quantiles){{\n"
+            "PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_{id}(const ptfkit_euptf2_model *_ptfkit_model,const double *_ptfkit_inputs,double *_ptfkit_means,double *_ptfkit_quantiles){{\nconst size_t _ptfkit_nq={nq};\n"
         )
     };
     for (i, input) in ir.inputs.iter().enumerate() {
@@ -205,7 +205,10 @@ pub(super) fn render(
             if rust {
                 writeln!(text, "let mut _ptfkit_cache{i}=(f64::NAN,Vec::new());")?;
             } else {
-                writeln!(text, "double _ptfkit_mean{i}=NAN,_ptfkit_quantiles{i}[64];")?;
+                writeln!(
+                    text,
+                    "double _ptfkit_mean{i}=NAN,_ptfkit_quantiles{i}[{nq}];"
+                )?;
             }
         }
     }
@@ -234,7 +237,7 @@ pub(super) fn render(
                     let count = stats.arguments.len();
                     writeln!(
                         text,
-                        "if(_ptfkit_j==0){{const double _ptfkit_arguments{i}[]={{{arguments}}};ptfkit_model_status _ptfkit_status=ptfkit_detail_qrf_statistics(_ptfkit_model,{component},_ptfkit_arguments{i},{count},_ptfkit_probabilities,_ptfkit_nq,&_ptfkit_mean{i},_ptfkit_quantiles{i});if(_ptfkit_status!=PTFKIT_MODEL_OK)return _ptfkit_status;}}\nconst struct{{double mean,quantile;}}{name}={{_ptfkit_mean{i},_ptfkit_quantiles{i}[_ptfkit_j]}};"
+                        "if(_ptfkit_j==0){{const double _ptfkit_arguments{i}[]={{{arguments}}};ptfkit_model_status _ptfkit_status=ptfkit_detail_qrf_statistics(_ptfkit_model,{component},_ptfkit_arguments{i},{count},_ptfkit_model->default_probabilities,_ptfkit_nq,&_ptfkit_mean{i},_ptfkit_quantiles{i});if(_ptfkit_status!=PTFKIT_MODEL_OK)return _ptfkit_status;}}\nconst struct{{double mean,quantile;}}{name}={{_ptfkit_mean{i},_ptfkit_quantiles{i}[_ptfkit_j]}};"
                     )?;
                 }
             }

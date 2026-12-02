@@ -2,7 +2,7 @@ static PyObject *ptfkit_python_euptf2_builtin(PyObject *module,PyObject *args){
  const char *name;
  if(!PyArg_ParseTuple(args,"s",&name))return NULL;
  const ptfkit_euptf2_model *model=ptfkit_euptf2_builtin(name);
- if(!model)return ptfkit_python_failure(module,PTFKIT_MODEL_INPUT);
+ if(!model)return ptfkit_python_failure(module);
  return PyCapsule_New((void*)model,"ptfkit.Euptf2Model",NULL);
 }
 static PyObject *ptfkit_python_euptf2_predict(PyObject *module, PyObject *args) {
@@ -13,18 +13,17 @@ static PyObject *ptfkit_python_euptf2_predict(PyObject *module, PyObject *args) 
         (ptfkit_euptf2_model *)PyCapsule_GetPointer(capsule, "ptfkit.Euptf2Model");
     if (!model)
         return NULL;
-    double x[64], mean[7], quantiles[384];
-    size_t nin, nq=model->default_count;
-    if (!ptfkit_python_inputs(inputs, x, &nin))
+    double x[PTFKIT_QRF_MAX_INPUTS], mean[PTFKIT_QRF_MAX_MEANS], quantiles[PTFKIT_QRF_MAX_QUANTILES];
+    size_t nq=model->default_count;
+    if (!ptfkit_python_inputs(module, inputs, x, model->inputs))
         return NULL;
-    if(nin!=model->inputs)return ptfkit_python_failure(module,PTFKIT_MODEL_INPUT);
     size_t nm = model->means, nc = model->components;
     PyThreadState *thread_state = PyEval_SaveThread();
     ptfkit_model_status status =
         ptfkit_detail_qrf_predict(model, x, mean, quantiles);
     PyEval_RestoreThread(thread_state);
     if (status != PTFKIT_MODEL_OK)
-        return ptfkit_python_failure(module, status);
+        return ptfkit_python_failure(module);
     PyObject *means = PyTuple_New((Py_ssize_t)nm), *rows = PyTuple_New((Py_ssize_t)nc);
     if (!means || !rows) {
         Py_XDECREF(means);

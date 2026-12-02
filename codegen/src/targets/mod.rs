@@ -152,7 +152,7 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
     let formula_sources = compiled.iter().map(|f| f.entry.slug.as_str()).collect();
     if let Some(models) = {
         let mut files = crate::neural::public::render(&entries, &formula_sources)?;
-        if let Some(mut qrf) = crate::qrf::render(root, &entries)? {
+        if let Some(mut qrf) = crate::qrf::render(&entries)? {
             for entry in entries.iter().filter(|e| {
                 formula_sources.contains(e.slug.as_str())
                     && e.spec.functions.iter().any(crate::qrf::enabled)

@@ -196,7 +196,7 @@ fn render_entry(collection: &Collection, entry: &Entry) -> Result<Files> {
         for field in &expected {
             writeln!(c, "out->{field}=NAN;").unwrap();
         }
-        writeln!(c,"if(!model || model->id!={})return PTFKIT_MODEL_INPUT;double _ptfkit_inputs[]={{{x}}},mean[7],q[{nv}];ptfkit_model_status status=ptfkit_detail_qrf_predict(model,_ptfkit_inputs,mean,q);if(status!=PTFKIT_MODEL_OK)return status;",m.id).unwrap();
+        writeln!(c,"if(!model || model->id!={})return PTFKIT_MODEL_INPUT;double _ptfkit_inputs[]={{{x}}},mean[{}],q[{nv}];ptfkit_model_status status=ptfkit_detail_qrf_predict(model,_ptfkit_inputs,mean,q);if(status!=PTFKIT_MODEL_OK)return status;",m.id,m.means).unwrap();
         for (i, field) in expected.iter().enumerate() {
             let value = if i < m.means {
                 format!("mean[{i}]")
