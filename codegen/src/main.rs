@@ -65,7 +65,21 @@ impl Cli {
             Command::PrepareModels => {
                 let loaded = load_validated_all(root)?;
                 neural::parameters::prepare(root, &loaded.entries)?;
-                qrf::parameters::prepare(root, &loaded.entries)
+                qrf::parameters::prepare(root, &loaded.entries)?;
+                if loaded
+                    .entries
+                    .iter()
+                    .any(|entry| entry.spec.functions.iter().any(qrf::enabled))
+                {
+                    let license = root.join("specs/models/EUPTF2-LICENSE.txt");
+                    for target in ["ptfkit-rs", "ptfkit-native", "ptfkit-py"] {
+                        std::fs::copy(
+                            &license,
+                            root.join("targets").join(target).join("EUPTF2-LICENSE.txt"),
+                        )?;
+                    }
+                }
+                qrf::verification::prepare(root, &compile::functions(loaded.entries)?)
             }
             Command::Validate => {
                 let entries = load_validated_specifications(root)?;

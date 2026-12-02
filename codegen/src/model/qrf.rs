@@ -1,4 +1,4 @@
-//! External QRF parameters and bindings for specification-defined calculations.
+//! Bundled QRF parameters and bindings for specification-defined calculations.
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 

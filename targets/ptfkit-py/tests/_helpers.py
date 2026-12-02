@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import json
 from enum import Enum
+from functools import cache
+from pathlib import Path
 from typing import TYPE_CHECKING, NamedTuple, TypeVar, overload
 
 import numpy as np
@@ -12,13 +15,25 @@ if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
     from typing import Any
 
-
     R = TypeVar('R', bound=NamedTuple)
     Expected = dict[str, float]
     VerificationCase = tuple[Mapping[str, Any], Expected] | tuple[Mapping[str, Any], Expected, Enum]
     VectorCasePart = tuple[dict[str, Any], Expected]
     VectorCaseScalar = tuple[*VectorCasePart, np.ndarray]
     VectorCaseTuple = tuple[*VectorCasePart, R]
+
+
+@cache
+def _qrf_tables(source: str) -> dict[str, list[tuple[str, dict[str, float], dict[str, float]]]]:
+    path = Path(__file__).parent / 'prepared' / f'{source}.json'
+    return json.loads(path.read_bytes())
+
+
+def load_qrf_cases(
+    source: str, function: str
+) -> tuple[list[tuple[dict[str, float], dict[str, float]]], list[str]]:
+    rows = _qrf_tables(source)[function]
+    return [(inputs, expected) for _, inputs, expected in rows], [case_id for case_id, _, _ in rows]
 
 
 def assert_qrf_record(

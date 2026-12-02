@@ -5,11 +5,6 @@ ModelInputError: type[ValueError]
 
 def euptf2_builtin(name: str) -> object: ...
 def euptf2_predict(
-    handle: object, inputs: Sequence[float], probabilities: Sequence[float]
+    handle: object, inputs: Sequence[float]
 ) -> tuple[tuple[float, ...], tuple[tuple[float, ...], ...]]: ...
-def euptf2_batch(
-    handle: object,
-    inputs: Sequence[object],
-    outputs: Sequence[object],
-    probabilities: Sequence[float],
-) -> None: ...
+def euptf2_batch(handle: object, inputs: Sequence[object], outputs: Sequence[object]) -> None: ...

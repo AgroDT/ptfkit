@@ -71,6 +71,7 @@ markers = ["qrf: bundled QRF verification"]
 [tool.scikit-build]
 minimum-version = "build-system.requires"
 cmake.version = ">=4.4.2"
+sdist.include = ["tests/prepared/*.json", "EUPTF2-LICENSE.txt"]
 wheel.exclude = ["*.c", "*.h"]
 
 [tool.scikit-build.sdist.force-include]

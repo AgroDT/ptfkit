@@ -63,7 +63,6 @@ pub(super) fn combine(
         .iter()
         .filter(|f| crate::qrf::enabled(f))
     {
-        names.insert(format!("_{}", function.name));
         names.insert(function.result_class().unwrap().to_string());
     }
     for name in names {

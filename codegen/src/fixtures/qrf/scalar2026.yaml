@@ -25,7 +25,7 @@ functions:
     - {name: q95, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Synthetic value.}
   implementation:
     qrf_model:
-      artifact: ../models/scalar.npy
+      artifact: ../models/controlled.npz
       trees: 2
       name: scalar
       means:

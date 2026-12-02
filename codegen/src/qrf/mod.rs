@@ -66,7 +66,7 @@ pub(crate) fn render(_root: &Path, entries: &[Entry]) -> Result<Option<Files>> {
 {"euptf2_predict",ptfkit_python_euptf2_predict,METH_VARARGS,NULL},
 {"euptf2_batch",ptfkit_python_euptf2_batch,METH_VARARGS,NULL},
 "#;
-    let stub = "from collections.abc import Sequence\nModelInputError: type[ValueError]\ndef euptf2_builtin(name: str) -> object: ...\ndef euptf2_predict(handle: object, inputs: Sequence[float], probabilities: Sequence[float]) -> tuple[tuple[float,...],tuple[tuple[float,...],...]]: ...\ndef euptf2_batch(handle: object, inputs: Sequence[object], outputs: Sequence[object], probabilities: Sequence[float]) -> None: ...\n";
+    let stub = "from collections.abc import Sequence\nModelInputError: type[ValueError]\ndef euptf2_builtin(name: str) -> object: ...\ndef euptf2_predict(handle: object, inputs: Sequence[float]) -> tuple[tuple[float,...],tuple[tuple[float,...],...]]: ...\ndef euptf2_batch(handle: object, inputs: Sequence[object], outputs: Sequence[object]) -> None: ...\n";
     let bridge = include_str!("python.c.in")
         .replace("@ADAPTER_HEADERS@", "")
         .replace(
@@ -150,8 +150,7 @@ pub(crate) fn render(_root: &Path, entries: &[Entry]) -> Result<Option<Files>> {
     }
     c_dispatch.push_str("default:return PTFKIT_MODEL_INPUT;}}\n");
     c_calculations.push_str(&c_dispatch);
-    let (rs_contracts, c_contracts, py_contracts) =
-        public_euptf2::tables(&collection, &declarations);
+    let (rs_contracts, c_contracts) = public_euptf2::tables(&collection, &declarations);
     files.rust.push(file(
         "detail/qrf.rs",
         RS_HEADER,
@@ -167,11 +166,6 @@ pub(crate) fn render(_root: &Path, entries: &[Entry]) -> Result<Option<Files>> {
             .replace("/* @EUPTF2_C_CONTRACTS@ */", &c_contracts)
             .replace("/* @QRF_CALCULATIONS@ */", &c_calculations),
     ));
-    for file in &mut files.python {
-        file.contents = file
-            .contents
-            .replace("@EUPTF2_PY_CONTRACTS@", &py_contracts);
-    }
     files.append(public_euptf2_named::render(&collection, entries)?);
     Ok(Some(files))
 }

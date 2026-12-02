@@ -1,15 +1,16 @@
 use crate::model::Entry;
 use anyhow::{Context, Result, ensure};
 use std::{
-    collections::BTreeSet,
+    collections::{BTreeMap, BTreeSet},
     fs,
-    io::{BufWriter, Write},
+    io::{BufWriter, Read, Write},
     path::Path,
 };
 pub(crate) fn prepare(root: &Path, entries: &[Entry]) -> Result<()> {
     let rs = root.join("targets/ptfkit-rs/src/model_data");
     let native = root.join("targets/ptfkit-native/model_data");
     let mut prepared = BTreeSet::new();
+    let mut archives = BTreeMap::new();
     for entry in entries {
         for (index, _) in entry
             .spec
@@ -20,8 +21,22 @@ pub(crate) fn prepare(root: &Path, entries: &[Entry]) -> Result<()> {
         {
             let model = super::computation::model(entry, index)?;
             let path = entry.path.parent().unwrap().join(&model.artifact);
-            let stem = path.file_stem().unwrap().to_str().unwrap();
-            let bytes = fs::read(&path).with_context(|| format!("reading {}", path.display()))?;
+            let stem = model.name.to_ascii_lowercase();
+            let archive = match archives.entry(path.clone()) {
+                std::collections::btree_map::Entry::Occupied(slot) => slot.into_mut(),
+                std::collections::btree_map::Entry::Vacant(slot) => {
+                    slot.insert(zip::ZipArchive::new(
+                        fs::File::open(&path)
+                            .with_context(|| format!("opening {}", path.display()))?,
+                    )?)
+                }
+            };
+            let member = format!("{stem}.npy");
+            let mut array_file = archive
+                .by_name(&member)
+                .with_context(|| format!("reading {member} in {}", path.display()))?;
+            let mut bytes = Vec::with_capacity(array_file.size() as usize);
+            array_file.read_to_end(&mut bytes)?;
             let array = npyz::NpyFile::new(bytes.as_slice())?;
             ensure!(
                 array.shape().len() == 1
@@ -45,7 +60,7 @@ pub(crate) fn prepare(root: &Path, entries: &[Entry]) -> Result<()> {
             fs::write(&binary, data)?;
             prepared.insert(binary);
             prepared.insert(c_file.clone());
-            let symbol = crate::neural::parameters::model_symbol(stem);
+            let symbol = crate::neural::parameters::model_symbol(&stem);
             let mut out = BufWriter::new(fs::File::create(c_file)?);
             writeln!(
                 out,

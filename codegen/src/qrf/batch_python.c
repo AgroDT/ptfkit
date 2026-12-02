@@ -1,19 +1,13 @@
 /* Broadcasting and dtype conversion happen in Python; iteration stays native. */
 static PyObject *ptfkit_python_euptf2_batch(PyObject *module, PyObject *args) {
-    PyObject *capsule, *inputs, *outputs, *probabilities;
-    if (!PyArg_ParseTuple(args, "OOOO", &capsule, &inputs, &outputs, &probabilities))
+    PyObject *capsule, *inputs, *outputs;
+    if (!PyArg_ParseTuple(args, "OOO", &capsule, &inputs, &outputs))
         return NULL;
     ptfkit_euptf2_model *model =
         (ptfkit_euptf2_model *)PyCapsule_GetPointer(capsule, "ptfkit.Euptf2Model");
     if (!model)
         return NULL;
-    double p[64];
-    size_t nq;
-    if (!ptfkit_python_inputs(probabilities, p, &nq))
-        return NULL;
-    for (size_t i = 0; i < nq; ++i)
-        if (!(p[i] > 0 && p[i] < 1))
-            return ptfkit_python_failure(module, PTFKIT_MODEL_INPUT);
+    size_t nq=model->default_count;
     PyObject *in = PySequence_Fast(inputs, "inputs must be a sequence");
     if (!in)
         return NULL;
@@ -67,8 +61,7 @@ static PyObject *ptfkit_python_euptf2_batch(PyObject *module, PyObject *args) {
             if (i < count)
                 memcpy(&x[i], addresses[i], sizeof(double));
         }
-        status = ptfkit_detail_qrf_predict(model, x, (size_t)count, p, nq, mean, contract->means,
-                                       quantiles, contract->components * nq);
+        status = ptfkit_detail_qrf_predict(model, x, mean, quantiles);
         if (status != PTFKIT_MODEL_OK)
             break;
         for (Py_ssize_t i = 0; i < size; ++i) {

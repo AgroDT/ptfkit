@@ -60,9 +60,9 @@ fn module_source(slug: &str, functions: &[&CompiledFunction]) -> String {
     module.import(
         "_helpers",
         if qrf && formula {
-            "assert_close, assert_qrf_record, prepare_vector_case"
+            "assert_close, assert_qrf_record, load_qrf_cases, prepare_vector_case"
         } else if qrf {
-            "assert_qrf_record, prepare_vector_case"
+            "assert_qrf_record, load_qrf_cases, prepare_vector_case"
         } else {
             "assert_close, prepare_vector_case"
         },
@@ -131,40 +131,47 @@ fn function_source(
     };
     let cases_name = format!("CASES_{}", function.public_api.name.to_ascii_uppercase());
     let case_ids_name = format!("{cases_name}_IDS");
-    module.assignment(&cases_name, "[");
-    module.indented(|writer| {
-        for (case, compiled) in function
-            .verification_cases
-            .iter()
-            .zip(&resolved.verification_cases)
-        {
-            let estimate = if method {
-                format!(
-                    ", Estimate.{}",
-                    compiled
-                        .estimate
-                        .unwrap_or_default()
-                        .variant()
-                        .to_ascii_uppercase()
-                )
-            } else {
-                String::new()
-            };
-            writer.line(format_args!(
-                "({}, {}{estimate}),",
-                dictionary(&case.inputs, function),
-                expected_dictionary(function, &compiled.expected),
-            ));
-        }
-    });
-    module.line("]");
-    module.assignment(&case_ids_name, "[");
-    module.indented(|writer| {
-        for case in &function.verification_cases {
-            writer.line(format_args!("{:?},", case.id));
-        }
-    });
-    module.line("]");
+    if qrf {
+        module.line(format_args!(
+            "{cases_name}, {case_ids_name} = load_qrf_cases({:?}, {name:?})",
+            resolved.entry.slug
+        ));
+    } else {
+        module.assignment(&cases_name, "[");
+        module.indented(|writer| {
+            for (case, compiled) in function
+                .verification_cases
+                .iter()
+                .zip(&resolved.verification_cases)
+            {
+                let estimate = if method {
+                    format!(
+                        ", Estimate.{}",
+                        compiled
+                            .estimate
+                            .unwrap_or_default()
+                            .variant()
+                            .to_ascii_uppercase()
+                    )
+                } else {
+                    String::new()
+                };
+                writer.line(format_args!(
+                    "({}, {}{estimate}),",
+                    dictionary(&case.inputs, function),
+                    expected_dictionary(function, &compiled.expected),
+                ));
+            }
+        });
+        module.line("]");
+        module.assignment(&case_ids_name, "[");
+        module.indented(|writer| {
+            for case in &function.verification_cases {
+                writer.line(format_args!("{:?},", case.id));
+            }
+        });
+        module.line("]");
+    }
     module.blank_line();
     module.blank_line();
     let input_value_type = if function

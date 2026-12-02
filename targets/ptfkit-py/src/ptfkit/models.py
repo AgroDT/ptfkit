@@ -6,7 +6,7 @@ from __future__ import annotations
 from numbers import Real
 from typing import TYPE_CHECKING, cast, overload
 
-from ptfkit import _models
+from ptfkit import _models, szabo_weynants_weber2021
 from ptfkit._models import ModelInputError
 
 
@@ -16,871 +16,7 @@ if TYPE_CHECKING:
     from numpy import floating
     from numpy.typing import ArrayLike, NDArray
 
-    from ptfkit import szabo_weynants_weber2021
-
-
 __all__ = ['Euptf2Model', 'ModelInputError']
-
-_STATISTICS = {
-    'AWC_2_PTF01': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'AWC_2_PTF02': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'AWC_2_PTF03': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'AWC_PTF01': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'AWC_PTF03': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_2_PTF01': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_2_PTF02': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_2_PTF03': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_2_PTF04': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_2_PTF05': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_2_PTF06': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_2_PTF07': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_2_PTF08': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_2_PTF09': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_2_PTF11': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_2_PTF12': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_2_PTF13': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_2_PTF18': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_PTF01': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_PTF02': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_PTF03': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_PTF04': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_PTF06': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_PTF07': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_PTF08': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_PTF09': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_PTF11': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'FC_PTF14': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'KS_PTF01': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'KS_PTF02': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'KS_PTF05': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'MVG_PTF01': (
-        7,
-        6,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'MVG_PTF02': (
-        7,
-        6,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'MVG_PTF04': (
-        7,
-        6,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'MVG_PTF05': (
-        7,
-        6,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'MVG_PTF06': (
-        7,
-        6,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'MVG_PTF12': (
-        7,
-        6,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'MVG_PTF13': (
-        7,
-        6,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'MVG_PTF20': (
-        7,
-        6,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'MVG_PTF21': (
-        7,
-        6,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'MVG_PTF23': (
-        7,
-        6,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'MVG_PTF27': (
-        7,
-        6,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'MVG_PTF28': (
-        7,
-        6,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'MVG_PTF29': (
-        7,
-        6,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'THS_PTF01': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'THS_PTF02': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'THS_PTF03': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'THS_PTF04': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'THS_PTF05': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'VG_PTF01': (
-        5,
-        4,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'VG_PTF02': (
-        5,
-        4,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'VG_PTF03': (
-        5,
-        4,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'VG_PTF04': (
-        5,
-        4,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'VG_PTF05': (
-        5,
-        4,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'VG_PTF06': (
-        5,
-        4,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'VG_PTF07': (
-        5,
-        4,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'VG_PTF08': (
-        5,
-        4,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'VG_PTF09': (
-        5,
-        4,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'VG_PTF10': (
-        5,
-        4,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'VG_PTF11': (
-        5,
-        4,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'VG_PTF12': (
-        5,
-        4,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'VG_PTF13': (
-        5,
-        4,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'VG_PTF14': (
-        5,
-        4,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'VG_PTF15': (
-        5,
-        4,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'VG_PTF16': (
-        5,
-        4,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'VG_PTF21': (
-        5,
-        4,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'VG_PTF22': (
-        5,
-        4,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'VG_PTF24': (
-        5,
-        4,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'VG_PTF25': (
-        5,
-        4,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'VG_PTF29': (
-        5,
-        4,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'WP_PTF01': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'WP_PTF02': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'WP_PTF05': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'WP_PTF07': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'WP_PTF08': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'WP_PTF09': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'WP_PTF17': (
-        1,
-        1,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-    'VG_PTF26': (
-        5,
-        4,
-        (
-            0.05,
-            0.25,
-            0.5,
-            0.75,
-            0.95,
-        ),
-    ),
-}
 
 
 class Euptf2Model:
@@ -892,23 +28,23 @@ class Euptf2Model:
         self._name = name
 
     def _predict_fields(
-        self, name: str, inputs: Sequence[ArrayLike], out: tuple[NDArray[floating], ...] | None
+        self,
+        name: str,
+        inputs: Sequence[ArrayLike],
+        size: int,
+        out: tuple[NDArray[floating], ...] | None,
     ) -> tuple[float, ...] | tuple[NDArray[floating], ...]:
         """Evaluate default statistics with native broadcasting and optional buffers."""
         if self._name != name:
             message = 'loaded model does not match the requested scientific function'
             raise ModelInputError(message)
         if out is None and all(isinstance(value, Real) for value in inputs):
-            mean, quantiles = _models.euptf2_predict(
-                self._handle, cast('Sequence[float]', inputs), _STATISTICS[name][2]
-            )
+            mean, quantiles = _models.euptf2_predict(self._handle, cast('Sequence[float]', inputs))
             return (*mean, *(value for row in quantiles for value in row))
         import numpy as np  # noqa: PLC0415
 
         arrays = np.broadcast_arrays(*(np.asarray(value, dtype=np.float64) for value in inputs))
         shape = arrays[0].shape
-        probabilities = _STATISTICS[name][2]
-        size = _STATISTICS[name][0] + _STATISTICS[name][1] * len(probabilities)
         if out is None:
             out = tuple(np.empty(shape, dtype=np.float64) for _ in range(size))
         elif len(out) != size or any(
@@ -928,7 +64,7 @@ class Euptf2Model:
         native_out = tuple(
             a if a.dtype == np.float64 else np.empty(shape, dtype=np.float64) for a in out
         )
-        _models.euptf2_batch(self._handle, arrays, native_out, probabilities)
+        _models.euptf2_batch(self._handle, arrays, native_out)
         for target, value in zip(out, native_out, strict=True):
             if target is not value:
                 np.copyto(target, value)
@@ -961,10 +97,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2Awc2Statistics[NDArray[floating]]
     ):
         """Predict AWC_2_PTF01 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_awc_2_ptf01  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_awc_2_ptf01(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2Awc2Statistics):
+            message = 'out must be a Euptf2Awc2Statistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'AWC_2_PTF01',
+            [ussand, ussilt, usclay, depth_m],
+            len(szabo_weynants_weber2021.Euptf2Awc2Statistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2Awc2Statistics[float]|szabo_weynants_weber2021.Euptf2Awc2Statistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2Awc2Statistics(*values),
+            )
         )
 
     @overload
@@ -1003,10 +151,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2Awc2Statistics[NDArray[floating]]
     ):
         """Predict AWC_2_PTF02 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_awc_2_ptf02  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_awc_2_ptf02(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, oc=oc, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2Awc2Statistics):
+            message = 'out must be a Euptf2Awc2Statistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'AWC_2_PTF02',
+            [ussand, ussilt, usclay, depth_m, oc],
+            len(szabo_weynants_weber2021.Euptf2Awc2Statistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2Awc2Statistics[float]|szabo_weynants_weber2021.Euptf2Awc2Statistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2Awc2Statistics(*values),
+            )
         )
 
     @overload
@@ -1045,10 +205,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2Awc2Statistics[NDArray[floating]]
     ):
         """Predict AWC_2_PTF03 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_awc_2_ptf03  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_awc_2_ptf03(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, bd=bd, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2Awc2Statistics):
+            message = 'out must be a Euptf2Awc2Statistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'AWC_2_PTF03',
+            [ussand, ussilt, usclay, depth_m, bd],
+            len(szabo_weynants_weber2021.Euptf2Awc2Statistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2Awc2Statistics[float]|szabo_weynants_weber2021.Euptf2Awc2Statistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2Awc2Statistics(*values),
+            )
         )
 
     @overload
@@ -1078,10 +250,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2AwcStatistics[NDArray[floating]]
     ):
         """Predict AWC_PTF01 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_awc_ptf01  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_awc_ptf01(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2AwcStatistics):
+            message = 'out must be a Euptf2AwcStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'AWC_PTF01',
+            [ussand, ussilt, usclay, depth_m],
+            len(szabo_weynants_weber2021.Euptf2AwcStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2AwcStatistics[float]|szabo_weynants_weber2021.Euptf2AwcStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2AwcStatistics(*values),
+            )
         )
 
     @overload
@@ -1120,10 +304,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2AwcStatistics[NDArray[floating]]
     ):
         """Predict AWC_PTF03 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_awc_ptf03  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_awc_ptf03(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, bd=bd, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2AwcStatistics):
+            message = 'out must be a Euptf2AwcStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'AWC_PTF03',
+            [ussand, ussilt, usclay, depth_m, bd],
+            len(szabo_weynants_weber2021.Euptf2AwcStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2AwcStatistics[float]|szabo_weynants_weber2021.Euptf2AwcStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2AwcStatistics(*values),
+            )
         )
 
     @overload
@@ -1153,10 +349,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]
     ):
         """Predict FC_2_PTF01 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_2_ptf01  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_2_ptf01(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2Fc2Statistics):
+            message = 'out must be a Euptf2Fc2Statistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_2_PTF01',
+            [ussand, ussilt, usclay, depth_m],
+            len(szabo_weynants_weber2021.Euptf2Fc2Statistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2Fc2Statistics[float]|szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2Fc2Statistics(*values),
+            )
         )
 
     @overload
@@ -1195,10 +403,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]
     ):
         """Predict FC_2_PTF02 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_2_ptf02  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_2_ptf02(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, oc=oc, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2Fc2Statistics):
+            message = 'out must be a Euptf2Fc2Statistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_2_PTF02',
+            [ussand, ussilt, usclay, depth_m, oc],
+            len(szabo_weynants_weber2021.Euptf2Fc2Statistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2Fc2Statistics[float]|szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2Fc2Statistics(*values),
+            )
         )
 
     @overload
@@ -1237,10 +457,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]
     ):
         """Predict FC_2_PTF03 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_2_ptf03  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_2_ptf03(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, bd=bd, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2Fc2Statistics):
+            message = 'out must be a Euptf2Fc2Statistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_2_PTF03',
+            [ussand, ussilt, usclay, depth_m, bd],
+            len(szabo_weynants_weber2021.Euptf2Fc2Statistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2Fc2Statistics[float]|szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2Fc2Statistics(*values),
+            )
         )
 
     @overload
@@ -1279,10 +511,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]
     ):
         """Predict FC_2_PTF04 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_2_ptf04  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_2_ptf04(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, caco3=caco3, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2Fc2Statistics):
+            message = 'out must be a Euptf2Fc2Statistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_2_PTF04',
+            [ussand, ussilt, usclay, depth_m, caco3],
+            len(szabo_weynants_weber2021.Euptf2Fc2Statistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2Fc2Statistics[float]|szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2Fc2Statistics(*values),
+            )
         )
 
     @overload
@@ -1321,16 +565,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]
     ):
         """Predict FC_2_PTF05 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_2_ptf05  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_2_ptf05(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            ph_h2o=ph_h2o,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2Fc2Statistics):
+            message = 'out must be a Euptf2Fc2Statistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_2_PTF05',
+            [ussand, ussilt, usclay, depth_m, ph_h2o],
+            len(szabo_weynants_weber2021.Euptf2Fc2Statistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2Fc2Statistics[float]|szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2Fc2Statistics(*values),
+            )
         )
 
     @overload
@@ -1369,10 +619,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]
     ):
         """Predict FC_2_PTF06 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_2_ptf06  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_2_ptf06(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, cec=cec, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2Fc2Statistics):
+            message = 'out must be a Euptf2Fc2Statistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_2_PTF06',
+            [ussand, ussilt, usclay, depth_m, cec],
+            len(szabo_weynants_weber2021.Euptf2Fc2Statistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2Fc2Statistics[float]|szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2Fc2Statistics(*values),
+            )
         )
 
     @overload
@@ -1414,17 +676,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]
     ):
         """Predict FC_2_PTF07 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_2_ptf07  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_2_ptf07(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            bd=bd,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2Fc2Statistics):
+            message = 'out must be a Euptf2Fc2Statistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_2_PTF07',
+            [ussand, ussilt, usclay, depth_m, oc, bd],
+            len(szabo_weynants_weber2021.Euptf2Fc2Statistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2Fc2Statistics[float]|szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2Fc2Statistics(*values),
+            )
         )
 
     @overload
@@ -1466,17 +733,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]
     ):
         """Predict FC_2_PTF08 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_2_ptf08  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_2_ptf08(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            caco3=caco3,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2Fc2Statistics):
+            message = 'out must be a Euptf2Fc2Statistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_2_PTF08',
+            [ussand, ussilt, usclay, depth_m, oc, caco3],
+            len(szabo_weynants_weber2021.Euptf2Fc2Statistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2Fc2Statistics[float]|szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2Fc2Statistics(*values),
+            )
         )
 
     @overload
@@ -1518,17 +790,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]
     ):
         """Predict FC_2_PTF09 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_2_ptf09  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_2_ptf09(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            ph_h2o=ph_h2o,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2Fc2Statistics):
+            message = 'out must be a Euptf2Fc2Statistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_2_PTF09',
+            [ussand, ussilt, usclay, depth_m, oc, ph_h2o],
+            len(szabo_weynants_weber2021.Euptf2Fc2Statistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2Fc2Statistics[float]|szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2Fc2Statistics(*values),
+            )
         )
 
     @overload
@@ -1570,17 +847,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]
     ):
         """Predict FC_2_PTF11 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_2_ptf11  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_2_ptf11(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            bd=bd,
-            caco3=caco3,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2Fc2Statistics):
+            message = 'out must be a Euptf2Fc2Statistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_2_PTF11',
+            [ussand, ussilt, usclay, depth_m, bd, caco3],
+            len(szabo_weynants_weber2021.Euptf2Fc2Statistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2Fc2Statistics[float]|szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2Fc2Statistics(*values),
+            )
         )
 
     @overload
@@ -1622,17 +904,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]
     ):
         """Predict FC_2_PTF12 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_2_ptf12  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_2_ptf12(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            bd=bd,
-            ph_h2o=ph_h2o,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2Fc2Statistics):
+            message = 'out must be a Euptf2Fc2Statistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_2_PTF12',
+            [ussand, ussilt, usclay, depth_m, bd, ph_h2o],
+            len(szabo_weynants_weber2021.Euptf2Fc2Statistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2Fc2Statistics[float]|szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2Fc2Statistics(*values),
+            )
         )
 
     @overload
@@ -1674,17 +961,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]
     ):
         """Predict FC_2_PTF13 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_2_ptf13  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_2_ptf13(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            bd=bd,
-            cec=cec,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2Fc2Statistics):
+            message = 'out must be a Euptf2Fc2Statistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_2_PTF13',
+            [ussand, ussilt, usclay, depth_m, bd, cec],
+            len(szabo_weynants_weber2021.Euptf2Fc2Statistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2Fc2Statistics[float]|szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2Fc2Statistics(*values),
+            )
         )
 
     @overload
@@ -1729,18 +1021,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]
     ):
         """Predict FC_2_PTF18 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_2_ptf18  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_2_ptf18(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            bd=bd,
-            ph_h2o=ph_h2o,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2Fc2Statistics):
+            message = 'out must be a Euptf2Fc2Statistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_2_PTF18',
+            [ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o],
+            len(szabo_weynants_weber2021.Euptf2Fc2Statistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2Fc2Statistics[float]|szabo_weynants_weber2021.Euptf2Fc2Statistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2Fc2Statistics(*values),
+            )
         )
 
     @overload
@@ -1770,10 +1066,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2FcStatistics[NDArray[floating]]
     ):
         """Predict FC_PTF01 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_ptf01  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_ptf01(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2FcStatistics):
+            message = 'out must be a Euptf2FcStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_PTF01',
+            [ussand, ussilt, usclay, depth_m],
+            len(szabo_weynants_weber2021.Euptf2FcStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2FcStatistics[float]|szabo_weynants_weber2021.Euptf2FcStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2FcStatistics(*values),
+            )
         )
 
     @overload
@@ -1812,10 +1120,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2FcStatistics[NDArray[floating]]
     ):
         """Predict FC_PTF02 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_ptf02  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_ptf02(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, oc=oc, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2FcStatistics):
+            message = 'out must be a Euptf2FcStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_PTF02',
+            [ussand, ussilt, usclay, depth_m, oc],
+            len(szabo_weynants_weber2021.Euptf2FcStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2FcStatistics[float]|szabo_weynants_weber2021.Euptf2FcStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2FcStatistics(*values),
+            )
         )
 
     @overload
@@ -1854,10 +1174,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2FcStatistics[NDArray[floating]]
     ):
         """Predict FC_PTF03 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_ptf03  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_ptf03(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, bd=bd, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2FcStatistics):
+            message = 'out must be a Euptf2FcStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_PTF03',
+            [ussand, ussilt, usclay, depth_m, bd],
+            len(szabo_weynants_weber2021.Euptf2FcStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2FcStatistics[float]|szabo_weynants_weber2021.Euptf2FcStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2FcStatistics(*values),
+            )
         )
 
     @overload
@@ -1896,10 +1228,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2FcStatistics[NDArray[floating]]
     ):
         """Predict FC_PTF04 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_ptf04  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_ptf04(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, caco3=caco3, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2FcStatistics):
+            message = 'out must be a Euptf2FcStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_PTF04',
+            [ussand, ussilt, usclay, depth_m, caco3],
+            len(szabo_weynants_weber2021.Euptf2FcStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2FcStatistics[float]|szabo_weynants_weber2021.Euptf2FcStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2FcStatistics(*values),
+            )
         )
 
     @overload
@@ -1938,10 +1282,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2FcStatistics[NDArray[floating]]
     ):
         """Predict FC_PTF06 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_ptf06  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_ptf06(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, cec=cec, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2FcStatistics):
+            message = 'out must be a Euptf2FcStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_PTF06',
+            [ussand, ussilt, usclay, depth_m, cec],
+            len(szabo_weynants_weber2021.Euptf2FcStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2FcStatistics[float]|szabo_weynants_weber2021.Euptf2FcStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2FcStatistics(*values),
+            )
         )
 
     @overload
@@ -1983,17 +1339,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2FcStatistics[NDArray[floating]]
     ):
         """Predict FC_PTF07 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_ptf07  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_ptf07(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            bd=bd,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2FcStatistics):
+            message = 'out must be a Euptf2FcStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_PTF07',
+            [ussand, ussilt, usclay, depth_m, oc, bd],
+            len(szabo_weynants_weber2021.Euptf2FcStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2FcStatistics[float]|szabo_weynants_weber2021.Euptf2FcStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2FcStatistics(*values),
+            )
         )
 
     @overload
@@ -2035,17 +1396,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2FcStatistics[NDArray[floating]]
     ):
         """Predict FC_PTF08 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_ptf08  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_ptf08(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            caco3=caco3,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2FcStatistics):
+            message = 'out must be a Euptf2FcStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_PTF08',
+            [ussand, ussilt, usclay, depth_m, oc, caco3],
+            len(szabo_weynants_weber2021.Euptf2FcStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2FcStatistics[float]|szabo_weynants_weber2021.Euptf2FcStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2FcStatistics(*values),
+            )
         )
 
     @overload
@@ -2087,17 +1453,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2FcStatistics[NDArray[floating]]
     ):
         """Predict FC_PTF09 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_ptf09  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_ptf09(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            ph_h2o=ph_h2o,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2FcStatistics):
+            message = 'out must be a Euptf2FcStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_PTF09',
+            [ussand, ussilt, usclay, depth_m, oc, ph_h2o],
+            len(szabo_weynants_weber2021.Euptf2FcStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2FcStatistics[float]|szabo_weynants_weber2021.Euptf2FcStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2FcStatistics(*values),
+            )
         )
 
     @overload
@@ -2139,17 +1510,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2FcStatistics[NDArray[floating]]
     ):
         """Predict FC_PTF11 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_ptf11  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_ptf11(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            bd=bd,
-            caco3=caco3,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2FcStatistics):
+            message = 'out must be a Euptf2FcStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_PTF11',
+            [ussand, ussilt, usclay, depth_m, bd, caco3],
+            len(szabo_weynants_weber2021.Euptf2FcStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2FcStatistics[float]|szabo_weynants_weber2021.Euptf2FcStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2FcStatistics(*values),
+            )
         )
 
     @overload
@@ -2191,17 +1567,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2FcStatistics[NDArray[floating]]
     ):
         """Predict FC_PTF14 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_fc_ptf14  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_fc_ptf14(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            caco3=caco3,
-            ph_h2o=ph_h2o,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2FcStatistics):
+            message = 'out must be a Euptf2FcStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'FC_PTF14',
+            [ussand, ussilt, usclay, depth_m, caco3, ph_h2o],
+            len(szabo_weynants_weber2021.Euptf2FcStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2FcStatistics[float]|szabo_weynants_weber2021.Euptf2FcStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2FcStatistics(*values),
+            )
         )
 
     @overload
@@ -2231,10 +1612,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2KsStatistics[NDArray[floating]]
     ):
         """Predict KS_PTF01 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_ks_ptf01  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_ks_ptf01(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2KsStatistics):
+            message = 'out must be a Euptf2KsStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'KS_PTF01',
+            [ussand, ussilt, usclay, depth_m],
+            len(szabo_weynants_weber2021.Euptf2KsStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2KsStatistics[float]|szabo_weynants_weber2021.Euptf2KsStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2KsStatistics(*values),
+            )
         )
 
     @overload
@@ -2273,10 +1666,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2KsStatistics[NDArray[floating]]
     ):
         """Predict KS_PTF02 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_ks_ptf02  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_ks_ptf02(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, oc=oc, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2KsStatistics):
+            message = 'out must be a Euptf2KsStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'KS_PTF02',
+            [ussand, ussilt, usclay, depth_m, oc],
+            len(szabo_weynants_weber2021.Euptf2KsStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2KsStatistics[float]|szabo_weynants_weber2021.Euptf2KsStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2KsStatistics(*values),
+            )
         )
 
     @overload
@@ -2315,16 +1720,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2KsStatistics[NDArray[floating]]
     ):
         """Predict KS_PTF05 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_ks_ptf05  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_ks_ptf05(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            ph_h2o=ph_h2o,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2KsStatistics):
+            message = 'out must be a Euptf2KsStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'KS_PTF05',
+            [ussand, ussilt, usclay, depth_m, ph_h2o],
+            len(szabo_weynants_weber2021.Euptf2KsStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2KsStatistics[float]|szabo_weynants_weber2021.Euptf2KsStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2KsStatistics(*values),
+            )
         )
 
     @overload
@@ -2354,10 +1765,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]
     ):
         """Predict MVG_PTF01 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_mvg_ptf01  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_mvg_ptf01(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2MvgStatistics):
+            message = 'out must be a Euptf2MvgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'MVG_PTF01',
+            [ussand, ussilt, usclay, depth_m],
+            len(szabo_weynants_weber2021.Euptf2MvgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2MvgStatistics[float]|szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2MvgStatistics(*values),
+            )
         )
 
     @overload
@@ -2396,10 +1819,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]
     ):
         """Predict MVG_PTF02 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_mvg_ptf02  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_mvg_ptf02(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, oc=oc, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2MvgStatistics):
+            message = 'out must be a Euptf2MvgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'MVG_PTF02',
+            [ussand, ussilt, usclay, depth_m, oc],
+            len(szabo_weynants_weber2021.Euptf2MvgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2MvgStatistics[float]|szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2MvgStatistics(*values),
+            )
         )
 
     @overload
@@ -2438,10 +1873,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]
     ):
         """Predict MVG_PTF04 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_mvg_ptf04  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_mvg_ptf04(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, caco3=caco3, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2MvgStatistics):
+            message = 'out must be a Euptf2MvgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'MVG_PTF04',
+            [ussand, ussilt, usclay, depth_m, caco3],
+            len(szabo_weynants_weber2021.Euptf2MvgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2MvgStatistics[float]|szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2MvgStatistics(*values),
+            )
         )
 
     @overload
@@ -2480,16 +1927,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]
     ):
         """Predict MVG_PTF05 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_mvg_ptf05  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_mvg_ptf05(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            ph_h2o=ph_h2o,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2MvgStatistics):
+            message = 'out must be a Euptf2MvgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'MVG_PTF05',
+            [ussand, ussilt, usclay, depth_m, ph_h2o],
+            len(szabo_weynants_weber2021.Euptf2MvgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2MvgStatistics[float]|szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2MvgStatistics(*values),
+            )
         )
 
     @overload
@@ -2528,10 +1981,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]
     ):
         """Predict MVG_PTF06 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_mvg_ptf06  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_mvg_ptf06(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, cec=cec, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2MvgStatistics):
+            message = 'out must be a Euptf2MvgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'MVG_PTF06',
+            [ussand, ussilt, usclay, depth_m, cec],
+            len(szabo_weynants_weber2021.Euptf2MvgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2MvgStatistics[float]|szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2MvgStatistics(*values),
+            )
         )
 
     @overload
@@ -2573,17 +2038,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]
     ):
         """Predict MVG_PTF12 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_mvg_ptf12  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_mvg_ptf12(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            bd=bd,
-            ph_h2o=ph_h2o,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2MvgStatistics):
+            message = 'out must be a Euptf2MvgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'MVG_PTF12',
+            [ussand, ussilt, usclay, depth_m, bd, ph_h2o],
+            len(szabo_weynants_weber2021.Euptf2MvgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2MvgStatistics[float]|szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2MvgStatistics(*values),
+            )
         )
 
     @overload
@@ -2625,17 +2095,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]
     ):
         """Predict MVG_PTF13 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_mvg_ptf13  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_mvg_ptf13(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            bd=bd,
-            cec=cec,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2MvgStatistics):
+            message = 'out must be a Euptf2MvgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'MVG_PTF13',
+            [ussand, ussilt, usclay, depth_m, bd, cec],
+            len(szabo_weynants_weber2021.Euptf2MvgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2MvgStatistics[float]|szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2MvgStatistics(*values),
+            )
         )
 
     @overload
@@ -2680,18 +2155,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]
     ):
         """Predict MVG_PTF20 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_mvg_ptf20  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_mvg_ptf20(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            caco3=caco3,
-            ph_h2o=ph_h2o,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2MvgStatistics):
+            message = 'out must be a Euptf2MvgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'MVG_PTF20',
+            [ussand, ussilt, usclay, depth_m, oc, caco3, ph_h2o],
+            len(szabo_weynants_weber2021.Euptf2MvgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2MvgStatistics[float]|szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2MvgStatistics(*values),
+            )
         )
 
     @overload
@@ -2736,18 +2215,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]
     ):
         """Predict MVG_PTF21 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_mvg_ptf21  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_mvg_ptf21(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            caco3=caco3,
-            cec=cec,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2MvgStatistics):
+            message = 'out must be a Euptf2MvgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'MVG_PTF21',
+            [ussand, ussilt, usclay, depth_m, oc, caco3, cec],
+            len(szabo_weynants_weber2021.Euptf2MvgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2MvgStatistics[float]|szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2MvgStatistics(*values),
+            )
         )
 
     @overload
@@ -2792,18 +2275,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]
     ):
         """Predict MVG_PTF23 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_mvg_ptf23  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_mvg_ptf23(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            bd=bd,
-            caco3=caco3,
-            ph_h2o=ph_h2o,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2MvgStatistics):
+            message = 'out must be a Euptf2MvgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'MVG_PTF23',
+            [ussand, ussilt, usclay, depth_m, bd, caco3, ph_h2o],
+            len(szabo_weynants_weber2021.Euptf2MvgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2MvgStatistics[float]|szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2MvgStatistics(*values),
+            )
         )
 
     @overload
@@ -2851,19 +2338,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]
     ):
         """Predict MVG_PTF27 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_mvg_ptf27  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_mvg_ptf27(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            bd=bd,
-            caco3=caco3,
-            ph_h2o=ph_h2o,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2MvgStatistics):
+            message = 'out must be a Euptf2MvgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'MVG_PTF27',
+            [ussand, ussilt, usclay, depth_m, oc, bd, caco3, ph_h2o],
+            len(szabo_weynants_weber2021.Euptf2MvgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2MvgStatistics[float]|szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2MvgStatistics(*values),
+            )
         )
 
     @overload
@@ -2911,19 +2401,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]
     ):
         """Predict MVG_PTF28 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_mvg_ptf28  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_mvg_ptf28(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            bd=bd,
-            caco3=caco3,
-            cec=cec,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2MvgStatistics):
+            message = 'out must be a Euptf2MvgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'MVG_PTF28',
+            [ussand, ussilt, usclay, depth_m, oc, bd, caco3, cec],
+            len(szabo_weynants_weber2021.Euptf2MvgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2MvgStatistics[float]|szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2MvgStatistics(*values),
+            )
         )
 
     @overload
@@ -2971,19 +2464,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]
     ):
         """Predict MVG_PTF29 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_mvg_ptf29  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_mvg_ptf29(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            bd=bd,
-            ph_h2o=ph_h2o,
-            cec=cec,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2MvgStatistics):
+            message = 'out must be a Euptf2MvgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'MVG_PTF29',
+            [ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec],
+            len(szabo_weynants_weber2021.Euptf2MvgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2MvgStatistics[float]|szabo_weynants_weber2021.Euptf2MvgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2MvgStatistics(*values),
+            )
         )
 
     @overload
@@ -3013,10 +2509,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2ThsStatistics[NDArray[floating]]
     ):
         """Predict THS_PTF01 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_ths_ptf01  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_ths_ptf01(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2ThsStatistics):
+            message = 'out must be a Euptf2ThsStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'THS_PTF01',
+            [ussand, ussilt, usclay, depth_m],
+            len(szabo_weynants_weber2021.Euptf2ThsStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2ThsStatistics[float]|szabo_weynants_weber2021.Euptf2ThsStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2ThsStatistics(*values),
+            )
         )
 
     @overload
@@ -3055,10 +2563,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2ThsStatistics[NDArray[floating]]
     ):
         """Predict THS_PTF02 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_ths_ptf02  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_ths_ptf02(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, oc=oc, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2ThsStatistics):
+            message = 'out must be a Euptf2ThsStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'THS_PTF02',
+            [ussand, ussilt, usclay, depth_m, oc],
+            len(szabo_weynants_weber2021.Euptf2ThsStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2ThsStatistics[float]|szabo_weynants_weber2021.Euptf2ThsStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2ThsStatistics(*values),
+            )
         )
 
     @overload
@@ -3097,10 +2617,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2ThsStatistics[NDArray[floating]]
     ):
         """Predict THS_PTF03 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_ths_ptf03  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_ths_ptf03(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, bd=bd, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2ThsStatistics):
+            message = 'out must be a Euptf2ThsStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'THS_PTF03',
+            [ussand, ussilt, usclay, depth_m, bd],
+            len(szabo_weynants_weber2021.Euptf2ThsStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2ThsStatistics[float]|szabo_weynants_weber2021.Euptf2ThsStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2ThsStatistics(*values),
+            )
         )
 
     @overload
@@ -3139,10 +2671,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2ThsStatistics[NDArray[floating]]
     ):
         """Predict THS_PTF04 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_ths_ptf04  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_ths_ptf04(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, caco3=caco3, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2ThsStatistics):
+            message = 'out must be a Euptf2ThsStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'THS_PTF04',
+            [ussand, ussilt, usclay, depth_m, caco3],
+            len(szabo_weynants_weber2021.Euptf2ThsStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2ThsStatistics[float]|szabo_weynants_weber2021.Euptf2ThsStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2ThsStatistics(*values),
+            )
         )
 
     @overload
@@ -3181,16 +2725,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2ThsStatistics[NDArray[floating]]
     ):
         """Predict THS_PTF05 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_ths_ptf05  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_ths_ptf05(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            ph_h2o=ph_h2o,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2ThsStatistics):
+            message = 'out must be a Euptf2ThsStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'THS_PTF05',
+            [ussand, ussilt, usclay, depth_m, ph_h2o],
+            len(szabo_weynants_weber2021.Euptf2ThsStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2ThsStatistics[float]|szabo_weynants_weber2021.Euptf2ThsStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2ThsStatistics(*values),
+            )
         )
 
     @overload
@@ -3220,10 +2770,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]
     ):
         """Predict VG_PTF01 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_vg_ptf01  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_vg_ptf01(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2VgStatistics):
+            message = 'out must be a Euptf2VgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'VG_PTF01',
+            [ussand, ussilt, usclay, depth_m],
+            len(szabo_weynants_weber2021.Euptf2VgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2VgStatistics[float]|szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2VgStatistics(*values),
+            )
         )
 
     @overload
@@ -3262,10 +2824,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]
     ):
         """Predict VG_PTF02 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_vg_ptf02  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_vg_ptf02(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, oc=oc, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2VgStatistics):
+            message = 'out must be a Euptf2VgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'VG_PTF02',
+            [ussand, ussilt, usclay, depth_m, oc],
+            len(szabo_weynants_weber2021.Euptf2VgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2VgStatistics[float]|szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2VgStatistics(*values),
+            )
         )
 
     @overload
@@ -3304,10 +2878,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]
     ):
         """Predict VG_PTF03 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_vg_ptf03  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_vg_ptf03(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, bd=bd, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2VgStatistics):
+            message = 'out must be a Euptf2VgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'VG_PTF03',
+            [ussand, ussilt, usclay, depth_m, bd],
+            len(szabo_weynants_weber2021.Euptf2VgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2VgStatistics[float]|szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2VgStatistics(*values),
+            )
         )
 
     @overload
@@ -3346,10 +2932,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]
     ):
         """Predict VG_PTF04 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_vg_ptf04  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_vg_ptf04(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, caco3=caco3, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2VgStatistics):
+            message = 'out must be a Euptf2VgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'VG_PTF04',
+            [ussand, ussilt, usclay, depth_m, caco3],
+            len(szabo_weynants_weber2021.Euptf2VgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2VgStatistics[float]|szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2VgStatistics(*values),
+            )
         )
 
     @overload
@@ -3388,16 +2986,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]
     ):
         """Predict VG_PTF05 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_vg_ptf05  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_vg_ptf05(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            ph_h2o=ph_h2o,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2VgStatistics):
+            message = 'out must be a Euptf2VgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'VG_PTF05',
+            [ussand, ussilt, usclay, depth_m, ph_h2o],
+            len(szabo_weynants_weber2021.Euptf2VgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2VgStatistics[float]|szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2VgStatistics(*values),
+            )
         )
 
     @overload
@@ -3436,10 +3040,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]
     ):
         """Predict VG_PTF06 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_vg_ptf06  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_vg_ptf06(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, cec=cec, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2VgStatistics):
+            message = 'out must be a Euptf2VgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'VG_PTF06',
+            [ussand, ussilt, usclay, depth_m, cec],
+            len(szabo_weynants_weber2021.Euptf2VgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2VgStatistics[float]|szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2VgStatistics(*values),
+            )
         )
 
     @overload
@@ -3481,17 +3097,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]
     ):
         """Predict VG_PTF07 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_vg_ptf07  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_vg_ptf07(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            bd=bd,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2VgStatistics):
+            message = 'out must be a Euptf2VgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'VG_PTF07',
+            [ussand, ussilt, usclay, depth_m, oc, bd],
+            len(szabo_weynants_weber2021.Euptf2VgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2VgStatistics[float]|szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2VgStatistics(*values),
+            )
         )
 
     @overload
@@ -3533,17 +3154,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]
     ):
         """Predict VG_PTF08 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_vg_ptf08  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_vg_ptf08(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            caco3=caco3,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2VgStatistics):
+            message = 'out must be a Euptf2VgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'VG_PTF08',
+            [ussand, ussilt, usclay, depth_m, oc, caco3],
+            len(szabo_weynants_weber2021.Euptf2VgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2VgStatistics[float]|szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2VgStatistics(*values),
+            )
         )
 
     @overload
@@ -3585,17 +3211,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]
     ):
         """Predict VG_PTF09 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_vg_ptf09  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_vg_ptf09(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            ph_h2o=ph_h2o,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2VgStatistics):
+            message = 'out must be a Euptf2VgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'VG_PTF09',
+            [ussand, ussilt, usclay, depth_m, oc, ph_h2o],
+            len(szabo_weynants_weber2021.Euptf2VgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2VgStatistics[float]|szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2VgStatistics(*values),
+            )
         )
 
     @overload
@@ -3637,17 +3268,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]
     ):
         """Predict VG_PTF10 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_vg_ptf10  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_vg_ptf10(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            cec=cec,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2VgStatistics):
+            message = 'out must be a Euptf2VgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'VG_PTF10',
+            [ussand, ussilt, usclay, depth_m, oc, cec],
+            len(szabo_weynants_weber2021.Euptf2VgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2VgStatistics[float]|szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2VgStatistics(*values),
+            )
         )
 
     @overload
@@ -3689,17 +3325,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]
     ):
         """Predict VG_PTF11 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_vg_ptf11  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_vg_ptf11(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            bd=bd,
-            caco3=caco3,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2VgStatistics):
+            message = 'out must be a Euptf2VgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'VG_PTF11',
+            [ussand, ussilt, usclay, depth_m, bd, caco3],
+            len(szabo_weynants_weber2021.Euptf2VgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2VgStatistics[float]|szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2VgStatistics(*values),
+            )
         )
 
     @overload
@@ -3741,17 +3382,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]
     ):
         """Predict VG_PTF12 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_vg_ptf12  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_vg_ptf12(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            bd=bd,
-            ph_h2o=ph_h2o,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2VgStatistics):
+            message = 'out must be a Euptf2VgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'VG_PTF12',
+            [ussand, ussilt, usclay, depth_m, bd, ph_h2o],
+            len(szabo_weynants_weber2021.Euptf2VgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2VgStatistics[float]|szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2VgStatistics(*values),
+            )
         )
 
     @overload
@@ -3793,17 +3439,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]
     ):
         """Predict VG_PTF13 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_vg_ptf13  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_vg_ptf13(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            bd=bd,
-            cec=cec,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2VgStatistics):
+            message = 'out must be a Euptf2VgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'VG_PTF13',
+            [ussand, ussilt, usclay, depth_m, bd, cec],
+            len(szabo_weynants_weber2021.Euptf2VgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2VgStatistics[float]|szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2VgStatistics(*values),
+            )
         )
 
     @overload
@@ -3845,17 +3496,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]
     ):
         """Predict VG_PTF14 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_vg_ptf14  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_vg_ptf14(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            caco3=caco3,
-            ph_h2o=ph_h2o,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2VgStatistics):
+            message = 'out must be a Euptf2VgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'VG_PTF14',
+            [ussand, ussilt, usclay, depth_m, caco3, ph_h2o],
+            len(szabo_weynants_weber2021.Euptf2VgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2VgStatistics[float]|szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2VgStatistics(*values),
+            )
         )
 
     @overload
@@ -3897,17 +3553,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]
     ):
         """Predict VG_PTF15 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_vg_ptf15  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_vg_ptf15(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            caco3=caco3,
-            cec=cec,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2VgStatistics):
+            message = 'out must be a Euptf2VgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'VG_PTF15',
+            [ussand, ussilt, usclay, depth_m, caco3, cec],
+            len(szabo_weynants_weber2021.Euptf2VgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2VgStatistics[float]|szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2VgStatistics(*values),
+            )
         )
 
     @overload
@@ -3949,17 +3610,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]
     ):
         """Predict VG_PTF16 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_vg_ptf16  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_vg_ptf16(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            ph_h2o=ph_h2o,
-            cec=cec,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2VgStatistics):
+            message = 'out must be a Euptf2VgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'VG_PTF16',
+            [ussand, ussilt, usclay, depth_m, ph_h2o, cec],
+            len(szabo_weynants_weber2021.Euptf2VgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2VgStatistics[float]|szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2VgStatistics(*values),
+            )
         )
 
     @overload
@@ -4004,18 +3670,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]
     ):
         """Predict VG_PTF21 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_vg_ptf21  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_vg_ptf21(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            caco3=caco3,
-            cec=cec,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2VgStatistics):
+            message = 'out must be a Euptf2VgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'VG_PTF21',
+            [ussand, ussilt, usclay, depth_m, oc, caco3, cec],
+            len(szabo_weynants_weber2021.Euptf2VgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2VgStatistics[float]|szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2VgStatistics(*values),
+            )
         )
 
     @overload
@@ -4060,18 +3730,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]
     ):
         """Predict VG_PTF22 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_vg_ptf22  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_vg_ptf22(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            ph_h2o=ph_h2o,
-            cec=cec,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2VgStatistics):
+            message = 'out must be a Euptf2VgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'VG_PTF22',
+            [ussand, ussilt, usclay, depth_m, oc, ph_h2o, cec],
+            len(szabo_weynants_weber2021.Euptf2VgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2VgStatistics[float]|szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2VgStatistics(*values),
+            )
         )
 
     @overload
@@ -4116,18 +3790,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]
     ):
         """Predict VG_PTF24 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_vg_ptf24  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_vg_ptf24(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            bd=bd,
-            caco3=caco3,
-            cec=cec,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2VgStatistics):
+            message = 'out must be a Euptf2VgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'VG_PTF24',
+            [ussand, ussilt, usclay, depth_m, bd, caco3, cec],
+            len(szabo_weynants_weber2021.Euptf2VgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2VgStatistics[float]|szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2VgStatistics(*values),
+            )
         )
 
     @overload
@@ -4172,18 +3850,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]
     ):
         """Predict VG_PTF25 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_vg_ptf25  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_vg_ptf25(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            bd=bd,
-            ph_h2o=ph_h2o,
-            cec=cec,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2VgStatistics):
+            message = 'out must be a Euptf2VgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'VG_PTF25',
+            [ussand, ussilt, usclay, depth_m, bd, ph_h2o, cec],
+            len(szabo_weynants_weber2021.Euptf2VgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2VgStatistics[float]|szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2VgStatistics(*values),
+            )
         )
 
     @overload
@@ -4231,19 +3913,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]
     ):
         """Predict VG_PTF29 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_vg_ptf29  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_vg_ptf29(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            bd=bd,
-            ph_h2o=ph_h2o,
-            cec=cec,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2VgStatistics):
+            message = 'out must be a Euptf2VgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'VG_PTF29',
+            [ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec],
+            len(szabo_weynants_weber2021.Euptf2VgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2VgStatistics[float]|szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2VgStatistics(*values),
+            )
         )
 
     @overload
@@ -4273,10 +3958,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2WpStatistics[NDArray[floating]]
     ):
         """Predict WP_PTF01 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_wp_ptf01  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_wp_ptf01(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2WpStatistics):
+            message = 'out must be a Euptf2WpStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'WP_PTF01',
+            [ussand, ussilt, usclay, depth_m],
+            len(szabo_weynants_weber2021.Euptf2WpStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2WpStatistics[float]|szabo_weynants_weber2021.Euptf2WpStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2WpStatistics(*values),
+            )
         )
 
     @overload
@@ -4315,10 +4012,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2WpStatistics[NDArray[floating]]
     ):
         """Predict WP_PTF02 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_wp_ptf02  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_wp_ptf02(
-            self, ussand=ussand, ussilt=ussilt, usclay=usclay, depth_m=depth_m, oc=oc, out=out
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2WpStatistics):
+            message = 'out must be a Euptf2WpStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'WP_PTF02',
+            [ussand, ussilt, usclay, depth_m, oc],
+            len(szabo_weynants_weber2021.Euptf2WpStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2WpStatistics[float]|szabo_weynants_weber2021.Euptf2WpStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2WpStatistics(*values),
+            )
         )
 
     @overload
@@ -4357,16 +4066,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2WpStatistics[NDArray[floating]]
     ):
         """Predict WP_PTF05 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_wp_ptf05  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_wp_ptf05(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            ph_h2o=ph_h2o,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2WpStatistics):
+            message = 'out must be a Euptf2WpStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'WP_PTF05',
+            [ussand, ussilt, usclay, depth_m, ph_h2o],
+            len(szabo_weynants_weber2021.Euptf2WpStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2WpStatistics[float]|szabo_weynants_weber2021.Euptf2WpStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2WpStatistics(*values),
+            )
         )
 
     @overload
@@ -4408,17 +4123,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2WpStatistics[NDArray[floating]]
     ):
         """Predict WP_PTF07 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_wp_ptf07  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_wp_ptf07(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            bd=bd,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2WpStatistics):
+            message = 'out must be a Euptf2WpStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'WP_PTF07',
+            [ussand, ussilt, usclay, depth_m, oc, bd],
+            len(szabo_weynants_weber2021.Euptf2WpStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2WpStatistics[float]|szabo_weynants_weber2021.Euptf2WpStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2WpStatistics(*values),
+            )
         )
 
     @overload
@@ -4460,17 +4180,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2WpStatistics[NDArray[floating]]
     ):
         """Predict WP_PTF08 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_wp_ptf08  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_wp_ptf08(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            caco3=caco3,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2WpStatistics):
+            message = 'out must be a Euptf2WpStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'WP_PTF08',
+            [ussand, ussilt, usclay, depth_m, oc, caco3],
+            len(szabo_weynants_weber2021.Euptf2WpStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2WpStatistics[float]|szabo_weynants_weber2021.Euptf2WpStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2WpStatistics(*values),
+            )
         )
 
     @overload
@@ -4512,17 +4237,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2WpStatistics[NDArray[floating]]
     ):
         """Predict WP_PTF09 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_wp_ptf09  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_wp_ptf09(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            ph_h2o=ph_h2o,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2WpStatistics):
+            message = 'out must be a Euptf2WpStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'WP_PTF09',
+            [ussand, ussilt, usclay, depth_m, oc, ph_h2o],
+            len(szabo_weynants_weber2021.Euptf2WpStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2WpStatistics[float]|szabo_weynants_weber2021.Euptf2WpStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2WpStatistics(*values),
+            )
         )
 
     @overload
@@ -4567,18 +4297,22 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2WpStatistics[NDArray[floating]]
     ):
         """Predict WP_PTF17 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_wp_ptf17  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_wp_ptf17(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            oc=oc,
-            bd=bd,
-            caco3=caco3,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2WpStatistics):
+            message = 'out must be a Euptf2WpStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'WP_PTF17',
+            [ussand, ussilt, usclay, depth_m, oc, bd, caco3],
+            len(szabo_weynants_weber2021.Euptf2WpStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2WpStatistics[float]|szabo_weynants_weber2021.Euptf2WpStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2WpStatistics(*values),
+            )
         )
 
     @overload
@@ -4623,16 +4357,20 @@ class Euptf2Model:
         | szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]
     ):
         """Predict VG_PTF26 original-scale point estimates and five conditional quantiles."""
-        from ptfkit.szabo_weynants_weber2021 import _calc_ptf_szabo2021_vg_ptf26  # noqa: PLC0415
-
-        return _calc_ptf_szabo2021_vg_ptf26(
-            self,
-            ussand=ussand,
-            ussilt=ussilt,
-            usclay=usclay,
-            depth_m=depth_m,
-            caco3=caco3,
-            ph_h2o=ph_h2o,
-            cec=cec,
-            out=out,
+        if out is not None and not isinstance(out, szabo_weynants_weber2021.Euptf2VgStatistics):
+            message = 'out must be a Euptf2VgStatistics of arrays'
+            raise ValueError(message)
+        values = self._predict_fields(
+            'VG_PTF26',
+            [ussand, ussilt, usclay, depth_m, caco3, ph_h2o, cec],
+            len(szabo_weynants_weber2021.Euptf2VgStatistics._fields),
+            out,
+        )
+        return (
+            out
+            if out is not None
+            else cast(
+                'szabo_weynants_weber2021.Euptf2VgStatistics[float]|szabo_weynants_weber2021.Euptf2VgStatistics[NDArray[floating]]',
+                szabo_weynants_weber2021.Euptf2VgStatistics(*values),
+            )
         )

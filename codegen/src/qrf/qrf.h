@@ -58,35 +58,9 @@ PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_statistics(
 }
 
 /* @QRF_CALCULATIONS@ */
-/* Quantiles are parameter-major. NULL selects the specification defaults; nq
-   must match their count. All counts must match the contract and storage. */
-PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_predict(const ptfkit_euptf2_model *model,
-                                                              const double *inputs, size_t nin,
-                                                              const double *probabilities,
-                                                              size_t nq, double *means, size_t nm,
-                                                              double *quantiles, size_t nv) {
-    if (!means || !quantiles || nm > 7 || nv > 384)
-        return PTFKIT_MODEL_INPUT;
-    for (size_t i = 0; i < nm; ++i)
-        means[i] = NAN;
-    for (size_t i = 0; i < nv; ++i)
-        quantiles[i] = NAN;
-    if (!model || nq < 1 || nq > 64)
-        return PTFKIT_MODEL_INPUT;
-    const ptfkit_euptf2_model *c = model;
-    if (!inputs || nin != c->inputs || nm != c->means || nv != c->components * nq)
-        return PTFKIT_MODEL_INPUT;
-    if (!probabilities) {
-        if (nq != c->default_count)
-            return PTFKIT_MODEL_INPUT;
-        probabilities = c->default_probabilities;
-    }
-    for (size_t i = 0; i < nin; ++i)
-        if (isnan(inputs[i]))
-            return PTFKIT_MODEL_INPUT;
-    for (size_t i = 0; i < nq; ++i)
-        if (!(probabilities[i] > 0 && probabilities[i] < 1))
-            return PTFKIT_MODEL_INPUT;
-    return ptfkit_detail_qrf_dispatch(model, inputs, probabilities, nq, means, quantiles);
+PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_predict(
+    const ptfkit_euptf2_model *model, const double *inputs, double *means, double *quantiles) {
+    return ptfkit_detail_qrf_dispatch(model, inputs, model->default_probabilities,
+                                     model->default_count, means, quantiles);
 }
 #endif

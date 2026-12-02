@@ -11,11 +11,27 @@ pub(crate) fn assert_close(
     unit: &str,
     source: &str,
 ) {
+    assert_case_close(
+        actual, expected, absolute, relative, quantity, unit, source, "",
+    );
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn assert_case_close(
+    actual: f64,
+    expected: f64,
+    absolute: f64,
+    relative: f64,
+    quantity: &str,
+    unit: &str,
+    source: &str,
+    case_id: &str,
+) {
     let difference = (actual - expected).abs();
     let tolerance = resolved_tolerance(expected, absolute, relative);
     assert!(
         difference <= tolerance,
-        "actual={actual}, expected={expected}, difference={difference}, tolerance={tolerance}, quantity={quantity}, unit={unit}, source={source}"
+        "case={case_id}, actual={actual}, expected={expected}, difference={difference}, tolerance={tolerance}, quantity={quantity}, unit={unit}, source={source}"
     );
 }
 

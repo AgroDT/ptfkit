@@ -1,24 +1,21 @@
-@EUPTF2_PY_CONTRACTS@
 class Euptf2Model:
     """Select bundled parameters by scientific model name."""
     def __init__(self,name:str)->None:
         """Use the bundled forest identified by its published name."""
         self._handle=_models.euptf2_builtin(name)
         self._name=name
-    def _predict_fields(self, name: str, inputs: Sequence[ArrayLike], out: tuple[NDArray[floating], ...] | None) -> tuple[float, ...] | tuple[NDArray[floating], ...]:
+    def _predict_fields(self, name: str, inputs: Sequence[ArrayLike], size: int, out: tuple[NDArray[floating], ...] | None) -> tuple[float, ...] | tuple[NDArray[floating], ...]:
         """Evaluate default statistics with native broadcasting and optional buffers."""
         if self._name != name:
             message = 'loaded model does not match the requested scientific function'
             raise ModelInputError(message)
         if out is None and all(isinstance(value, Real) for value in inputs):
-            mean, quantiles = _models.euptf2_predict(self._handle,cast('Sequence[float]',inputs),_STATISTICS[name][2])
+            mean, quantiles = _models.euptf2_predict(self._handle,cast('Sequence[float]',inputs))
             return (*mean, *(value for row in quantiles for value in row))
         import numpy as np  # noqa: PLC0415
 
         arrays = np.broadcast_arrays(*(np.asarray(value, dtype=np.float64) for value in inputs))
         shape = arrays[0].shape
-        probabilities = _STATISTICS[name][2]
-        size = _STATISTICS[name][0] + _STATISTICS[name][1] * len(probabilities)
         if out is None:
             out = tuple(np.empty(shape, dtype=np.float64) for _ in range(size))
         elif len(out) != size or any(not isinstance(a, np.ndarray) or a.shape != shape for a in out):
@@ -32,7 +29,7 @@ class Euptf2Model:
             raise ValueError(message)
         arrays = [a.copy() if any(np.may_share_memory(a, target) for target in out) else a for a in arrays]
         native_out = tuple(a if a.dtype == np.float64 else np.empty(shape, dtype=np.float64) for a in out)
-        _models.euptf2_batch(self._handle, arrays, native_out, probabilities)
+        _models.euptf2_batch(self._handle, arrays, native_out)
         for target, value in zip(out, native_out, strict=True):
             if target is not value:
                 np.copyto(target, value)
