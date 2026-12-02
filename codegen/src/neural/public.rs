@@ -94,11 +94,6 @@ pub(crate) fn render(entries: &[Entry], formula_sources: &BTreeSet<&str>) -> Res
         include_str!("engine.rs"),
     ));
     files.c.push(file(
-        "ptfkit/detail/model_api.h",
-        C_HEADER,
-        include_str!("public_model_api.h"),
-    ));
-    files.c.push(file(
         "ptfkit/detail/neural.h",
         C_HEADER,
         include_str!("dense.h"),

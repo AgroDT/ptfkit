@@ -111,6 +111,12 @@ fn generated_c_and_rust_execute_independent_composition_and_uncertainty_example(
     crate::targets::run(&root, loaded).unwrap();
     super::parameters::prepare(&root, &entries).unwrap();
     let include = root.join("targets/ptfkit-native/include");
+    fs::copy(
+        Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../targets/ptfkit-native/include/ptfkit/detail/model_api.h"),
+        include.join("ptfkit/detail/model_api.h"),
+    )
+    .unwrap();
     let prepared = root.join("targets/ptfkit-native/model_data/controlled.c");
     let c = format!(
         "#include <ptfkit/ptfkit.h>\n#include {:?}\n{}",

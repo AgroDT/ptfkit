@@ -50,62 +50,17 @@ pub(crate) fn render(entries: &[Entry]) -> Result<Option<Files>> {
     }
     let mut files = Files::default();
     let named = public_euptf2_named::methods(entries)?;
-    if !entries.iter().any(crate::neural::public::has_model) {
-        files.c.push(file(
-            "ptfkit/detail/model_api.h",
-            C_HEADER,
-            include_str!("../neural/public_model_api.h"),
-        ));
-    }
-    files
-        .rust
-        .push(file("models.rs", RS_HEADER, include_str!("models.rs.in")));
-    let methods = r#"
-{"euptf2_builtin",ptfkit_python_euptf2_builtin,METH_VARARGS,NULL},
-{"euptf2_predict",ptfkit_python_euptf2_predict,METH_VARARGS,NULL},
-{"euptf2_batch",ptfkit_python_euptf2_batch,METH_VARARGS,NULL},
-"#;
-    let stub = "from collections.abc import Sequence\nModelInputError: type[ValueError]\ndef euptf2_builtin(name: str) -> object: ...\ndef euptf2_predict(handle: object, inputs: Sequence[float]) -> tuple[tuple[float,...],tuple[tuple[float,...],...]]: ...\ndef euptf2_batch(handle: object, inputs: Sequence[object], outputs: Sequence[object]) -> None: ...\n";
-    let bridge = include_str!("python.c.in")
-        .replace(
-            "@ADAPTER_FUNCTIONS@",
-            &format!(
-                "{}\n{}",
-                include_str!("qrf_python.c"),
-                include_str!("batch_python.c")
-            ),
-        )
-        .replace("@ADAPTER_METHODS@", methods);
-    files
-        .extension
-        .push(file("src/ptfkit/_models.c", C_HEADER, bridge));
-    files
-        .python
-        .push(file("ptfkit/_models.pyi", PY_HEADER, stub));
     files.python.push(file(
         "ptfkit/models.py",
         PY_HEADER,
-        format!(
-            "{}\n{}",
-            include_str!("models.py.in"),
-            include_str!("qrf.py.in")
-        )
-        .replace("@NAMED_METHODS@", &named.python)
-        .replace("@NAMED_IMPORTS@", &named.imports),
+        include_str!("models.py.in")
+            .replace("@NAMED_METHODS@", &named.python)
+            .replace("@NAMED_IMPORTS@", &named.imports.join(", ")),
     ));
-    files
-        .c
-        .push(file("ptfkit/models.h", C_HEADER, include_str!("models.h")));
-    files.cpp.push(file(
-        "models.cppm",
+    files.c.push(file(
+        "ptfkit/detail/euptf2_methods.inc",
         C_HEADER,
-        format!(
-            "{}\n{}",
-            include_str!("models.cppm.in"),
-            include_str!("qrf.cppm.in")
-        )
-        .replace("@NAMED_METHODS@", &named.cpp)
-        .replace("@NAMED_HEADERS@", &named.headers),
+        named.cpp,
     ));
 
     let collection = load_collections(entries)?;
@@ -169,18 +124,35 @@ pub(crate) fn render(entries: &[Entry]) -> Result<Option<Files>> {
     files.rust.push(file(
         "detail/qrf.rs",
         RS_HEADER,
-        include_str!("qrf.rs.in")
-            .replace("@EUPTF2_RUST_CONTRACTS@", &rs_contracts)
-            .replace("@QRF_CALCULATIONS@", &rs_calculations)
-            .replace("@QRF_DISPATCH@", &rs_dispatch),
+        format!("impl Euptf2Model {{
+    pub(crate) fn calculate(&self, id: usize, inputs: &[f64]) -> Result<Euptf2Prediction, ModelError> {{
+        if id != self.id {{ return Err(ModelError); }}
+        let probabilities = self.probabilities;
+        match id {{ {rs_dispatch} _ => Err(ModelError) }}
+    }}
+}}
+{rs_contracts}
+{rs_calculations}"),
     ));
     files.c.push(file(
-        "ptfkit/detail/qrf.h",
+        "ptfkit/detail/qrf_limits.h",
         C_HEADER,
-        include_str!("qrf.h")
-            .replace("@QRF_LIMITS@", &format!("enum {{ PTFKIT_QRF_MAX_INPUTS = {max_inputs}, PTFKIT_QRF_MAX_MEANS = {max_means}, PTFKIT_QRF_MAX_LEVELS = {max_levels}, PTFKIT_QRF_MAX_QUANTILES = {max_quantiles}, PTFKIT_QRF_MAX_BUFFERS = {max_buffers}, PTFKIT_QRF_MAX_TREES = {max_trees} }};"))
-            .replace("/* @EUPTF2_C_CONTRACTS@ */", &c_contracts)
-            .replace("/* @QRF_CALCULATIONS@ */", &c_calculations),
+        format!(
+            "#pragma once
+enum {{
+    PTFKIT_QRF_MAX_INPUTS = {max_inputs},
+    PTFKIT_QRF_MAX_MEANS = {max_means},
+    PTFKIT_QRF_MAX_LEVELS = {max_levels},
+    PTFKIT_QRF_MAX_QUANTILES = {max_quantiles},
+    PTFKIT_QRF_MAX_BUFFERS = {max_buffers},
+    PTFKIT_QRF_MAX_TREES = {max_trees}
+}};
+"
+        ),
+    ));
+    files.c.push(file(
+        "ptfkit/detail/qrf.h", C_HEADER,
+        format!("#pragma once\n#ifdef __cplusplus\nextern \"C\" {{\n#endif\n{c_contracts}\n#ifdef __cplusplus\n}}\n#endif\n{c_calculations}"),
     ));
     files.append(public_euptf2_named::render(&collection, entries)?);
     Ok(Some(files))

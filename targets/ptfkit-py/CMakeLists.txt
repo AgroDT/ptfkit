@@ -29,6 +29,9 @@ install(TARGETS _ptfkit DESTINATION ptfkit)
 
 # Each dense source has an internal extension and shared immutable prepared arrays.
 file(GLOB PTFKIT_EXTENSIONS CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/ptfkit/_*.c")
+if(NOT EXISTS "${PTFKIT_NATIVE_INCLUDE_DIR}/ptfkit/detail/qrf.h")
+    list(REMOVE_ITEM PTFKIT_EXTENSIONS "${CMAKE_CURRENT_SOURCE_DIR}/src/ptfkit/_models.c")
+endif()
 if(PTFKIT_EXTENSIONS)
     file(GLOB model_sources CONFIGURE_DEPENDS "${PTFKIT_NATIVE_INCLUDE_DIR}/../model_data/*.c")
     if(NOT model_sources)

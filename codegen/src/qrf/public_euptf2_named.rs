@@ -11,9 +11,8 @@ use std::{collections::BTreeSet, fmt::Write as _};
 #[derive(Default)]
 pub(super) struct Methods {
     pub cpp: String,
-    pub headers: String,
     pub python: String,
-    pub imports: String,
+    pub imports: Vec<String>,
 }
 
 pub(super) fn methods(entries: &[Entry]) -> Result<Methods> {
@@ -23,8 +22,7 @@ pub(super) fn methods(entries: &[Entry]) -> Result<Methods> {
         .filter(|e| e.spec.functions.iter().any(enabled))
     {
         let slug = &entry.slug;
-        writeln!(result.headers, "#include <ptfkit/{slug}.h>").unwrap();
-        write!(result.imports, ", {slug}").unwrap();
+        result.imports.push(slug.clone());
         for (index, f) in entry
             .spec
             .functions
