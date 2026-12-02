@@ -6,15 +6,10 @@
 static PyObject *ptfkit_python_failure(PyObject *module, ptfkit_model_status status) {
     if (status == PTFKIT_MODEL_MEMORY)
         return PyErr_NoMemory();
-    const char *name = status == PTFKIT_MODEL_INTEGRITY ? "ModelIntegrityError"
-                       : status == PTFKIT_MODEL_FORMAT  ? "ModelFormatError"
-                                                        : "ModelInputError";
+    const char *name = "ModelInputError";
     PyObject *error = PyObject_GetAttrString(module, name);
     if (error) {
-        PyErr_SetString(error, status == PTFKIT_MODEL_INTEGRITY ? "external model SHA-256 mismatch"
-                               : status == PTFKIT_MODEL_FORMAT
-                                   ? "invalid external model container"
-                                   : "invalid network, level, mode, or predictors");
+        PyErr_SetString(error, "invalid model or predictors");
         Py_DECREF(error);
     }
     return NULL;
@@ -40,61 +35,14 @@ static int ptfkit_python_inputs(PyObject *values, double x[64], size_t *count) {
     *count = (size_t)n;
     return 1;
 }
-static void ptfkit_python_qrf_free(PyObject *capsule) {
-    ptfkit_euptf2_ths_free((ptfkit_euptf2_ths *)PyCapsule_GetPointer(capsule, "ptfkit.Euptf2Ths"));
-}
-static PyObject *ptfkit_python_qrf_load(PyObject *module, PyObject *args) {
-    Py_buffer buffer;
-    if (!PyArg_ParseTuple(args, "y*", &buffer))
-        return NULL;
-    ptfkit_euptf2_ths *model = NULL;
-    ptfkit_model_status status =
-        ptfkit_euptf2_ths_from_bytes((const unsigned char *)buffer.buf, (size_t)buffer.len, &model);
-    PyBuffer_Release(&buffer);
-    if (status != PTFKIT_MODEL_OK)
-        return ptfkit_python_failure(module, status);
-    PyObject *capsule = PyCapsule_New(model, "ptfkit.Euptf2Ths", ptfkit_python_qrf_free);
-    if (!capsule)
-        ptfkit_euptf2_ths_free(model);
-    return capsule;
-}
-static PyObject *ptfkit_python_qrf_predict(PyObject *module, PyObject *args) {
-    PyObject *capsule, *values;
-    if (!PyArg_ParseTuple(args, "OO", &capsule, &values))
-        return NULL;
-    ptfkit_euptf2_ths *model =
-        (ptfkit_euptf2_ths *)PyCapsule_GetPointer(capsule, "ptfkit.Euptf2Ths");
-    if (!model)
-        return NULL;
-    double x[64], out[4];
-    size_t count;
-    if (!ptfkit_python_inputs(values, x, &count))
-        return NULL;
-    ptfkit_model_status status =
-        count == 4 ? ptfkit_euptf2_ths_predict(model, x, out) : PTFKIT_MODEL_INPUT;
-    if (status != PTFKIT_MODEL_OK)
-        return ptfkit_python_failure(module, status);
-    return Py_BuildValue("(dddd)", out[0], out[1], out[2], out[3]);
-}
-
-static void ptfkit_python_euptf2_free(PyObject *capsule) {
-    ptfkit_euptf2_free((ptfkit_euptf2_model *)PyCapsule_GetPointer(capsule, "ptfkit.Euptf2Model"));
-}
-static PyObject *ptfkit_python_euptf2_load(PyObject *module, PyObject *args) {
+static PyObject *ptfkit_python_euptf2_builtin(PyObject *module, PyObject *args) {
     const char *name;
-    Py_buffer buffer;
-    if (!PyArg_ParseTuple(args, "sy*", &name, &buffer))
+    if (!PyArg_ParseTuple(args, "s", &name))
         return NULL;
-    ptfkit_euptf2_model *model = NULL;
-    ptfkit_model_status status = ptfkit_euptf2_from_bytes(name, (const unsigned char *)buffer.buf,
-                                                          (size_t)buffer.len, &model);
-    PyBuffer_Release(&buffer);
-    if (status != PTFKIT_MODEL_OK)
-        return ptfkit_python_failure(module, status);
-    PyObject *capsule = PyCapsule_New(model, "ptfkit.Euptf2Model", ptfkit_python_euptf2_free);
-    if (!capsule)
-        ptfkit_euptf2_free(model);
-    return capsule;
+    const ptfkit_euptf2_model *model = ptfkit_euptf2_builtin(name);
+    if (!model)
+        return ptfkit_python_failure(module, PTFKIT_MODEL_INPUT);
+    return PyCapsule_New((void *)model, "ptfkit.Euptf2Model", NULL);
 }
 static PyObject *ptfkit_python_euptf2_predict(PyObject *module, PyObject *args) {
     PyObject *capsule, *inputs, *probabilities;
@@ -108,10 +56,10 @@ static PyObject *ptfkit_python_euptf2_predict(PyObject *module, PyObject *args) 
     size_t nin, nq;
     if (!ptfkit_python_inputs(inputs, x, &nin) || !ptfkit_python_inputs(probabilities, p, &nq))
         return NULL;
-    size_t nm = model->detail_contract->means, nc = model->detail_contract->components;
+    size_t nm = model->means, nc = model->components;
     PyThreadState *thread_state = PyEval_SaveThread();
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, x, nin, p, nq, mean, nm, quantiles, nc * nq);
+        ptfkit_detail_qrf_predict(model, x, nin, p, nq, mean, nm, quantiles, nc * nq);
     PyEval_RestoreThread(thread_state);
     if (status != PTFKIT_MODEL_OK)
         return ptfkit_python_failure(module, status);
@@ -179,7 +127,7 @@ static PyObject *ptfkit_python_euptf2_batch(PyObject *module, PyObject *args) {
         Py_DECREF(in);
         return NULL;
     }
-    const ptfkit_euptf2_contract *contract = model->detail_contract;
+    const ptfkit_euptf2_model *contract = model;
     Py_ssize_t count = (Py_ssize_t)contract->inputs;
     Py_ssize_t size = (Py_ssize_t)(contract->means + contract->components * nq);
     Py_buffer buffers[9 + 391] = {{0}};
@@ -224,8 +172,8 @@ static PyObject *ptfkit_python_euptf2_batch(PyObject *module, PyObject *args) {
             if (i < count)
                 memcpy(&x[i], addresses[i], sizeof(double));
         }
-        status = ptfkit_euptf2_predict(model, x, (size_t)count, p, nq, mean, contract->means,
-                                       quantiles, contract->components * nq);
+        status = ptfkit_detail_qrf_predict(model, x, (size_t)count, p, nq, mean, contract->means,
+                                           quantiles, contract->components * nq);
         if (status != PTFKIT_MODEL_OK)
             break;
         for (Py_ssize_t i = 0; i < size; ++i) {
@@ -248,12 +196,8 @@ cleanup:
 
 static PyMethodDef ptfkit_model_methods[] = {
 
-    {"euptf2_ths_from_bytes", ptfkit_python_qrf_load, METH_VARARGS, NULL},
-    {"euptf2_ths_predict", ptfkit_python_qrf_predict, METH_VARARGS, NULL},
-
-    {"euptf2_load", ptfkit_python_euptf2_load, METH_VARARGS, NULL},
+    {"euptf2_builtin", ptfkit_python_euptf2_builtin, METH_VARARGS, NULL},
     {"euptf2_predict", ptfkit_python_euptf2_predict, METH_VARARGS, NULL},
-
     {"euptf2_batch", ptfkit_python_euptf2_batch, METH_VARARGS, NULL},
 
     {NULL, NULL, 0, NULL}};
@@ -263,8 +207,8 @@ PyMODINIT_FUNC PyInit__models(void) {
     PyObject *module = PyModule_Create(&ptfkit_models_module);
     if (!module)
         return NULL;
-    const char *names[] = {"ModelIntegrityError", "ModelFormatError", "ModelInputError"};
-    for (size_t i = 0; i < 3; ++i) {
+    const char *names[] = {"ModelInputError"};
+    for (size_t i = 0; i < 1; ++i) {
         char full[80];
         snprintf(full, sizeof(full), "ptfkit.models.%s", names[i]);
         PyObject *e = PyErr_NewException(full, PyExc_ValueError, NULL);

@@ -29,57 +29,6 @@ description = "Remove code generator Cargo build artifacts"
 dir = "codegen"
 run = "cargo clean"
 
-["qrf:verify"]
-description = "Run generated YAML QRF verification tests with external models"
-depends = ["native:build", "python:test"]
-usage = 'arg "<models>" help="Directory containing authenticated imported QRF models"'
-run = 'uv run --project targets/ptfkit-py --frozen python codegen/scripts/verify_qrf_tests.py --models "{{ usage.models }}"'
-
-["euptf2:import"]
-description = "Authenticate and import THS_PTF01 locally with offline R"
-usage = 'arg "<upstream>" help="Path to the pinned euptf2 1.0.0 source"'
-run = 'uv run --no-project python codegen/scripts/import_euptf2.py --upstream "{{ usage.upstream }}" --output .euptf2-local/ths.ptfq'
-
-["euptf2:import-test"]
-description = "Check importer rejection before R execution or output replacement"
-run = 'uv run --no-project python codegen/scripts/test_import_euptf2.py'
-
-["euptf2:fetch"]
-description = "Download authenticated EU-PTF v2 sources and import all models locally"
-usage = 'flag "--rscript <path>" default="Rscript" help="Base R executable used only during import"'
-run = 'uv run --no-project python codegen/scripts/fetch_euptf2.py --rscript "{{ usage.rscript }}"'
-
-["euptf2:fetch-test"]
-description = "Check authenticated downloads, cache reuse and selective extraction"
-run = 'uv run --no-project python codegen/scripts/test_fetch_euptf2.py'
-
-["euptf2:rust-build"]
-depends = ["models:prepare"]
-description = "Build the public Rust THS_PTF01 reference runner"
-run = 'cargo build --manifest-path targets/ptfkit-rs/Cargo.toml --example euptf2_runner'
-
-["euptf2:import-collection"]
-description = "Authenticate and convert the original EU-PTF v2 model collection offline"
-usage = '''
-arg "<upstream>" help="Path to the pinned euptf2 1.0.0 source"
-arg "<archive>" help="Path to the pinned euptfv2 v.2.0.0 scientific archive"
-'''
-run = 'uv run --no-project python codegen/scripts/import_euptf2.py --collection --upstream "{{ usage.upstream }}" --archive "{{ usage.archive }}" --output .euptf2-local/models'
-
-["euptf2:verify-collection"]
-description = "Compare every implemented EU-PTF v2 object through all four public targets"
-depends = ["native:build", "python:test", "euptf2:rust-build", "euptf2:import-test"]
-usage = 'arg "<models>" help="Directory of locally imported PTFKQF02 artifacts"'
-run = 'uv run --project targets/ptfkit-py --frozen python codegen/scripts/verify_euptf2_collection.py --models "{{ usage.models }}" --rust targets/ptfkit-rs/target/debug/examples/euptf2_runner'
-run_windows = 'uv run --project targets/ptfkit-py --frozen python codegen/scripts/verify_euptf2_collection.py --models "{{ usage.models }}" --rust targets/ptfkit-rs/target/debug/examples/euptf2_runner.exe'
-
-["euptf2:verify-public"]
-description = "Compare all four public THS_PTF01 APIs with upstream R references"
-depends = ["native:build", "python:test", "euptf2:rust-build", "euptf2:import-test"]
-usage = 'arg "<model>" help="Path to the locally imported PTFKQF01 container"'
-run = 'uv run --project targets/ptfkit-py --frozen python codegen/scripts/verify_euptf2.py --model "{{ usage.model }}" --build targets/ptfkit-native/build/tests --rust targets/ptfkit-rs/target/debug/examples/euptf2_runner'
-run_windows = 'uv run --project targets/ptfkit-py --frozen python codegen/scripts/verify_euptf2.py --model "{{ usage.model }}" --build targets/ptfkit-native/build/tests --rust targets/ptfkit-rs/target/debug/examples/euptf2_runner.exe'
-
 ["rosetta:import"]
 description = "Import bundled parameters from a trusted upstream checkout"
 usage = 'arg "<upstream>" help="Path to the upstream checkout"'

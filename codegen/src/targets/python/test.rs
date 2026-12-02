@@ -60,13 +60,16 @@ fn module_source(slug: &str, functions: &[&CompiledFunction]) -> String {
     module.import(
         "_helpers",
         if qrf && formula {
-            "assert_close, assert_qrf_record, load_qrf_model, prepare_vector_case"
+            "assert_close, assert_qrf_record, prepare_vector_case"
         } else if qrf {
-            "assert_qrf_record, load_qrf_model, prepare_vector_case"
+            "assert_qrf_record, prepare_vector_case"
         } else {
             "assert_close, prepare_vector_case"
         },
     );
+    if qrf {
+        module.import("ptfkit.models", "Euptf2Model");
+    }
     let shared = functions
         .iter()
         .flat_map(|resolved| &resolved.entry.spec.functions[resolved.function_index].inputs)
@@ -120,10 +123,7 @@ fn function_source(
     let name = &function.public_api.name;
     let qrf = crate::qrf::enabled(function);
     let callable = if qrf {
-        format!(
-            "load_qrf_model({:?}).{name}",
-            crate::qrf::model_name(function)
-        )
+        format!("Euptf2Model({:?}).{name}", crate::qrf::model_name(function))
     } else if method {
         format!("{model_class}().{name}")
     } else {

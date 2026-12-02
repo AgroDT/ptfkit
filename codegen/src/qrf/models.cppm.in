@@ -2,17 +2,10 @@ module;
 #include <ptfkit/models.h>
 @NAMED_HEADERS@
 #include <stdexcept>
-#include <utility>
-#include <vector>
-#include <span>
-#include <string>
-#include <array>
 export module ptfkit.models;
 export namespace ptfkit {
-enum class ModelStatus { Io=1,Integrity=2,Format=3,Memory=4,Input=5 };
-class QrfModelError : public std::runtime_error {
+class QrfModelError : public std::invalid_argument {
 public:
-    ModelStatus status;
-    inline explicit QrfModelError(ptfkit_model_status value) : std::runtime_error("external model failure"),status(static_cast<ModelStatus>(value)) {}
+    explicit QrfModelError(ptfkit_model_status):std::invalid_argument("invalid model or predictors"){}
 };
 }

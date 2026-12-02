@@ -21,11 +21,11 @@ calc_ptf_szabo2021_awc_2_ptf01(const ptfkit_euptf2_model *model, double ussand, 
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 1)
+    if (!model || model->id != 0)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 4, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 4, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -47,11 +47,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_awc_2_ptf02(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 2)
+    if (!model || model->id != 1)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -73,11 +73,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_awc_2_ptf03(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 3)
+    if (!model || model->id != 2)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, bd}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -107,11 +107,11 @@ calc_ptf_szabo2021_awc_ptf01(const ptfkit_euptf2_model *model, double ussand, do
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 4)
+    if (!model || model->id != 3)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 4, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 4, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -133,11 +133,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_awc_ptf03(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 5)
+    if (!model || model->id != 4)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, bd}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -167,11 +167,11 @@ calc_ptf_szabo2021_fc_2_ptf01(const ptfkit_euptf2_model *model, double ussand, d
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 6)
+    if (!model || model->id != 5)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 4, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 4, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -193,11 +193,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_fc_2_ptf02(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 7)
+    if (!model || model->id != 6)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -219,11 +219,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_fc_2_ptf03(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 8)
+    if (!model || model->id != 7)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, bd}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -245,11 +245,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_fc_2_ptf04(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 9)
+    if (!model || model->id != 8)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, caco3}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -271,11 +271,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_fc_2_ptf05(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 10)
+    if (!model || model->id != 9)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, ph_h2o}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -297,11 +297,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_fc_2_ptf06(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 11)
+    if (!model || model->id != 10)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, cec}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -323,11 +323,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_fc_2_ptf07(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 12)
+    if (!model || model->id != 11)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, bd}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -349,11 +349,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_fc_2_ptf08(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 13)
+    if (!model || model->id != 12)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, caco3}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -375,11 +375,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_fc_2_ptf09(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 14)
+    if (!model || model->id != 13)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, ph_h2o}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -401,11 +401,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_fc_2_ptf11(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 15)
+    if (!model || model->id != 14)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, bd, caco3}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -427,11 +427,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_fc_2_ptf12(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 16)
+    if (!model || model->id != 15)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, bd, ph_h2o}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -453,11 +453,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_fc_2_ptf13(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 17)
+    if (!model || model->id != 16)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, bd, cec}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -479,11 +479,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_fc_2_ptf18(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 18)
+    if (!model || model->id != 17)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 7, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 7, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -513,11 +513,11 @@ calc_ptf_szabo2021_fc_ptf01(const ptfkit_euptf2_model *model, double ussand, dou
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 19)
+    if (!model || model->id != 18)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 4, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 4, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -539,11 +539,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_fc_ptf02(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 20)
+    if (!model || model->id != 19)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -565,11 +565,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_fc_ptf03(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 21)
+    if (!model || model->id != 20)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, bd}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -591,11 +591,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_fc_ptf04(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 22)
+    if (!model || model->id != 21)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, caco3}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -617,11 +617,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_fc_ptf06(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 23)
+    if (!model || model->id != 22)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, cec}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -643,11 +643,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_fc_ptf07(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 24)
+    if (!model || model->id != 23)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, bd}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -669,11 +669,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_fc_ptf08(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 25)
+    if (!model || model->id != 24)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, caco3}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -695,11 +695,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_fc_ptf09(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 26)
+    if (!model || model->id != 25)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, ph_h2o}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -721,11 +721,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_fc_ptf11(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 27)
+    if (!model || model->id != 26)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, bd, caco3}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -747,11 +747,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_fc_ptf14(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 28)
+    if (!model || model->id != 27)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, caco3, ph_h2o}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -781,11 +781,11 @@ calc_ptf_szabo2021_ks_ptf01(const ptfkit_euptf2_model *model, double ussand, dou
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 29)
+    if (!model || model->id != 28)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 4, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 4, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -807,11 +807,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_ks_ptf02(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 30)
+    if (!model || model->id != 29)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -833,11 +833,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_ks_ptf05(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 31)
+    if (!model || model->id != 30)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, ph_h2o}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -929,11 +929,11 @@ calc_ptf_szabo2021_mvg_ptf01(const ptfkit_euptf2_model *model, double ussand, do
     out->l_q50 = NAN;
     out->l_q75 = NAN;
     out->l_q95 = NAN;
-    if (!model || model->detail_contract->id != 32)
+    if (!model || model->id != 31)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m}, mean[7], q[30];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 4, NULL, 5, mean, 7, q, 30);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 4, NULL, 5, mean, 7, q, 30);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -1017,11 +1017,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_mvg_ptf02(
     out->l_q50 = NAN;
     out->l_q75 = NAN;
     out->l_q95 = NAN;
-    if (!model || model->detail_contract->id != 33)
+    if (!model || model->id != 32)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc}, mean[7], q[30];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 7, q, 30);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 7, q, 30);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -1105,11 +1105,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_mvg_ptf04(
     out->l_q50 = NAN;
     out->l_q75 = NAN;
     out->l_q95 = NAN;
-    if (!model || model->detail_contract->id != 34)
+    if (!model || model->id != 33)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, caco3}, mean[7], q[30];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 7, q, 30);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 7, q, 30);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -1193,11 +1193,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_mvg_ptf05(
     out->l_q50 = NAN;
     out->l_q75 = NAN;
     out->l_q95 = NAN;
-    if (!model || model->detail_contract->id != 35)
+    if (!model || model->id != 34)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, ph_h2o}, mean[7], q[30];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 7, q, 30);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 7, q, 30);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -1281,11 +1281,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_mvg_ptf06(
     out->l_q50 = NAN;
     out->l_q75 = NAN;
     out->l_q95 = NAN;
-    if (!model || model->detail_contract->id != 36)
+    if (!model || model->id != 35)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, cec}, mean[7], q[30];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 7, q, 30);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 7, q, 30);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -1369,11 +1369,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_mvg_ptf12(
     out->l_q50 = NAN;
     out->l_q75 = NAN;
     out->l_q95 = NAN;
-    if (!model || model->detail_contract->id != 37)
+    if (!model || model->id != 36)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, bd, ph_h2o}, mean[7], q[30];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 7, q, 30);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 7, q, 30);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -1457,11 +1457,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_mvg_ptf13(
     out->l_q50 = NAN;
     out->l_q75 = NAN;
     out->l_q95 = NAN;
-    if (!model || model->detail_contract->id != 38)
+    if (!model || model->id != 37)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, bd, cec}, mean[7], q[30];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 7, q, 30);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 7, q, 30);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -1545,11 +1545,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_mvg_ptf20(
     out->l_q50 = NAN;
     out->l_q75 = NAN;
     out->l_q95 = NAN;
-    if (!model || model->detail_contract->id != 39)
+    if (!model || model->id != 38)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, caco3, ph_h2o}, mean[7], q[30];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 7, NULL, 5, mean, 7, q, 30);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 7, NULL, 5, mean, 7, q, 30);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -1633,11 +1633,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_mvg_ptf21(
     out->l_q50 = NAN;
     out->l_q75 = NAN;
     out->l_q95 = NAN;
-    if (!model || model->detail_contract->id != 40)
+    if (!model || model->id != 39)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, caco3, cec}, mean[7], q[30];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 7, NULL, 5, mean, 7, q, 30);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 7, NULL, 5, mean, 7, q, 30);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -1721,11 +1721,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_mvg_ptf23(
     out->l_q50 = NAN;
     out->l_q75 = NAN;
     out->l_q95 = NAN;
-    if (!model || model->detail_contract->id != 41)
+    if (!model || model->id != 40)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, bd, caco3, ph_h2o}, mean[7], q[30];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 7, NULL, 5, mean, 7, q, 30);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 7, NULL, 5, mean, 7, q, 30);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -1809,12 +1809,12 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_mvg_ptf27(
     out->l_q50 = NAN;
     out->l_q75 = NAN;
     out->l_q95 = NAN;
-    if (!model || model->detail_contract->id != 42)
+    if (!model || model->id != 41)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, bd, caco3, ph_h2o}, mean[7],
            q[30];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 8, NULL, 5, mean, 7, q, 30);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 8, NULL, 5, mean, 7, q, 30);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -1898,11 +1898,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_mvg_ptf28(
     out->l_q50 = NAN;
     out->l_q75 = NAN;
     out->l_q95 = NAN;
-    if (!model || model->detail_contract->id != 43)
+    if (!model || model->id != 42)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, bd, caco3, cec}, mean[7], q[30];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 8, NULL, 5, mean, 7, q, 30);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 8, NULL, 5, mean, 7, q, 30);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -1986,12 +1986,12 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_mvg_ptf29(
     out->l_q50 = NAN;
     out->l_q75 = NAN;
     out->l_q95 = NAN;
-    if (!model || model->detail_contract->id != 44)
+    if (!model || model->id != 43)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec}, mean[7],
            q[30];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 8, NULL, 5, mean, 7, q, 30);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 8, NULL, 5, mean, 7, q, 30);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -2052,11 +2052,11 @@ calc_ptf_szabo2021_ths_ptf01(const ptfkit_euptf2_model *model, double ussand, do
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 45)
+    if (!model || model->id != 44)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 4, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 4, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -2078,11 +2078,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_ths_ptf02(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 46)
+    if (!model || model->id != 45)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -2104,11 +2104,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_ths_ptf03(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 47)
+    if (!model || model->id != 46)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, bd}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -2130,11 +2130,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_ths_ptf04(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 48)
+    if (!model || model->id != 47)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, caco3}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -2156,11 +2156,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_ths_ptf05(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 49)
+    if (!model || model->id != 48)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, ph_h2o}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -2228,11 +2228,11 @@ calc_ptf_szabo2021_vg_ptf01(const ptfkit_euptf2_model *model, double ussand, dou
     out->n_q50 = NAN;
     out->n_q75 = NAN;
     out->n_q95 = NAN;
-    if (!model || model->detail_contract->id != 50)
+    if (!model || model->id != 49)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m}, mean[7], q[20];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 4, NULL, 5, mean, 5, q, 20);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 4, NULL, 5, mean, 5, q, 20);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -2292,11 +2292,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_vg_ptf02(
     out->n_q50 = NAN;
     out->n_q75 = NAN;
     out->n_q95 = NAN;
-    if (!model || model->detail_contract->id != 51)
+    if (!model || model->id != 50)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc}, mean[7], q[20];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 5, q, 20);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 5, q, 20);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -2356,11 +2356,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_vg_ptf03(
     out->n_q50 = NAN;
     out->n_q75 = NAN;
     out->n_q95 = NAN;
-    if (!model || model->detail_contract->id != 52)
+    if (!model || model->id != 51)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, bd}, mean[7], q[20];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 5, q, 20);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 5, q, 20);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -2420,11 +2420,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_vg_ptf04(
     out->n_q50 = NAN;
     out->n_q75 = NAN;
     out->n_q95 = NAN;
-    if (!model || model->detail_contract->id != 53)
+    if (!model || model->id != 52)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, caco3}, mean[7], q[20];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 5, q, 20);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 5, q, 20);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -2484,11 +2484,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_vg_ptf05(
     out->n_q50 = NAN;
     out->n_q75 = NAN;
     out->n_q95 = NAN;
-    if (!model || model->detail_contract->id != 54)
+    if (!model || model->id != 53)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, ph_h2o}, mean[7], q[20];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 5, q, 20);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 5, q, 20);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -2548,11 +2548,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_vg_ptf06(
     out->n_q50 = NAN;
     out->n_q75 = NAN;
     out->n_q95 = NAN;
-    if (!model || model->detail_contract->id != 55)
+    if (!model || model->id != 54)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, cec}, mean[7], q[20];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 5, q, 20);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 5, q, 20);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -2612,11 +2612,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_vg_ptf07(
     out->n_q50 = NAN;
     out->n_q75 = NAN;
     out->n_q95 = NAN;
-    if (!model || model->detail_contract->id != 56)
+    if (!model || model->id != 55)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, bd}, mean[7], q[20];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 5, q, 20);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 5, q, 20);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -2676,11 +2676,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_vg_ptf08(
     out->n_q50 = NAN;
     out->n_q75 = NAN;
     out->n_q95 = NAN;
-    if (!model || model->detail_contract->id != 57)
+    if (!model || model->id != 56)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, caco3}, mean[7], q[20];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 5, q, 20);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 5, q, 20);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -2740,11 +2740,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_vg_ptf09(
     out->n_q50 = NAN;
     out->n_q75 = NAN;
     out->n_q95 = NAN;
-    if (!model || model->detail_contract->id != 58)
+    if (!model || model->id != 57)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, ph_h2o}, mean[7], q[20];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 5, q, 20);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 5, q, 20);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -2804,11 +2804,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_vg_ptf10(
     out->n_q50 = NAN;
     out->n_q75 = NAN;
     out->n_q95 = NAN;
-    if (!model || model->detail_contract->id != 59)
+    if (!model || model->id != 58)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, cec}, mean[7], q[20];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 5, q, 20);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 5, q, 20);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -2868,11 +2868,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_vg_ptf11(
     out->n_q50 = NAN;
     out->n_q75 = NAN;
     out->n_q95 = NAN;
-    if (!model || model->detail_contract->id != 60)
+    if (!model || model->id != 59)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, bd, caco3}, mean[7], q[20];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 5, q, 20);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 5, q, 20);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -2932,11 +2932,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_vg_ptf12(
     out->n_q50 = NAN;
     out->n_q75 = NAN;
     out->n_q95 = NAN;
-    if (!model || model->detail_contract->id != 61)
+    if (!model || model->id != 60)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, bd, ph_h2o}, mean[7], q[20];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 5, q, 20);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 5, q, 20);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -2996,11 +2996,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_vg_ptf13(
     out->n_q50 = NAN;
     out->n_q75 = NAN;
     out->n_q95 = NAN;
-    if (!model || model->detail_contract->id != 62)
+    if (!model || model->id != 61)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, bd, cec}, mean[7], q[20];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 5, q, 20);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 5, q, 20);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -3060,11 +3060,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_vg_ptf14(
     out->n_q50 = NAN;
     out->n_q75 = NAN;
     out->n_q95 = NAN;
-    if (!model || model->detail_contract->id != 63)
+    if (!model || model->id != 62)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, caco3, ph_h2o}, mean[7], q[20];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 5, q, 20);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 5, q, 20);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -3124,11 +3124,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_vg_ptf15(
     out->n_q50 = NAN;
     out->n_q75 = NAN;
     out->n_q95 = NAN;
-    if (!model || model->detail_contract->id != 64)
+    if (!model || model->id != 63)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, caco3, cec}, mean[7], q[20];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 5, q, 20);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 5, q, 20);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -3188,11 +3188,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_vg_ptf16(
     out->n_q50 = NAN;
     out->n_q75 = NAN;
     out->n_q95 = NAN;
-    if (!model || model->detail_contract->id != 65)
+    if (!model || model->id != 64)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, ph_h2o, cec}, mean[7], q[20];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 5, q, 20);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 5, q, 20);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -3252,11 +3252,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_vg_ptf21(
     out->n_q50 = NAN;
     out->n_q75 = NAN;
     out->n_q95 = NAN;
-    if (!model || model->detail_contract->id != 66)
+    if (!model || model->id != 65)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, caco3, cec}, mean[7], q[20];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 7, NULL, 5, mean, 5, q, 20);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 7, NULL, 5, mean, 5, q, 20);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -3316,11 +3316,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_vg_ptf22(
     out->n_q50 = NAN;
     out->n_q75 = NAN;
     out->n_q95 = NAN;
-    if (!model || model->detail_contract->id != 67)
+    if (!model || model->id != 66)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, ph_h2o, cec}, mean[7], q[20];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 7, NULL, 5, mean, 5, q, 20);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 7, NULL, 5, mean, 5, q, 20);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -3380,11 +3380,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_vg_ptf24(
     out->n_q50 = NAN;
     out->n_q75 = NAN;
     out->n_q95 = NAN;
-    if (!model || model->detail_contract->id != 68)
+    if (!model || model->id != 67)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, bd, caco3, cec}, mean[7], q[20];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 7, NULL, 5, mean, 5, q, 20);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 7, NULL, 5, mean, 5, q, 20);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -3444,11 +3444,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_vg_ptf25(
     out->n_q50 = NAN;
     out->n_q75 = NAN;
     out->n_q95 = NAN;
-    if (!model || model->detail_contract->id != 69)
+    if (!model || model->id != 68)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, bd, ph_h2o, cec}, mean[7], q[20];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 7, NULL, 5, mean, 5, q, 20);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 7, NULL, 5, mean, 5, q, 20);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -3508,12 +3508,12 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_vg_ptf29(
     out->n_q50 = NAN;
     out->n_q75 = NAN;
     out->n_q95 = NAN;
-    if (!model || model->detail_contract->id != 70)
+    if (!model || model->id != 69)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, bd, ph_h2o, cec}, mean[7],
            q[20];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 8, NULL, 5, mean, 5, q, 20);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 8, NULL, 5, mean, 5, q, 20);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];
@@ -3562,11 +3562,11 @@ calc_ptf_szabo2021_wp_ptf01(const ptfkit_euptf2_model *model, double ussand, dou
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 71)
+    if (!model || model->id != 70)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 4, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 4, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -3588,11 +3588,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_wp_ptf02(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 72)
+    if (!model || model->id != 71)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -3614,11 +3614,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_wp_ptf05(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 73)
+    if (!model || model->id != 72)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, ph_h2o}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 5, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -3640,11 +3640,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_wp_ptf07(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 74)
+    if (!model || model->id != 73)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, bd}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -3666,11 +3666,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_wp_ptf08(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 75)
+    if (!model || model->id != 74)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, caco3}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -3692,11 +3692,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_wp_ptf09(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 76)
+    if (!model || model->id != 75)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, ph_h2o}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 6, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -3718,11 +3718,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_wp_ptf17(
     out->q50 = NAN;
     out->q75 = NAN;
     out->q95 = NAN;
-    if (!model || model->detail_contract->id != 77)
+    if (!model || model->id != 76)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, oc, bd, caco3}, mean[7], q[5];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 7, NULL, 5, mean, 1, q, 5);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 7, NULL, 5, mean, 1, q, 5);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->mean = mean[0];
@@ -3763,11 +3763,11 @@ PTFKIT_MODEL_INLINE ptfkit_model_status calc_ptf_szabo2021_vg_ptf26(
     out->n_q50 = NAN;
     out->n_q75 = NAN;
     out->n_q95 = NAN;
-    if (!model || model->detail_contract->id != 78)
+    if (!model || model->id != 77)
         return PTFKIT_MODEL_INPUT;
     double _ptfkit_inputs[] = {ussand, ussilt, usclay, depth_m, caco3, ph_h2o, cec}, mean[7], q[20];
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, _ptfkit_inputs, 7, NULL, 5, mean, 5, q, 20);
+        ptfkit_detail_qrf_predict(model, _ptfkit_inputs, 7, NULL, 5, mean, 5, q, 20);
     if (status != PTFKIT_MODEL_OK)
         return status;
     out->ths_mean = mean[0];

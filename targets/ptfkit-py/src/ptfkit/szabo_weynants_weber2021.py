@@ -27,7 +27,7 @@ class Euptf2Awc2Statistics(NamedTuple, Generic[T_co]):
 
 
 @overload
-def calc_ptf_szabo2021_awc_2_ptf01(
+def _calc_ptf_szabo2021_awc_2_ptf01(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -37,7 +37,7 @@ def calc_ptf_szabo2021_awc_2_ptf01(
     out: None = None,
 ) -> Euptf2Awc2Statistics[float]: ...
 @overload
-def calc_ptf_szabo2021_awc_2_ptf01(
+def _calc_ptf_szabo2021_awc_2_ptf01(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -48,7 +48,7 @@ def calc_ptf_szabo2021_awc_2_ptf01(
 ) -> Euptf2Awc2Statistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_awc_2_ptf01(
+def _calc_ptf_szabo2021_awc_2_ptf01(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -75,7 +75,7 @@ def calc_ptf_szabo2021_awc_2_ptf01(
 
 
 @overload
-def calc_ptf_szabo2021_awc_2_ptf02(
+def _calc_ptf_szabo2021_awc_2_ptf02(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -86,7 +86,7 @@ def calc_ptf_szabo2021_awc_2_ptf02(
     out: None = None,
 ) -> Euptf2Awc2Statistics[float]: ...
 @overload
-def calc_ptf_szabo2021_awc_2_ptf02(
+def _calc_ptf_szabo2021_awc_2_ptf02(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -98,7 +98,7 @@ def calc_ptf_szabo2021_awc_2_ptf02(
 ) -> Euptf2Awc2Statistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_awc_2_ptf02(
+def _calc_ptf_szabo2021_awc_2_ptf02(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -126,7 +126,7 @@ def calc_ptf_szabo2021_awc_2_ptf02(
 
 
 @overload
-def calc_ptf_szabo2021_awc_2_ptf03(
+def _calc_ptf_szabo2021_awc_2_ptf03(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -137,7 +137,7 @@ def calc_ptf_szabo2021_awc_2_ptf03(
     out: None = None,
 ) -> Euptf2Awc2Statistics[float]: ...
 @overload
-def calc_ptf_szabo2021_awc_2_ptf03(
+def _calc_ptf_szabo2021_awc_2_ptf03(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -149,7 +149,7 @@ def calc_ptf_szabo2021_awc_2_ptf03(
 ) -> Euptf2Awc2Statistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_awc_2_ptf03(
+def _calc_ptf_szabo2021_awc_2_ptf03(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -188,7 +188,7 @@ class Euptf2AwcStatistics(NamedTuple, Generic[T_co]):
 
 
 @overload
-def calc_ptf_szabo2021_awc_ptf01(
+def _calc_ptf_szabo2021_awc_ptf01(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -198,7 +198,7 @@ def calc_ptf_szabo2021_awc_ptf01(
     out: None = None,
 ) -> Euptf2AwcStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_awc_ptf01(
+def _calc_ptf_szabo2021_awc_ptf01(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -209,7 +209,7 @@ def calc_ptf_szabo2021_awc_ptf01(
 ) -> Euptf2AwcStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_awc_ptf01(
+def _calc_ptf_szabo2021_awc_ptf01(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -236,7 +236,7 @@ def calc_ptf_szabo2021_awc_ptf01(
 
 
 @overload
-def calc_ptf_szabo2021_awc_ptf03(
+def _calc_ptf_szabo2021_awc_ptf03(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -247,7 +247,7 @@ def calc_ptf_szabo2021_awc_ptf03(
     out: None = None,
 ) -> Euptf2AwcStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_awc_ptf03(
+def _calc_ptf_szabo2021_awc_ptf03(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -259,7 +259,7 @@ def calc_ptf_szabo2021_awc_ptf03(
 ) -> Euptf2AwcStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_awc_ptf03(
+def _calc_ptf_szabo2021_awc_ptf03(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -298,7 +298,7 @@ class Euptf2Fc2Statistics(NamedTuple, Generic[T_co]):
 
 
 @overload
-def calc_ptf_szabo2021_fc_2_ptf01(
+def _calc_ptf_szabo2021_fc_2_ptf01(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -308,7 +308,7 @@ def calc_ptf_szabo2021_fc_2_ptf01(
     out: None = None,
 ) -> Euptf2Fc2Statistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_2_ptf01(
+def _calc_ptf_szabo2021_fc_2_ptf01(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -319,7 +319,7 @@ def calc_ptf_szabo2021_fc_2_ptf01(
 ) -> Euptf2Fc2Statistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_2_ptf01(
+def _calc_ptf_szabo2021_fc_2_ptf01(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -346,7 +346,7 @@ def calc_ptf_szabo2021_fc_2_ptf01(
 
 
 @overload
-def calc_ptf_szabo2021_fc_2_ptf02(
+def _calc_ptf_szabo2021_fc_2_ptf02(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -357,7 +357,7 @@ def calc_ptf_szabo2021_fc_2_ptf02(
     out: None = None,
 ) -> Euptf2Fc2Statistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_2_ptf02(
+def _calc_ptf_szabo2021_fc_2_ptf02(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -369,7 +369,7 @@ def calc_ptf_szabo2021_fc_2_ptf02(
 ) -> Euptf2Fc2Statistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_2_ptf02(
+def _calc_ptf_szabo2021_fc_2_ptf02(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -397,7 +397,7 @@ def calc_ptf_szabo2021_fc_2_ptf02(
 
 
 @overload
-def calc_ptf_szabo2021_fc_2_ptf03(
+def _calc_ptf_szabo2021_fc_2_ptf03(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -408,7 +408,7 @@ def calc_ptf_szabo2021_fc_2_ptf03(
     out: None = None,
 ) -> Euptf2Fc2Statistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_2_ptf03(
+def _calc_ptf_szabo2021_fc_2_ptf03(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -420,7 +420,7 @@ def calc_ptf_szabo2021_fc_2_ptf03(
 ) -> Euptf2Fc2Statistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_2_ptf03(
+def _calc_ptf_szabo2021_fc_2_ptf03(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -448,7 +448,7 @@ def calc_ptf_szabo2021_fc_2_ptf03(
 
 
 @overload
-def calc_ptf_szabo2021_fc_2_ptf04(
+def _calc_ptf_szabo2021_fc_2_ptf04(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -459,7 +459,7 @@ def calc_ptf_szabo2021_fc_2_ptf04(
     out: None = None,
 ) -> Euptf2Fc2Statistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_2_ptf04(
+def _calc_ptf_szabo2021_fc_2_ptf04(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -471,7 +471,7 @@ def calc_ptf_szabo2021_fc_2_ptf04(
 ) -> Euptf2Fc2Statistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_2_ptf04(
+def _calc_ptf_szabo2021_fc_2_ptf04(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -499,7 +499,7 @@ def calc_ptf_szabo2021_fc_2_ptf04(
 
 
 @overload
-def calc_ptf_szabo2021_fc_2_ptf05(
+def _calc_ptf_szabo2021_fc_2_ptf05(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -510,7 +510,7 @@ def calc_ptf_szabo2021_fc_2_ptf05(
     out: None = None,
 ) -> Euptf2Fc2Statistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_2_ptf05(
+def _calc_ptf_szabo2021_fc_2_ptf05(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -522,7 +522,7 @@ def calc_ptf_szabo2021_fc_2_ptf05(
 ) -> Euptf2Fc2Statistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_2_ptf05(
+def _calc_ptf_szabo2021_fc_2_ptf05(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -550,7 +550,7 @@ def calc_ptf_szabo2021_fc_2_ptf05(
 
 
 @overload
-def calc_ptf_szabo2021_fc_2_ptf06(
+def _calc_ptf_szabo2021_fc_2_ptf06(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -561,7 +561,7 @@ def calc_ptf_szabo2021_fc_2_ptf06(
     out: None = None,
 ) -> Euptf2Fc2Statistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_2_ptf06(
+def _calc_ptf_szabo2021_fc_2_ptf06(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -573,7 +573,7 @@ def calc_ptf_szabo2021_fc_2_ptf06(
 ) -> Euptf2Fc2Statistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_2_ptf06(
+def _calc_ptf_szabo2021_fc_2_ptf06(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -601,7 +601,7 @@ def calc_ptf_szabo2021_fc_2_ptf06(
 
 
 @overload
-def calc_ptf_szabo2021_fc_2_ptf07(
+def _calc_ptf_szabo2021_fc_2_ptf07(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -613,7 +613,7 @@ def calc_ptf_szabo2021_fc_2_ptf07(
     out: None = None,
 ) -> Euptf2Fc2Statistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_2_ptf07(
+def _calc_ptf_szabo2021_fc_2_ptf07(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -626,7 +626,7 @@ def calc_ptf_szabo2021_fc_2_ptf07(
 ) -> Euptf2Fc2Statistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_2_ptf07(
+def _calc_ptf_szabo2021_fc_2_ptf07(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -655,7 +655,7 @@ def calc_ptf_szabo2021_fc_2_ptf07(
 
 
 @overload
-def calc_ptf_szabo2021_fc_2_ptf08(
+def _calc_ptf_szabo2021_fc_2_ptf08(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -667,7 +667,7 @@ def calc_ptf_szabo2021_fc_2_ptf08(
     out: None = None,
 ) -> Euptf2Fc2Statistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_2_ptf08(
+def _calc_ptf_szabo2021_fc_2_ptf08(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -680,7 +680,7 @@ def calc_ptf_szabo2021_fc_2_ptf08(
 ) -> Euptf2Fc2Statistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_2_ptf08(
+def _calc_ptf_szabo2021_fc_2_ptf08(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -709,7 +709,7 @@ def calc_ptf_szabo2021_fc_2_ptf08(
 
 
 @overload
-def calc_ptf_szabo2021_fc_2_ptf09(
+def _calc_ptf_szabo2021_fc_2_ptf09(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -721,7 +721,7 @@ def calc_ptf_szabo2021_fc_2_ptf09(
     out: None = None,
 ) -> Euptf2Fc2Statistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_2_ptf09(
+def _calc_ptf_szabo2021_fc_2_ptf09(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -734,7 +734,7 @@ def calc_ptf_szabo2021_fc_2_ptf09(
 ) -> Euptf2Fc2Statistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_2_ptf09(
+def _calc_ptf_szabo2021_fc_2_ptf09(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -763,7 +763,7 @@ def calc_ptf_szabo2021_fc_2_ptf09(
 
 
 @overload
-def calc_ptf_szabo2021_fc_2_ptf11(
+def _calc_ptf_szabo2021_fc_2_ptf11(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -775,7 +775,7 @@ def calc_ptf_szabo2021_fc_2_ptf11(
     out: None = None,
 ) -> Euptf2Fc2Statistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_2_ptf11(
+def _calc_ptf_szabo2021_fc_2_ptf11(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -788,7 +788,7 @@ def calc_ptf_szabo2021_fc_2_ptf11(
 ) -> Euptf2Fc2Statistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_2_ptf11(
+def _calc_ptf_szabo2021_fc_2_ptf11(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -817,7 +817,7 @@ def calc_ptf_szabo2021_fc_2_ptf11(
 
 
 @overload
-def calc_ptf_szabo2021_fc_2_ptf12(
+def _calc_ptf_szabo2021_fc_2_ptf12(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -829,7 +829,7 @@ def calc_ptf_szabo2021_fc_2_ptf12(
     out: None = None,
 ) -> Euptf2Fc2Statistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_2_ptf12(
+def _calc_ptf_szabo2021_fc_2_ptf12(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -842,7 +842,7 @@ def calc_ptf_szabo2021_fc_2_ptf12(
 ) -> Euptf2Fc2Statistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_2_ptf12(
+def _calc_ptf_szabo2021_fc_2_ptf12(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -871,7 +871,7 @@ def calc_ptf_szabo2021_fc_2_ptf12(
 
 
 @overload
-def calc_ptf_szabo2021_fc_2_ptf13(
+def _calc_ptf_szabo2021_fc_2_ptf13(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -883,7 +883,7 @@ def calc_ptf_szabo2021_fc_2_ptf13(
     out: None = None,
 ) -> Euptf2Fc2Statistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_2_ptf13(
+def _calc_ptf_szabo2021_fc_2_ptf13(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -896,7 +896,7 @@ def calc_ptf_szabo2021_fc_2_ptf13(
 ) -> Euptf2Fc2Statistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_2_ptf13(
+def _calc_ptf_szabo2021_fc_2_ptf13(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -925,7 +925,7 @@ def calc_ptf_szabo2021_fc_2_ptf13(
 
 
 @overload
-def calc_ptf_szabo2021_fc_2_ptf18(
+def _calc_ptf_szabo2021_fc_2_ptf18(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -938,7 +938,7 @@ def calc_ptf_szabo2021_fc_2_ptf18(
     out: None = None,
 ) -> Euptf2Fc2Statistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_2_ptf18(
+def _calc_ptf_szabo2021_fc_2_ptf18(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -952,7 +952,7 @@ def calc_ptf_szabo2021_fc_2_ptf18(
 ) -> Euptf2Fc2Statistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_2_ptf18(
+def _calc_ptf_szabo2021_fc_2_ptf18(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -993,7 +993,7 @@ class Euptf2FcStatistics(NamedTuple, Generic[T_co]):
 
 
 @overload
-def calc_ptf_szabo2021_fc_ptf01(
+def _calc_ptf_szabo2021_fc_ptf01(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -1003,7 +1003,7 @@ def calc_ptf_szabo2021_fc_ptf01(
     out: None = None,
 ) -> Euptf2FcStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_ptf01(
+def _calc_ptf_szabo2021_fc_ptf01(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1014,7 +1014,7 @@ def calc_ptf_szabo2021_fc_ptf01(
 ) -> Euptf2FcStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_ptf01(
+def _calc_ptf_szabo2021_fc_ptf01(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1041,7 +1041,7 @@ def calc_ptf_szabo2021_fc_ptf01(
 
 
 @overload
-def calc_ptf_szabo2021_fc_ptf02(
+def _calc_ptf_szabo2021_fc_ptf02(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -1052,7 +1052,7 @@ def calc_ptf_szabo2021_fc_ptf02(
     out: None = None,
 ) -> Euptf2FcStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_ptf02(
+def _calc_ptf_szabo2021_fc_ptf02(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1064,7 +1064,7 @@ def calc_ptf_szabo2021_fc_ptf02(
 ) -> Euptf2FcStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_ptf02(
+def _calc_ptf_szabo2021_fc_ptf02(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1092,7 +1092,7 @@ def calc_ptf_szabo2021_fc_ptf02(
 
 
 @overload
-def calc_ptf_szabo2021_fc_ptf03(
+def _calc_ptf_szabo2021_fc_ptf03(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -1103,7 +1103,7 @@ def calc_ptf_szabo2021_fc_ptf03(
     out: None = None,
 ) -> Euptf2FcStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_ptf03(
+def _calc_ptf_szabo2021_fc_ptf03(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1115,7 +1115,7 @@ def calc_ptf_szabo2021_fc_ptf03(
 ) -> Euptf2FcStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_ptf03(
+def _calc_ptf_szabo2021_fc_ptf03(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1143,7 +1143,7 @@ def calc_ptf_szabo2021_fc_ptf03(
 
 
 @overload
-def calc_ptf_szabo2021_fc_ptf04(
+def _calc_ptf_szabo2021_fc_ptf04(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -1154,7 +1154,7 @@ def calc_ptf_szabo2021_fc_ptf04(
     out: None = None,
 ) -> Euptf2FcStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_ptf04(
+def _calc_ptf_szabo2021_fc_ptf04(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1166,7 +1166,7 @@ def calc_ptf_szabo2021_fc_ptf04(
 ) -> Euptf2FcStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_ptf04(
+def _calc_ptf_szabo2021_fc_ptf04(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1194,7 +1194,7 @@ def calc_ptf_szabo2021_fc_ptf04(
 
 
 @overload
-def calc_ptf_szabo2021_fc_ptf06(
+def _calc_ptf_szabo2021_fc_ptf06(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -1205,7 +1205,7 @@ def calc_ptf_szabo2021_fc_ptf06(
     out: None = None,
 ) -> Euptf2FcStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_ptf06(
+def _calc_ptf_szabo2021_fc_ptf06(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1217,7 +1217,7 @@ def calc_ptf_szabo2021_fc_ptf06(
 ) -> Euptf2FcStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_ptf06(
+def _calc_ptf_szabo2021_fc_ptf06(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1245,7 +1245,7 @@ def calc_ptf_szabo2021_fc_ptf06(
 
 
 @overload
-def calc_ptf_szabo2021_fc_ptf07(
+def _calc_ptf_szabo2021_fc_ptf07(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -1257,7 +1257,7 @@ def calc_ptf_szabo2021_fc_ptf07(
     out: None = None,
 ) -> Euptf2FcStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_ptf07(
+def _calc_ptf_szabo2021_fc_ptf07(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1270,7 +1270,7 @@ def calc_ptf_szabo2021_fc_ptf07(
 ) -> Euptf2FcStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_ptf07(
+def _calc_ptf_szabo2021_fc_ptf07(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1299,7 +1299,7 @@ def calc_ptf_szabo2021_fc_ptf07(
 
 
 @overload
-def calc_ptf_szabo2021_fc_ptf08(
+def _calc_ptf_szabo2021_fc_ptf08(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -1311,7 +1311,7 @@ def calc_ptf_szabo2021_fc_ptf08(
     out: None = None,
 ) -> Euptf2FcStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_ptf08(
+def _calc_ptf_szabo2021_fc_ptf08(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1324,7 +1324,7 @@ def calc_ptf_szabo2021_fc_ptf08(
 ) -> Euptf2FcStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_ptf08(
+def _calc_ptf_szabo2021_fc_ptf08(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1353,7 +1353,7 @@ def calc_ptf_szabo2021_fc_ptf08(
 
 
 @overload
-def calc_ptf_szabo2021_fc_ptf09(
+def _calc_ptf_szabo2021_fc_ptf09(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -1365,7 +1365,7 @@ def calc_ptf_szabo2021_fc_ptf09(
     out: None = None,
 ) -> Euptf2FcStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_ptf09(
+def _calc_ptf_szabo2021_fc_ptf09(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1378,7 +1378,7 @@ def calc_ptf_szabo2021_fc_ptf09(
 ) -> Euptf2FcStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_ptf09(
+def _calc_ptf_szabo2021_fc_ptf09(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1407,7 +1407,7 @@ def calc_ptf_szabo2021_fc_ptf09(
 
 
 @overload
-def calc_ptf_szabo2021_fc_ptf11(
+def _calc_ptf_szabo2021_fc_ptf11(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -1419,7 +1419,7 @@ def calc_ptf_szabo2021_fc_ptf11(
     out: None = None,
 ) -> Euptf2FcStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_ptf11(
+def _calc_ptf_szabo2021_fc_ptf11(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1432,7 +1432,7 @@ def calc_ptf_szabo2021_fc_ptf11(
 ) -> Euptf2FcStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_ptf11(
+def _calc_ptf_szabo2021_fc_ptf11(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1461,7 +1461,7 @@ def calc_ptf_szabo2021_fc_ptf11(
 
 
 @overload
-def calc_ptf_szabo2021_fc_ptf14(
+def _calc_ptf_szabo2021_fc_ptf14(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -1473,7 +1473,7 @@ def calc_ptf_szabo2021_fc_ptf14(
     out: None = None,
 ) -> Euptf2FcStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_fc_ptf14(
+def _calc_ptf_szabo2021_fc_ptf14(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1486,7 +1486,7 @@ def calc_ptf_szabo2021_fc_ptf14(
 ) -> Euptf2FcStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_fc_ptf14(
+def _calc_ptf_szabo2021_fc_ptf14(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1526,7 +1526,7 @@ class Euptf2KsStatistics(NamedTuple, Generic[T_co]):
 
 
 @overload
-def calc_ptf_szabo2021_ks_ptf01(
+def _calc_ptf_szabo2021_ks_ptf01(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -1536,7 +1536,7 @@ def calc_ptf_szabo2021_ks_ptf01(
     out: None = None,
 ) -> Euptf2KsStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_ks_ptf01(
+def _calc_ptf_szabo2021_ks_ptf01(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1547,7 +1547,7 @@ def calc_ptf_szabo2021_ks_ptf01(
 ) -> Euptf2KsStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_ks_ptf01(
+def _calc_ptf_szabo2021_ks_ptf01(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1574,7 +1574,7 @@ def calc_ptf_szabo2021_ks_ptf01(
 
 
 @overload
-def calc_ptf_szabo2021_ks_ptf02(
+def _calc_ptf_szabo2021_ks_ptf02(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -1585,7 +1585,7 @@ def calc_ptf_szabo2021_ks_ptf02(
     out: None = None,
 ) -> Euptf2KsStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_ks_ptf02(
+def _calc_ptf_szabo2021_ks_ptf02(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1597,7 +1597,7 @@ def calc_ptf_szabo2021_ks_ptf02(
 ) -> Euptf2KsStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_ks_ptf02(
+def _calc_ptf_szabo2021_ks_ptf02(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1625,7 +1625,7 @@ def calc_ptf_szabo2021_ks_ptf02(
 
 
 @overload
-def calc_ptf_szabo2021_ks_ptf05(
+def _calc_ptf_szabo2021_ks_ptf05(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -1636,7 +1636,7 @@ def calc_ptf_szabo2021_ks_ptf05(
     out: None = None,
 ) -> Euptf2KsStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_ks_ptf05(
+def _calc_ptf_szabo2021_ks_ptf05(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1648,7 +1648,7 @@ def calc_ptf_szabo2021_ks_ptf05(
 ) -> Euptf2KsStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_ks_ptf05(
+def _calc_ptf_szabo2021_ks_ptf05(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1718,7 +1718,7 @@ class Euptf2MvgStatistics(NamedTuple, Generic[T_co]):
 
 
 @overload
-def calc_ptf_szabo2021_mvg_ptf01(
+def _calc_ptf_szabo2021_mvg_ptf01(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -1728,7 +1728,7 @@ def calc_ptf_szabo2021_mvg_ptf01(
     out: None = None,
 ) -> Euptf2MvgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_mvg_ptf01(
+def _calc_ptf_szabo2021_mvg_ptf01(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1739,7 +1739,7 @@ def calc_ptf_szabo2021_mvg_ptf01(
 ) -> Euptf2MvgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_mvg_ptf01(
+def _calc_ptf_szabo2021_mvg_ptf01(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1766,7 +1766,7 @@ def calc_ptf_szabo2021_mvg_ptf01(
 
 
 @overload
-def calc_ptf_szabo2021_mvg_ptf02(
+def _calc_ptf_szabo2021_mvg_ptf02(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -1777,7 +1777,7 @@ def calc_ptf_szabo2021_mvg_ptf02(
     out: None = None,
 ) -> Euptf2MvgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_mvg_ptf02(
+def _calc_ptf_szabo2021_mvg_ptf02(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1789,7 +1789,7 @@ def calc_ptf_szabo2021_mvg_ptf02(
 ) -> Euptf2MvgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_mvg_ptf02(
+def _calc_ptf_szabo2021_mvg_ptf02(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1817,7 +1817,7 @@ def calc_ptf_szabo2021_mvg_ptf02(
 
 
 @overload
-def calc_ptf_szabo2021_mvg_ptf04(
+def _calc_ptf_szabo2021_mvg_ptf04(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -1828,7 +1828,7 @@ def calc_ptf_szabo2021_mvg_ptf04(
     out: None = None,
 ) -> Euptf2MvgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_mvg_ptf04(
+def _calc_ptf_szabo2021_mvg_ptf04(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1840,7 +1840,7 @@ def calc_ptf_szabo2021_mvg_ptf04(
 ) -> Euptf2MvgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_mvg_ptf04(
+def _calc_ptf_szabo2021_mvg_ptf04(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1868,7 +1868,7 @@ def calc_ptf_szabo2021_mvg_ptf04(
 
 
 @overload
-def calc_ptf_szabo2021_mvg_ptf05(
+def _calc_ptf_szabo2021_mvg_ptf05(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -1879,7 +1879,7 @@ def calc_ptf_szabo2021_mvg_ptf05(
     out: None = None,
 ) -> Euptf2MvgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_mvg_ptf05(
+def _calc_ptf_szabo2021_mvg_ptf05(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1891,7 +1891,7 @@ def calc_ptf_szabo2021_mvg_ptf05(
 ) -> Euptf2MvgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_mvg_ptf05(
+def _calc_ptf_szabo2021_mvg_ptf05(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1919,7 +1919,7 @@ def calc_ptf_szabo2021_mvg_ptf05(
 
 
 @overload
-def calc_ptf_szabo2021_mvg_ptf06(
+def _calc_ptf_szabo2021_mvg_ptf06(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -1930,7 +1930,7 @@ def calc_ptf_szabo2021_mvg_ptf06(
     out: None = None,
 ) -> Euptf2MvgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_mvg_ptf06(
+def _calc_ptf_szabo2021_mvg_ptf06(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1942,7 +1942,7 @@ def calc_ptf_szabo2021_mvg_ptf06(
 ) -> Euptf2MvgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_mvg_ptf06(
+def _calc_ptf_szabo2021_mvg_ptf06(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1970,7 +1970,7 @@ def calc_ptf_szabo2021_mvg_ptf06(
 
 
 @overload
-def calc_ptf_szabo2021_mvg_ptf12(
+def _calc_ptf_szabo2021_mvg_ptf12(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -1982,7 +1982,7 @@ def calc_ptf_szabo2021_mvg_ptf12(
     out: None = None,
 ) -> Euptf2MvgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_mvg_ptf12(
+def _calc_ptf_szabo2021_mvg_ptf12(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -1995,7 +1995,7 @@ def calc_ptf_szabo2021_mvg_ptf12(
 ) -> Euptf2MvgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_mvg_ptf12(
+def _calc_ptf_szabo2021_mvg_ptf12(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2024,7 +2024,7 @@ def calc_ptf_szabo2021_mvg_ptf12(
 
 
 @overload
-def calc_ptf_szabo2021_mvg_ptf13(
+def _calc_ptf_szabo2021_mvg_ptf13(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -2036,7 +2036,7 @@ def calc_ptf_szabo2021_mvg_ptf13(
     out: None = None,
 ) -> Euptf2MvgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_mvg_ptf13(
+def _calc_ptf_szabo2021_mvg_ptf13(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2049,7 +2049,7 @@ def calc_ptf_szabo2021_mvg_ptf13(
 ) -> Euptf2MvgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_mvg_ptf13(
+def _calc_ptf_szabo2021_mvg_ptf13(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2078,7 +2078,7 @@ def calc_ptf_szabo2021_mvg_ptf13(
 
 
 @overload
-def calc_ptf_szabo2021_mvg_ptf20(
+def _calc_ptf_szabo2021_mvg_ptf20(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -2091,7 +2091,7 @@ def calc_ptf_szabo2021_mvg_ptf20(
     out: None = None,
 ) -> Euptf2MvgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_mvg_ptf20(
+def _calc_ptf_szabo2021_mvg_ptf20(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2105,7 +2105,7 @@ def calc_ptf_szabo2021_mvg_ptf20(
 ) -> Euptf2MvgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_mvg_ptf20(
+def _calc_ptf_szabo2021_mvg_ptf20(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2135,7 +2135,7 @@ def calc_ptf_szabo2021_mvg_ptf20(
 
 
 @overload
-def calc_ptf_szabo2021_mvg_ptf21(
+def _calc_ptf_szabo2021_mvg_ptf21(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -2148,7 +2148,7 @@ def calc_ptf_szabo2021_mvg_ptf21(
     out: None = None,
 ) -> Euptf2MvgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_mvg_ptf21(
+def _calc_ptf_szabo2021_mvg_ptf21(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2162,7 +2162,7 @@ def calc_ptf_szabo2021_mvg_ptf21(
 ) -> Euptf2MvgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_mvg_ptf21(
+def _calc_ptf_szabo2021_mvg_ptf21(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2192,7 +2192,7 @@ def calc_ptf_szabo2021_mvg_ptf21(
 
 
 @overload
-def calc_ptf_szabo2021_mvg_ptf23(
+def _calc_ptf_szabo2021_mvg_ptf23(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -2205,7 +2205,7 @@ def calc_ptf_szabo2021_mvg_ptf23(
     out: None = None,
 ) -> Euptf2MvgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_mvg_ptf23(
+def _calc_ptf_szabo2021_mvg_ptf23(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2219,7 +2219,7 @@ def calc_ptf_szabo2021_mvg_ptf23(
 ) -> Euptf2MvgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_mvg_ptf23(
+def _calc_ptf_szabo2021_mvg_ptf23(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2249,7 +2249,7 @@ def calc_ptf_szabo2021_mvg_ptf23(
 
 
 @overload
-def calc_ptf_szabo2021_mvg_ptf27(
+def _calc_ptf_szabo2021_mvg_ptf27(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -2263,7 +2263,7 @@ def calc_ptf_szabo2021_mvg_ptf27(
     out: None = None,
 ) -> Euptf2MvgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_mvg_ptf27(
+def _calc_ptf_szabo2021_mvg_ptf27(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2278,7 +2278,7 @@ def calc_ptf_szabo2021_mvg_ptf27(
 ) -> Euptf2MvgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_mvg_ptf27(
+def _calc_ptf_szabo2021_mvg_ptf27(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2311,7 +2311,7 @@ def calc_ptf_szabo2021_mvg_ptf27(
 
 
 @overload
-def calc_ptf_szabo2021_mvg_ptf28(
+def _calc_ptf_szabo2021_mvg_ptf28(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -2325,7 +2325,7 @@ def calc_ptf_szabo2021_mvg_ptf28(
     out: None = None,
 ) -> Euptf2MvgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_mvg_ptf28(
+def _calc_ptf_szabo2021_mvg_ptf28(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2340,7 +2340,7 @@ def calc_ptf_szabo2021_mvg_ptf28(
 ) -> Euptf2MvgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_mvg_ptf28(
+def _calc_ptf_szabo2021_mvg_ptf28(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2371,7 +2371,7 @@ def calc_ptf_szabo2021_mvg_ptf28(
 
 
 @overload
-def calc_ptf_szabo2021_mvg_ptf29(
+def _calc_ptf_szabo2021_mvg_ptf29(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -2385,7 +2385,7 @@ def calc_ptf_szabo2021_mvg_ptf29(
     out: None = None,
 ) -> Euptf2MvgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_mvg_ptf29(
+def _calc_ptf_szabo2021_mvg_ptf29(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2400,7 +2400,7 @@ def calc_ptf_szabo2021_mvg_ptf29(
 ) -> Euptf2MvgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_mvg_ptf29(
+def _calc_ptf_szabo2021_mvg_ptf29(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2444,7 +2444,7 @@ class Euptf2ThsStatistics(NamedTuple, Generic[T_co]):
 
 
 @overload
-def calc_ptf_szabo2021_ths_ptf01(
+def _calc_ptf_szabo2021_ths_ptf01(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -2454,7 +2454,7 @@ def calc_ptf_szabo2021_ths_ptf01(
     out: None = None,
 ) -> Euptf2ThsStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_ths_ptf01(
+def _calc_ptf_szabo2021_ths_ptf01(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2465,7 +2465,7 @@ def calc_ptf_szabo2021_ths_ptf01(
 ) -> Euptf2ThsStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_ths_ptf01(
+def _calc_ptf_szabo2021_ths_ptf01(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2492,7 +2492,7 @@ def calc_ptf_szabo2021_ths_ptf01(
 
 
 @overload
-def calc_ptf_szabo2021_ths_ptf02(
+def _calc_ptf_szabo2021_ths_ptf02(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -2503,7 +2503,7 @@ def calc_ptf_szabo2021_ths_ptf02(
     out: None = None,
 ) -> Euptf2ThsStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_ths_ptf02(
+def _calc_ptf_szabo2021_ths_ptf02(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2515,7 +2515,7 @@ def calc_ptf_szabo2021_ths_ptf02(
 ) -> Euptf2ThsStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_ths_ptf02(
+def _calc_ptf_szabo2021_ths_ptf02(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2543,7 +2543,7 @@ def calc_ptf_szabo2021_ths_ptf02(
 
 
 @overload
-def calc_ptf_szabo2021_ths_ptf03(
+def _calc_ptf_szabo2021_ths_ptf03(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -2554,7 +2554,7 @@ def calc_ptf_szabo2021_ths_ptf03(
     out: None = None,
 ) -> Euptf2ThsStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_ths_ptf03(
+def _calc_ptf_szabo2021_ths_ptf03(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2566,7 +2566,7 @@ def calc_ptf_szabo2021_ths_ptf03(
 ) -> Euptf2ThsStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_ths_ptf03(
+def _calc_ptf_szabo2021_ths_ptf03(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2594,7 +2594,7 @@ def calc_ptf_szabo2021_ths_ptf03(
 
 
 @overload
-def calc_ptf_szabo2021_ths_ptf04(
+def _calc_ptf_szabo2021_ths_ptf04(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -2605,7 +2605,7 @@ def calc_ptf_szabo2021_ths_ptf04(
     out: None = None,
 ) -> Euptf2ThsStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_ths_ptf04(
+def _calc_ptf_szabo2021_ths_ptf04(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2617,7 +2617,7 @@ def calc_ptf_szabo2021_ths_ptf04(
 ) -> Euptf2ThsStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_ths_ptf04(
+def _calc_ptf_szabo2021_ths_ptf04(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2645,7 +2645,7 @@ def calc_ptf_szabo2021_ths_ptf04(
 
 
 @overload
-def calc_ptf_szabo2021_ths_ptf05(
+def _calc_ptf_szabo2021_ths_ptf05(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -2656,7 +2656,7 @@ def calc_ptf_szabo2021_ths_ptf05(
     out: None = None,
 ) -> Euptf2ThsStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_ths_ptf05(
+def _calc_ptf_szabo2021_ths_ptf05(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2668,7 +2668,7 @@ def calc_ptf_szabo2021_ths_ptf05(
 ) -> Euptf2ThsStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_ths_ptf05(
+def _calc_ptf_szabo2021_ths_ptf05(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2726,7 +2726,7 @@ class Euptf2VgStatistics(NamedTuple, Generic[T_co]):
 
 
 @overload
-def calc_ptf_szabo2021_vg_ptf01(
+def _calc_ptf_szabo2021_vg_ptf01(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -2736,7 +2736,7 @@ def calc_ptf_szabo2021_vg_ptf01(
     out: None = None,
 ) -> Euptf2VgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_vg_ptf01(
+def _calc_ptf_szabo2021_vg_ptf01(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2747,7 +2747,7 @@ def calc_ptf_szabo2021_vg_ptf01(
 ) -> Euptf2VgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_vg_ptf01(
+def _calc_ptf_szabo2021_vg_ptf01(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2774,7 +2774,7 @@ def calc_ptf_szabo2021_vg_ptf01(
 
 
 @overload
-def calc_ptf_szabo2021_vg_ptf02(
+def _calc_ptf_szabo2021_vg_ptf02(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -2785,7 +2785,7 @@ def calc_ptf_szabo2021_vg_ptf02(
     out: None = None,
 ) -> Euptf2VgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_vg_ptf02(
+def _calc_ptf_szabo2021_vg_ptf02(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2797,7 +2797,7 @@ def calc_ptf_szabo2021_vg_ptf02(
 ) -> Euptf2VgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_vg_ptf02(
+def _calc_ptf_szabo2021_vg_ptf02(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2825,7 +2825,7 @@ def calc_ptf_szabo2021_vg_ptf02(
 
 
 @overload
-def calc_ptf_szabo2021_vg_ptf03(
+def _calc_ptf_szabo2021_vg_ptf03(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -2836,7 +2836,7 @@ def calc_ptf_szabo2021_vg_ptf03(
     out: None = None,
 ) -> Euptf2VgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_vg_ptf03(
+def _calc_ptf_szabo2021_vg_ptf03(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2848,7 +2848,7 @@ def calc_ptf_szabo2021_vg_ptf03(
 ) -> Euptf2VgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_vg_ptf03(
+def _calc_ptf_szabo2021_vg_ptf03(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2876,7 +2876,7 @@ def calc_ptf_szabo2021_vg_ptf03(
 
 
 @overload
-def calc_ptf_szabo2021_vg_ptf04(
+def _calc_ptf_szabo2021_vg_ptf04(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -2887,7 +2887,7 @@ def calc_ptf_szabo2021_vg_ptf04(
     out: None = None,
 ) -> Euptf2VgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_vg_ptf04(
+def _calc_ptf_szabo2021_vg_ptf04(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2899,7 +2899,7 @@ def calc_ptf_szabo2021_vg_ptf04(
 ) -> Euptf2VgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_vg_ptf04(
+def _calc_ptf_szabo2021_vg_ptf04(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2927,7 +2927,7 @@ def calc_ptf_szabo2021_vg_ptf04(
 
 
 @overload
-def calc_ptf_szabo2021_vg_ptf05(
+def _calc_ptf_szabo2021_vg_ptf05(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -2938,7 +2938,7 @@ def calc_ptf_szabo2021_vg_ptf05(
     out: None = None,
 ) -> Euptf2VgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_vg_ptf05(
+def _calc_ptf_szabo2021_vg_ptf05(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2950,7 +2950,7 @@ def calc_ptf_szabo2021_vg_ptf05(
 ) -> Euptf2VgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_vg_ptf05(
+def _calc_ptf_szabo2021_vg_ptf05(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -2978,7 +2978,7 @@ def calc_ptf_szabo2021_vg_ptf05(
 
 
 @overload
-def calc_ptf_szabo2021_vg_ptf06(
+def _calc_ptf_szabo2021_vg_ptf06(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -2989,7 +2989,7 @@ def calc_ptf_szabo2021_vg_ptf06(
     out: None = None,
 ) -> Euptf2VgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_vg_ptf06(
+def _calc_ptf_szabo2021_vg_ptf06(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3001,7 +3001,7 @@ def calc_ptf_szabo2021_vg_ptf06(
 ) -> Euptf2VgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_vg_ptf06(
+def _calc_ptf_szabo2021_vg_ptf06(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3029,7 +3029,7 @@ def calc_ptf_szabo2021_vg_ptf06(
 
 
 @overload
-def calc_ptf_szabo2021_vg_ptf07(
+def _calc_ptf_szabo2021_vg_ptf07(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -3041,7 +3041,7 @@ def calc_ptf_szabo2021_vg_ptf07(
     out: None = None,
 ) -> Euptf2VgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_vg_ptf07(
+def _calc_ptf_szabo2021_vg_ptf07(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3054,7 +3054,7 @@ def calc_ptf_szabo2021_vg_ptf07(
 ) -> Euptf2VgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_vg_ptf07(
+def _calc_ptf_szabo2021_vg_ptf07(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3083,7 +3083,7 @@ def calc_ptf_szabo2021_vg_ptf07(
 
 
 @overload
-def calc_ptf_szabo2021_vg_ptf08(
+def _calc_ptf_szabo2021_vg_ptf08(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -3095,7 +3095,7 @@ def calc_ptf_szabo2021_vg_ptf08(
     out: None = None,
 ) -> Euptf2VgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_vg_ptf08(
+def _calc_ptf_szabo2021_vg_ptf08(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3108,7 +3108,7 @@ def calc_ptf_szabo2021_vg_ptf08(
 ) -> Euptf2VgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_vg_ptf08(
+def _calc_ptf_szabo2021_vg_ptf08(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3137,7 +3137,7 @@ def calc_ptf_szabo2021_vg_ptf08(
 
 
 @overload
-def calc_ptf_szabo2021_vg_ptf09(
+def _calc_ptf_szabo2021_vg_ptf09(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -3149,7 +3149,7 @@ def calc_ptf_szabo2021_vg_ptf09(
     out: None = None,
 ) -> Euptf2VgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_vg_ptf09(
+def _calc_ptf_szabo2021_vg_ptf09(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3162,7 +3162,7 @@ def calc_ptf_szabo2021_vg_ptf09(
 ) -> Euptf2VgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_vg_ptf09(
+def _calc_ptf_szabo2021_vg_ptf09(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3191,7 +3191,7 @@ def calc_ptf_szabo2021_vg_ptf09(
 
 
 @overload
-def calc_ptf_szabo2021_vg_ptf10(
+def _calc_ptf_szabo2021_vg_ptf10(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -3203,7 +3203,7 @@ def calc_ptf_szabo2021_vg_ptf10(
     out: None = None,
 ) -> Euptf2VgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_vg_ptf10(
+def _calc_ptf_szabo2021_vg_ptf10(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3216,7 +3216,7 @@ def calc_ptf_szabo2021_vg_ptf10(
 ) -> Euptf2VgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_vg_ptf10(
+def _calc_ptf_szabo2021_vg_ptf10(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3245,7 +3245,7 @@ def calc_ptf_szabo2021_vg_ptf10(
 
 
 @overload
-def calc_ptf_szabo2021_vg_ptf11(
+def _calc_ptf_szabo2021_vg_ptf11(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -3257,7 +3257,7 @@ def calc_ptf_szabo2021_vg_ptf11(
     out: None = None,
 ) -> Euptf2VgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_vg_ptf11(
+def _calc_ptf_szabo2021_vg_ptf11(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3270,7 +3270,7 @@ def calc_ptf_szabo2021_vg_ptf11(
 ) -> Euptf2VgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_vg_ptf11(
+def _calc_ptf_szabo2021_vg_ptf11(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3299,7 +3299,7 @@ def calc_ptf_szabo2021_vg_ptf11(
 
 
 @overload
-def calc_ptf_szabo2021_vg_ptf12(
+def _calc_ptf_szabo2021_vg_ptf12(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -3311,7 +3311,7 @@ def calc_ptf_szabo2021_vg_ptf12(
     out: None = None,
 ) -> Euptf2VgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_vg_ptf12(
+def _calc_ptf_szabo2021_vg_ptf12(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3324,7 +3324,7 @@ def calc_ptf_szabo2021_vg_ptf12(
 ) -> Euptf2VgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_vg_ptf12(
+def _calc_ptf_szabo2021_vg_ptf12(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3353,7 +3353,7 @@ def calc_ptf_szabo2021_vg_ptf12(
 
 
 @overload
-def calc_ptf_szabo2021_vg_ptf13(
+def _calc_ptf_szabo2021_vg_ptf13(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -3365,7 +3365,7 @@ def calc_ptf_szabo2021_vg_ptf13(
     out: None = None,
 ) -> Euptf2VgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_vg_ptf13(
+def _calc_ptf_szabo2021_vg_ptf13(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3378,7 +3378,7 @@ def calc_ptf_szabo2021_vg_ptf13(
 ) -> Euptf2VgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_vg_ptf13(
+def _calc_ptf_szabo2021_vg_ptf13(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3407,7 +3407,7 @@ def calc_ptf_szabo2021_vg_ptf13(
 
 
 @overload
-def calc_ptf_szabo2021_vg_ptf14(
+def _calc_ptf_szabo2021_vg_ptf14(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -3419,7 +3419,7 @@ def calc_ptf_szabo2021_vg_ptf14(
     out: None = None,
 ) -> Euptf2VgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_vg_ptf14(
+def _calc_ptf_szabo2021_vg_ptf14(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3432,7 +3432,7 @@ def calc_ptf_szabo2021_vg_ptf14(
 ) -> Euptf2VgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_vg_ptf14(
+def _calc_ptf_szabo2021_vg_ptf14(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3461,7 +3461,7 @@ def calc_ptf_szabo2021_vg_ptf14(
 
 
 @overload
-def calc_ptf_szabo2021_vg_ptf15(
+def _calc_ptf_szabo2021_vg_ptf15(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -3473,7 +3473,7 @@ def calc_ptf_szabo2021_vg_ptf15(
     out: None = None,
 ) -> Euptf2VgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_vg_ptf15(
+def _calc_ptf_szabo2021_vg_ptf15(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3486,7 +3486,7 @@ def calc_ptf_szabo2021_vg_ptf15(
 ) -> Euptf2VgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_vg_ptf15(
+def _calc_ptf_szabo2021_vg_ptf15(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3515,7 +3515,7 @@ def calc_ptf_szabo2021_vg_ptf15(
 
 
 @overload
-def calc_ptf_szabo2021_vg_ptf16(
+def _calc_ptf_szabo2021_vg_ptf16(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -3527,7 +3527,7 @@ def calc_ptf_szabo2021_vg_ptf16(
     out: None = None,
 ) -> Euptf2VgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_vg_ptf16(
+def _calc_ptf_szabo2021_vg_ptf16(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3540,7 +3540,7 @@ def calc_ptf_szabo2021_vg_ptf16(
 ) -> Euptf2VgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_vg_ptf16(
+def _calc_ptf_szabo2021_vg_ptf16(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3569,7 +3569,7 @@ def calc_ptf_szabo2021_vg_ptf16(
 
 
 @overload
-def calc_ptf_szabo2021_vg_ptf21(
+def _calc_ptf_szabo2021_vg_ptf21(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -3582,7 +3582,7 @@ def calc_ptf_szabo2021_vg_ptf21(
     out: None = None,
 ) -> Euptf2VgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_vg_ptf21(
+def _calc_ptf_szabo2021_vg_ptf21(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3596,7 +3596,7 @@ def calc_ptf_szabo2021_vg_ptf21(
 ) -> Euptf2VgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_vg_ptf21(
+def _calc_ptf_szabo2021_vg_ptf21(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3626,7 +3626,7 @@ def calc_ptf_szabo2021_vg_ptf21(
 
 
 @overload
-def calc_ptf_szabo2021_vg_ptf22(
+def _calc_ptf_szabo2021_vg_ptf22(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -3639,7 +3639,7 @@ def calc_ptf_szabo2021_vg_ptf22(
     out: None = None,
 ) -> Euptf2VgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_vg_ptf22(
+def _calc_ptf_szabo2021_vg_ptf22(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3653,7 +3653,7 @@ def calc_ptf_szabo2021_vg_ptf22(
 ) -> Euptf2VgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_vg_ptf22(
+def _calc_ptf_szabo2021_vg_ptf22(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3683,7 +3683,7 @@ def calc_ptf_szabo2021_vg_ptf22(
 
 
 @overload
-def calc_ptf_szabo2021_vg_ptf24(
+def _calc_ptf_szabo2021_vg_ptf24(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -3696,7 +3696,7 @@ def calc_ptf_szabo2021_vg_ptf24(
     out: None = None,
 ) -> Euptf2VgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_vg_ptf24(
+def _calc_ptf_szabo2021_vg_ptf24(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3710,7 +3710,7 @@ def calc_ptf_szabo2021_vg_ptf24(
 ) -> Euptf2VgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_vg_ptf24(
+def _calc_ptf_szabo2021_vg_ptf24(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3740,7 +3740,7 @@ def calc_ptf_szabo2021_vg_ptf24(
 
 
 @overload
-def calc_ptf_szabo2021_vg_ptf25(
+def _calc_ptf_szabo2021_vg_ptf25(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -3753,7 +3753,7 @@ def calc_ptf_szabo2021_vg_ptf25(
     out: None = None,
 ) -> Euptf2VgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_vg_ptf25(
+def _calc_ptf_szabo2021_vg_ptf25(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3767,7 +3767,7 @@ def calc_ptf_szabo2021_vg_ptf25(
 ) -> Euptf2VgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_vg_ptf25(
+def _calc_ptf_szabo2021_vg_ptf25(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3797,7 +3797,7 @@ def calc_ptf_szabo2021_vg_ptf25(
 
 
 @overload
-def calc_ptf_szabo2021_vg_ptf29(
+def _calc_ptf_szabo2021_vg_ptf29(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -3811,7 +3811,7 @@ def calc_ptf_szabo2021_vg_ptf29(
     out: None = None,
 ) -> Euptf2VgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_vg_ptf29(
+def _calc_ptf_szabo2021_vg_ptf29(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3826,7 +3826,7 @@ def calc_ptf_szabo2021_vg_ptf29(
 ) -> Euptf2VgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_vg_ptf29(
+def _calc_ptf_szabo2021_vg_ptf29(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3868,7 +3868,7 @@ class Euptf2WpStatistics(NamedTuple, Generic[T_co]):
 
 
 @overload
-def calc_ptf_szabo2021_wp_ptf01(
+def _calc_ptf_szabo2021_wp_ptf01(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -3878,7 +3878,7 @@ def calc_ptf_szabo2021_wp_ptf01(
     out: None = None,
 ) -> Euptf2WpStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_wp_ptf01(
+def _calc_ptf_szabo2021_wp_ptf01(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3889,7 +3889,7 @@ def calc_ptf_szabo2021_wp_ptf01(
 ) -> Euptf2WpStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_wp_ptf01(
+def _calc_ptf_szabo2021_wp_ptf01(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3916,7 +3916,7 @@ def calc_ptf_szabo2021_wp_ptf01(
 
 
 @overload
-def calc_ptf_szabo2021_wp_ptf02(
+def _calc_ptf_szabo2021_wp_ptf02(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -3927,7 +3927,7 @@ def calc_ptf_szabo2021_wp_ptf02(
     out: None = None,
 ) -> Euptf2WpStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_wp_ptf02(
+def _calc_ptf_szabo2021_wp_ptf02(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3939,7 +3939,7 @@ def calc_ptf_szabo2021_wp_ptf02(
 ) -> Euptf2WpStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_wp_ptf02(
+def _calc_ptf_szabo2021_wp_ptf02(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3967,7 +3967,7 @@ def calc_ptf_szabo2021_wp_ptf02(
 
 
 @overload
-def calc_ptf_szabo2021_wp_ptf05(
+def _calc_ptf_szabo2021_wp_ptf05(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -3978,7 +3978,7 @@ def calc_ptf_szabo2021_wp_ptf05(
     out: None = None,
 ) -> Euptf2WpStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_wp_ptf05(
+def _calc_ptf_szabo2021_wp_ptf05(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -3990,7 +3990,7 @@ def calc_ptf_szabo2021_wp_ptf05(
 ) -> Euptf2WpStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_wp_ptf05(
+def _calc_ptf_szabo2021_wp_ptf05(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -4018,7 +4018,7 @@ def calc_ptf_szabo2021_wp_ptf05(
 
 
 @overload
-def calc_ptf_szabo2021_wp_ptf07(
+def _calc_ptf_szabo2021_wp_ptf07(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -4030,7 +4030,7 @@ def calc_ptf_szabo2021_wp_ptf07(
     out: None = None,
 ) -> Euptf2WpStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_wp_ptf07(
+def _calc_ptf_szabo2021_wp_ptf07(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -4043,7 +4043,7 @@ def calc_ptf_szabo2021_wp_ptf07(
 ) -> Euptf2WpStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_wp_ptf07(
+def _calc_ptf_szabo2021_wp_ptf07(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -4072,7 +4072,7 @@ def calc_ptf_szabo2021_wp_ptf07(
 
 
 @overload
-def calc_ptf_szabo2021_wp_ptf08(
+def _calc_ptf_szabo2021_wp_ptf08(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -4084,7 +4084,7 @@ def calc_ptf_szabo2021_wp_ptf08(
     out: None = None,
 ) -> Euptf2WpStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_wp_ptf08(
+def _calc_ptf_szabo2021_wp_ptf08(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -4097,7 +4097,7 @@ def calc_ptf_szabo2021_wp_ptf08(
 ) -> Euptf2WpStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_wp_ptf08(
+def _calc_ptf_szabo2021_wp_ptf08(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -4126,7 +4126,7 @@ def calc_ptf_szabo2021_wp_ptf08(
 
 
 @overload
-def calc_ptf_szabo2021_wp_ptf09(
+def _calc_ptf_szabo2021_wp_ptf09(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -4138,7 +4138,7 @@ def calc_ptf_szabo2021_wp_ptf09(
     out: None = None,
 ) -> Euptf2WpStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_wp_ptf09(
+def _calc_ptf_szabo2021_wp_ptf09(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -4151,7 +4151,7 @@ def calc_ptf_szabo2021_wp_ptf09(
 ) -> Euptf2WpStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_wp_ptf09(
+def _calc_ptf_szabo2021_wp_ptf09(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -4180,7 +4180,7 @@ def calc_ptf_szabo2021_wp_ptf09(
 
 
 @overload
-def calc_ptf_szabo2021_wp_ptf17(
+def _calc_ptf_szabo2021_wp_ptf17(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -4193,7 +4193,7 @@ def calc_ptf_szabo2021_wp_ptf17(
     out: None = None,
 ) -> Euptf2WpStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_wp_ptf17(
+def _calc_ptf_szabo2021_wp_ptf17(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -4207,7 +4207,7 @@ def calc_ptf_szabo2021_wp_ptf17(
 ) -> Euptf2WpStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_wp_ptf17(
+def _calc_ptf_szabo2021_wp_ptf17(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -4237,7 +4237,7 @@ def calc_ptf_szabo2021_wp_ptf17(
 
 
 @overload
-def calc_ptf_szabo2021_vg_ptf26(
+def _calc_ptf_szabo2021_vg_ptf26(
     model: Euptf2Model,
     *,
     ussand: float,
@@ -4250,7 +4250,7 @@ def calc_ptf_szabo2021_vg_ptf26(
     out: None = None,
 ) -> Euptf2VgStatistics[float]: ...
 @overload
-def calc_ptf_szabo2021_vg_ptf26(
+def _calc_ptf_szabo2021_vg_ptf26(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,
@@ -4264,7 +4264,7 @@ def calc_ptf_szabo2021_vg_ptf26(
 ) -> Euptf2VgStatistics[NDArray[floating]]: ...
 
 
-def calc_ptf_szabo2021_vg_ptf26(
+def _calc_ptf_szabo2021_vg_ptf26(
     model: Euptf2Model,
     *,
     ussand: ArrayLike,

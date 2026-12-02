@@ -4,42 +4,27 @@ module;
 #include <ptfkit/szabo_weynants_weber2021.h>
 
 #include <stdexcept>
-#include <utility>
-#include <vector>
-#include <span>
-#include <string>
-#include <array>
 export module ptfkit.models;
 export namespace ptfkit {
-enum class ModelStatus { Io = 1, Integrity = 2, Format = 3, Memory = 4, Input = 5 };
-class QrfModelError : public std::runtime_error {
+class QrfModelError : public std::invalid_argument {
   public:
-    ModelStatus status;
-    inline explicit QrfModelError(ptfkit_model_status value)
-        : std::runtime_error("external model failure"), status(static_cast<ModelStatus>(value)) {}
+    explicit QrfModelError(ptfkit_model_status)
+        : std::invalid_argument("invalid model or predictors") {}
 };
 } // namespace ptfkit
 
 export namespace ptfkit {
-inline std::vector<std::string> euptf2_models() {
-    size_t count;
-    const auto *contracts = ::ptfkit_euptf2_contracts(&count);
-    std::vector<std::string> names;
-    for (size_t i = 0; i < count; ++i)
-        names.emplace_back(contracts[i].name);
-    return names;
-}
-struct Euptf2Prediction {
-    std::vector<double> mean;
-    std::vector<std::vector<double>> quantiles;
-    std::vector<double> probabilities;
-};
-/// Original EU-PTF v2 object with one or more forests and upstream transforms.
 class Euptf2Model {
-    ::ptfkit_euptf2_model *handle_ = nullptr;
-    inline explicit Euptf2Model(::ptfkit_euptf2_model *handle) : handle_(handle) {}
+    const ::ptfkit_euptf2_model *handle_;
+    explicit Euptf2Model(const ::ptfkit_euptf2_model *handle) : handle_(handle) {}
 
   public:
+    static Euptf2Model builtin(const char *name) {
+        auto handle = ::ptfkit_euptf2_builtin(name);
+        if (!handle)
+            throw QrfModelError(PTFKIT_MODEL_INPUT);
+        return Euptf2Model(handle);
+    }
     /// Predict AWC_2_PTF01 original-scale point estimates and five conditional quantiles.
     inline ::ptfkit_euptf2_awc_2_statistics calc_ptf_szabo2021_awc_2_ptf01(double ussand,
                                                                            double ussilt,
@@ -918,123 +903,6 @@ class Euptf2Model {
         ptfkit_euptf2_vg_statistics out;
         auto status = ::calc_ptf_szabo2021_vg_ptf26(handle_, ussand, ussilt, usclay, depth_m, caco3,
                                                     ph_h2o, cec, &out);
-        if (status != PTFKIT_MODEL_OK)
-            throw QrfModelError(status);
-        return out;
-    }
-
-    inline ~Euptf2Model() { ::ptfkit_euptf2_free(handle_); }
-    Euptf2Model(const Euptf2Model &) = delete;
-    Euptf2Model &operator=(const Euptf2Model &) = delete;
-    inline Euptf2Model(Euptf2Model &&other) noexcept
-        : handle_(std::exchange(other.handle_, nullptr)) {}
-    inline Euptf2Model &operator=(Euptf2Model &&other) noexcept {
-        if (this != &other) {
-            ::ptfkit_euptf2_free(handle_);
-            handle_ = std::exchange(other.handle_, nullptr);
-        }
-        return *this;
-    }
-    static inline Euptf2Model load(const char *name, const char *path) {
-        ::ptfkit_euptf2_model *handle = nullptr;
-        auto status = ::ptfkit_euptf2_load(name, path, &handle);
-        if (status != PTFKIT_MODEL_OK)
-            throw QrfModelError(status);
-        return Euptf2Model(handle);
-    }
-    static inline Euptf2Model from_bytes(const char *name, std::span<const unsigned char> bytes) {
-        ::ptfkit_euptf2_model *handle = nullptr;
-        auto status = ::ptfkit_euptf2_from_bytes(name, bytes.data(), bytes.size(), &handle);
-        if (status != PTFKIT_MODEL_OK)
-            throw QrfModelError(status);
-        return Euptf2Model(handle);
-    }
-    inline const ::ptfkit_euptf2_model *native_handle() const noexcept { return handle_; }
-    inline std::string name() const {
-        if (!handle_)
-            throw QrfModelError(PTFKIT_MODEL_INPUT);
-        return handle_->detail_contract->name;
-    }
-    inline std::vector<std::string> inputs() const {
-        if (!handle_)
-            throw QrfModelError(PTFKIT_MODEL_INPUT);
-        const auto *c = handle_->detail_contract;
-        return std::vector<std::string>(c->input_names, c->input_names + c->inputs);
-    }
-    inline std::vector<std::string> mean_outputs() const {
-        if (!handle_)
-            throw QrfModelError(PTFKIT_MODEL_INPUT);
-        const auto *c = handle_->detail_contract;
-        return std::vector<std::string>(c->output_names, c->output_names + c->means);
-    }
-    inline std::vector<std::string> quantile_outputs() const {
-        if (!handle_)
-            throw QrfModelError(PTFKIT_MODEL_INPUT);
-        const auto *c = handle_->detail_contract;
-        return std::vector<std::string>(c->output_names, c->output_names + c->components);
-    }
-    inline Euptf2Prediction predict(std::span<const double> inputs,
-                                    std::span<const double> probabilities) const {
-        if (!handle_ || probabilities.empty() || probabilities.size() > 64)
-            throw QrfModelError(PTFKIT_MODEL_INPUT);
-        const auto *c = handle_->detail_contract;
-        std::vector<double> means(c->means), q(c->components * probabilities.size());
-        auto status = ::ptfkit_euptf2_predict(handle_, inputs.data(), inputs.size(),
-                                              probabilities.data(), probabilities.size(),
-                                              means.data(), means.size(), q.data(), q.size());
-        if (status != PTFKIT_MODEL_OK)
-            throw QrfModelError(status);
-        Euptf2Prediction result{
-            std::move(means), {}, std::vector<double>(probabilities.begin(), probabilities.end())};
-        for (size_t i = 0; i < c->components; ++i)
-            result.quantiles.emplace_back(q.begin() + i * probabilities.size(),
-                                          q.begin() + (i + 1) * probabilities.size());
-        return result;
-    }
-    inline Euptf2Prediction predict(std::span<const double> inputs) const {
-        if (!handle_)
-            throw QrfModelError(PTFKIT_MODEL_INPUT);
-        return predict(inputs,
-                       std::span<const double>(handle_->detail_contract->default_probabilities,
-                                               handle_->detail_contract->default_count));
-    }
-};
-/// Locally imported EU-PTF v2 THS_PTF01, with no bundled trained parameters.
-class Euptf2Ths {
-    ::ptfkit_euptf2_ths *handle_ = nullptr;
-    inline explicit Euptf2Ths(::ptfkit_euptf2_ths *handle) : handle_(handle) {}
-
-  public:
-    inline ~Euptf2Ths() { ::ptfkit_euptf2_ths_free(handle_); }
-    Euptf2Ths(const Euptf2Ths &) = delete;
-    Euptf2Ths &operator=(const Euptf2Ths &) = delete;
-    inline Euptf2Ths(Euptf2Ths &&other) noexcept : handle_(std::exchange(other.handle_, nullptr)) {}
-    inline Euptf2Ths &operator=(Euptf2Ths &&other) noexcept {
-        if (this != &other) {
-            ::ptfkit_euptf2_ths_free(handle_);
-            handle_ = std::exchange(other.handle_, nullptr);
-        }
-        return *this;
-    }
-    static inline Euptf2Ths load(const char *path) {
-        ::ptfkit_euptf2_ths *handle = nullptr;
-        auto status = ::ptfkit_euptf2_ths_load(path, &handle);
-        if (status != PTFKIT_MODEL_OK)
-            throw QrfModelError(status);
-        return Euptf2Ths(handle);
-    }
-    static inline Euptf2Ths from_bytes(std::span<const unsigned char> bytes) {
-        ::ptfkit_euptf2_ths *handle = nullptr;
-        auto status = ::ptfkit_euptf2_ths_from_bytes(bytes.data(), bytes.size(), &handle);
-        if (status != PTFKIT_MODEL_OK)
-            throw QrfModelError(status);
-        return Euptf2Ths(handle);
-    }
-    /// Inputs: sand, silt, clay (mass %), mean depth (cm).
-    /// Output: mean, q05, q50, q95 (cm3/cm3).
-    inline std::array<double, 4> predict(std::array<double, 4> inputs) const {
-        std::array<double, 4> out;
-        auto status = ::ptfkit_euptf2_ths_predict(handle_, inputs.data(), out.data());
         if (status != PTFKIT_MODEL_OK)
             throw QrfModelError(status);
         return out;

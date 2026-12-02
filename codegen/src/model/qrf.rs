@@ -6,6 +6,7 @@ use std::collections::BTreeMap;
 #[serde(deny_unknown_fields)]
 pub(crate) struct QrfModel {
     pub(crate) artifact: String,
+    pub(crate) trees: usize,
     pub(crate) name: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub(crate) c_result: Option<String>,

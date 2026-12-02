@@ -1,12 +1,11 @@
-"""Owned external EU-PTF v2 forests with native SHA-256 and structural validation."""
+"""Bundled EU-PTF v2 models."""
 from __future__ import annotations
 
 from numbers import Real
-from pathlib import Path
-from typing import TYPE_CHECKING, NamedTuple, cast, overload
+from typing import TYPE_CHECKING, cast, overload
 
 from ptfkit import _models
-from ptfkit._models import ModelFormatError, ModelInputError, ModelIntegrityError
+from ptfkit._models import ModelInputError
 
 
 if TYPE_CHECKING:
@@ -17,4 +16,4 @@ if TYPE_CHECKING:
 
 @NAMED_IMPORTS@
 
-__all__ = ['Euptf2Model', 'Euptf2Prediction', 'Euptf2Ths', 'ModelFormatError', 'ModelInputError', 'ModelIntegrityError', 'euptf2_models']
+__all__ = ['Euptf2Model', 'ModelInputError']

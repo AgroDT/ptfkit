@@ -72,21 +72,14 @@ pub(super) fn validate(
             .flat_map(|q| q.probabilities.keys().map(String::as_str)),
     );
     if declaration.name != contract.name
-        || function.inputs.len() != contract.features.len()
+        || !(1..=9).contains(&contract.inputs)
+        || !(1..=7).contains(&contract.means)
+        || !(1..=6).contains(&contract.components)
+        || function.inputs.len() != contract.inputs
         || function
             .inputs
             .iter()
             .any(|i| !matches!(i, crate::model::Input::Parameter(_)))
-        || declaration
-            .means
-            .iter()
-            .map(|m| &m.name)
-            .ne(contract.mean_outputs.iter())
-        || declaration
-            .quantiles
-            .iter()
-            .map(|q| &q.name)
-            .ne(contract.quantile_outputs.iter())
         || fields.iter().copied().collect::<BTreeSet<_>>().len() != fields.len()
         || function
             .outputs
@@ -109,8 +102,8 @@ pub(super) fn validate(
         let dependent = match &variable.value {
             VariableValue::Expression(expr) => depends_on_quantile(expr, &dependencies),
             VariableValue::Qrf(stats) => {
-                if stats.component >= contract.components.len()
-                    || stats.arguments.len() != contract.features.len()
+                if stats.component >= contract.components
+                    || stats.arguments.len() != contract.inputs
                 {
                     return Err(invalid());
                 }
@@ -235,13 +228,13 @@ pub(super) fn render(
                 if rust {
                     writeln!(
                         text,
-                        "if _ptfkit_j==0{{_ptfkit_cache{i}=_ptfkit_model.forests[{component}].statistics(&[{arguments}],_ptfkit_probabilities)?;}}\nstruct Summary{i}{{mean:f64,quantile:f64}}\nlet {name}=Summary{i}{{mean:_ptfkit_cache{i}.0,quantile:_ptfkit_cache{i}.1[_ptfkit_j]}};"
+                        "if _ptfkit_j==0{{_ptfkit_cache{i}=_ptfkit_model.statistics({component}, &[{arguments}],_ptfkit_probabilities)?;}}\nstruct Summary{i}{{mean:f64,quantile:f64}}\nlet {name}=Summary{i}{{mean:_ptfkit_cache{i}.0,quantile:_ptfkit_cache{i}.1[_ptfkit_j]}};"
                     )?;
                 } else {
                     let count = stats.arguments.len();
                     writeln!(
                         text,
-                        "if(_ptfkit_j==0){{const double _ptfkit_arguments{i}[]={{{arguments}}};ptfkit_model_status _ptfkit_status=ptfkit_detail_qrf_statistics(_ptfkit_model->detail_forests[{component}],_ptfkit_arguments{i},{count},_ptfkit_probabilities,_ptfkit_nq,&_ptfkit_mean{i},_ptfkit_quantiles{i});if(_ptfkit_status!=PTFKIT_MODEL_OK)return _ptfkit_status;}}\nconst struct{{double mean,quantile;}}{name}={{_ptfkit_mean{i},_ptfkit_quantiles{i}[_ptfkit_j]}};"
+                        "if(_ptfkit_j==0){{const double _ptfkit_arguments{i}[]={{{arguments}}};ptfkit_model_status _ptfkit_status=ptfkit_detail_qrf_statistics(_ptfkit_model,{component},_ptfkit_arguments{i},{count},_ptfkit_probabilities,_ptfkit_nq,&_ptfkit_mean{i},_ptfkit_quantiles{i});if(_ptfkit_status!=PTFKIT_MODEL_OK)return _ptfkit_status;}}\nconst struct{{double mean,quantile;}}{name}={{_ptfkit_mean{i},_ptfkit_quantiles{i}[_ptfkit_j]}};"
                     )?;
                 }
             }
@@ -282,7 +275,7 @@ pub(super) fn render(
         )?;
     }
     text.push_str(if rust {
-        "}\nOk(Euptf2Prediction{mean:_ptfkit_means,quantiles:_ptfkit_quantiles,probabilities:_ptfkit_probabilities.to_vec()})}\n"
+        "}\nOk(Euptf2Prediction{mean:_ptfkit_means,quantiles:_ptfkit_quantiles})}\n"
     } else {
         "}\nreturn PTFKIT_MODEL_OK;}\n"
     });

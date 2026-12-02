@@ -666,11 +666,13 @@
           "additionalProperties": false,
           "required": [
             "artifact",
+            "trees",
             "name",
             "means",
             "quantiles"
           ],
           "properties": {
+            "trees": {"type": "integer", "minimum": 1},
             "artifact": {
               "type": "string",
               "minLength": 1

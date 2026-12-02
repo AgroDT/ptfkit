@@ -26,7 +26,7 @@ pub(super) fn model_name(entry: &Entry) -> anyhow::Result<&str> {
 }
 
 // Encode punctuation so distinct artifact stems remain distinct C identifiers.
-pub(super) fn model_symbol(name: &str) -> String {
+pub(crate) fn model_symbol(name: &str) -> String {
     let mut symbol = String::new();
     for byte in name.bytes() {
         if byte.is_ascii_alphanumeric() {
@@ -252,6 +252,14 @@ pub(crate) fn prepare(root: &Path, entries: &[Entry]) -> anyhow::Result<()> {
             let path = file?.path();
             if path.is_file()
                 && !prepared.contains(&path)
+                && path
+                    .extension()
+                    .is_some_and(|ext| ext == "c" || ext == "rs")
+                && !path
+                    .file_name()
+                    .unwrap()
+                    .to_string_lossy()
+                    .starts_with("qrf_")
                 && std::fs::read_to_string(&path)?.starts_with(HEADER)
             {
                 std::fs::remove_file(path)?;

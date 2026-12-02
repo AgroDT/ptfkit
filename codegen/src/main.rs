@@ -64,7 +64,8 @@ impl Cli {
         match self.command {
             Command::PrepareModels => {
                 let loaded = load_validated_all(root)?;
-                neural::parameters::prepare(root, &loaded.entries)
+                neural::parameters::prepare(root, &loaded.entries)?;
+                qrf::parameters::prepare(root, &loaded.entries)
             }
             Command::Validate => {
                 let entries = load_validated_specifications(root)?;

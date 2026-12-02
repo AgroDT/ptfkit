@@ -3,6 +3,7 @@
 mod catalog;
 mod native;
 mod python;
+mod qrf_mixed;
 mod reference;
 pub(crate) mod rust;
 
@@ -151,7 +152,21 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
     let formula_sources = compiled.iter().map(|f| f.entry.slug.as_str()).collect();
     if let Some(models) = {
         let mut files = crate::neural::public::render(&entries, &formula_sources)?;
-        if let Some(qrf) = crate::qrf::render(root, &entries)? {
+        if let Some(mut qrf) = crate::qrf::render(root, &entries)? {
+            for entry in entries.iter().filter(|e| {
+                formula_sources.contains(e.slug.as_str())
+                    && e.spec.functions.iter().any(crate::qrf::enabled)
+            }) {
+                qrf_mixed::combine(
+                    entry,
+                    &mut qrf,
+                    &mut rust,
+                    &mut native,
+                    &mut python.wrappers,
+                    &mut reference_c,
+                    &mut reference_cpp,
+                );
+            }
             files.get_or_insert_with(Default::default).append(qrf);
         }
         files

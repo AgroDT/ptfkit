@@ -1,58 +1,9 @@
-static void ptfkit_python_qrf_free(PyObject *capsule) {
-    ptfkit_euptf2_ths_free((ptfkit_euptf2_ths *)PyCapsule_GetPointer(capsule, "ptfkit.Euptf2Ths"));
-}
-static PyObject *ptfkit_python_qrf_load(PyObject *module, PyObject *args) {
-    Py_buffer buffer;
-    if (!PyArg_ParseTuple(args, "y*", &buffer))
-        return NULL;
-    ptfkit_euptf2_ths *model = NULL;
-    ptfkit_model_status status =
-        ptfkit_euptf2_ths_from_bytes((const unsigned char *)buffer.buf, (size_t)buffer.len, &model);
-    PyBuffer_Release(&buffer);
-    if (status != PTFKIT_MODEL_OK)
-        return ptfkit_python_failure(module, status);
-    PyObject *capsule = PyCapsule_New(model, "ptfkit.Euptf2Ths", ptfkit_python_qrf_free);
-    if (!capsule)
-        ptfkit_euptf2_ths_free(model);
-    return capsule;
-}
-static PyObject *ptfkit_python_qrf_predict(PyObject *module, PyObject *args) {
-    PyObject *capsule, *values;
-    if (!PyArg_ParseTuple(args, "OO", &capsule, &values))
-        return NULL;
-    ptfkit_euptf2_ths *model =
-        (ptfkit_euptf2_ths *)PyCapsule_GetPointer(capsule, "ptfkit.Euptf2Ths");
-    if (!model)
-        return NULL;
-    double x[64], out[4];
-    size_t count;
-    if (!ptfkit_python_inputs(values, x, &count))
-        return NULL;
-    ptfkit_model_status status =
-        count == 4 ? ptfkit_euptf2_ths_predict(model, x, out) : PTFKIT_MODEL_INPUT;
-    if (status != PTFKIT_MODEL_OK)
-        return ptfkit_python_failure(module, status);
-    return Py_BuildValue("(dddd)", out[0], out[1], out[2], out[3]);
-}
-
-static void ptfkit_python_euptf2_free(PyObject *capsule) {
-    ptfkit_euptf2_free((ptfkit_euptf2_model *)PyCapsule_GetPointer(capsule, "ptfkit.Euptf2Model"));
-}
-static PyObject *ptfkit_python_euptf2_load(PyObject *module, PyObject *args) {
-    const char *name;
-    Py_buffer buffer;
-    if (!PyArg_ParseTuple(args, "sy*", &name, &buffer))
-        return NULL;
-    ptfkit_euptf2_model *model = NULL;
-    ptfkit_model_status status = ptfkit_euptf2_from_bytes(name, (const unsigned char *)buffer.buf,
-                                                          (size_t)buffer.len, &model);
-    PyBuffer_Release(&buffer);
-    if (status != PTFKIT_MODEL_OK)
-        return ptfkit_python_failure(module, status);
-    PyObject *capsule = PyCapsule_New(model, "ptfkit.Euptf2Model", ptfkit_python_euptf2_free);
-    if (!capsule)
-        ptfkit_euptf2_free(model);
-    return capsule;
+static PyObject *ptfkit_python_euptf2_builtin(PyObject *module,PyObject *args){
+ const char *name;
+ if(!PyArg_ParseTuple(args,"s",&name))return NULL;
+ const ptfkit_euptf2_model *model=ptfkit_euptf2_builtin(name);
+ if(!model)return ptfkit_python_failure(module,PTFKIT_MODEL_INPUT);
+ return PyCapsule_New((void*)model,"ptfkit.Euptf2Model",NULL);
 }
 static PyObject *ptfkit_python_euptf2_predict(PyObject *module, PyObject *args) {
     PyObject *capsule, *inputs, *probabilities;
@@ -66,10 +17,10 @@ static PyObject *ptfkit_python_euptf2_predict(PyObject *module, PyObject *args) 
     size_t nin, nq;
     if (!ptfkit_python_inputs(inputs, x, &nin) || !ptfkit_python_inputs(probabilities, p, &nq))
         return NULL;
-    size_t nm = model->detail_contract->means, nc = model->detail_contract->components;
+    size_t nm = model->means, nc = model->components;
     PyThreadState *thread_state = PyEval_SaveThread();
     ptfkit_model_status status =
-        ptfkit_euptf2_predict(model, x, nin, p, nq, mean, nm, quantiles, nc * nq);
+        ptfkit_detail_qrf_predict(model, x, nin, p, nq, mean, nm, quantiles, nc * nq);
     PyEval_RestoreThread(thread_state);
     if (status != PTFKIT_MODEL_OK)
         return ptfkit_python_failure(module, status);

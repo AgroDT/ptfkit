@@ -6,15 +6,10 @@
 static PyObject *ptfkit_python_failure(PyObject *module, ptfkit_model_status status) {
     if (status == PTFKIT_MODEL_MEMORY)
         return PyErr_NoMemory();
-    const char *name = status == PTFKIT_MODEL_INTEGRITY ? "ModelIntegrityError"
-                       : status == PTFKIT_MODEL_FORMAT  ? "ModelFormatError"
-                                                        : "ModelInputError";
+    const char *name="ModelInputError";
     PyObject *error = PyObject_GetAttrString(module, name);
     if (error) {
-        PyErr_SetString(error, status == PTFKIT_MODEL_INTEGRITY ? "external model SHA-256 mismatch"
-                               : status == PTFKIT_MODEL_FORMAT
-                                   ? "invalid external model container"
-                                   : "invalid network, level, mode, or predictors");
+        PyErr_SetString(error,"invalid model or predictors");
         Py_DECREF(error);
     }
     return NULL;
@@ -50,8 +45,8 @@ PyMODINIT_FUNC PyInit__models(void) {
     PyObject *module = PyModule_Create(&ptfkit_models_module);
     if (!module)
         return NULL;
-    const char *names[] = {"ModelIntegrityError", "ModelFormatError", "ModelInputError"};
-    for (size_t i = 0; i < 3; ++i) {
+    const char *names[] = {"ModelInputError"};
+    for (size_t i = 0; i < 1; ++i) {
         char full[80];
         snprintf(full, sizeof(full), "ptfkit.models.%s", names[i]);
         PyObject *e = PyErr_NewException(full, PyExc_ValueError, NULL);

@@ -22,7 +22,7 @@ static PyObject *ptfkit_python_euptf2_batch(PyObject *module, PyObject *args) {
         Py_DECREF(in);
         return NULL;
     }
-    const ptfkit_euptf2_contract *contract = model->detail_contract;
+    const ptfkit_euptf2_model *contract = model;
     Py_ssize_t count = (Py_ssize_t)contract->inputs;
     Py_ssize_t size = (Py_ssize_t)(contract->means + contract->components * nq);
     Py_buffer buffers[9 + 391] = {{0}};
@@ -67,7 +67,7 @@ static PyObject *ptfkit_python_euptf2_batch(PyObject *module, PyObject *args) {
             if (i < count)
                 memcpy(&x[i], addresses[i], sizeof(double));
         }
-        status = ptfkit_euptf2_predict(model, x, (size_t)count, p, nq, mean, contract->means,
+        status = ptfkit_detail_qrf_predict(model, x, (size_t)count, p, nq, mean, contract->means,
                                        quantiles, contract->components * nq);
         if (status != PTFKIT_MODEL_OK)
             break;

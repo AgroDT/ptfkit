@@ -1,4 +1,4 @@
-//! Specification verification through the public external-model APIs.
+//! Specification verification through the public model APIs.
 use crate::{
     model::{CompiledFunction, CompiledInput, ToleranceSource},
     neural::public::{Files, file},
@@ -15,11 +15,10 @@ pub(crate) fn render(functions: &[CompiledFunction]) -> Files {
     for (slug, functions) in crate::targets::group_by_source(&functions) {
         let mut rust = String::from("\n#[cfg(test)]\nmod qrf_verification {\n");
         let mut c = format!(
-            "#include <ptfkit/{slug}.h>\n#include \"support/close_enough.h\"\n#include \"support/qrf_models.h\"\nint main(void) {{const char *directory=qrf_test_directory();if(!directory)return 77;\n"
+            "#include <ptfkit/{slug}.h>\n#include \"support/close_enough.h\"\nint main(void) {{\n"
         );
-        let mut cpp = format!(
-            "#include \"support/close_enough.h\"\n#include \"support/qrf_models.h\"\nimport ptfkit.{slug};\nint main(){{const char *directory=qrf_test_directory();if(!directory)return 77;\n"
-        );
+        let mut cpp =
+            format!("#include \"support/close_enough.h\"\nimport ptfkit.{slug};\nint main(){{\n");
         for resolved in functions {
             let function = &resolved.entry.spec.functions[resolved.function_index];
             let binding = function
@@ -38,51 +37,72 @@ pub(crate) fn render(functions: &[CompiledFunction]) -> Files {
                     convert_case::Casing::to_case(&ty, convert_case::Case::Snake)
                 )
             });
-            let filename = format!("{model}.ptfq");
+            let ni = function.inputs.len();
+            let no = function.outputs.fields().len();
+            let args = (0..ni)
+                .map(|i| format!("x[{i}]"))
+                .collect::<Vec<_>>()
+                .join(",");
+            writeln!(rust,"#[test] fn {name}(){{let model=crate::models::Euptf2Model::builtin({model:?}).unwrap();for (x,y) in [").unwrap();
+            let table = format!(
+                "{{static const struct{{double x[{ni}],y[{no}];}}cases[]={{\n// clang-format off\n"
+            );
+            c.push_str(&table);
+            cpp.push_str(&table);
             for case in &resolved.verification_cases {
-                let inputs = case
+                let x = case
                     .inputs
                     .iter()
                     .map(|value| match value {
-                        CompiledInput::Number(value) => format!("{value:?}"),
-                        _ => unreachable!("QRF predictors are numeric"),
+                        CompiledInput::Number(n) => format!("{n:?}"),
+                        _ => unreachable!(),
                     })
                     .collect::<Vec<_>>()
                     .join(",");
-                writeln!(rust,"#[test]\n#[ignore = \"requires PTFKIT_QRF_MODELS; run mise run qrf:verify <models>\"]\nfn {name}_{}(){{let directory=std::env::var_os(\"PTFKIT_QRF_MODELS\").expect(\"PTFKIT_QRF_MODELS must name the imported model directory\");let model=crate::models::Euptf2Model::load({model:?},std::path::PathBuf::from(directory).join({filename:?})).expect(\"load authenticated verification model\");let result=model.{name}({inputs}).unwrap();",case.id).unwrap();
-                writeln!(c,"{{char *path=qrf_test_path(directory,{model:?});ptfkit_euptf2_model *model=NULL;ptfkit_model_status status=ptfkit_euptf2_load({model:?},path,&model);free(path);if(status!=PTFKIT_MODEL_OK){{fprintf(stderr,\"cannot load {model}: status %d\\n\",(int)status);return 1;}}{ct} result;status={name}(model,{inputs},&result);if(status!=PTFKIT_MODEL_OK){{fprintf(stderr,\"{name}: status %d\\n\",(int)status);ptfkit_euptf2_free(model);return 1;}}").unwrap();
-                writeln!(cpp,"{{char *path=qrf_test_path(directory,{model:?});auto model=ptfkit::Euptf2Model::load({model:?},path);free(path);const auto result=model.{name}({inputs});").unwrap();
-                for ((field, expected), tolerance) in function
-                    .outputs
-                    .fields()
+                let y = case
+                    .expected
                     .iter()
-                    .zip(&case.expected)
-                    .zip(&resolved.output_tolerances)
-                {
-                    let source = match &tolerance.source {
-                        ToleranceSource::Registry => "registry".to_owned(),
-                        ToleranceSource::SourceOverride(location) => {
-                            format!("source override: {location}")
-                        }
-                    };
-                    let args = format!(
-                        "result.{}, {expected:?}, {:?}, {:?}, {:?}, {:?}, {source:?}",
-                        field.name,
-                        tolerance.absolute,
-                        tolerance.relative,
-                        tolerance.quantity,
-                        tolerance.unit
-                    );
-                    writeln!(rust, "crate::test_support::assert_close({args});").unwrap();
-                    let case_id = format!("{name}/{}", case.id);
-                    let assertion = format!("assert_close({args}, {case_id:?});\n");
-                    c.push_str(&assertion);
-                    cpp.push_str(&assertion);
-                }
-                rust.push_str("}\n");
-                c.push_str("ptfkit_euptf2_free(model);}\n");
-                cpp.push_str("}\n");
+                    .map(|v| format!("{v:?}"))
+                    .collect::<Vec<_>>()
+                    .join(",");
+                writeln!(rust, "([{x}],[{y}]),").unwrap();
+                let row = format!("            {{{{{x}}}, {{{y}}}}},\n");
+                c.push_str(&row);
+                cpp.push_str(&row);
             }
+            writeln!(rust, "]{{let result=model.{name}({args}).unwrap();").unwrap();
+            writeln!(c,"// clang-format on\n}};const ptfkit_euptf2_model *model=ptfkit_euptf2_builtin({model:?});for(size_t i=0;i<sizeof(cases)/sizeof(cases[0]);i++){{const double *x=cases[i].x,*y=cases[i].y;{ct} result;if({name}(model,{args},&result)!=PTFKIT_MODEL_OK)return 1;").unwrap();
+            writeln!(cpp,"// clang-format on\n}};const auto model=ptfkit::Euptf2Model::builtin({model:?});for(const auto &row:cases){{const auto &x=row.x;const auto &y=row.y;const auto result=model.{name}({args});").unwrap();
+            for (i, (field, tolerance)) in function
+                .outputs
+                .fields()
+                .iter()
+                .zip(&resolved.output_tolerances)
+                .enumerate()
+            {
+                let source = match &tolerance.source {
+                    ToleranceSource::Registry => "registry".to_owned(),
+                    ToleranceSource::SourceOverride(location) => {
+                        format!("source override: {location}")
+                    }
+                };
+                let args = format!(
+                    "result.{}, y[{i}], {:?}, {:?}, {:?}, {:?}, {source:?}",
+                    field.name,
+                    tolerance.absolute,
+                    tolerance.relative,
+                    tolerance.quantity,
+                    tolerance.unit
+                );
+                writeln!(rust, "crate::test_support::assert_close({args});").unwrap();
+                let case_id = name;
+                let assertion = format!("assert_close({args}, {case_id:?});\n");
+                c.push_str(&assertion);
+                cpp.push_str(&assertion);
+            }
+            rust.push_str("}}\n");
+            c.push_str("}}\n");
+            cpp.push_str("}}\n");
         }
         rust.push_str("}\n");
         c.push_str("return 0;}\n");

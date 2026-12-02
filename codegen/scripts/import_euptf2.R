@@ -1,75 +1,56 @@
-# Offline export of authenticated ranger state. No fitting or random sampling.
+# Import one trained object into a NumPy structured array.
+# Pass the output path followed by one package RData file, or archived components in order.
 args <- commandArgs(trailingOnly = TRUE)
-write_u32 <- function(x, output) writeBin(as.integer(x), output, size=4, endian="little")
-write_forest <- function(model, features, output) {
+stopifnot(length(args) >= 2L)
+objects <- lapply(args[-1L], function(path) {
+    env <- new.env(parent = emptyenv())
+    name <- load(path, envir = env)
+    stopifnot(length(name) == 1L)
+    env[[name]]
+})
+forests <- if (length(objects) == 1L && !inherits(objects[[1]], "ranger")) objects[[1]] else objects
+trees <- sum(vapply(forests, function(m) as.integer(m$num.trees), integer(1)))
+roots <- vector("list", trees)
+branches <- vector("list", trees)
+tree_index <- 0L
+next_node <- trees
+for (model in forests) {
     forest <- model$forest
-    stopifnot(inherits(model,"ranger"), inherits(forest,"ranger.forest"),
-              identical(forest$treetype,"Regression"), model$num.trees == 200,
-              identical(forest$independent.variable.names,features), all(forest$is.ordered),
-              is.matrix(model$random.node.values), ncol(model$random.node.values) == model$num.trees)
-    write_u32(model$num.trees, output)
+    stopifnot(inherits(model, "ranger"), identical(forest$treetype, "Regression"),
+              all(forest$is.ordered), model$num.trees == 200L)
     for (tree in seq_len(model$num.trees)) {
         children <- forest$child.nodeIDs[[tree]]
-        variables <- forest$split.varIDs[[tree]]
-        values <- forest$split.values[[tree]]
-        count <- length(values)
-        stopifnot(length(children)==2L, all(lengths(children)==count),
-                  length(variables)==count, count<=nrow(model$random.node.values), all(is.finite(values)))
-        if (!is.null(forest$dependent.varID)) variables <- variables - (variables > forest$dependent.varID)
-        left <- children[[1]]
-        right <- children[[2]]
-        leaf <- left==0 & right==0
-        internal <- !leaf
-        stopifnot(all(left[internal] > (seq_len(count)-1L)[internal]),
-                  all(right[internal] > (seq_len(count)-1L)[internal]),
-                  all(left[internal]<count), all(right[internal]<count),
-                  all(left[internal]!=right[internal]), all(variables[internal] %in% seq.int(0,length(features)-1L)))
-        parents <- tabulate(c(left[internal],right[internal])+1L, nbins=count)
-        stopifnot(parents[1]==0L, all(parents[-1]==1L))
-        sample <- numeric(count)
-        sample[leaf] <- model$random.node.values[which(leaf),tree]
-        stopifnot(all(is.finite(sample)))
-        variables[leaf] <- -1L
-        integers <- writeBin(as.integer(rbind(left,right,variables)), raw(), size=4, endian="little")
-        numbers <- writeBin(as.double(rbind(values,sample)), raw(), size=8, endian="little")
-        write_u32(count, output)
-        writeBin(as.vector(rbind(matrix(integers,nrow=12),matrix(numbers,nrow=16))),output)
+        left <- children[[1L]]
+        right <- children[[2L]]
+        value <- forest$split.values[[tree]]
+        feature <- forest$split.varIDs[[tree]]
+        if (!is.null(forest$dependent.varID)) feature <- feature - (feature > forest$dependent.varID)
+        leaf <- left == 0L
+        stopifnot(all(leaf == (right == 0L)), all(lengths(children) == length(value)))
+        sample <- numeric(length(value))
+        sample[leaf] <- model$random.node.values[which(leaf), tree]
+        stopifnot(all(is.finite(value)), all(is.finite(sample[leaf])),
+                  all(feature[!leaf] >= 0L & feature[!leaf] < length(forest$independent.variable.names)),
+                  all(left[!leaf] > which(!leaf) - 1L & left[!leaf] < length(value)),
+                  all(right[!leaf] > which(!leaf) - 1L & right[!leaf] < length(value)))
+        feature[leaf] <- 0L
+        left[!leaf] <- next_node + left[!leaf] - 1L
+        right[!leaf] <- next_node + right[!leaf] - 1L
+        ints <- writeBin(as.integer(rbind(left, right, feature)), raw(), size = 4L, endian = "little")
+        vals <- writeBin(as.double(rbind(value, sample)), raw(), size = 8L, endian = "little")
+        nodes <- rbind(matrix(ints, nrow = 12L), matrix(vals, nrow = 16L))
+        tree_index <- tree_index + 1L
+        roots[[tree_index]] <- nodes[, 1L]
+        branches[[tree_index]] <- as.vector(nodes[, -1L, drop = FALSE])
+        next_node <- next_node + length(value) - 1L
     }
 }
-if (length(args)==2L) {
-    environment <- new.env(parent=emptyenv())
-    stopifnot(identical(load(args[1],envir=environment),"THS_PTF01"))
-    output <- file(args[2],open="wb")
-    writeBin(charToRaw("PTFKQF01"),output)
-    write_u32(1,output)
-    write_forest(environment$THS_PTF01,c("USSAND","USSILT","USCLAY","DEPTH_M"),output)
-    close(output)
-} else {
-    stopifnot(length(args)==4L, args[1]=="collection", dir.exists(args[4]))
-    plan <- read.csv(args[3],stringsAsFactors=FALSE)
-    for (row in seq_len(nrow(plan))) {
-        entry <- plan[row,]
-        paths <- strsplit(entry$file,";",fixed=TRUE)[[1]]
-        originals <- strsplit(entry$original,";",fixed=TRUE)[[1]]
-        stopifnot(length(paths)==length(originals))
-        objects <- lapply(seq_along(paths),function(i) {
-            environment <- new.env(parent=emptyenv())
-            stopifnot(identical(load(paths[i],envir=environment),originals[i]))
-            environment[[originals[i]]]
-        })
-        object <- if(length(objects)==1L) objects[[1]] else objects
-        components <- if (inherits(object,"ranger")) list(object) else object
-        features <- strsplit(entry$features,";",fixed=TRUE)[[1]]
-        transforms <- as.integer(strsplit(entry$transforms,";",fixed=TRUE)[[1]])
-        stopifnot(length(components)==length(transforms))
-        output <- file(file.path(args[4],paste0(entry$name,".ptfq")),open="wb")
-        writeBin(charToRaw("PTFKQF02"),output)
-        write_u32(c(entry$id,length(features),length(components)),output)
-        for (component in seq_along(components)) {
-            write_u32(transforms[component],output)
-            write_forest(components[[component]],features,output)
-        }
-        close(output)
-        cat(entry$name,"converted\n")
-    }
-}
+dtype <- "[('left', '<u4'), ('right', '<u4'), ('feature', '<u4'), ('value', '<f8'), ('sample', '<f8')]"
+header <- sprintf("{'descr': %s, 'fortran_order': False, 'shape': (%d,), }", dtype, next_node)
+header <- paste0(header, strrep(" ", (-(11L + nchar(header))) %% 64L), "\n")
+out <- file(args[1L], "wb")
+writeBin(c(as.raw(0x93), charToRaw("NUMPY"), as.raw(c(1L, 0L))), out)
+writeBin(nchar(header), out, size = 2L, endian = "little")
+writeBin(charToRaw(header), out)
+for (node in c(roots, branches)) writeBin(node, out)
+close(out)
