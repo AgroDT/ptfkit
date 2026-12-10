@@ -54,7 +54,7 @@ Documentation = "https://agrodt.github.io/ptfkit/"
 
 [project.optional-dependencies]
 hf = [
-    "huggingface-hub>=1,<2",
+    "huggingface-hub>=0.36.2,<3",
 ]
 
 [dependency-groups]
