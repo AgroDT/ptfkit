@@ -24,6 +24,10 @@ pub(crate) struct Spec {
     pub(crate) scope: Scope,
     #[serde(default)]
     pub(crate) generation: Generation,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) qrf_weights: Option<QrfWeights>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) qrf_selection: Option<QrfSelection>,
     #[serde(default)]
     pub(crate) scientific_notes: String,
     pub(crate) functions: Vec<Function>,
@@ -36,6 +40,8 @@ struct RawSpec {
     scope: Scope,
     #[serde(default)]
     generation: Generation,
+    qrf_weights: Option<QrfWeights>,
+    qrf_selection: Option<QrfSelection>,
     #[serde(default)]
     scientific_notes: String,
     #[serde(default, rename = "$defs")]
@@ -252,6 +258,8 @@ impl<'de> Deserialize<'de> for Spec {
             source: raw.source,
             scope: raw.scope,
             generation: raw.generation,
+            qrf_weights: raw.qrf_weights,
+            qrf_selection: raw.qrf_selection,
             scientific_notes: raw.scientific_notes,
             functions,
         })

@@ -104,11 +104,10 @@ mise run generate-check
 The command regenerates the targets through the normal pipeline and reports
 added, removed, or modified generated files.
 
-### Preparing bundled models
+### Preparing model builds and tests
 
-Rosetta3 uses a NumPy array. EU-PTF v2 uses one compressed NumPy archive
-with an array per published model. Both live under `specs/models/`.
-The publication YAML defines the calculation and its verification cases.
+Rosetta3 uses a NumPy array under `specs/models/`. The publication YAML defines
+each calculation and its verification cases.
 
 ```sh
 mise run models:prepare
@@ -116,13 +115,29 @@ mise run models:prepare
 
 The target build and test tasks run preparation automatically. Run it explicitly
 before direct Cargo, Python or CMake builds in a checkout. Preparation writes
-model arrays, target-specific verification tables and the EU-PTF v2 license into
-the target directories. The native C and C++ tests use the same tables.
+model arrays and target-specific verification tables into the target
+directories. The native C and C++ tests use the same tables.
 `generate-check` verifies the committed APIs and test harnesses.
 
 Release CI runs preparation before packaging. The crate, sdist and native SDK
-include the data and license needed to build independently. Codegen's neural
-verification example requires both Rust and C compilers.
+include the bundled Rosetta3 data needed to build independently.
+Codegen's neural verification example requires both Rust and C compilers.
+Set `PTFKIT_EUPTF2_WEIGHTS_DIR` to a directory of pinned EU-PTF v2 weights for
+the cross-target scientific tests. See [EU-PTF v2 parameters](euptf2-collection.md).
+
+Each QRF publication defines one collection identified by its source slug.
+Set `qrf_model.file` to the relative NPY path for each model and add
+`qrf_weights` when the collection has a pinned Hugging Face revision.
+If `qrf_selection.api_name` is set, it names the generated native collection API.
+Generation works with the specification alone. Target test adapters resolve
+the weights directory for the publication being verified.
+
+For a QRF collection with a published recommendation table, declare
+`qrf_selection.required_predictors` and the distinct predictor sets in
+`qrf_selection.sets`. Each set names its remaining predictors and maps every
+target to a model declared in the same source. Set `qrf_model.target` on each
+of these models. The recommendation table and the predictors accepted by each
+forest are independent source data.
 
 ### Generation conventions
 

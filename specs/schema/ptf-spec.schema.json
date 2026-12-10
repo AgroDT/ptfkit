@@ -9,6 +9,8 @@
     "source": { "$ref": "#/$defs/source" },
     "scope": { "$ref": "#/$defs/commonScope" },
     "generation": { "$ref": "#/$defs/generation" },
+    "qrf_weights": { "$ref": "#/$defs/qrfWeights" },
+    "qrf_selection": { "$ref": "#/$defs/qrfSelection" },
     "$defs": { "$ref": "#/$defs/sourceDefinitions" },
     "scientific_notes": { "type": "string" },
     "functions": {
@@ -18,6 +20,52 @@
     }
   },
   "$defs": {
+    "qrfSelectionIdentifier": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "qrfPredictorNames": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" }
+    },
+    "qrfSelection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_predictors", "sets"],
+      "properties": {
+        "api_name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "required_predictors": { "$ref": "#/$defs/qrfPredictorNames" },
+        "sets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "optional_predictors", "models"],
+            "properties": {
+              "name": { "$ref": "#/$defs/qrfSelectionIdentifier" },
+              "optional_predictors": { "$ref": "#/$defs/qrfPredictorNames" },
+              "models": {
+                "type": "object",
+                "minProperties": 1,
+                "propertyNames": { "$ref": "#/$defs/qrfSelectionIdentifier" },
+                "additionalProperties": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "qrfWeights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hf_repo", "revision"],
+      "properties": {
+        "hf_repo": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*$" },
+        "revision": { "type": "string", "pattern": "^[0-9a-f]{40}$" }
+      }
+    },
     "generation": {
       "type": "object",
       "additionalProperties": false,
@@ -665,7 +713,7 @@
           "type": "object",
           "additionalProperties": false,
           "required": [
-            "artifact",
+            "file",
             "trees",
             "name",
             "means",
@@ -673,14 +721,15 @@
           ],
           "properties": {
             "trees": {"type": "integer", "minimum": 1},
-            "artifact": {
+            "file": {
               "type": "string",
-              "minLength": 1
+              "pattern": "^([A-Za-z0-9_][A-Za-z0-9_.-]*/)*[A-Za-z0-9_][A-Za-z0-9_.-]*\\.npy$"
             },
             "name": {
               "type": "string",
               "minLength": 1
             },
+            "target": { "$ref": "#/$defs/qrfSelectionIdentifier" },
             "means": {
               "type": "array",
               "minItems": 1,
@@ -738,10 +787,6 @@
                   }
                 }
               }
-            },
-            "c_result": {
-              "type": "string",
-              "pattern": "^[a-z][a-z0-9_]*$"
             }
           }
         }

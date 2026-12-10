@@ -66,3 +66,10 @@ mod comparator_tests {
         }
     }
 }
+
+pub(crate) fn qrf_weights_dir(source: &str) -> Option<std::ffi::OsString> {
+    match source {
+        "szabo_weynants_weber2021" => std::env::var_os("PTFKIT_EUPTF2_WEIGHTS_DIR"),
+        _ => None,
+    }
+}

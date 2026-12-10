@@ -1,4 +1,5 @@
 //! Combine scientific bindings with formula bindings from the same publication.
+
 use super::native;
 use crate::{model::Entry, neural::public::Files, output::GeneratedFile};
 use std::{collections::BTreeSet, fmt::Write, path::Path};
@@ -56,7 +57,11 @@ pub(super) fn combine(
     let path = format!("ptfkit/{slug}.py");
     publication(&mut qrf.python, &path).path = format!("ptfkit/_qrf_{slug}.py").into();
     let formula = publication(python, &path);
-    let mut names = BTreeSet::new();
+    let mut names = if entry.spec.qrf_selection.is_some() {
+        BTreeSet::from(["QrfCollection".to_string(), "QrfInputs".to_string()])
+    } else {
+        BTreeSet::from(["QrfModel".to_string()])
+    };
     for function in entry
         .spec
         .functions
@@ -64,6 +69,17 @@ pub(super) fn combine(
         .filter(|f| crate::qrf::enabled(f))
     {
         names.insert(function.result_class().unwrap().to_string());
+        if let Some(target) = function
+            .implementation
+            .as_ref()
+            .and_then(|implementation| implementation.qrf_model.as_ref())
+            .and_then(|model| model.target.as_deref())
+            .filter(|_| entry.spec.qrf_selection.is_some())
+        {
+            let (_, selector) = crate::qrf::target_names(target);
+            names.insert(format!("Prepared{selector}"));
+            names.insert(selector);
+        }
     }
     for name in names {
         writeln!(

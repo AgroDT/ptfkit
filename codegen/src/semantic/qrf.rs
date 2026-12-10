@@ -1,4 +1,5 @@
 //! Resolve raw QRF summaries in the ordinary expression scope.
+
 use super::*;
 
 #[derive(Clone, Debug, PartialEq)]

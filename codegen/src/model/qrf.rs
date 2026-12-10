@@ -1,15 +1,40 @@
-//! Bundled QRF parameters and bindings for specification-defined calculations.
+//! QRF parameters and bindings for specification-defined calculations.
+
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
+pub(crate) struct QrfWeights {
+    pub(crate) hf_repo: String,
+    pub(crate) revision: String,
+}
+
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct QrfSelection {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) api_name: Option<String>,
+    pub(crate) required_predictors: Vec<String>,
+    pub(crate) sets: Vec<QrfSelectionSet>,
+}
+
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct QrfSelectionSet {
+    pub(crate) name: String,
+    pub(crate) optional_predictors: Vec<String>,
+    pub(crate) models: BTreeMap<String, String>,
+}
+
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
 pub(crate) struct QrfModel {
-    pub(crate) artifact: String,
+    pub(crate) file: String,
     pub(crate) trees: usize,
     pub(crate) name: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub(crate) c_result: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) target: Option<String>,
     pub(crate) means: Vec<QrfMean>,
     pub(crate) quantiles: Vec<QrfQuantiles>,
 }

@@ -1,11 +1,116 @@
 source:
-  summary: Original EU-PTF v2 hydraulic predictions with native QRF uncertainty and bundled parameters.
+  summary: Original EU-PTF v2 predictions with native QRF uncertainty and Hugging Face model weights.
   citation_apa: Szabó, B., Weynants, M., & Weber, T. K. D. (2021). Updated European hydraulic pedotransfer
     functions with communicated uncertainties in the predicted variables (euptfv2). Geoscientific Model
     Development, 14, 151-175.
   doi:
     identifier: 10.5194/gmd-14-151-2021
     url: https://doi.org/10.5194/gmd-14-151-2021
+qrf_weights:
+  hf_repo: AgroDT/euptf2
+  revision: 0d4e892b189a3fce905ea2c96850da9d53b928df
+# The row names are predictor set IDs. Model names identify the selected forests.
+# Source: euptf2 1.0.0, donotbuild/table11.csv, f22c38f7e73819ad23d7f6ff00b970288a7d57d0.
+qrf_selection:
+  api_name: euptf2
+  required_predictors: [ussand, ussilt, usclay, depth_m]
+  sets:
+  - name: PTF01
+    optional_predictors: []
+    models: {THS: THS_PTF01, FC_2: FC_2_PTF01, FC: FC_PTF01, WP: WP_PTF01, AWC_2: AWC_2_PTF01, AWC: AWC_PTF01, KS: KS_PTF01, VG: VG_PTF01, MVG: MVG_PTF01}
+  - name: PTF02
+    optional_predictors: [oc]
+    models: {THS: THS_PTF02, FC_2: FC_2_PTF02, FC: FC_PTF02, WP: WP_PTF02, AWC_2: AWC_2_PTF02, AWC: AWC_PTF01, KS: KS_PTF02, VG: VG_PTF02, MVG: MVG_PTF02}
+  - name: PTF03
+    optional_predictors: [bd]
+    models: {THS: THS_PTF03, FC_2: FC_2_PTF03, FC: FC_PTF01, WP: WP_PTF01, AWC_2: AWC_2_PTF03, AWC: AWC_PTF01, KS: KS_PTF01, VG: VG_PTF03, MVG: MVG_PTF01}
+  - name: PTF04
+    optional_predictors: [caco3]
+    models: {THS: THS_PTF04, FC_2: FC_2_PTF01, FC: FC_PTF01, WP: WP_PTF01, AWC_2: AWC_2_PTF01, AWC: AWC_PTF01, KS: KS_PTF01, VG: VG_PTF04, MVG: MVG_PTF04}
+  - name: PTF05
+    optional_predictors: [ph_h2o]
+    models: {THS: THS_PTF05, FC_2: FC_2_PTF01, FC: FC_PTF01, WP: WP_PTF01, AWC_2: AWC_2_PTF01, AWC: AWC_PTF01, KS: KS_PTF01, VG: VG_PTF05, MVG: MVG_PTF05}
+  - name: PTF06
+    optional_predictors: [cec]
+    models: {THS: THS_PTF01, FC_2: FC_2_PTF01, FC: FC_PTF06, WP: WP_PTF01, AWC_2: AWC_2_PTF01, AWC: AWC_PTF01, KS: KS_PTF01, VG: VG_PTF06, MVG: MVG_PTF06}
+  - name: PTF07
+    optional_predictors: [oc, bd]
+    models: {THS: THS_PTF03, FC_2: FC_2_PTF03, FC: FC_PTF02, WP: WP_PTF02, AWC_2: AWC_2_PTF03, AWC: AWC_PTF03, KS: KS_PTF02, VG: VG_PTF07, MVG: MVG_PTF02}
+  - name: PTF08
+    optional_predictors: [oc, caco3]
+    models: {THS: THS_PTF02, FC_2: FC_2_PTF02, FC: FC_PTF02, WP: WP_PTF02, AWC_2: AWC_2_PTF02, AWC: AWC_PTF01, KS: KS_PTF02, VG: VG_PTF08, MVG: MVG_PTF02}
+  - name: PTF09
+    optional_predictors: [oc, ph_h2o]
+    models: {THS: THS_PTF02, FC_2: FC_2_PTF02, FC: FC_PTF02, WP: WP_PTF02, AWC_2: AWC_2_PTF02, AWC: AWC_PTF01, KS: KS_PTF02, VG: VG_PTF09, MVG: MVG_PTF02}
+  - name: PTF10
+    optional_predictors: [oc, cec]
+    models: {THS: THS_PTF02, FC_2: FC_2_PTF06, FC: FC_PTF02, WP: WP_PTF02, AWC_2: AWC_2_PTF02, AWC: AWC_PTF01, KS: KS_PTF02, VG: VG_PTF10, MVG: MVG_PTF02}
+  - name: PTF11
+    optional_predictors: [bd, caco3]
+    models: {THS: THS_PTF03, FC_2: FC_2_PTF03, FC: FC_PTF03, WP: WP_PTF01, AWC_2: AWC_2_PTF03, AWC: AWC_PTF01, KS: KS_PTF01, VG: VG_PTF11, MVG: MVG_PTF04}
+  - name: PTF12
+    optional_predictors: [bd, ph_h2o]
+    models: {THS: THS_PTF03, FC_2: FC_2_PTF03, FC: FC_PTF03, WP: WP_PTF01, AWC_2: AWC_2_PTF03, AWC: AWC_PTF01, KS: KS_PTF05, VG: VG_PTF12, MVG: MVG_PTF12}
+  - name: PTF13
+    optional_predictors: [bd, cec]
+    models: {THS: THS_PTF03, FC_2: FC_2_PTF13, FC: FC_PTF06, WP: WP_PTF01, AWC_2: AWC_2_PTF03, AWC: AWC_PTF01, KS: KS_PTF01, VG: VG_PTF13, MVG: MVG_PTF13}
+  - name: PTF14
+    optional_predictors: [caco3, ph_h2o]
+    models: {THS: THS_PTF05, FC_2: FC_2_PTF05, FC: FC_PTF04, WP: WP_PTF01, AWC_2: AWC_2_PTF01, AWC: AWC_PTF01, KS: KS_PTF05, VG: VG_PTF14, MVG: MVG_PTF04}
+  - name: PTF15
+    optional_predictors: [caco3, cec]
+    models: {THS: THS_PTF04, FC_2: FC_2_PTF04, FC: FC_PTF04, WP: WP_PTF01, AWC_2: AWC_2_PTF01, AWC: AWC_PTF01, KS: KS_PTF01, VG: VG_PTF15, MVG: MVG_PTF04}
+  - name: PTF16
+    optional_predictors: [ph_h2o, cec]
+    models: {THS: THS_PTF05, FC_2: FC_2_PTF05, FC: FC_PTF06, WP: WP_PTF01, AWC_2: AWC_2_PTF01, AWC: AWC_PTF01, KS: KS_PTF01, VG: VG_PTF16, MVG: MVG_PTF06}
+  - name: PTF17
+    optional_predictors: [oc, bd, caco3]
+    models: {THS: THS_PTF03, FC_2: FC_2_PTF07, FC: FC_PTF02, WP: WP_PTF07, AWC_2: AWC_2_PTF03, AWC: AWC_PTF03, KS: KS_PTF02, VG: VG_PTF11, MVG: MVG_PTF02}
+  - name: PTF18
+    optional_predictors: [oc, bd, ph_h2o]
+    models: {THS: THS_PTF03, FC_2: FC_2_PTF07, FC: FC_PTF02, WP: WP_PTF07, AWC_2: AWC_2_PTF03, AWC: AWC_PTF03, KS: KS_PTF02, VG: VG_PTF12, MVG: MVG_PTF02}
+  - name: PTF19
+    optional_predictors: [oc, bd, cec]
+    models: {THS: THS_PTF03, FC_2: FC_2_PTF13, FC: FC_PTF07, WP: WP_PTF07, AWC_2: AWC_2_PTF03, AWC: AWC_PTF03, KS: KS_PTF02, VG: VG_PTF13, MVG: MVG_PTF02}
+  - name: PTF20
+    optional_predictors: [oc, caco3, ph_h2o]
+    models: {THS: THS_PTF02, FC_2: FC_2_PTF02, FC: FC_PTF02, WP: WP_PTF02, AWC_2: AWC_2_PTF02, AWC: AWC_PTF01, KS: KS_PTF02, VG: VG_PTF09, MVG: MVG_PTF20}
+  - name: PTF21
+    optional_predictors: [oc, caco3, cec]
+    models: {THS: THS_PTF02, FC_2: FC_2_PTF08, FC: FC_PTF04, WP: WP_PTF08, AWC_2: AWC_2_PTF02, AWC: AWC_PTF01, KS: KS_PTF02, VG: VG_PTF21, MVG: MVG_PTF21}
+  - name: PTF22
+    optional_predictors: [oc, ph_h2o, cec]
+    models: {THS: THS_PTF02, FC_2: FC_2_PTF09, FC: FC_PTF09, WP: WP_PTF02, AWC_2: AWC_2_PTF02, AWC: AWC_PTF01, KS: KS_PTF02, VG: VG_PTF22, MVG: MVG_PTF02}
+  - name: PTF23
+    optional_predictors: [bd, caco3, ph_h2o]
+    models: {THS: THS_PTF03, FC_2: FC_2_PTF03, FC: FC_PTF03, WP: WP_PTF01, AWC_2: AWC_2_PTF03, AWC: AWC_PTF01, KS: KS_PTF05, VG: VG_PTF11, MVG: MVG_PTF23}
+  - name: PTF24
+    optional_predictors: [bd, caco3, cec]
+    models: {THS: THS_PTF03, FC_2: FC_2_PTF11, FC: FC_PTF11, WP: WP_PTF01, AWC_2: AWC_2_PTF03, AWC: AWC_PTF01, KS: KS_PTF01, VG: VG_PTF24, MVG: MVG_PTF04}
+  - name: PTF25
+    optional_predictors: [bd, ph_h2o, cec]
+    models: {THS: THS_PTF03, FC_2: FC_2_PTF12, FC: FC_PTF11, WP: WP_PTF01, AWC_2: AWC_2_PTF03, AWC: AWC_PTF01, KS: KS_PTF05, VG: VG_PTF25, MVG: MVG_PTF12}
+  - name: PTF26
+    optional_predictors: [caco3, ph_h2o, cec]
+    models: {THS: THS_PTF05, FC_2: FC_2_PTF05, FC: FC_PTF14, WP: WP_PTF05, AWC_2: AWC_2_PTF01, AWC: AWC_PTF01, KS: KS_PTF05, VG: VG_PTF15, MVG: MVG_PTF04}
+  - name: PTF27
+    optional_predictors: [oc, bd, caco3, ph_h2o]
+    models: {THS: THS_PTF03, FC_2: FC_2_PTF07, FC: FC_PTF02, WP: WP_PTF07, AWC_2: AWC_2_PTF03, AWC: AWC_PTF03, KS: KS_PTF02, VG: VG_PTF11, MVG: MVG_PTF27}
+  - name: PTF28
+    optional_predictors: [oc, bd, caco3, cec]
+    models: {THS: THS_PTF03, FC_2: FC_2_PTF11, FC: FC_PTF07, WP: WP_PTF17, AWC_2: AWC_2_PTF03, AWC: AWC_PTF03, KS: KS_PTF02, VG: VG_PTF24, MVG: MVG_PTF28}
+  - name: PTF29
+    optional_predictors: [oc, bd, ph_h2o, cec]
+    models: {THS: THS_PTF03, FC_2: FC_2_PTF12, FC: FC_PTF07, WP: WP_PTF07, AWC_2: AWC_2_PTF03, AWC: AWC_PTF03, KS: KS_PTF02, VG: VG_PTF29, MVG: MVG_PTF29}
+  - name: PTF30
+    optional_predictors: [oc, caco3, ph_h2o, cec]
+    models: {THS: THS_PTF02, FC_2: FC_2_PTF09, FC: FC_PTF08, WP: WP_PTF02, AWC_2: AWC_2_PTF02, AWC: AWC_PTF01, KS: KS_PTF02, VG: VG_PTF21, MVG: MVG_PTF20}
+  - name: PTF31
+    optional_predictors: [bd, caco3, ph_h2o, cec]
+    models: {THS: THS_PTF03, FC_2: FC_2_PTF11, FC: FC_PTF06, WP: WP_PTF05, AWC_2: AWC_2_PTF03, AWC: AWC_PTF01, KS: KS_PTF05, VG: VG_PTF24, MVG: MVG_PTF12}
+  - name: PTF32
+    optional_predictors: [oc, bd, caco3, ph_h2o, cec]
+    models: {THS: THS_PTF03, FC_2: FC_2_PTF18, FC: FC_PTF07, WP: WP_PTF09, AWC_2: AWC_2_PTF03, AWC: AWC_PTF03, KS: KS_PTF02, VG: VG_PTF29, MVG: MVG_PTF27}
 scope:
   territory: European soils represented by subsets of the EU-HYDI inventory; no extrapolation validation
     is asserted.
@@ -17,7 +122,7 @@ scientific_notes: 'Original predictor units and USDA particle sizes follow the p
   support the exact upstream type-7 quantile algorithm. Parameters and quantiles are marginal; no joint
   parameter distribution or uncertainty for derived M is claimed. The 78 model groups (77 packaged objects
   and the four separately archived VG_PTF26 forests) must not be confused with the package selection aliases
-  for 32 predictor combinations. Parameters are bundled.'
+  for 32 predictor combinations. Parameters are provided as individual NumPy files.'
 $defs:
   Euptf2Awc2Statistics:
     type: record
@@ -892,10 +997,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: awc_2_ptf01.npy
       trees: 200
       name: AWC_2_PTF01
-      c_result: ptfkit_euptf2_awc_2_statistics
+      target: AWC_2
       means:
       - name: AWC_2
         variable: mean
@@ -1056,10 +1161,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: awc_2_ptf02.npy
       trees: 200
       name: AWC_2_PTF02
-      c_result: ptfkit_euptf2_awc_2_statistics
+      target: AWC_2
       means:
       - name: AWC_2
         variable: mean
@@ -1225,10 +1330,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: awc_2_ptf03.npy
       trees: 200
       name: AWC_2_PTF03
-      c_result: ptfkit_euptf2_awc_2_statistics
+      target: AWC_2
       means:
       - name: AWC_2
         variable: mean
@@ -1394,10 +1499,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: awc_ptf01.npy
       trees: 200
       name: AWC_PTF01
-      c_result: ptfkit_euptf2_awc_statistics
+      target: AWC
       means:
       - name: AWC
         variable: mean
@@ -1558,10 +1663,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: awc_ptf03.npy
       trees: 200
       name: AWC_PTF03
-      c_result: ptfkit_euptf2_awc_statistics
+      target: AWC
       means:
       - name: AWC
         variable: mean
@@ -1727,10 +1832,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_2_ptf01.npy
       trees: 200
       name: FC_2_PTF01
-      c_result: ptfkit_euptf2_fc_2_statistics
+      target: FC_2
       means:
       - name: FC_2
         variable: mean
@@ -1891,10 +1996,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_2_ptf02.npy
       trees: 200
       name: FC_2_PTF02
-      c_result: ptfkit_euptf2_fc_2_statistics
+      target: FC_2
       means:
       - name: FC_2
         variable: mean
@@ -2060,10 +2165,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_2_ptf03.npy
       trees: 200
       name: FC_2_PTF03
-      c_result: ptfkit_euptf2_fc_2_statistics
+      target: FC_2
       means:
       - name: FC_2
         variable: mean
@@ -2229,10 +2334,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_2_ptf04.npy
       trees: 200
       name: FC_2_PTF04
-      c_result: ptfkit_euptf2_fc_2_statistics
+      target: FC_2
       means:
       - name: FC_2
         variable: mean
@@ -2398,10 +2503,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_2_ptf05.npy
       trees: 200
       name: FC_2_PTF05
-      c_result: ptfkit_euptf2_fc_2_statistics
+      target: FC_2
       means:
       - name: FC_2
         variable: mean
@@ -2567,10 +2672,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_2_ptf06.npy
       trees: 200
       name: FC_2_PTF06
-      c_result: ptfkit_euptf2_fc_2_statistics
+      target: FC_2
       means:
       - name: FC_2
         variable: mean
@@ -2737,10 +2842,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_2_ptf07.npy
       trees: 200
       name: FC_2_PTF07
-      c_result: ptfkit_euptf2_fc_2_statistics
+      target: FC_2
       means:
       - name: FC_2
         variable: mean
@@ -2911,10 +3016,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_2_ptf08.npy
       trees: 200
       name: FC_2_PTF08
-      c_result: ptfkit_euptf2_fc_2_statistics
+      target: FC_2
       means:
       - name: FC_2
         variable: mean
@@ -3085,10 +3190,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_2_ptf09.npy
       trees: 200
       name: FC_2_PTF09
-      c_result: ptfkit_euptf2_fc_2_statistics
+      target: FC_2
       means:
       - name: FC_2
         variable: mean
@@ -3259,10 +3364,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_2_ptf11.npy
       trees: 200
       name: FC_2_PTF11
-      c_result: ptfkit_euptf2_fc_2_statistics
+      target: FC_2
       means:
       - name: FC_2
         variable: mean
@@ -3433,10 +3538,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_2_ptf12.npy
       trees: 200
       name: FC_2_PTF12
-      c_result: ptfkit_euptf2_fc_2_statistics
+      target: FC_2
       means:
       - name: FC_2
         variable: mean
@@ -3607,10 +3712,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_2_ptf13.npy
       trees: 200
       name: FC_2_PTF13
-      c_result: ptfkit_euptf2_fc_2_statistics
+      target: FC_2
       means:
       - name: FC_2
         variable: mean
@@ -3782,10 +3887,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_2_ptf18.npy
       trees: 200
       name: FC_2_PTF18
-      c_result: ptfkit_euptf2_fc_2_statistics
+      target: FC_2
       means:
       - name: FC_2
         variable: mean
@@ -3961,10 +4066,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_ptf01.npy
       trees: 200
       name: FC_PTF01
-      c_result: ptfkit_euptf2_fc_statistics
+      target: FC
       means:
       - name: FC
         variable: mean
@@ -4125,10 +4230,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_ptf02.npy
       trees: 200
       name: FC_PTF02
-      c_result: ptfkit_euptf2_fc_statistics
+      target: FC
       means:
       - name: FC
         variable: mean
@@ -4294,10 +4399,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_ptf03.npy
       trees: 200
       name: FC_PTF03
-      c_result: ptfkit_euptf2_fc_statistics
+      target: FC
       means:
       - name: FC
         variable: mean
@@ -4463,10 +4568,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_ptf04.npy
       trees: 200
       name: FC_PTF04
-      c_result: ptfkit_euptf2_fc_statistics
+      target: FC
       means:
       - name: FC
         variable: mean
@@ -4632,10 +4737,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_ptf06.npy
       trees: 200
       name: FC_PTF06
-      c_result: ptfkit_euptf2_fc_statistics
+      target: FC
       means:
       - name: FC
         variable: mean
@@ -4802,10 +4907,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_ptf07.npy
       trees: 200
       name: FC_PTF07
-      c_result: ptfkit_euptf2_fc_statistics
+      target: FC
       means:
       - name: FC
         variable: mean
@@ -4976,10 +5081,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_ptf08.npy
       trees: 200
       name: FC_PTF08
-      c_result: ptfkit_euptf2_fc_statistics
+      target: FC
       means:
       - name: FC
         variable: mean
@@ -5150,10 +5255,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_ptf09.npy
       trees: 200
       name: FC_PTF09
-      c_result: ptfkit_euptf2_fc_statistics
+      target: FC
       means:
       - name: FC
         variable: mean
@@ -5324,10 +5429,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_ptf11.npy
       trees: 200
       name: FC_PTF11
-      c_result: ptfkit_euptf2_fc_statistics
+      target: FC
       means:
       - name: FC
         variable: mean
@@ -5498,10 +5603,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: fc_ptf14.npy
       trees: 200
       name: FC_PTF14
-      c_result: ptfkit_euptf2_fc_statistics
+      target: FC
       means:
       - name: FC
         variable: mean
@@ -5672,10 +5777,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: ks_ptf01.npy
       trees: 200
       name: KS_PTF01
-      c_result: ptfkit_euptf2_ks_statistics
+      target: KS
       means:
       - name: KS
         variable: mean
@@ -5836,10 +5941,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: ks_ptf02.npy
       trees: 200
       name: KS_PTF02
-      c_result: ptfkit_euptf2_ks_statistics
+      target: KS
       means:
       - name: KS
         variable: mean
@@ -6005,10 +6110,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: ks_ptf05.npy
       trees: 200
       name: KS_PTF05
-      c_result: ptfkit_euptf2_ks_statistics
+      target: KS
       means:
       - name: KS
         variable: mean
@@ -6174,10 +6279,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: mvg_ptf01.npy
       trees: 200
       name: MVG_PTF01
-      c_result: ptfkit_euptf2_mvg_statistics
+      target: MVG
       means:
       - name: THS
         variable: ths_mean
@@ -6671,10 +6776,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: mvg_ptf02.npy
       trees: 200
       name: MVG_PTF02
-      c_result: ptfkit_euptf2_mvg_statistics
+      target: MVG
       means:
       - name: THS
         variable: ths_mean
@@ -7173,10 +7278,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: mvg_ptf04.npy
       trees: 200
       name: MVG_PTF04
-      c_result: ptfkit_euptf2_mvg_statistics
+      target: MVG
       means:
       - name: THS
         variable: ths_mean
@@ -7675,10 +7780,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: mvg_ptf05.npy
       trees: 200
       name: MVG_PTF05
-      c_result: ptfkit_euptf2_mvg_statistics
+      target: MVG
       means:
       - name: THS
         variable: ths_mean
@@ -8177,10 +8282,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: mvg_ptf06.npy
       trees: 200
       name: MVG_PTF06
-      c_result: ptfkit_euptf2_mvg_statistics
+      target: MVG
       means:
       - name: THS
         variable: ths_mean
@@ -8680,10 +8785,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: mvg_ptf12.npy
       trees: 200
       name: MVG_PTF12
-      c_result: ptfkit_euptf2_mvg_statistics
+      target: MVG
       means:
       - name: THS
         variable: ths_mean
@@ -9187,10 +9292,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: mvg_ptf13.npy
       trees: 200
       name: MVG_PTF13
-      c_result: ptfkit_euptf2_mvg_statistics
+      target: MVG
       means:
       - name: THS
         variable: ths_mean
@@ -9695,10 +9800,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: mvg_ptf20.npy
       trees: 200
       name: MVG_PTF20
-      c_result: ptfkit_euptf2_mvg_statistics
+      target: MVG
       means:
       - name: THS
         variable: ths_mean
@@ -10207,10 +10312,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: mvg_ptf21.npy
       trees: 200
       name: MVG_PTF21
-      c_result: ptfkit_euptf2_mvg_statistics
+      target: MVG
       means:
       - name: THS
         variable: ths_mean
@@ -10720,10 +10825,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: mvg_ptf23.npy
       trees: 200
       name: MVG_PTF23
-      c_result: ptfkit_euptf2_mvg_statistics
+      target: MVG
       means:
       - name: THS
         variable: ths_mean
@@ -11232,10 +11337,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: mvg_ptf27.npy
       trees: 200
       name: MVG_PTF27
-      c_result: ptfkit_euptf2_mvg_statistics
+      target: MVG
       means:
       - name: THS
         variable: ths_mean
@@ -11749,10 +11854,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: mvg_ptf28.npy
       trees: 200
       name: MVG_PTF28
-      c_result: ptfkit_euptf2_mvg_statistics
+      target: MVG
       means:
       - name: THS
         variable: ths_mean
@@ -12267,10 +12372,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: mvg_ptf29.npy
       trees: 200
       name: MVG_PTF29
-      c_result: ptfkit_euptf2_mvg_statistics
+      target: MVG
       means:
       - name: THS
         variable: ths_mean
@@ -12785,10 +12890,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: ths_ptf01.npy
       trees: 200
       name: THS_PTF01
-      c_result: ptfkit_euptf2_ths_statistics
+      target: THS
       means:
       - name: THS
         variable: mean
@@ -12949,10 +13054,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: ths_ptf02.npy
       trees: 200
       name: THS_PTF02
-      c_result: ptfkit_euptf2_ths_statistics
+      target: THS
       means:
       - name: THS
         variable: mean
@@ -13118,10 +13223,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: ths_ptf03.npy
       trees: 200
       name: THS_PTF03
-      c_result: ptfkit_euptf2_ths_statistics
+      target: THS
       means:
       - name: THS
         variable: mean
@@ -13287,10 +13392,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: ths_ptf04.npy
       trees: 200
       name: THS_PTF04
-      c_result: ptfkit_euptf2_ths_statistics
+      target: THS
       means:
       - name: THS
         variable: mean
@@ -13456,10 +13561,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: ths_ptf05.npy
       trees: 200
       name: THS_PTF05
-      c_result: ptfkit_euptf2_ths_statistics
+      target: THS
       means:
       - name: THS
         variable: mean
@@ -13625,10 +13730,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: vg_ptf01.npy
       trees: 200
       name: VG_PTF01
-      c_result: ptfkit_euptf2_vg_statistics
+      target: VG
       means:
       - name: THS
         variable: ths_mean
@@ -14002,10 +14107,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: vg_ptf02.npy
       trees: 200
       name: VG_PTF02
-      c_result: ptfkit_euptf2_vg_statistics
+      target: VG
       means:
       - name: THS
         variable: ths_mean
@@ -14384,10 +14489,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: vg_ptf03.npy
       trees: 200
       name: VG_PTF03
-      c_result: ptfkit_euptf2_vg_statistics
+      target: VG
       means:
       - name: THS
         variable: ths_mean
@@ -14766,10 +14871,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: vg_ptf04.npy
       trees: 200
       name: VG_PTF04
-      c_result: ptfkit_euptf2_vg_statistics
+      target: VG
       means:
       - name: THS
         variable: ths_mean
@@ -15148,10 +15253,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: vg_ptf05.npy
       trees: 200
       name: VG_PTF05
-      c_result: ptfkit_euptf2_vg_statistics
+      target: VG
       means:
       - name: THS
         variable: ths_mean
@@ -15530,10 +15635,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: vg_ptf06.npy
       trees: 200
       name: VG_PTF06
-      c_result: ptfkit_euptf2_vg_statistics
+      target: VG
       means:
       - name: THS
         variable: ths_mean
@@ -15913,10 +16018,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: vg_ptf07.npy
       trees: 200
       name: VG_PTF07
-      c_result: ptfkit_euptf2_vg_statistics
+      target: VG
       means:
       - name: THS
         variable: ths_mean
@@ -16300,10 +16405,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: vg_ptf08.npy
       trees: 200
       name: VG_PTF08
-      c_result: ptfkit_euptf2_vg_statistics
+      target: VG
       means:
       - name: THS
         variable: ths_mean
@@ -16687,10 +16792,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: vg_ptf09.npy
       trees: 200
       name: VG_PTF09
-      c_result: ptfkit_euptf2_vg_statistics
+      target: VG
       means:
       - name: THS
         variable: ths_mean
@@ -17074,10 +17179,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: vg_ptf10.npy
       trees: 200
       name: VG_PTF10
-      c_result: ptfkit_euptf2_vg_statistics
+      target: VG
       means:
       - name: THS
         variable: ths_mean
@@ -17462,10 +17567,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: vg_ptf11.npy
       trees: 200
       name: VG_PTF11
-      c_result: ptfkit_euptf2_vg_statistics
+      target: VG
       means:
       - name: THS
         variable: ths_mean
@@ -17849,10 +17954,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: vg_ptf12.npy
       trees: 200
       name: VG_PTF12
-      c_result: ptfkit_euptf2_vg_statistics
+      target: VG
       means:
       - name: THS
         variable: ths_mean
@@ -18236,10 +18341,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: vg_ptf13.npy
       trees: 200
       name: VG_PTF13
-      c_result: ptfkit_euptf2_vg_statistics
+      target: VG
       means:
       - name: THS
         variable: ths_mean
@@ -18624,10 +18729,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: vg_ptf14.npy
       trees: 200
       name: VG_PTF14
-      c_result: ptfkit_euptf2_vg_statistics
+      target: VG
       means:
       - name: THS
         variable: ths_mean
@@ -19011,10 +19116,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: vg_ptf15.npy
       trees: 200
       name: VG_PTF15
-      c_result: ptfkit_euptf2_vg_statistics
+      target: VG
       means:
       - name: THS
         variable: ths_mean
@@ -19399,10 +19504,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: vg_ptf16.npy
       trees: 200
       name: VG_PTF16
-      c_result: ptfkit_euptf2_vg_statistics
+      target: VG
       means:
       - name: THS
         variable: ths_mean
@@ -19787,10 +19892,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: vg_ptf21.npy
       trees: 200
       name: VG_PTF21
-      c_result: ptfkit_euptf2_vg_statistics
+      target: VG
       means:
       - name: THS
         variable: ths_mean
@@ -20180,10 +20285,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: vg_ptf22.npy
       trees: 200
       name: VG_PTF22
-      c_result: ptfkit_euptf2_vg_statistics
+      target: VG
       means:
       - name: THS
         variable: ths_mean
@@ -20573,10 +20678,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: vg_ptf24.npy
       trees: 200
       name: VG_PTF24
-      c_result: ptfkit_euptf2_vg_statistics
+      target: VG
       means:
       - name: THS
         variable: ths_mean
@@ -20966,10 +21071,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: vg_ptf25.npy
       trees: 200
       name: VG_PTF25
-      c_result: ptfkit_euptf2_vg_statistics
+      target: VG
       means:
       - name: THS
         variable: ths_mean
@@ -21359,10 +21464,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: vg_ptf29.npy
       trees: 200
       name: VG_PTF29
-      c_result: ptfkit_euptf2_vg_statistics
+      target: VG
       means:
       - name: THS
         variable: ths_mean
@@ -21757,10 +21862,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: wp_ptf01.npy
       trees: 200
       name: WP_PTF01
-      c_result: ptfkit_euptf2_wp_statistics
+      target: WP
       means:
       - name: WP
         variable: mean
@@ -21921,10 +22026,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: wp_ptf02.npy
       trees: 200
       name: WP_PTF02
-      c_result: ptfkit_euptf2_wp_statistics
+      target: WP
       means:
       - name: WP
         variable: mean
@@ -22090,10 +22195,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: wp_ptf05.npy
       trees: 200
       name: WP_PTF05
-      c_result: ptfkit_euptf2_wp_statistics
+      target: WP
       means:
       - name: WP
         variable: mean
@@ -22259,10 +22364,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: wp_ptf07.npy
       trees: 200
       name: WP_PTF07
-      c_result: ptfkit_euptf2_wp_statistics
+      target: WP
       means:
       - name: WP
         variable: mean
@@ -22433,10 +22538,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: wp_ptf08.npy
       trees: 200
       name: WP_PTF08
-      c_result: ptfkit_euptf2_wp_statistics
+      target: WP
       means:
       - name: WP
         variable: mean
@@ -22607,10 +22712,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: wp_ptf09.npy
       trees: 200
       name: WP_PTF09
-      c_result: ptfkit_euptf2_wp_statistics
+      target: WP
       means:
       - name: WP
         variable: mean
@@ -22781,10 +22886,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: wp_ptf17.npy
       trees: 200
       name: WP_PTF17
-      c_result: ptfkit_euptf2_wp_statistics
+      target: WP
       means:
       - name: WP
         variable: mean
@@ -22960,10 +23065,10 @@ functions:
   status: implemented
   implementation:
     qrf_model:
-      artifact: ../models/euptf2.npz
+      file: vg_ptf26.npy
       trees: 200
       name: VG_PTF26
-      c_result: ptfkit_euptf2_vg_statistics
+      target: VG
       means:
       - name: THS
         variable: ths_mean

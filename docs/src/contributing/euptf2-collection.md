@@ -5,10 +5,12 @@ commit `f22c38f7e73819ad23d7f6ff00b970288a7d57d0`) and the authors'
 [scientific archive](https://doi.org/10.5281/zenodo.3759443) (v2.0.0).
 The four VG_PTF26 components come from the scientific archive. The other
 77 models come from the package. The package declares GPL-3.
-See `specs/models/EUPTF2-LICENSE.txt` for the upstream license.
+The pinned Hugging Face revision includes the GPL v3 license for the weights.
 
-The compressed `specs/models/euptf2.npz` archive contains 78 arrays keyed by
-the lowercase published model names. Each array stores the trained nodes for one model. The first 200
+The [Hugging Face model repository](https://huggingface.co/AgroDT/euptf2)
+contains 78 NumPy arrays. The publication specification pins the repository
+commit and lists the relative file for each model. Each array stores the trained
+nodes for one model. The first 200
 rows per component are its tree roots, with all roots preceding non-root
 nodes. Child indices are absolute row indices. A zero left child denotes a
 leaf. Columns store the two child indices, split feature index, split
@@ -16,12 +18,33 @@ threshold or terminal mean, and terminal response sample. Splits use the
 inclusive lower branch. The generator takes predictor order, output
 transformations and quantile probabilities from the publication YAML.
 
-To reproduce the archive, pass the package data directory and the scientific
-archive's VG_EUHYDI directory to the importer (base R and Info-ZIP).
+To reproduce the files, pass the package data directory, the scientific
+archive's VG_EUHYDI directory and the output directory to the base R importer.
 
 ```sh
-Rscript codegen/scripts/import_euptf2.R /path/to/euptf2/data /path/to/suggested_PTFs/VG_EUHYDI specs/models/euptf2.npz
+Rscript codegen/scripts/import_euptf2.R /path/to/euptf2/data /path/to/suggested_PTFs/VG_EUHYDI /path/to/weights
 ```
+
+## Recommended models
+
+The specification records the 32 predictor sets and nine target columns used
+by `which_PTF()` in the pinned euptf2 package. Predictor set IDs identify
+rows in the table. Each cell names the canonical forest recommended for that
+target, using the local `KS_PTFnn` spelling for the package's
+`log10KS_PTFnn` objects. Every cell contains a recommendation. The table
+references 77 forests. Select `VG_PTF26` by its model name to use the forest
+from the scientific archive.
+
+The predictor set `PTF25` includes PSD, depth, bulk density, pH in water and
+cation exchange capacity. Its `FC` cell recommends `FC_PTF11`, whose
+predictors include calcium carbonate. The specification preserves the
+published recommendation and the forest's actual input contract.
+
+Sources for the mapping are the [pinned R package table][selection-table] and
+[Table 11 in the article][paper-table].
+
+[selection-table]: https://github.com/tkdweber/euptf2/blob/f22c38f7e73819ad23d7f6ff00b970288a7d57d0/donotbuild/table11.csv
+[paper-table]: https://gmd.copernicus.org/articles/14/151/2021/#T11
 
 ## Independent verification
 
@@ -30,5 +53,15 @@ cases in `verification_cases`. Each target runs the same inputs and expected
 statistics through the named public methods. The declared absolute and relative
 tolerances allow for binary64 rounding in averaging and output transformations.
 
-`mise run models:prepare` also emits test tables and copies the upstream
-license into the three distributions. C and C++ share the same test table.
+`mise run models:prepare` emits the verification tables. C and C++ share
+the same test table. The SDK installs the license and attribution beside
+the weights when `PTFKIT_BUNDLE_EUPTF2_WEIGHTS` is enabled.
+
+To fetch the pinned files for local tests, run the SDK download script from the
+repository root and export the same directory for the test runners.
+
+```sh
+export PTFKIT_EUPTF2_WEIGHTS_DIR=/path/to/weights
+cmake "-DPTFKIT_EUPTF2_WEIGHTS_DIR=$PTFKIT_EUPTF2_WEIGHTS_DIR" \
+  -P targets/ptfkit-native/cmake/DownloadEuptf2.cmake
+```

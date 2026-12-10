@@ -1,5 +1,6 @@
 //! Generate QRF composition from the ordinary semantic expression graph.
-use super::public_euptf2::Contract;
+
+use super::collection::Contract;
 use crate::{
     model::{Entry, QrfModel},
     semantic::{self, Expr, Reference, VariableValue},
@@ -44,13 +45,10 @@ fn depends_on_quantile(expr: &Expr, dependencies: &[bool]) -> bool {
     }
 }
 
-pub(super) fn validate(
-    entry: &Entry,
-    index: usize,
-    contract: &Contract,
-) -> Result<(), ComputationError> {
+pub(super) fn validate(entry: &Entry, contract: &Contract) -> Result<(), ComputationError> {
+    let index = contract.function_index;
     let function = &entry.spec.functions[index];
-    let declaration = model(entry, index)?;
+    let declaration = contract.model;
     let invalid = || ComputationError::Contract {
         function: function.name.clone(),
     };
@@ -71,11 +69,8 @@ pub(super) fn validate(
             .iter()
             .flat_map(|q| q.probabilities.keys().map(String::as_str)),
     );
-    if declaration.name != contract.name
-        || contract.inputs == 0
-        || contract.means == 0
-        || contract.components == 0
-        || function.inputs.len() != contract.inputs
+    if contract.inputs == 0
+        || declaration.means.is_empty()
         || function
             .inputs
             .iter()
@@ -101,7 +96,7 @@ pub(super) fn validate(
         let dependent = match &variable.value {
             VariableValue::Expression(expr) => depends_on_quantile(expr, &dependencies),
             VariableValue::Qrf(stats) => {
-                if stats.component >= contract.components
+                if stats.component >= declaration.quantiles.len()
                     || stats.arguments.len() != contract.inputs
                 {
                     return Err(invalid());
@@ -169,26 +164,23 @@ fn expression(expr: &Expr, ir: &semantic::Function, rust: bool) -> anyhow::Resul
     }
 }
 
-pub(super) fn render(
-    entry: &Entry,
-    index: usize,
-    contract: &Contract,
-    rust: bool,
-) -> anyhow::Result<String> {
-    validate(entry, index, contract)?;
-    let declaration = model(entry, index)?;
+pub(super) fn render(entry: &Entry, contract: &Contract, rust: bool) -> anyhow::Result<String> {
+    validate(entry, contract)?;
+    let index = contract.function_index;
+    let declaration = contract.model;
     let ir = entry.implementations[index].as_ref().unwrap();
     let id = contract.id;
     let nm = declaration.means.len();
     let nc = declaration.quantiles.len();
     let nq = declaration.quantiles[0].probabilities.len();
+    let outputs = nm + nc * nq;
     let mut text = if rust {
         format!(
-            "fn calculation_{id}(_ptfkit_model:&Euptf2Model, _ptfkit_inputs:&[f64], _ptfkit_probabilities:&[f64])->Result<Euptf2Prediction,ModelError>{{\nlet mut _ptfkit_means=vec![f64::NAN;{nm}];let mut _ptfkit_quantiles=vec![vec![f64::NAN;_ptfkit_probabilities.len()];{nc}];\n"
+            "fn calculation_{id}(_ptfkit_model:&QrfForest, _ptfkit_inputs:&[f64], _ptfkit_probabilities:&[f64],_ptfkit_samples:&mut Vec<f64>)->Result<QrfPrediction,ModelError>{{\nlet mut _ptfkit_prediction=QrfPrediction::new({outputs});\n"
         )
     } else {
         format!(
-            "PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_{id}(const ptfkit_euptf2_model *_ptfkit_model,const double *_ptfkit_inputs,double *_ptfkit_means,double *_ptfkit_quantiles){{\nconst size_t _ptfkit_nq={nq};\n"
+            "PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_{id}(const ptfkit_qrf_model *_ptfkit_model,const double *_ptfkit_inputs,double *_ptfkit_means,double *_ptfkit_quantiles,double *_ptfkit_samples){{\nconst size_t _ptfkit_nq={nq};\n"
         )
     };
     for (i, input) in ir.inputs.iter().enumerate() {
@@ -203,7 +195,7 @@ pub(super) fn render(
     for (i, variable) in ir.variables.iter().enumerate() {
         if matches!(variable.value, VariableValue::Qrf(_)) {
             if rust {
-                writeln!(text, "let mut _ptfkit_cache{i}=(f64::NAN,Vec::new());")?;
+                writeln!(text, "let mut _ptfkit_cache{i}=(f64::NAN,[f64::NAN;{nq}]);")?;
             } else {
                 writeln!(
                     text,
@@ -215,7 +207,7 @@ pub(super) fn render(
     text.push_str(if rust {
         "for (_ptfkit_j,_) in _ptfkit_probabilities.iter().enumerate(){\n"
     } else {
-        "for(size_t _ptfkit_j=0;_ptfkit_j<_ptfkit_nq;++_ptfkit_j){\n"
+        "\nfor(size_t _ptfkit_j=0;_ptfkit_j<_ptfkit_nq;++_ptfkit_j){\n"
     });
     for (i, variable) in ir.variables.iter().enumerate() {
         let name = &variable.name;
@@ -229,15 +221,35 @@ pub(super) fn render(
                     .join(",");
                 let component = stats.component;
                 if rust {
+                    let check = if stats
+                        .arguments
+                        .iter()
+                        .all(|arg| matches!(arg, Expr::Reference(Reference::Input(_))))
+                    {
+                        ""
+                    } else {
+                        "if _ptfkit_arguments.iter().any(|value|value.is_nan()){return Err(ModelError);}"
+                    };
                     writeln!(
                         text,
-                        "if _ptfkit_j==0{{_ptfkit_cache{i}=_ptfkit_model.statistics({component}, &[{arguments}],_ptfkit_probabilities)?;}}\nstruct Summary{i}{{mean:f64,quantile:f64}}\nlet {name}=Summary{i}{{mean:_ptfkit_cache{i}.0,quantile:_ptfkit_cache{i}.1[_ptfkit_j]}};"
+                        "if _ptfkit_j==0{{let _ptfkit_arguments=[{arguments}];{check}_ptfkit_cache{i}.0=_ptfkit_model.statistics({component}, &_ptfkit_arguments,_ptfkit_probabilities,&mut _ptfkit_cache{i}.1,_ptfkit_samples)?;}}\n\nstruct Summary{i}{{mean:f64,quantile:f64}}\n\nlet {name}=Summary{i}{{mean:_ptfkit_cache{i}.0,quantile:_ptfkit_cache{i}.1[_ptfkit_j]}};"
                     )?;
                 } else {
                     let count = stats.arguments.len();
+                    let check = if stats
+                        .arguments
+                        .iter()
+                        .all(|arg| matches!(arg, Expr::Reference(Reference::Input(_))))
+                    {
+                        String::new()
+                    } else {
+                        format!(
+                            "for (size_t j=0;j<{count};++j){{if(isnan(_ptfkit_arguments{i}[j])){{return PTFKIT_MODEL_INPUT;}}}}"
+                        )
+                    };
                     writeln!(
                         text,
-                        "if(_ptfkit_j==0){{const double _ptfkit_arguments{i}[]={{{arguments}}};ptfkit_model_status _ptfkit_status=ptfkit_detail_qrf_statistics(_ptfkit_model,{component},_ptfkit_arguments{i},{count},_ptfkit_model->default_probabilities,_ptfkit_nq,&_ptfkit_mean{i},_ptfkit_quantiles{i});if(_ptfkit_status!=PTFKIT_MODEL_OK)return _ptfkit_status;}}\nconst struct{{double mean,quantile;}}{name}={{_ptfkit_mean{i},_ptfkit_quantiles{i}[_ptfkit_j]}};"
+                        "if(_ptfkit_j==0){{const double _ptfkit_arguments{i}[]={{{arguments}}};{check}ptfkit_model_status _ptfkit_status=ptfkit_detail_qrf_statistics(_ptfkit_model,{component},_ptfkit_arguments{i},{count},_ptfkit_model->default_probabilities,_ptfkit_nq,&_ptfkit_mean{i},_ptfkit_quantiles{i},_ptfkit_samples);if(_ptfkit_status!=PTFKIT_MODEL_OK){{return _ptfkit_status;}}}}\n\nconst struct{{double mean,quantile;}}{name}={{_ptfkit_mean{i},_ptfkit_quantiles{i}[_ptfkit_j]}};"
                     )?;
                 }
             }
@@ -254,33 +266,38 @@ pub(super) fn render(
         }
     }
     for (i, output) in declaration.means.iter().enumerate() {
-        writeln!(
-            text,
-            "if{}{{_ptfkit_means[{i}]={};}}",
-            if rust {
-                " _ptfkit_j==0"
-            } else {
-                "(_ptfkit_j==0)"
-            },
-            output.variable
-        )?;
+        let assignment = if rust {
+            format!(
+                "if _ptfkit_j==0{{_ptfkit_prediction.values[{i}]={};}}",
+                output.variable
+            )
+        } else {
+            format!(
+                "if(_ptfkit_j==0){{_ptfkit_means[{i}]={};}}",
+                output.variable
+            )
+        };
+        writeln!(text, "{assignment}")?;
     }
     for (i, output) in declaration.quantiles.iter().enumerate() {
-        writeln!(
-            text,
-            "_ptfkit_quantiles[{}]={};",
-            if rust {
-                format!("{i}][_ptfkit_j")
-            } else {
-                format!("{i}*_ptfkit_nq+_ptfkit_j")
-            },
-            output.variable
-        )?;
+        let assignment = if rust {
+            format!(
+                "_ptfkit_prediction.values[{}+_ptfkit_j]={};",
+                nm + i * nq,
+                output.variable
+            )
+        } else {
+            format!(
+                "_ptfkit_quantiles[{i}*_ptfkit_nq+_ptfkit_j]={};",
+                output.variable
+            )
+        };
+        writeln!(text, "{assignment}")?;
     }
     text.push_str(if rust {
-        "}\nOk(Euptf2Prediction{mean:_ptfkit_means,quantiles:_ptfkit_quantiles})}\n"
+        "}\nOk(_ptfkit_prediction)}\n\n"
     } else {
-        "}\nreturn PTFKIT_MODEL_OK;}\n"
+        "}\n\nreturn PTFKIT_MODEL_OK;\n}\n\n"
     });
     Ok(text)
 }

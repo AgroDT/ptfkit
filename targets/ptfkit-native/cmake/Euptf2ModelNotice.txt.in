@@ -1,0 +1,6 @@
+EU-PTF v2 trained parameters are distributed under GPL-3.0-only. See LICENSE.
+Authors: Brigitta Szabó, Melanie Weynants and Tobias K. D. Weber.
+Original models: https://github.com/tkdweber/euptf2/tree/1.0.0
+Scientific archive: https://doi.org/10.5281/zenodo.3759443
+Publication: https://doi.org/10.5194/gmd-14-151-2021
+Packaged revision: https://huggingface.co/@PTFKIT_EUPTF2_REPO@/tree/@PTFKIT_EUPTF2_REVISION@

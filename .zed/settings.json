@@ -1,6 +1,17 @@
 {
+  "lsp": {
+    "rust-analyzer": {
+      "initialization_options": {
+        "cargo": {
+          "features": "all"
+        }
+      }
+    }
+  },
   "languages": {
     "Python": {
+      // Run mise run python:sync to populate targets/ptfkit-py/.venv with all
+      // extras for the ptfkit-py toolchain. Zed selects toolchains per subproject.
       "language_servers": [
         // Enable ty and ruff,
         // Other built-in servers (basedpyright, pyright, pylsp)

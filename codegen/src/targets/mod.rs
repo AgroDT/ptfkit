@@ -2,6 +2,7 @@
 
 mod catalog;
 mod native;
+pub(crate) use native::c_result_name;
 mod python;
 mod qrf_mixed;
 mod reference;
@@ -149,6 +150,7 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
     let mut rust = rust::render_with_definitions(&compiled, &definitions)?;
     let mut python = python::render_with_definitions(&compiled, &definitions)?;
     let mut native = native::render_with_definitions(&compiled, &definitions)?;
+    let mut native_cmake = Vec::new();
     let formula_sources = compiled.iter().map(|f| f.entry.slug.as_str()).collect();
     if let Some(models) = {
         let mut files = crate::neural::public::render(&entries, &formula_sources)?;
@@ -221,6 +223,7 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
         native.c_tests.extend(models.c_tests);
         native.cpp_tests.extend(models.cpp_tests);
         native.c_headers.extend(models.c);
+        native_cmake.extend(models.cmake);
         native.cpp_modules.extend(models.cpp);
         python.extension.extend(models.extension);
         python.wrappers.extend(models.python);
@@ -264,6 +267,7 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
             Output::new(&output::PYTHON_WRAPPER, python.wrappers),
             Output::new(&output::PYTHON_TEST, python_tests),
             Output::new(&output::NATIVE_C, native.c_headers),
+            Output::new(&output::NATIVE_CMAKE, native_cmake),
             Output::new(&output::NATIVE_CPP_MODULE, native.cpp_modules),
             Output::new(&output::NATIVE_C_TEST, native.c_tests),
             Output::new(&output::NATIVE_CPP_TEST, native.cpp_tests),

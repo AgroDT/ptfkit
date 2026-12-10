@@ -35,5 +35,5 @@ usage = 'arg "<upstream>" help="Path to the upstream checkout"'
 run = 'uv run --no-project --with numpy==2.4.3 python codegen/scripts/import_rosetta3.py --upstream "{{ usage.upstream }}"'
 
 ["models:prepare"]
-description = "Prepare exact typed model arrays for builds and distribution"
+description = "Prepare exact model arrays and verification cases"
 run = "cargo run --manifest-path codegen/Cargo.toml -- prepare-models"

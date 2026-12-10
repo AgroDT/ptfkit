@@ -56,6 +56,30 @@ To disable the inline hint, disable the crate's default features:
 ptfkit = { version = "0.2", default-features = false }
 ```
 
+## EU-PTF v2
+
+Prepare a prediction with either a published recommendation or an explicit PTF.
+
+```rust
+use ptfkit::models::{Awc2, Euptf2, Euptf2BatchInputs, Euptf2Inputs};
+
+let euptf2 = Euptf2::from_dir("path/to/weights");
+
+// Sand, silt, clay and organic carbon are mass percentages. Depth is in cm.
+let soil = Euptf2Inputs::new(1.0, 53.0, 46.0, 60.0).with_oc(1.69);
+let prepared = euptf2.prepare_awc2(Awc2::Auto, &soil)?;
+let statistics = prepared.calc()?;
+
+let batch = Euptf2BatchInputs::new(&[1.0, 3.4], &[53.0, 58.1], &[46.0, 38.6], &[60.0, 20.0]);
+let results = euptf2.prepare_awc2_batch(Awc2::Ptf01, batch)?.calc()?;
+# Ok::<(), Box<dyn std::error::Error>>(())
+```
+
+Preparation resolves the PTF and validates its inputs. Calls on the same
+collection reuse loaded forests. Enable the `hf` feature to use
+`Euptf2::download()?` with the pinned Hugging Face Hub revision.
+Set `HF_HUB_OFFLINE=1` to reuse the existing Hub cache offline.
+
 ## Documentation
 
 - [Rust API on docs.rs](https://docs.rs/ptfkit/)

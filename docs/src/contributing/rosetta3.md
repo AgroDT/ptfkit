@@ -11,8 +11,8 @@ Retrieval recorded with the initial bundle: 2026-10-30. Upstream license:
 CC0-1.0. Upstream attributes the trained parameters to Marcel Schaap and
 Yonggen Zhang. The imported binary is redistributed under that upstream notice.
 
-Model preparation reads both Rosetta3 and EU-PTF v2. If the checkout contains Git LFS pointers, run
-`git lfs pull --include="specs/models/*.npy,specs/models/*.npz"` before preparing model data.
+Model preparation reads the Rosetta3 array. If the checkout contains a Git LFS pointer, run
+`git lfs pull --include="specs/models/rosetta3.npy"` before preparing model data.
 
 The YAML specification declares the artifact path, license,
 network dimensions, parameter ordering, scales, and scientific calculations.

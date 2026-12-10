@@ -34,7 +34,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Fetch model weights
-        run: git lfs pull --include="specs/models/*.npy,specs/models/*.npz"
+        run: git lfs pull --include="specs/models/*.npy"
 
       - name: Set up uv cache
         uses: astral-sh/setup-uv@v10.0.1
@@ -43,6 +43,9 @@ jobs:
 
       - name: Set up development toolchains
         uses: jdx/mise-action@v4
+
+      - name: Set up EU-PTF v2 weights
+        uses: ./.github/actions/setup-euptf2
 
       - name: Cache Rust dependencies and codegen artifacts
         uses: Swatinem/rust-cache@v2
@@ -60,7 +63,7 @@ jobs:
         run: mise run models:prepare
 
       - name: Sync ptfkit-py
-        run: uv sync --project targets/ptfkit-py --frozen --all-groups
+        run: uv sync --project targets/ptfkit-py --frozen --all-groups --extra hf
 
       - name: Check generated files
         run: cargo run --manifest-path codegen/Cargo.toml check-generated
@@ -116,7 +119,7 @@ jobs:
       - name: Check ptfkit-rs lint
         id: ptfkit-rs-lint
         continue-on-error: true
-        run: cargo clippy --manifest-path targets/ptfkit-rs/Cargo.toml --all-targets -- -D warnings
+        run: cargo clippy --manifest-path targets/ptfkit-rs/Cargo.toml --all-targets --features hf -- -D warnings
 
       - name: Check ptfkit-rs tests
         id: ptfkit-rs-tests
@@ -149,7 +152,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Fetch model weights
-        run: git lfs pull --include="specs/models/*.npy,specs/models/*.npz"
+        run: git lfs pull --include="specs/models/*.npy"
 
       - name: Set up uv
         uses: astral-sh/setup-uv@v10.0.1
@@ -163,6 +166,9 @@ jobs:
 
       - name: Set up development toolchains
         uses: jdx/mise-action@v4
+
+      - name: Set up EU-PTF v2 weights
+        uses: ./.github/actions/setup-euptf2
 
       - name: Prepare native model arrays
         run: mise run models:prepare
@@ -181,10 +187,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Fetch model weights
-        run: git lfs pull --include="specs/models/*.npy,specs/models/*.npz"
+        run: git lfs pull --include="specs/models/*.npy"
 
       - name: Set up development toolchains
         uses: jdx/mise-action@v4
+
+      - name: Set up EU-PTF v2 weights
+        uses: ./.github/actions/setup-euptf2
 
       - name: Configure ptfkit-native
         run: mise run native:configure
@@ -197,13 +206,21 @@ jobs:
 
       - name: Test installed SDK from a C++-only project
         run: |
-          cmake --install targets/ptfkit-native/build --prefix "$RUNNER_TEMP/ptfkit-sdk"
+          sdk="$RUNNER_TEMP/ptfkit-sdk"
+          cmake -S targets/ptfkit-native -B targets/ptfkit-native/build \
+            -DPTFKIT_BUNDLE_EUPTF2_WEIGHTS=ON \
+            "-DPTFKIT_EUPTF2_WEIGHTS_DIR=$PTFKIT_EUPTF2_WEIGHTS_DIR"
+          cmake --install targets/ptfkit-native/build --prefix "$sdk"
+          bundled_weights="$sdk/share/ptfkit/euptf2"
+          cmp "$PTFKIT_EUPTF2_WEIGHTS_DIR/LICENSE" "$bundled_weights/LICENSE"
+          test -f "$bundled_weights/MODEL_NOTICE.txt"
           cmake -S targets/ptfkit-native/tests/installed_cpp -B "$RUNNER_TEMP/ptfkit-client" \
             -DCMAKE_CXX_COMPILER="$(mise where clangxx)/bin/clang++" \
             -DCMAKE_CXX_COMPILER_CLANG_SCAN_DEPS="$(mise where clang_tools)/bin/clang-scan-deps" \
-            -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/ptfkit-sdk"
+            -DCMAKE_PREFIX_PATH="$sdk"
           cmake --build "$RUNNER_TEMP/ptfkit-client"
-          ctest --test-dir "$RUNNER_TEMP/ptfkit-client" --output-on-failure
+          PTFKIT_EUPTF2_WEIGHTS_DIR="$bundled_weights" \
+            ctest --test-dir "$RUNNER_TEMP/ptfkit-client" --output-on-failure
 
   docs:
     name: Build Documentation

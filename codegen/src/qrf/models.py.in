@@ -1,10 +1,8 @@
-"""Bundled EU-PTF v2 models."""
+"""Quantile regression forest bindings."""
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, cast, overload
+from typing import TYPE_CHECKING, Generic, NamedTuple, TypeVar, cast, overload
 
-from ptfkit import @NAMED_IMPORTS@
-from ptfkit._models import ModelInputError
 from ptfkit._qrf import ForestModel
 
 
@@ -12,8 +10,12 @@ if TYPE_CHECKING:
     from numpy import floating
     from numpy.typing import ArrayLike, NDArray
 
-__all__ = ['Euptf2Model', 'ModelInputError']
+T_co = TypeVar('T_co', covariant=True)
 
-class Euptf2Model(ForestModel):
-    """Select bundled parameters by scientific model name."""
-@NAMED_METHODS@
+@RESULTS@
+
+@SOURCE@class QrfModel(ForestModel):
+    """Predict using locally installed weights from this collection."""
+
+    _collection = '@SLUG@'
+@HF_SOURCE@@NAMED_METHODS@

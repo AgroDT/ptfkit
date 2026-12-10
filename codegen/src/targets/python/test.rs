@@ -29,20 +29,33 @@ fn module_source(slug: &str, functions: &[&CompiledFunction]) -> String {
     for resolved in functions {
         let function = &resolved.entry.spec.functions[resolved.function_index];
         if crate::neural::public::enabled(function) {
-            imports.extend([model_class.as_str(), "Estimate"]);
+            imports.extend([model_class.clone(), "Estimate".into()]);
         } else if !crate::qrf::enabled(function) {
-            imports.push(function.public_api.name.as_str());
+            imports.push(function.public_api.name.clone());
+        }
+        if let Some(binding) = qrf_binding(resolved) {
+            imports.extend([
+                "QrfCollection".to_string(),
+                "QrfInputs".to_string(),
+                binding.selector,
+            ]);
         }
         if let Some(result_class) = function.result_class() {
-            imports.push(result_class);
+            imports.push(result_class.into());
         }
         for input in &function.inputs {
             if let Some(enum_type) = input.enum_type()
                 && !enum_type.is_shared()
             {
-                imports.push(&enum_type.enum_type.name);
+                imports.push(enum_type.enum_type.name.clone());
             }
         }
+    }
+    let qrf = functions
+        .iter()
+        .any(|f| crate::qrf::enabled(&f.entry.spec.functions[f.function_index]));
+    if qrf && functions[0].entry.spec.qrf_selection.is_none() {
+        imports.push("QrfModel".into());
     }
     imports.sort_by_key(|name| natural_sort_key(name));
     imports.dedup();
@@ -51,25 +64,19 @@ fn module_source(slug: &str, functions: &[&CompiledFunction]) -> String {
     module.blank_line();
     module.line("import pytest");
     module.blank_line();
-    let qrf = functions
-        .iter()
-        .any(|f| crate::qrf::enabled(&f.entry.spec.functions[f.function_index]));
     let formula = functions
         .iter()
         .any(|f| !crate::qrf::enabled(&f.entry.spec.functions[f.function_index]));
     module.import(
         "_helpers",
         if qrf && formula {
-            "assert_close, assert_qrf_record, load_qrf_cases, prepare_vector_case"
+            "assert_close, assert_qrf_record, load_qrf_cases, prepare_vector_case, qrf_model"
         } else if qrf {
-            "assert_qrf_record, load_qrf_cases, prepare_vector_case"
+            "assert_qrf_record, load_qrf_cases, prepare_vector_case, qrf_model"
         } else {
             "assert_close, prepare_vector_case"
         },
     );
-    if qrf {
-        module.import("ptfkit.models", "Euptf2Model");
-    }
     let shared = functions
         .iter()
         .flat_map(|resolved| &resolved.entry.spec.functions[resolved.function_index].inputs)
@@ -112,6 +119,38 @@ fn module_source(slug: &str, functions: &[&CompiledFunction]) -> String {
     module.into_string()
 }
 
+struct QrfBinding {
+    method: String,
+    selector: String,
+    variant: String,
+}
+
+fn qrf_binding(resolved: &CompiledFunction) -> Option<QrfBinding> {
+    resolved.entry.spec.qrf_selection.as_ref()?;
+    let function = &resolved.entry.spec.functions[resolved.function_index];
+    let model = function.implementation.as_ref()?.qrf_model.as_ref()?;
+    let target = model.target.as_deref()?;
+    let (method, selector) = crate::qrf::target_names(target);
+    let variant = crate::qrf::variant_name(target, &model.name).to_ascii_uppercase();
+    Some(QrfBinding {
+        method,
+        selector,
+        variant,
+    })
+}
+
+fn prepared_qrf_call(resolved: &CompiledFunction, arguments: &str, out: &str) -> Option<String> {
+    let QrfBinding {
+        method,
+        selector,
+        variant,
+    } = qrf_binding(resolved)?;
+    Some(format!(
+        "qrf_model(QrfCollection, {:?}).prepare_{method}({selector}.{variant}, QrfInputs({arguments})).calc({out})",
+        resolved.entry.slug,
+    ))
+}
+
 fn function_source(
     module: &mut Module,
     resolved: &CompiledFunction,
@@ -123,7 +162,7 @@ fn function_source(
     let name = &function.public_api.name;
     let qrf = crate::qrf::enabled(function);
     let callable = if qrf {
-        format!("Euptf2Model({:?}).{name}", crate::qrf::model_name(function))
+        format!("qrf_model(QrfModel, {:?}).{name}", resolved.entry.slug)
     } else if method {
         format!("{model_class}().{name}")
     } else {
@@ -209,7 +248,11 @@ fn function_source(
                 .map(|input| format!("{}=inputs[{:?}]", input.name(), input.name()))
                 .collect::<Vec<_>>()
                 .join(", ");
-            writer.line(format_args!("result = {callable}({arguments})"));
+            if let Some(prepared) = prepared_qrf_call(resolved, &arguments, "") {
+                writer.line(format_args!("result = {prepared}"));
+            } else {
+                writer.line(format_args!("result = {callable}({arguments})"));
+            }
         } else if function
             .inputs
             .iter()
@@ -265,9 +308,13 @@ fn vector_test_source(
         writer.line(format_args!(
             "inputs, expected, _out = prepare_vector_case({cases_name}{result_cls})"
         ));
-        writer.line(format_args!(
-            "result = {callable}(**inputs{mode_arg}, out=None)"
-        ));
+        if let Some(prepared) = prepared_qrf_call(resolved, "**inputs", "") {
+            writer.line(format_args!("result = {prepared}"));
+        } else {
+            writer.line(format_args!(
+                "result = {callable}(**inputs{mode_arg}, out=None)"
+            ));
+        }
         render_expected_assertion(writer, resolved, "[0]", tolerance_name);
     });
     module.blank_line();
@@ -280,9 +327,13 @@ fn vector_test_source(
         writer.line(format_args!(
             "inputs, expected, out = prepare_vector_case({cases_name}{result_cls})"
         ));
-        writer.line(format_args!(
-            "result = {callable}(**inputs{mode_arg}, out=out)"
-        ));
+        if let Some(prepared) = prepared_qrf_call(resolved, "**inputs", "out=out") {
+            writer.line(format_args!("result = {prepared}"));
+        } else {
+            writer.line(format_args!(
+                "result = {callable}(**inputs{mode_arg}, out=out)"
+            ));
+        }
         render_out_assertion(writer, function);
         render_expected_assertion(writer, resolved, "[0]", tolerance_name);
     });

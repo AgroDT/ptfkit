@@ -2,7 +2,7 @@
 depends = ["models:prepare"]
 description = "Run Clippy for the Rust target"
 dir = "targets/ptfkit-rs"
-run = "cargo clippy --all-targets -- -D warnings"
+run = "cargo clippy --all-targets --all-features -- -D warnings"
 
 ["rust:format"]
 description = "Check Rust target formatting"
@@ -13,7 +13,7 @@ run = "cargo fmt --all --check"
 depends = ["models:prepare"]
 description = "Run the Rust target test suite"
 dir = "targets/ptfkit-rs"
-run = "cargo test"
+run = "cargo test --all-features"
 
 ["rust:verify"]
 description = "Run all Rust target quality checks"

@@ -5,7 +5,7 @@ title: PTF source szabo_weynants_weber2021
 nav-title: szabo_weynants_weber2021
 ---
 
-# Original EU-PTF v2 hydraulic predictions with native QRF uncertainty and bundled parameters.
+# Original EU-PTF v2 predictions with native QRF uncertainty and Hugging Face model weights.
 
 ## Source
 

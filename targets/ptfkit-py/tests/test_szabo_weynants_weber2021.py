@@ -3,9 +3,10 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_qrf_record, load_qrf_cases, prepare_vector_case
-from ptfkit.models import Euptf2Model
+from _helpers import assert_qrf_record, load_qrf_cases, prepare_vector_case, qrf_model
 from ptfkit.szabo_weynants_weber2021 import (
+    Awc,
+    Awc2,
     Euptf2Awc2Statistics,
     Euptf2AwcStatistics,
     Euptf2Fc2Statistics,
@@ -15,6 +16,15 @@ from ptfkit.szabo_weynants_weber2021 import (
     Euptf2ThsStatistics,
     Euptf2VgStatistics,
     Euptf2WpStatistics,
+    Fc,
+    Fc2,
+    Ks,
+    Mvg,
+    QrfCollection,
+    QrfInputs,
+    Ths,
+    Vg,
+    Wp,
 )
 
 
@@ -752,11 +762,18 @@ CASES_CALC_PTF_SZABO2021_AWC_2_PTF01, CASES_CALC_PTF_SZABO2021_AWC_2_PTF01_IDS =
 def test_calc_ptf_szabo2021_awc_2_ptf01_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('AWC_2_PTF01').calc_ptf_szabo2021_awc_2_ptf01(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_awc2(
+            Awc2.PTF01,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=None)
@@ -767,7 +784,11 @@ def test_calc_ptf_szabo2021_awc_2_ptf01_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_AWC_2_PTF01, Euptf2Awc2Statistics
     )
-    result = Euptf2Model('AWC_2_PTF01').calc_ptf_szabo2021_awc_2_ptf01(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_awc2(Awc2.PTF01, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=0)
 
 
@@ -776,7 +797,11 @@ def test_calc_ptf_szabo2021_awc_2_ptf01_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_AWC_2_PTF01, Euptf2Awc2Statistics
     )
-    result = Euptf2Model('AWC_2_PTF01').calc_ptf_szabo2021_awc_2_ptf01(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_awc2(Awc2.PTF01, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=0)
@@ -796,12 +821,19 @@ CASES_CALC_PTF_SZABO2021_AWC_2_PTF02, CASES_CALC_PTF_SZABO2021_AWC_2_PTF02_IDS =
 def test_calc_ptf_szabo2021_awc_2_ptf02_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('AWC_2_PTF02').calc_ptf_szabo2021_awc_2_ptf02(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_awc2(
+            Awc2.PTF02,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=None)
@@ -812,7 +844,11 @@ def test_calc_ptf_szabo2021_awc_2_ptf02_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_AWC_2_PTF02, Euptf2Awc2Statistics
     )
-    result = Euptf2Model('AWC_2_PTF02').calc_ptf_szabo2021_awc_2_ptf02(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_awc2(Awc2.PTF02, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=0)
 
 
@@ -821,7 +857,11 @@ def test_calc_ptf_szabo2021_awc_2_ptf02_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_AWC_2_PTF02, Euptf2Awc2Statistics
     )
-    result = Euptf2Model('AWC_2_PTF02').calc_ptf_szabo2021_awc_2_ptf02(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_awc2(Awc2.PTF02, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=0)
@@ -841,12 +881,19 @@ CASES_CALC_PTF_SZABO2021_AWC_2_PTF03, CASES_CALC_PTF_SZABO2021_AWC_2_PTF03_IDS =
 def test_calc_ptf_szabo2021_awc_2_ptf03_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('AWC_2_PTF03').calc_ptf_szabo2021_awc_2_ptf03(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        bd=inputs['bd'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_awc2(
+            Awc2.PTF03,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                bd=inputs['bd'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=None)
@@ -857,7 +904,11 @@ def test_calc_ptf_szabo2021_awc_2_ptf03_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_AWC_2_PTF03, Euptf2Awc2Statistics
     )
-    result = Euptf2Model('AWC_2_PTF03').calc_ptf_szabo2021_awc_2_ptf03(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_awc2(Awc2.PTF03, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=0)
 
 
@@ -866,7 +917,11 @@ def test_calc_ptf_szabo2021_awc_2_ptf03_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_AWC_2_PTF03, Euptf2Awc2Statistics
     )
-    result = Euptf2Model('AWC_2_PTF03').calc_ptf_szabo2021_awc_2_ptf03(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_awc2(Awc2.PTF03, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=0)
@@ -886,11 +941,18 @@ CASES_CALC_PTF_SZABO2021_AWC_PTF01, CASES_CALC_PTF_SZABO2021_AWC_PTF01_IDS = loa
 def test_calc_ptf_szabo2021_awc_ptf01_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('AWC_PTF01').calc_ptf_szabo2021_awc_ptf01(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_awc(
+            Awc.PTF01,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=None)
@@ -901,7 +963,11 @@ def test_calc_ptf_szabo2021_awc_ptf01_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_AWC_PTF01, Euptf2AwcStatistics
     )
-    result = Euptf2Model('AWC_PTF01').calc_ptf_szabo2021_awc_ptf01(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_awc(Awc.PTF01, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=0)
 
 
@@ -910,7 +976,11 @@ def test_calc_ptf_szabo2021_awc_ptf01_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_AWC_PTF01, Euptf2AwcStatistics
     )
-    result = Euptf2Model('AWC_PTF01').calc_ptf_szabo2021_awc_ptf01(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_awc(Awc.PTF01, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=0)
@@ -930,12 +1000,19 @@ CASES_CALC_PTF_SZABO2021_AWC_PTF03, CASES_CALC_PTF_SZABO2021_AWC_PTF03_IDS = loa
 def test_calc_ptf_szabo2021_awc_ptf03_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('AWC_PTF03').calc_ptf_szabo2021_awc_ptf03(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        bd=inputs['bd'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_awc(
+            Awc.PTF03,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                bd=inputs['bd'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=None)
@@ -946,7 +1023,11 @@ def test_calc_ptf_szabo2021_awc_ptf03_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_AWC_PTF03, Euptf2AwcStatistics
     )
-    result = Euptf2Model('AWC_PTF03').calc_ptf_szabo2021_awc_ptf03(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_awc(Awc.PTF03, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=0)
 
 
@@ -955,7 +1036,11 @@ def test_calc_ptf_szabo2021_awc_ptf03_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_AWC_PTF03, Euptf2AwcStatistics
     )
-    result = Euptf2Model('AWC_PTF03').calc_ptf_szabo2021_awc_ptf03(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_awc(Awc.PTF03, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=0)
@@ -975,11 +1060,18 @@ CASES_CALC_PTF_SZABO2021_FC_2_PTF01, CASES_CALC_PTF_SZABO2021_FC_2_PTF01_IDS = l
 def test_calc_ptf_szabo2021_fc_2_ptf01_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_2_PTF01').calc_ptf_szabo2021_fc_2_ptf01(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(
+            Fc2.PTF01,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -990,7 +1082,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf01_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF01, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF01').calc_ptf_szabo2021_fc_2_ptf01(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF01, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -999,7 +1095,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf01_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF01, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF01').calc_ptf_szabo2021_fc_2_ptf01(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF01, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -1019,12 +1119,19 @@ CASES_CALC_PTF_SZABO2021_FC_2_PTF02, CASES_CALC_PTF_SZABO2021_FC_2_PTF02_IDS = l
 def test_calc_ptf_szabo2021_fc_2_ptf02_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_2_PTF02').calc_ptf_szabo2021_fc_2_ptf02(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(
+            Fc2.PTF02,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -1035,7 +1142,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf02_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF02, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF02').calc_ptf_szabo2021_fc_2_ptf02(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF02, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -1044,7 +1155,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf02_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF02, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF02').calc_ptf_szabo2021_fc_2_ptf02(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF02, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -1064,12 +1179,19 @@ CASES_CALC_PTF_SZABO2021_FC_2_PTF03, CASES_CALC_PTF_SZABO2021_FC_2_PTF03_IDS = l
 def test_calc_ptf_szabo2021_fc_2_ptf03_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_2_PTF03').calc_ptf_szabo2021_fc_2_ptf03(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        bd=inputs['bd'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(
+            Fc2.PTF03,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                bd=inputs['bd'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -1080,7 +1202,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf03_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF03, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF03').calc_ptf_szabo2021_fc_2_ptf03(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF03, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -1089,7 +1215,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf03_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF03, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF03').calc_ptf_szabo2021_fc_2_ptf03(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF03, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -1109,12 +1239,19 @@ CASES_CALC_PTF_SZABO2021_FC_2_PTF04, CASES_CALC_PTF_SZABO2021_FC_2_PTF04_IDS = l
 def test_calc_ptf_szabo2021_fc_2_ptf04_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_2_PTF04').calc_ptf_szabo2021_fc_2_ptf04(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        caco3=inputs['caco3'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(
+            Fc2.PTF04,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                caco3=inputs['caco3'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -1125,7 +1262,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf04_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF04, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF04').calc_ptf_szabo2021_fc_2_ptf04(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF04, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -1134,7 +1275,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf04_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF04, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF04').calc_ptf_szabo2021_fc_2_ptf04(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF04, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -1154,12 +1299,19 @@ CASES_CALC_PTF_SZABO2021_FC_2_PTF05, CASES_CALC_PTF_SZABO2021_FC_2_PTF05_IDS = l
 def test_calc_ptf_szabo2021_fc_2_ptf05_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_2_PTF05').calc_ptf_szabo2021_fc_2_ptf05(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        ph_h2o=inputs['ph_h2o'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(
+            Fc2.PTF05,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                ph_h2o=inputs['ph_h2o'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -1170,7 +1322,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf05_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF05, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF05').calc_ptf_szabo2021_fc_2_ptf05(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF05, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -1179,7 +1335,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf05_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF05, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF05').calc_ptf_szabo2021_fc_2_ptf05(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF05, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -1199,12 +1359,19 @@ CASES_CALC_PTF_SZABO2021_FC_2_PTF06, CASES_CALC_PTF_SZABO2021_FC_2_PTF06_IDS = l
 def test_calc_ptf_szabo2021_fc_2_ptf06_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_2_PTF06').calc_ptf_szabo2021_fc_2_ptf06(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        cec=inputs['cec'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(
+            Fc2.PTF06,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                cec=inputs['cec'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -1215,7 +1382,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf06_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF06, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF06').calc_ptf_szabo2021_fc_2_ptf06(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF06, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -1224,7 +1395,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf06_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF06, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF06').calc_ptf_szabo2021_fc_2_ptf06(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF06, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -1244,13 +1419,20 @@ CASES_CALC_PTF_SZABO2021_FC_2_PTF07, CASES_CALC_PTF_SZABO2021_FC_2_PTF07_IDS = l
 def test_calc_ptf_szabo2021_fc_2_ptf07_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_2_PTF07').calc_ptf_szabo2021_fc_2_ptf07(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        bd=inputs['bd'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(
+            Fc2.PTF07,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                bd=inputs['bd'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -1261,7 +1443,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf07_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF07, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF07').calc_ptf_szabo2021_fc_2_ptf07(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF07, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -1270,7 +1456,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf07_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF07, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF07').calc_ptf_szabo2021_fc_2_ptf07(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF07, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -1290,13 +1480,20 @@ CASES_CALC_PTF_SZABO2021_FC_2_PTF08, CASES_CALC_PTF_SZABO2021_FC_2_PTF08_IDS = l
 def test_calc_ptf_szabo2021_fc_2_ptf08_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_2_PTF08').calc_ptf_szabo2021_fc_2_ptf08(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        caco3=inputs['caco3'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(
+            Fc2.PTF08,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                caco3=inputs['caco3'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -1307,7 +1504,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf08_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF08, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF08').calc_ptf_szabo2021_fc_2_ptf08(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF08, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -1316,7 +1517,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf08_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF08, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF08').calc_ptf_szabo2021_fc_2_ptf08(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF08, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -1336,13 +1541,20 @@ CASES_CALC_PTF_SZABO2021_FC_2_PTF09, CASES_CALC_PTF_SZABO2021_FC_2_PTF09_IDS = l
 def test_calc_ptf_szabo2021_fc_2_ptf09_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_2_PTF09').calc_ptf_szabo2021_fc_2_ptf09(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        ph_h2o=inputs['ph_h2o'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(
+            Fc2.PTF09,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                ph_h2o=inputs['ph_h2o'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -1353,7 +1565,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf09_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF09, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF09').calc_ptf_szabo2021_fc_2_ptf09(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF09, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -1362,7 +1578,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf09_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF09, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF09').calc_ptf_szabo2021_fc_2_ptf09(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF09, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -1382,13 +1602,20 @@ CASES_CALC_PTF_SZABO2021_FC_2_PTF11, CASES_CALC_PTF_SZABO2021_FC_2_PTF11_IDS = l
 def test_calc_ptf_szabo2021_fc_2_ptf11_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_2_PTF11').calc_ptf_szabo2021_fc_2_ptf11(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        bd=inputs['bd'],
-        caco3=inputs['caco3'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(
+            Fc2.PTF11,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                bd=inputs['bd'],
+                caco3=inputs['caco3'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -1399,7 +1626,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf11_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF11, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF11').calc_ptf_szabo2021_fc_2_ptf11(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF11, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -1408,7 +1639,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf11_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF11, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF11').calc_ptf_szabo2021_fc_2_ptf11(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF11, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -1428,13 +1663,20 @@ CASES_CALC_PTF_SZABO2021_FC_2_PTF12, CASES_CALC_PTF_SZABO2021_FC_2_PTF12_IDS = l
 def test_calc_ptf_szabo2021_fc_2_ptf12_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_2_PTF12').calc_ptf_szabo2021_fc_2_ptf12(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        bd=inputs['bd'],
-        ph_h2o=inputs['ph_h2o'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(
+            Fc2.PTF12,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                bd=inputs['bd'],
+                ph_h2o=inputs['ph_h2o'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -1445,7 +1687,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf12_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF12, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF12').calc_ptf_szabo2021_fc_2_ptf12(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF12, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -1454,7 +1700,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf12_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF12, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF12').calc_ptf_szabo2021_fc_2_ptf12(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF12, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -1474,13 +1724,20 @@ CASES_CALC_PTF_SZABO2021_FC_2_PTF13, CASES_CALC_PTF_SZABO2021_FC_2_PTF13_IDS = l
 def test_calc_ptf_szabo2021_fc_2_ptf13_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_2_PTF13').calc_ptf_szabo2021_fc_2_ptf13(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        bd=inputs['bd'],
-        cec=inputs['cec'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(
+            Fc2.PTF13,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                bd=inputs['bd'],
+                cec=inputs['cec'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -1491,7 +1748,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf13_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF13, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF13').calc_ptf_szabo2021_fc_2_ptf13(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF13, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -1500,7 +1761,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf13_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF13, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF13').calc_ptf_szabo2021_fc_2_ptf13(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF13, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -1520,14 +1785,21 @@ CASES_CALC_PTF_SZABO2021_FC_2_PTF18, CASES_CALC_PTF_SZABO2021_FC_2_PTF18_IDS = l
 def test_calc_ptf_szabo2021_fc_2_ptf18_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_2_PTF18').calc_ptf_szabo2021_fc_2_ptf18(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        bd=inputs['bd'],
-        ph_h2o=inputs['ph_h2o'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(
+            Fc2.PTF18,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                bd=inputs['bd'],
+                ph_h2o=inputs['ph_h2o'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -1538,7 +1810,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf18_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF18, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF18').calc_ptf_szabo2021_fc_2_ptf18(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF18, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -1547,7 +1823,11 @@ def test_calc_ptf_szabo2021_fc_2_ptf18_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_2_PTF18, Euptf2Fc2Statistics
     )
-    result = Euptf2Model('FC_2_PTF18').calc_ptf_szabo2021_fc_2_ptf18(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc2(Fc2.PTF18, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -1567,11 +1847,18 @@ CASES_CALC_PTF_SZABO2021_FC_PTF01, CASES_CALC_PTF_SZABO2021_FC_PTF01_IDS = load_
 def test_calc_ptf_szabo2021_fc_ptf01_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_PTF01').calc_ptf_szabo2021_fc_ptf01(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(
+            Fc.PTF01,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -1582,7 +1869,11 @@ def test_calc_ptf_szabo2021_fc_ptf01_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_PTF01, Euptf2FcStatistics
     )
-    result = Euptf2Model('FC_PTF01').calc_ptf_szabo2021_fc_ptf01(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(Fc.PTF01, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -1591,7 +1882,11 @@ def test_calc_ptf_szabo2021_fc_ptf01_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_PTF01, Euptf2FcStatistics
     )
-    result = Euptf2Model('FC_PTF01').calc_ptf_szabo2021_fc_ptf01(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(Fc.PTF01, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -1611,12 +1906,19 @@ CASES_CALC_PTF_SZABO2021_FC_PTF02, CASES_CALC_PTF_SZABO2021_FC_PTF02_IDS = load_
 def test_calc_ptf_szabo2021_fc_ptf02_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_PTF02').calc_ptf_szabo2021_fc_ptf02(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(
+            Fc.PTF02,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -1627,7 +1929,11 @@ def test_calc_ptf_szabo2021_fc_ptf02_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_PTF02, Euptf2FcStatistics
     )
-    result = Euptf2Model('FC_PTF02').calc_ptf_szabo2021_fc_ptf02(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(Fc.PTF02, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -1636,7 +1942,11 @@ def test_calc_ptf_szabo2021_fc_ptf02_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_PTF02, Euptf2FcStatistics
     )
-    result = Euptf2Model('FC_PTF02').calc_ptf_szabo2021_fc_ptf02(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(Fc.PTF02, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -1656,12 +1966,19 @@ CASES_CALC_PTF_SZABO2021_FC_PTF03, CASES_CALC_PTF_SZABO2021_FC_PTF03_IDS = load_
 def test_calc_ptf_szabo2021_fc_ptf03_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_PTF03').calc_ptf_szabo2021_fc_ptf03(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        bd=inputs['bd'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(
+            Fc.PTF03,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                bd=inputs['bd'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -1672,7 +1989,11 @@ def test_calc_ptf_szabo2021_fc_ptf03_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_PTF03, Euptf2FcStatistics
     )
-    result = Euptf2Model('FC_PTF03').calc_ptf_szabo2021_fc_ptf03(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(Fc.PTF03, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -1681,7 +2002,11 @@ def test_calc_ptf_szabo2021_fc_ptf03_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_PTF03, Euptf2FcStatistics
     )
-    result = Euptf2Model('FC_PTF03').calc_ptf_szabo2021_fc_ptf03(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(Fc.PTF03, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -1701,12 +2026,19 @@ CASES_CALC_PTF_SZABO2021_FC_PTF04, CASES_CALC_PTF_SZABO2021_FC_PTF04_IDS = load_
 def test_calc_ptf_szabo2021_fc_ptf04_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_PTF04').calc_ptf_szabo2021_fc_ptf04(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        caco3=inputs['caco3'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(
+            Fc.PTF04,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                caco3=inputs['caco3'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -1717,7 +2049,11 @@ def test_calc_ptf_szabo2021_fc_ptf04_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_PTF04, Euptf2FcStatistics
     )
-    result = Euptf2Model('FC_PTF04').calc_ptf_szabo2021_fc_ptf04(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(Fc.PTF04, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -1726,7 +2062,11 @@ def test_calc_ptf_szabo2021_fc_ptf04_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_PTF04, Euptf2FcStatistics
     )
-    result = Euptf2Model('FC_PTF04').calc_ptf_szabo2021_fc_ptf04(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(Fc.PTF04, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -1746,12 +2086,19 @@ CASES_CALC_PTF_SZABO2021_FC_PTF06, CASES_CALC_PTF_SZABO2021_FC_PTF06_IDS = load_
 def test_calc_ptf_szabo2021_fc_ptf06_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_PTF06').calc_ptf_szabo2021_fc_ptf06(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        cec=inputs['cec'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(
+            Fc.PTF06,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                cec=inputs['cec'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -1762,7 +2109,11 @@ def test_calc_ptf_szabo2021_fc_ptf06_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_PTF06, Euptf2FcStatistics
     )
-    result = Euptf2Model('FC_PTF06').calc_ptf_szabo2021_fc_ptf06(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(Fc.PTF06, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -1771,7 +2122,11 @@ def test_calc_ptf_szabo2021_fc_ptf06_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_PTF06, Euptf2FcStatistics
     )
-    result = Euptf2Model('FC_PTF06').calc_ptf_szabo2021_fc_ptf06(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(Fc.PTF06, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -1791,13 +2146,20 @@ CASES_CALC_PTF_SZABO2021_FC_PTF07, CASES_CALC_PTF_SZABO2021_FC_PTF07_IDS = load_
 def test_calc_ptf_szabo2021_fc_ptf07_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_PTF07').calc_ptf_szabo2021_fc_ptf07(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        bd=inputs['bd'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(
+            Fc.PTF07,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                bd=inputs['bd'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -1808,7 +2170,11 @@ def test_calc_ptf_szabo2021_fc_ptf07_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_PTF07, Euptf2FcStatistics
     )
-    result = Euptf2Model('FC_PTF07').calc_ptf_szabo2021_fc_ptf07(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(Fc.PTF07, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -1817,7 +2183,11 @@ def test_calc_ptf_szabo2021_fc_ptf07_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_PTF07, Euptf2FcStatistics
     )
-    result = Euptf2Model('FC_PTF07').calc_ptf_szabo2021_fc_ptf07(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(Fc.PTF07, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -1837,13 +2207,20 @@ CASES_CALC_PTF_SZABO2021_FC_PTF08, CASES_CALC_PTF_SZABO2021_FC_PTF08_IDS = load_
 def test_calc_ptf_szabo2021_fc_ptf08_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_PTF08').calc_ptf_szabo2021_fc_ptf08(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        caco3=inputs['caco3'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(
+            Fc.PTF08,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                caco3=inputs['caco3'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -1854,7 +2231,11 @@ def test_calc_ptf_szabo2021_fc_ptf08_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_PTF08, Euptf2FcStatistics
     )
-    result = Euptf2Model('FC_PTF08').calc_ptf_szabo2021_fc_ptf08(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(Fc.PTF08, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -1863,7 +2244,11 @@ def test_calc_ptf_szabo2021_fc_ptf08_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_PTF08, Euptf2FcStatistics
     )
-    result = Euptf2Model('FC_PTF08').calc_ptf_szabo2021_fc_ptf08(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(Fc.PTF08, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -1883,13 +2268,20 @@ CASES_CALC_PTF_SZABO2021_FC_PTF09, CASES_CALC_PTF_SZABO2021_FC_PTF09_IDS = load_
 def test_calc_ptf_szabo2021_fc_ptf09_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_PTF09').calc_ptf_szabo2021_fc_ptf09(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        ph_h2o=inputs['ph_h2o'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(
+            Fc.PTF09,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                ph_h2o=inputs['ph_h2o'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -1900,7 +2292,11 @@ def test_calc_ptf_szabo2021_fc_ptf09_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_PTF09, Euptf2FcStatistics
     )
-    result = Euptf2Model('FC_PTF09').calc_ptf_szabo2021_fc_ptf09(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(Fc.PTF09, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -1909,7 +2305,11 @@ def test_calc_ptf_szabo2021_fc_ptf09_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_PTF09, Euptf2FcStatistics
     )
-    result = Euptf2Model('FC_PTF09').calc_ptf_szabo2021_fc_ptf09(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(Fc.PTF09, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -1929,13 +2329,20 @@ CASES_CALC_PTF_SZABO2021_FC_PTF11, CASES_CALC_PTF_SZABO2021_FC_PTF11_IDS = load_
 def test_calc_ptf_szabo2021_fc_ptf11_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_PTF11').calc_ptf_szabo2021_fc_ptf11(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        bd=inputs['bd'],
-        caco3=inputs['caco3'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(
+            Fc.PTF11,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                bd=inputs['bd'],
+                caco3=inputs['caco3'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -1946,7 +2353,11 @@ def test_calc_ptf_szabo2021_fc_ptf11_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_PTF11, Euptf2FcStatistics
     )
-    result = Euptf2Model('FC_PTF11').calc_ptf_szabo2021_fc_ptf11(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(Fc.PTF11, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -1955,7 +2366,11 @@ def test_calc_ptf_szabo2021_fc_ptf11_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_PTF11, Euptf2FcStatistics
     )
-    result = Euptf2Model('FC_PTF11').calc_ptf_szabo2021_fc_ptf11(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(Fc.PTF11, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -1975,13 +2390,20 @@ CASES_CALC_PTF_SZABO2021_FC_PTF14, CASES_CALC_PTF_SZABO2021_FC_PTF14_IDS = load_
 def test_calc_ptf_szabo2021_fc_ptf14_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('FC_PTF14').calc_ptf_szabo2021_fc_ptf14(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        caco3=inputs['caco3'],
-        ph_h2o=inputs['ph_h2o'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(
+            Fc.PTF14,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                caco3=inputs['caco3'],
+                ph_h2o=inputs['ph_h2o'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -1992,7 +2414,11 @@ def test_calc_ptf_szabo2021_fc_ptf14_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_PTF14, Euptf2FcStatistics
     )
-    result = Euptf2Model('FC_PTF14').calc_ptf_szabo2021_fc_ptf14(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(Fc.PTF14, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -2001,7 +2427,11 @@ def test_calc_ptf_szabo2021_fc_ptf14_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_FC_PTF14, Euptf2FcStatistics
     )
-    result = Euptf2Model('FC_PTF14').calc_ptf_szabo2021_fc_ptf14(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_fc(Fc.PTF14, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -2021,11 +2451,18 @@ CASES_CALC_PTF_SZABO2021_KS_PTF01, CASES_CALC_PTF_SZABO2021_KS_PTF01_IDS = load_
 def test_calc_ptf_szabo2021_ks_ptf01_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('KS_PTF01').calc_ptf_szabo2021_ks_ptf01(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ks(
+            Ks.PTF01,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_0, index=None)
@@ -2036,7 +2473,11 @@ def test_calc_ptf_szabo2021_ks_ptf01_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_KS_PTF01, Euptf2KsStatistics
     )
-    result = Euptf2Model('KS_PTF01').calc_ptf_szabo2021_ks_ptf01(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ks(Ks.PTF01, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_0, index=0)
 
 
@@ -2045,7 +2486,11 @@ def test_calc_ptf_szabo2021_ks_ptf01_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_KS_PTF01, Euptf2KsStatistics
     )
-    result = Euptf2Model('KS_PTF01').calc_ptf_szabo2021_ks_ptf01(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ks(Ks.PTF01, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_0, index=0)
@@ -2065,12 +2510,19 @@ CASES_CALC_PTF_SZABO2021_KS_PTF02, CASES_CALC_PTF_SZABO2021_KS_PTF02_IDS = load_
 def test_calc_ptf_szabo2021_ks_ptf02_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('KS_PTF02').calc_ptf_szabo2021_ks_ptf02(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ks(
+            Ks.PTF02,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_0, index=None)
@@ -2081,7 +2533,11 @@ def test_calc_ptf_szabo2021_ks_ptf02_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_KS_PTF02, Euptf2KsStatistics
     )
-    result = Euptf2Model('KS_PTF02').calc_ptf_szabo2021_ks_ptf02(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ks(Ks.PTF02, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_0, index=0)
 
 
@@ -2090,7 +2546,11 @@ def test_calc_ptf_szabo2021_ks_ptf02_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_KS_PTF02, Euptf2KsStatistics
     )
-    result = Euptf2Model('KS_PTF02').calc_ptf_szabo2021_ks_ptf02(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ks(Ks.PTF02, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_0, index=0)
@@ -2110,12 +2570,19 @@ CASES_CALC_PTF_SZABO2021_KS_PTF05, CASES_CALC_PTF_SZABO2021_KS_PTF05_IDS = load_
 def test_calc_ptf_szabo2021_ks_ptf05_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('KS_PTF05').calc_ptf_szabo2021_ks_ptf05(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        ph_h2o=inputs['ph_h2o'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ks(
+            Ks.PTF05,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                ph_h2o=inputs['ph_h2o'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_0, index=None)
@@ -2126,7 +2593,11 @@ def test_calc_ptf_szabo2021_ks_ptf05_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_KS_PTF05, Euptf2KsStatistics
     )
-    result = Euptf2Model('KS_PTF05').calc_ptf_szabo2021_ks_ptf05(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ks(Ks.PTF05, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_0, index=0)
 
 
@@ -2135,7 +2606,11 @@ def test_calc_ptf_szabo2021_ks_ptf05_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_KS_PTF05, Euptf2KsStatistics
     )
-    result = Euptf2Model('KS_PTF05').calc_ptf_szabo2021_ks_ptf05(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ks(Ks.PTF05, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_0, index=0)
@@ -2155,11 +2630,18 @@ CASES_CALC_PTF_SZABO2021_MVG_PTF01, CASES_CALC_PTF_SZABO2021_MVG_PTF01_IDS = loa
 def test_calc_ptf_szabo2021_mvg_ptf01_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('MVG_PTF01').calc_ptf_szabo2021_mvg_ptf01(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(
+            Mvg.PTF01,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
@@ -2170,7 +2652,11 @@ def test_calc_ptf_szabo2021_mvg_ptf01_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF01, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF01').calc_ptf_szabo2021_mvg_ptf01(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF01, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
 
 
@@ -2179,7 +2665,11 @@ def test_calc_ptf_szabo2021_mvg_ptf01_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF01, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF01').calc_ptf_szabo2021_mvg_ptf01(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF01, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
@@ -2199,12 +2689,19 @@ CASES_CALC_PTF_SZABO2021_MVG_PTF02, CASES_CALC_PTF_SZABO2021_MVG_PTF02_IDS = loa
 def test_calc_ptf_szabo2021_mvg_ptf02_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('MVG_PTF02').calc_ptf_szabo2021_mvg_ptf02(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(
+            Mvg.PTF02,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
@@ -2215,7 +2712,11 @@ def test_calc_ptf_szabo2021_mvg_ptf02_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF02, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF02').calc_ptf_szabo2021_mvg_ptf02(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF02, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
 
 
@@ -2224,7 +2725,11 @@ def test_calc_ptf_szabo2021_mvg_ptf02_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF02, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF02').calc_ptf_szabo2021_mvg_ptf02(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF02, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
@@ -2244,12 +2749,19 @@ CASES_CALC_PTF_SZABO2021_MVG_PTF04, CASES_CALC_PTF_SZABO2021_MVG_PTF04_IDS = loa
 def test_calc_ptf_szabo2021_mvg_ptf04_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('MVG_PTF04').calc_ptf_szabo2021_mvg_ptf04(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        caco3=inputs['caco3'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(
+            Mvg.PTF04,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                caco3=inputs['caco3'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
@@ -2260,7 +2772,11 @@ def test_calc_ptf_szabo2021_mvg_ptf04_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF04, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF04').calc_ptf_szabo2021_mvg_ptf04(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF04, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
 
 
@@ -2269,7 +2785,11 @@ def test_calc_ptf_szabo2021_mvg_ptf04_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF04, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF04').calc_ptf_szabo2021_mvg_ptf04(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF04, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
@@ -2289,12 +2809,19 @@ CASES_CALC_PTF_SZABO2021_MVG_PTF05, CASES_CALC_PTF_SZABO2021_MVG_PTF05_IDS = loa
 def test_calc_ptf_szabo2021_mvg_ptf05_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('MVG_PTF05').calc_ptf_szabo2021_mvg_ptf05(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        ph_h2o=inputs['ph_h2o'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(
+            Mvg.PTF05,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                ph_h2o=inputs['ph_h2o'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
@@ -2305,7 +2832,11 @@ def test_calc_ptf_szabo2021_mvg_ptf05_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF05, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF05').calc_ptf_szabo2021_mvg_ptf05(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF05, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
 
 
@@ -2314,7 +2845,11 @@ def test_calc_ptf_szabo2021_mvg_ptf05_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF05, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF05').calc_ptf_szabo2021_mvg_ptf05(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF05, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
@@ -2334,12 +2869,19 @@ CASES_CALC_PTF_SZABO2021_MVG_PTF06, CASES_CALC_PTF_SZABO2021_MVG_PTF06_IDS = loa
 def test_calc_ptf_szabo2021_mvg_ptf06_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('MVG_PTF06').calc_ptf_szabo2021_mvg_ptf06(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        cec=inputs['cec'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(
+            Mvg.PTF06,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                cec=inputs['cec'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
@@ -2350,7 +2892,11 @@ def test_calc_ptf_szabo2021_mvg_ptf06_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF06, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF06').calc_ptf_szabo2021_mvg_ptf06(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF06, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
 
 
@@ -2359,7 +2905,11 @@ def test_calc_ptf_szabo2021_mvg_ptf06_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF06, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF06').calc_ptf_szabo2021_mvg_ptf06(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF06, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
@@ -2379,13 +2929,20 @@ CASES_CALC_PTF_SZABO2021_MVG_PTF12, CASES_CALC_PTF_SZABO2021_MVG_PTF12_IDS = loa
 def test_calc_ptf_szabo2021_mvg_ptf12_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('MVG_PTF12').calc_ptf_szabo2021_mvg_ptf12(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        bd=inputs['bd'],
-        ph_h2o=inputs['ph_h2o'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(
+            Mvg.PTF12,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                bd=inputs['bd'],
+                ph_h2o=inputs['ph_h2o'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
@@ -2396,7 +2953,11 @@ def test_calc_ptf_szabo2021_mvg_ptf12_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF12, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF12').calc_ptf_szabo2021_mvg_ptf12(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF12, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
 
 
@@ -2405,7 +2966,11 @@ def test_calc_ptf_szabo2021_mvg_ptf12_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF12, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF12').calc_ptf_szabo2021_mvg_ptf12(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF12, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
@@ -2425,13 +2990,20 @@ CASES_CALC_PTF_SZABO2021_MVG_PTF13, CASES_CALC_PTF_SZABO2021_MVG_PTF13_IDS = loa
 def test_calc_ptf_szabo2021_mvg_ptf13_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('MVG_PTF13').calc_ptf_szabo2021_mvg_ptf13(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        bd=inputs['bd'],
-        cec=inputs['cec'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(
+            Mvg.PTF13,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                bd=inputs['bd'],
+                cec=inputs['cec'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
@@ -2442,7 +3014,11 @@ def test_calc_ptf_szabo2021_mvg_ptf13_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF13, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF13').calc_ptf_szabo2021_mvg_ptf13(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF13, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
 
 
@@ -2451,7 +3027,11 @@ def test_calc_ptf_szabo2021_mvg_ptf13_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF13, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF13').calc_ptf_szabo2021_mvg_ptf13(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF13, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
@@ -2471,14 +3051,21 @@ CASES_CALC_PTF_SZABO2021_MVG_PTF20, CASES_CALC_PTF_SZABO2021_MVG_PTF20_IDS = loa
 def test_calc_ptf_szabo2021_mvg_ptf20_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('MVG_PTF20').calc_ptf_szabo2021_mvg_ptf20(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        caco3=inputs['caco3'],
-        ph_h2o=inputs['ph_h2o'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(
+            Mvg.PTF20,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                caco3=inputs['caco3'],
+                ph_h2o=inputs['ph_h2o'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
@@ -2489,7 +3076,11 @@ def test_calc_ptf_szabo2021_mvg_ptf20_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF20, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF20').calc_ptf_szabo2021_mvg_ptf20(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF20, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
 
 
@@ -2498,7 +3089,11 @@ def test_calc_ptf_szabo2021_mvg_ptf20_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF20, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF20').calc_ptf_szabo2021_mvg_ptf20(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF20, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
@@ -2518,14 +3113,21 @@ CASES_CALC_PTF_SZABO2021_MVG_PTF21, CASES_CALC_PTF_SZABO2021_MVG_PTF21_IDS = loa
 def test_calc_ptf_szabo2021_mvg_ptf21_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('MVG_PTF21').calc_ptf_szabo2021_mvg_ptf21(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        caco3=inputs['caco3'],
-        cec=inputs['cec'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(
+            Mvg.PTF21,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                caco3=inputs['caco3'],
+                cec=inputs['cec'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
@@ -2536,7 +3138,11 @@ def test_calc_ptf_szabo2021_mvg_ptf21_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF21, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF21').calc_ptf_szabo2021_mvg_ptf21(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF21, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
 
 
@@ -2545,7 +3151,11 @@ def test_calc_ptf_szabo2021_mvg_ptf21_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF21, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF21').calc_ptf_szabo2021_mvg_ptf21(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF21, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
@@ -2565,14 +3175,21 @@ CASES_CALC_PTF_SZABO2021_MVG_PTF23, CASES_CALC_PTF_SZABO2021_MVG_PTF23_IDS = loa
 def test_calc_ptf_szabo2021_mvg_ptf23_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('MVG_PTF23').calc_ptf_szabo2021_mvg_ptf23(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        bd=inputs['bd'],
-        caco3=inputs['caco3'],
-        ph_h2o=inputs['ph_h2o'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(
+            Mvg.PTF23,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                bd=inputs['bd'],
+                caco3=inputs['caco3'],
+                ph_h2o=inputs['ph_h2o'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
@@ -2583,7 +3200,11 @@ def test_calc_ptf_szabo2021_mvg_ptf23_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF23, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF23').calc_ptf_szabo2021_mvg_ptf23(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF23, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
 
 
@@ -2592,7 +3213,11 @@ def test_calc_ptf_szabo2021_mvg_ptf23_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF23, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF23').calc_ptf_szabo2021_mvg_ptf23(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF23, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
@@ -2612,15 +3237,22 @@ CASES_CALC_PTF_SZABO2021_MVG_PTF27, CASES_CALC_PTF_SZABO2021_MVG_PTF27_IDS = loa
 def test_calc_ptf_szabo2021_mvg_ptf27_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('MVG_PTF27').calc_ptf_szabo2021_mvg_ptf27(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        bd=inputs['bd'],
-        caco3=inputs['caco3'],
-        ph_h2o=inputs['ph_h2o'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(
+            Mvg.PTF27,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                bd=inputs['bd'],
+                caco3=inputs['caco3'],
+                ph_h2o=inputs['ph_h2o'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
@@ -2631,7 +3263,11 @@ def test_calc_ptf_szabo2021_mvg_ptf27_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF27, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF27').calc_ptf_szabo2021_mvg_ptf27(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF27, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
 
 
@@ -2640,7 +3276,11 @@ def test_calc_ptf_szabo2021_mvg_ptf27_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF27, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF27').calc_ptf_szabo2021_mvg_ptf27(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF27, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
@@ -2660,15 +3300,22 @@ CASES_CALC_PTF_SZABO2021_MVG_PTF28, CASES_CALC_PTF_SZABO2021_MVG_PTF28_IDS = loa
 def test_calc_ptf_szabo2021_mvg_ptf28_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('MVG_PTF28').calc_ptf_szabo2021_mvg_ptf28(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        bd=inputs['bd'],
-        caco3=inputs['caco3'],
-        cec=inputs['cec'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(
+            Mvg.PTF28,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                bd=inputs['bd'],
+                caco3=inputs['caco3'],
+                cec=inputs['cec'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
@@ -2679,7 +3326,11 @@ def test_calc_ptf_szabo2021_mvg_ptf28_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF28, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF28').calc_ptf_szabo2021_mvg_ptf28(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF28, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
 
 
@@ -2688,7 +3339,11 @@ def test_calc_ptf_szabo2021_mvg_ptf28_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF28, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF28').calc_ptf_szabo2021_mvg_ptf28(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF28, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
@@ -2708,15 +3363,22 @@ CASES_CALC_PTF_SZABO2021_MVG_PTF29, CASES_CALC_PTF_SZABO2021_MVG_PTF29_IDS = loa
 def test_calc_ptf_szabo2021_mvg_ptf29_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('MVG_PTF29').calc_ptf_szabo2021_mvg_ptf29(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        bd=inputs['bd'],
-        ph_h2o=inputs['ph_h2o'],
-        cec=inputs['cec'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(
+            Mvg.PTF29,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                bd=inputs['bd'],
+                ph_h2o=inputs['ph_h2o'],
+                cec=inputs['cec'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
@@ -2727,7 +3389,11 @@ def test_calc_ptf_szabo2021_mvg_ptf29_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF29, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF29').calc_ptf_szabo2021_mvg_ptf29(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF29, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
 
 
@@ -2736,7 +3402,11 @@ def test_calc_ptf_szabo2021_mvg_ptf29_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_MVG_PTF29, Euptf2MvgStatistics
     )
-    result = Euptf2Model('MVG_PTF29').calc_ptf_szabo2021_mvg_ptf29(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_mvg(Mvg.PTF29, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
@@ -2756,11 +3426,18 @@ CASES_CALC_PTF_SZABO2021_THS_PTF01, CASES_CALC_PTF_SZABO2021_THS_PTF01_IDS = loa
 def test_calc_ptf_szabo2021_ths_ptf01_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('THS_PTF01').calc_ptf_szabo2021_ths_ptf01(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ths(
+            Ths.PTF01,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -2771,7 +3448,11 @@ def test_calc_ptf_szabo2021_ths_ptf01_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_THS_PTF01, Euptf2ThsStatistics
     )
-    result = Euptf2Model('THS_PTF01').calc_ptf_szabo2021_ths_ptf01(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ths(Ths.PTF01, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -2780,7 +3461,11 @@ def test_calc_ptf_szabo2021_ths_ptf01_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_THS_PTF01, Euptf2ThsStatistics
     )
-    result = Euptf2Model('THS_PTF01').calc_ptf_szabo2021_ths_ptf01(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ths(Ths.PTF01, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -2800,12 +3485,19 @@ CASES_CALC_PTF_SZABO2021_THS_PTF02, CASES_CALC_PTF_SZABO2021_THS_PTF02_IDS = loa
 def test_calc_ptf_szabo2021_ths_ptf02_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('THS_PTF02').calc_ptf_szabo2021_ths_ptf02(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ths(
+            Ths.PTF02,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -2816,7 +3508,11 @@ def test_calc_ptf_szabo2021_ths_ptf02_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_THS_PTF02, Euptf2ThsStatistics
     )
-    result = Euptf2Model('THS_PTF02').calc_ptf_szabo2021_ths_ptf02(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ths(Ths.PTF02, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -2825,7 +3521,11 @@ def test_calc_ptf_szabo2021_ths_ptf02_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_THS_PTF02, Euptf2ThsStatistics
     )
-    result = Euptf2Model('THS_PTF02').calc_ptf_szabo2021_ths_ptf02(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ths(Ths.PTF02, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -2845,12 +3545,19 @@ CASES_CALC_PTF_SZABO2021_THS_PTF03, CASES_CALC_PTF_SZABO2021_THS_PTF03_IDS = loa
 def test_calc_ptf_szabo2021_ths_ptf03_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('THS_PTF03').calc_ptf_szabo2021_ths_ptf03(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        bd=inputs['bd'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ths(
+            Ths.PTF03,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                bd=inputs['bd'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -2861,7 +3568,11 @@ def test_calc_ptf_szabo2021_ths_ptf03_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_THS_PTF03, Euptf2ThsStatistics
     )
-    result = Euptf2Model('THS_PTF03').calc_ptf_szabo2021_ths_ptf03(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ths(Ths.PTF03, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -2870,7 +3581,11 @@ def test_calc_ptf_szabo2021_ths_ptf03_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_THS_PTF03, Euptf2ThsStatistics
     )
-    result = Euptf2Model('THS_PTF03').calc_ptf_szabo2021_ths_ptf03(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ths(Ths.PTF03, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -2890,12 +3605,19 @@ CASES_CALC_PTF_SZABO2021_THS_PTF04, CASES_CALC_PTF_SZABO2021_THS_PTF04_IDS = loa
 def test_calc_ptf_szabo2021_ths_ptf04_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('THS_PTF04').calc_ptf_szabo2021_ths_ptf04(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        caco3=inputs['caco3'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ths(
+            Ths.PTF04,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                caco3=inputs['caco3'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -2906,7 +3628,11 @@ def test_calc_ptf_szabo2021_ths_ptf04_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_THS_PTF04, Euptf2ThsStatistics
     )
-    result = Euptf2Model('THS_PTF04').calc_ptf_szabo2021_ths_ptf04(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ths(Ths.PTF04, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -2915,7 +3641,11 @@ def test_calc_ptf_szabo2021_ths_ptf04_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_THS_PTF04, Euptf2ThsStatistics
     )
-    result = Euptf2Model('THS_PTF04').calc_ptf_szabo2021_ths_ptf04(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ths(Ths.PTF04, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -2935,12 +3665,19 @@ CASES_CALC_PTF_SZABO2021_THS_PTF05, CASES_CALC_PTF_SZABO2021_THS_PTF05_IDS = loa
 def test_calc_ptf_szabo2021_ths_ptf05_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('THS_PTF05').calc_ptf_szabo2021_ths_ptf05(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        ph_h2o=inputs['ph_h2o'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ths(
+            Ths.PTF05,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                ph_h2o=inputs['ph_h2o'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -2951,7 +3688,11 @@ def test_calc_ptf_szabo2021_ths_ptf05_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_THS_PTF05, Euptf2ThsStatistics
     )
-    result = Euptf2Model('THS_PTF05').calc_ptf_szabo2021_ths_ptf05(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ths(Ths.PTF05, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -2960,7 +3701,11 @@ def test_calc_ptf_szabo2021_ths_ptf05_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_THS_PTF05, Euptf2ThsStatistics
     )
-    result = Euptf2Model('THS_PTF05').calc_ptf_szabo2021_ths_ptf05(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_ths(Ths.PTF05, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -2980,11 +3725,18 @@ CASES_CALC_PTF_SZABO2021_VG_PTF01, CASES_CALC_PTF_SZABO2021_VG_PTF01_IDS = load_
 def test_calc_ptf_szabo2021_vg_ptf01_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('VG_PTF01').calc_ptf_szabo2021_vg_ptf01(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(
+            Vg.PTF01,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
@@ -2995,7 +3747,11 @@ def test_calc_ptf_szabo2021_vg_ptf01_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF01, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF01').calc_ptf_szabo2021_vg_ptf01(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF01, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
 
 
@@ -3004,7 +3760,11 @@ def test_calc_ptf_szabo2021_vg_ptf01_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF01, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF01').calc_ptf_szabo2021_vg_ptf01(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF01, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
@@ -3024,12 +3784,19 @@ CASES_CALC_PTF_SZABO2021_VG_PTF02, CASES_CALC_PTF_SZABO2021_VG_PTF02_IDS = load_
 def test_calc_ptf_szabo2021_vg_ptf02_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('VG_PTF02').calc_ptf_szabo2021_vg_ptf02(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(
+            Vg.PTF02,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
@@ -3040,7 +3807,11 @@ def test_calc_ptf_szabo2021_vg_ptf02_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF02, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF02').calc_ptf_szabo2021_vg_ptf02(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF02, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
 
 
@@ -3049,7 +3820,11 @@ def test_calc_ptf_szabo2021_vg_ptf02_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF02, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF02').calc_ptf_szabo2021_vg_ptf02(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF02, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
@@ -3069,12 +3844,19 @@ CASES_CALC_PTF_SZABO2021_VG_PTF03, CASES_CALC_PTF_SZABO2021_VG_PTF03_IDS = load_
 def test_calc_ptf_szabo2021_vg_ptf03_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('VG_PTF03').calc_ptf_szabo2021_vg_ptf03(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        bd=inputs['bd'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(
+            Vg.PTF03,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                bd=inputs['bd'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
@@ -3085,7 +3867,11 @@ def test_calc_ptf_szabo2021_vg_ptf03_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF03, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF03').calc_ptf_szabo2021_vg_ptf03(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF03, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
 
 
@@ -3094,7 +3880,11 @@ def test_calc_ptf_szabo2021_vg_ptf03_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF03, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF03').calc_ptf_szabo2021_vg_ptf03(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF03, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
@@ -3114,12 +3904,19 @@ CASES_CALC_PTF_SZABO2021_VG_PTF04, CASES_CALC_PTF_SZABO2021_VG_PTF04_IDS = load_
 def test_calc_ptf_szabo2021_vg_ptf04_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('VG_PTF04').calc_ptf_szabo2021_vg_ptf04(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        caco3=inputs['caco3'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(
+            Vg.PTF04,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                caco3=inputs['caco3'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
@@ -3130,7 +3927,11 @@ def test_calc_ptf_szabo2021_vg_ptf04_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF04, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF04').calc_ptf_szabo2021_vg_ptf04(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF04, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
 
 
@@ -3139,7 +3940,11 @@ def test_calc_ptf_szabo2021_vg_ptf04_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF04, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF04').calc_ptf_szabo2021_vg_ptf04(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF04, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
@@ -3159,12 +3964,19 @@ CASES_CALC_PTF_SZABO2021_VG_PTF05, CASES_CALC_PTF_SZABO2021_VG_PTF05_IDS = load_
 def test_calc_ptf_szabo2021_vg_ptf05_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('VG_PTF05').calc_ptf_szabo2021_vg_ptf05(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        ph_h2o=inputs['ph_h2o'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(
+            Vg.PTF05,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                ph_h2o=inputs['ph_h2o'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
@@ -3175,7 +3987,11 @@ def test_calc_ptf_szabo2021_vg_ptf05_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF05, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF05').calc_ptf_szabo2021_vg_ptf05(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF05, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
 
 
@@ -3184,7 +4000,11 @@ def test_calc_ptf_szabo2021_vg_ptf05_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF05, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF05').calc_ptf_szabo2021_vg_ptf05(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF05, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
@@ -3204,12 +4024,19 @@ CASES_CALC_PTF_SZABO2021_VG_PTF06, CASES_CALC_PTF_SZABO2021_VG_PTF06_IDS = load_
 def test_calc_ptf_szabo2021_vg_ptf06_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('VG_PTF06').calc_ptf_szabo2021_vg_ptf06(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        cec=inputs['cec'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(
+            Vg.PTF06,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                cec=inputs['cec'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
@@ -3220,7 +4047,11 @@ def test_calc_ptf_szabo2021_vg_ptf06_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF06, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF06').calc_ptf_szabo2021_vg_ptf06(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF06, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
 
 
@@ -3229,7 +4060,11 @@ def test_calc_ptf_szabo2021_vg_ptf06_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF06, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF06').calc_ptf_szabo2021_vg_ptf06(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF06, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
@@ -3249,13 +4084,20 @@ CASES_CALC_PTF_SZABO2021_VG_PTF07, CASES_CALC_PTF_SZABO2021_VG_PTF07_IDS = load_
 def test_calc_ptf_szabo2021_vg_ptf07_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('VG_PTF07').calc_ptf_szabo2021_vg_ptf07(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        bd=inputs['bd'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(
+            Vg.PTF07,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                bd=inputs['bd'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
@@ -3266,7 +4108,11 @@ def test_calc_ptf_szabo2021_vg_ptf07_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF07, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF07').calc_ptf_szabo2021_vg_ptf07(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF07, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
 
 
@@ -3275,7 +4121,11 @@ def test_calc_ptf_szabo2021_vg_ptf07_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF07, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF07').calc_ptf_szabo2021_vg_ptf07(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF07, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
@@ -3295,13 +4145,20 @@ CASES_CALC_PTF_SZABO2021_VG_PTF08, CASES_CALC_PTF_SZABO2021_VG_PTF08_IDS = load_
 def test_calc_ptf_szabo2021_vg_ptf08_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('VG_PTF08').calc_ptf_szabo2021_vg_ptf08(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        caco3=inputs['caco3'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(
+            Vg.PTF08,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                caco3=inputs['caco3'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
@@ -3312,7 +4169,11 @@ def test_calc_ptf_szabo2021_vg_ptf08_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF08, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF08').calc_ptf_szabo2021_vg_ptf08(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF08, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
 
 
@@ -3321,7 +4182,11 @@ def test_calc_ptf_szabo2021_vg_ptf08_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF08, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF08').calc_ptf_szabo2021_vg_ptf08(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF08, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
@@ -3341,13 +4206,20 @@ CASES_CALC_PTF_SZABO2021_VG_PTF09, CASES_CALC_PTF_SZABO2021_VG_PTF09_IDS = load_
 def test_calc_ptf_szabo2021_vg_ptf09_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('VG_PTF09').calc_ptf_szabo2021_vg_ptf09(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        ph_h2o=inputs['ph_h2o'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(
+            Vg.PTF09,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                ph_h2o=inputs['ph_h2o'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
@@ -3358,7 +4230,11 @@ def test_calc_ptf_szabo2021_vg_ptf09_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF09, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF09').calc_ptf_szabo2021_vg_ptf09(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF09, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
 
 
@@ -3367,7 +4243,11 @@ def test_calc_ptf_szabo2021_vg_ptf09_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF09, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF09').calc_ptf_szabo2021_vg_ptf09(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF09, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
@@ -3387,13 +4267,20 @@ CASES_CALC_PTF_SZABO2021_VG_PTF10, CASES_CALC_PTF_SZABO2021_VG_PTF10_IDS = load_
 def test_calc_ptf_szabo2021_vg_ptf10_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('VG_PTF10').calc_ptf_szabo2021_vg_ptf10(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        cec=inputs['cec'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(
+            Vg.PTF10,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                cec=inputs['cec'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
@@ -3404,7 +4291,11 @@ def test_calc_ptf_szabo2021_vg_ptf10_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF10, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF10').calc_ptf_szabo2021_vg_ptf10(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF10, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
 
 
@@ -3413,7 +4304,11 @@ def test_calc_ptf_szabo2021_vg_ptf10_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF10, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF10').calc_ptf_szabo2021_vg_ptf10(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF10, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
@@ -3433,13 +4328,20 @@ CASES_CALC_PTF_SZABO2021_VG_PTF11, CASES_CALC_PTF_SZABO2021_VG_PTF11_IDS = load_
 def test_calc_ptf_szabo2021_vg_ptf11_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('VG_PTF11').calc_ptf_szabo2021_vg_ptf11(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        bd=inputs['bd'],
-        caco3=inputs['caco3'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(
+            Vg.PTF11,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                bd=inputs['bd'],
+                caco3=inputs['caco3'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
@@ -3450,7 +4352,11 @@ def test_calc_ptf_szabo2021_vg_ptf11_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF11, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF11').calc_ptf_szabo2021_vg_ptf11(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF11, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
 
 
@@ -3459,7 +4365,11 @@ def test_calc_ptf_szabo2021_vg_ptf11_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF11, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF11').calc_ptf_szabo2021_vg_ptf11(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF11, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
@@ -3479,13 +4389,20 @@ CASES_CALC_PTF_SZABO2021_VG_PTF12, CASES_CALC_PTF_SZABO2021_VG_PTF12_IDS = load_
 def test_calc_ptf_szabo2021_vg_ptf12_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('VG_PTF12').calc_ptf_szabo2021_vg_ptf12(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        bd=inputs['bd'],
-        ph_h2o=inputs['ph_h2o'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(
+            Vg.PTF12,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                bd=inputs['bd'],
+                ph_h2o=inputs['ph_h2o'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
@@ -3496,7 +4413,11 @@ def test_calc_ptf_szabo2021_vg_ptf12_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF12, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF12').calc_ptf_szabo2021_vg_ptf12(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF12, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
 
 
@@ -3505,7 +4426,11 @@ def test_calc_ptf_szabo2021_vg_ptf12_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF12, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF12').calc_ptf_szabo2021_vg_ptf12(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF12, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
@@ -3525,13 +4450,20 @@ CASES_CALC_PTF_SZABO2021_VG_PTF13, CASES_CALC_PTF_SZABO2021_VG_PTF13_IDS = load_
 def test_calc_ptf_szabo2021_vg_ptf13_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('VG_PTF13').calc_ptf_szabo2021_vg_ptf13(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        bd=inputs['bd'],
-        cec=inputs['cec'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(
+            Vg.PTF13,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                bd=inputs['bd'],
+                cec=inputs['cec'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
@@ -3542,7 +4474,11 @@ def test_calc_ptf_szabo2021_vg_ptf13_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF13, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF13').calc_ptf_szabo2021_vg_ptf13(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF13, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
 
 
@@ -3551,7 +4487,11 @@ def test_calc_ptf_szabo2021_vg_ptf13_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF13, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF13').calc_ptf_szabo2021_vg_ptf13(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF13, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
@@ -3571,13 +4511,20 @@ CASES_CALC_PTF_SZABO2021_VG_PTF14, CASES_CALC_PTF_SZABO2021_VG_PTF14_IDS = load_
 def test_calc_ptf_szabo2021_vg_ptf14_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('VG_PTF14').calc_ptf_szabo2021_vg_ptf14(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        caco3=inputs['caco3'],
-        ph_h2o=inputs['ph_h2o'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(
+            Vg.PTF14,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                caco3=inputs['caco3'],
+                ph_h2o=inputs['ph_h2o'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
@@ -3588,7 +4535,11 @@ def test_calc_ptf_szabo2021_vg_ptf14_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF14, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF14').calc_ptf_szabo2021_vg_ptf14(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF14, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
 
 
@@ -3597,7 +4548,11 @@ def test_calc_ptf_szabo2021_vg_ptf14_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF14, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF14').calc_ptf_szabo2021_vg_ptf14(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF14, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
@@ -3617,13 +4572,20 @@ CASES_CALC_PTF_SZABO2021_VG_PTF15, CASES_CALC_PTF_SZABO2021_VG_PTF15_IDS = load_
 def test_calc_ptf_szabo2021_vg_ptf15_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('VG_PTF15').calc_ptf_szabo2021_vg_ptf15(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        caco3=inputs['caco3'],
-        cec=inputs['cec'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(
+            Vg.PTF15,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                caco3=inputs['caco3'],
+                cec=inputs['cec'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
@@ -3634,7 +4596,11 @@ def test_calc_ptf_szabo2021_vg_ptf15_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF15, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF15').calc_ptf_szabo2021_vg_ptf15(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF15, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
 
 
@@ -3643,7 +4609,11 @@ def test_calc_ptf_szabo2021_vg_ptf15_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF15, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF15').calc_ptf_szabo2021_vg_ptf15(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF15, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
@@ -3663,13 +4633,20 @@ CASES_CALC_PTF_SZABO2021_VG_PTF16, CASES_CALC_PTF_SZABO2021_VG_PTF16_IDS = load_
 def test_calc_ptf_szabo2021_vg_ptf16_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('VG_PTF16').calc_ptf_szabo2021_vg_ptf16(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        ph_h2o=inputs['ph_h2o'],
-        cec=inputs['cec'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(
+            Vg.PTF16,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                ph_h2o=inputs['ph_h2o'],
+                cec=inputs['cec'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
@@ -3680,7 +4657,11 @@ def test_calc_ptf_szabo2021_vg_ptf16_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF16, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF16').calc_ptf_szabo2021_vg_ptf16(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF16, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
 
 
@@ -3689,7 +4670,11 @@ def test_calc_ptf_szabo2021_vg_ptf16_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF16, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF16').calc_ptf_szabo2021_vg_ptf16(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF16, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
@@ -3709,14 +4694,21 @@ CASES_CALC_PTF_SZABO2021_VG_PTF21, CASES_CALC_PTF_SZABO2021_VG_PTF21_IDS = load_
 def test_calc_ptf_szabo2021_vg_ptf21_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('VG_PTF21').calc_ptf_szabo2021_vg_ptf21(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        caco3=inputs['caco3'],
-        cec=inputs['cec'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(
+            Vg.PTF21,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                caco3=inputs['caco3'],
+                cec=inputs['cec'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
@@ -3727,7 +4719,11 @@ def test_calc_ptf_szabo2021_vg_ptf21_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF21, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF21').calc_ptf_szabo2021_vg_ptf21(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF21, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
 
 
@@ -3736,7 +4732,11 @@ def test_calc_ptf_szabo2021_vg_ptf21_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF21, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF21').calc_ptf_szabo2021_vg_ptf21(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF21, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
@@ -3756,14 +4756,21 @@ CASES_CALC_PTF_SZABO2021_VG_PTF22, CASES_CALC_PTF_SZABO2021_VG_PTF22_IDS = load_
 def test_calc_ptf_szabo2021_vg_ptf22_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('VG_PTF22').calc_ptf_szabo2021_vg_ptf22(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        ph_h2o=inputs['ph_h2o'],
-        cec=inputs['cec'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(
+            Vg.PTF22,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                ph_h2o=inputs['ph_h2o'],
+                cec=inputs['cec'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
@@ -3774,7 +4781,11 @@ def test_calc_ptf_szabo2021_vg_ptf22_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF22, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF22').calc_ptf_szabo2021_vg_ptf22(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF22, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
 
 
@@ -3783,7 +4794,11 @@ def test_calc_ptf_szabo2021_vg_ptf22_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF22, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF22').calc_ptf_szabo2021_vg_ptf22(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF22, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
@@ -3803,14 +4818,21 @@ CASES_CALC_PTF_SZABO2021_VG_PTF24, CASES_CALC_PTF_SZABO2021_VG_PTF24_IDS = load_
 def test_calc_ptf_szabo2021_vg_ptf24_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('VG_PTF24').calc_ptf_szabo2021_vg_ptf24(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        bd=inputs['bd'],
-        caco3=inputs['caco3'],
-        cec=inputs['cec'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(
+            Vg.PTF24,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                bd=inputs['bd'],
+                caco3=inputs['caco3'],
+                cec=inputs['cec'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
@@ -3821,7 +4843,11 @@ def test_calc_ptf_szabo2021_vg_ptf24_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF24, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF24').calc_ptf_szabo2021_vg_ptf24(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF24, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
 
 
@@ -3830,7 +4856,11 @@ def test_calc_ptf_szabo2021_vg_ptf24_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF24, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF24').calc_ptf_szabo2021_vg_ptf24(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF24, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
@@ -3850,14 +4880,21 @@ CASES_CALC_PTF_SZABO2021_VG_PTF25, CASES_CALC_PTF_SZABO2021_VG_PTF25_IDS = load_
 def test_calc_ptf_szabo2021_vg_ptf25_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('VG_PTF25').calc_ptf_szabo2021_vg_ptf25(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        bd=inputs['bd'],
-        ph_h2o=inputs['ph_h2o'],
-        cec=inputs['cec'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(
+            Vg.PTF25,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                bd=inputs['bd'],
+                ph_h2o=inputs['ph_h2o'],
+                cec=inputs['cec'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
@@ -3868,7 +4905,11 @@ def test_calc_ptf_szabo2021_vg_ptf25_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF25, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF25').calc_ptf_szabo2021_vg_ptf25(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF25, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
 
 
@@ -3877,7 +4918,11 @@ def test_calc_ptf_szabo2021_vg_ptf25_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF25, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF25').calc_ptf_szabo2021_vg_ptf25(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF25, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
@@ -3897,15 +4942,22 @@ CASES_CALC_PTF_SZABO2021_VG_PTF29, CASES_CALC_PTF_SZABO2021_VG_PTF29_IDS = load_
 def test_calc_ptf_szabo2021_vg_ptf29_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('VG_PTF29').calc_ptf_szabo2021_vg_ptf29(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        bd=inputs['bd'],
-        ph_h2o=inputs['ph_h2o'],
-        cec=inputs['cec'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(
+            Vg.PTF29,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                bd=inputs['bd'],
+                ph_h2o=inputs['ph_h2o'],
+                cec=inputs['cec'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
@@ -3916,7 +4968,11 @@ def test_calc_ptf_szabo2021_vg_ptf29_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF29, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF29').calc_ptf_szabo2021_vg_ptf29(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF29, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
 
 
@@ -3925,7 +4981,11 @@ def test_calc_ptf_szabo2021_vg_ptf29_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF29, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF29').calc_ptf_szabo2021_vg_ptf29(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF29, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
@@ -3945,11 +5005,18 @@ CASES_CALC_PTF_SZABO2021_WP_PTF01, CASES_CALC_PTF_SZABO2021_WP_PTF01_IDS = load_
 def test_calc_ptf_szabo2021_wp_ptf01_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('WP_PTF01').calc_ptf_szabo2021_wp_ptf01(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_wp(
+            Wp.PTF01,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -3960,7 +5027,11 @@ def test_calc_ptf_szabo2021_wp_ptf01_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_WP_PTF01, Euptf2WpStatistics
     )
-    result = Euptf2Model('WP_PTF01').calc_ptf_szabo2021_wp_ptf01(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_wp(Wp.PTF01, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -3969,7 +5040,11 @@ def test_calc_ptf_szabo2021_wp_ptf01_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_WP_PTF01, Euptf2WpStatistics
     )
-    result = Euptf2Model('WP_PTF01').calc_ptf_szabo2021_wp_ptf01(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_wp(Wp.PTF01, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -3989,12 +5064,19 @@ CASES_CALC_PTF_SZABO2021_WP_PTF02, CASES_CALC_PTF_SZABO2021_WP_PTF02_IDS = load_
 def test_calc_ptf_szabo2021_wp_ptf02_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('WP_PTF02').calc_ptf_szabo2021_wp_ptf02(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_wp(
+            Wp.PTF02,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -4005,7 +5087,11 @@ def test_calc_ptf_szabo2021_wp_ptf02_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_WP_PTF02, Euptf2WpStatistics
     )
-    result = Euptf2Model('WP_PTF02').calc_ptf_szabo2021_wp_ptf02(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_wp(Wp.PTF02, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -4014,7 +5100,11 @@ def test_calc_ptf_szabo2021_wp_ptf02_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_WP_PTF02, Euptf2WpStatistics
     )
-    result = Euptf2Model('WP_PTF02').calc_ptf_szabo2021_wp_ptf02(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_wp(Wp.PTF02, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -4034,12 +5124,19 @@ CASES_CALC_PTF_SZABO2021_WP_PTF05, CASES_CALC_PTF_SZABO2021_WP_PTF05_IDS = load_
 def test_calc_ptf_szabo2021_wp_ptf05_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('WP_PTF05').calc_ptf_szabo2021_wp_ptf05(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        ph_h2o=inputs['ph_h2o'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_wp(
+            Wp.PTF05,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                ph_h2o=inputs['ph_h2o'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -4050,7 +5147,11 @@ def test_calc_ptf_szabo2021_wp_ptf05_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_WP_PTF05, Euptf2WpStatistics
     )
-    result = Euptf2Model('WP_PTF05').calc_ptf_szabo2021_wp_ptf05(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_wp(Wp.PTF05, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -4059,7 +5160,11 @@ def test_calc_ptf_szabo2021_wp_ptf05_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_WP_PTF05, Euptf2WpStatistics
     )
-    result = Euptf2Model('WP_PTF05').calc_ptf_szabo2021_wp_ptf05(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_wp(Wp.PTF05, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -4079,13 +5184,20 @@ CASES_CALC_PTF_SZABO2021_WP_PTF07, CASES_CALC_PTF_SZABO2021_WP_PTF07_IDS = load_
 def test_calc_ptf_szabo2021_wp_ptf07_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('WP_PTF07').calc_ptf_szabo2021_wp_ptf07(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        bd=inputs['bd'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_wp(
+            Wp.PTF07,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                bd=inputs['bd'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -4096,7 +5208,11 @@ def test_calc_ptf_szabo2021_wp_ptf07_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_WP_PTF07, Euptf2WpStatistics
     )
-    result = Euptf2Model('WP_PTF07').calc_ptf_szabo2021_wp_ptf07(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_wp(Wp.PTF07, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -4105,7 +5221,11 @@ def test_calc_ptf_szabo2021_wp_ptf07_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_WP_PTF07, Euptf2WpStatistics
     )
-    result = Euptf2Model('WP_PTF07').calc_ptf_szabo2021_wp_ptf07(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_wp(Wp.PTF07, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -4125,13 +5245,20 @@ CASES_CALC_PTF_SZABO2021_WP_PTF08, CASES_CALC_PTF_SZABO2021_WP_PTF08_IDS = load_
 def test_calc_ptf_szabo2021_wp_ptf08_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('WP_PTF08').calc_ptf_szabo2021_wp_ptf08(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        caco3=inputs['caco3'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_wp(
+            Wp.PTF08,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                caco3=inputs['caco3'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -4142,7 +5269,11 @@ def test_calc_ptf_szabo2021_wp_ptf08_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_WP_PTF08, Euptf2WpStatistics
     )
-    result = Euptf2Model('WP_PTF08').calc_ptf_szabo2021_wp_ptf08(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_wp(Wp.PTF08, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -4151,7 +5282,11 @@ def test_calc_ptf_szabo2021_wp_ptf08_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_WP_PTF08, Euptf2WpStatistics
     )
-    result = Euptf2Model('WP_PTF08').calc_ptf_szabo2021_wp_ptf08(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_wp(Wp.PTF08, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -4171,13 +5306,20 @@ CASES_CALC_PTF_SZABO2021_WP_PTF09, CASES_CALC_PTF_SZABO2021_WP_PTF09_IDS = load_
 def test_calc_ptf_szabo2021_wp_ptf09_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('WP_PTF09').calc_ptf_szabo2021_wp_ptf09(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        ph_h2o=inputs['ph_h2o'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_wp(
+            Wp.PTF09,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                ph_h2o=inputs['ph_h2o'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -4188,7 +5330,11 @@ def test_calc_ptf_szabo2021_wp_ptf09_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_WP_PTF09, Euptf2WpStatistics
     )
-    result = Euptf2Model('WP_PTF09').calc_ptf_szabo2021_wp_ptf09(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_wp(Wp.PTF09, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -4197,7 +5343,11 @@ def test_calc_ptf_szabo2021_wp_ptf09_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_WP_PTF09, Euptf2WpStatistics
     )
-    result = Euptf2Model('WP_PTF09').calc_ptf_szabo2021_wp_ptf09(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_wp(Wp.PTF09, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -4217,14 +5367,21 @@ CASES_CALC_PTF_SZABO2021_WP_PTF17, CASES_CALC_PTF_SZABO2021_WP_PTF17_IDS = load_
 def test_calc_ptf_szabo2021_wp_ptf17_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('WP_PTF17').calc_ptf_szabo2021_wp_ptf17(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        oc=inputs['oc'],
-        bd=inputs['bd'],
-        caco3=inputs['caco3'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_wp(
+            Wp.PTF17,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                oc=inputs['oc'],
+                bd=inputs['bd'],
+                caco3=inputs['caco3'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
@@ -4235,7 +5392,11 @@ def test_calc_ptf_szabo2021_wp_ptf17_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_WP_PTF17, Euptf2WpStatistics
     )
-    result = Euptf2Model('WP_PTF17').calc_ptf_szabo2021_wp_ptf17(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_wp(Wp.PTF17, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
 
 
@@ -4244,7 +5405,11 @@ def test_calc_ptf_szabo2021_wp_ptf17_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_WP_PTF17, Euptf2WpStatistics
     )
-    result = Euptf2Model('WP_PTF17').calc_ptf_szabo2021_wp_ptf17(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_wp(Wp.PTF17, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
@@ -4264,14 +5429,21 @@ CASES_CALC_PTF_SZABO2021_VG_PTF26, CASES_CALC_PTF_SZABO2021_VG_PTF26_IDS = load_
 def test_calc_ptf_szabo2021_vg_ptf26_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = Euptf2Model('VG_PTF26').calc_ptf_szabo2021_vg_ptf26(
-        ussand=inputs['ussand'],
-        ussilt=inputs['ussilt'],
-        usclay=inputs['usclay'],
-        depth_m=inputs['depth_m'],
-        caco3=inputs['caco3'],
-        ph_h2o=inputs['ph_h2o'],
-        cec=inputs['cec'],
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(
+            Vg.PTF26,
+            QrfInputs(
+                ussand=inputs['ussand'],
+                ussilt=inputs['ussilt'],
+                usclay=inputs['usclay'],
+                depth_m=inputs['depth_m'],
+                caco3=inputs['caco3'],
+                ph_h2o=inputs['ph_h2o'],
+                cec=inputs['cec'],
+            ),
+        )
+        .calc()
     )
 
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
@@ -4282,7 +5454,11 @@ def test_calc_ptf_szabo2021_vg_ptf26_array():
     inputs, expected, _out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF26, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF26').calc_ptf_szabo2021_vg_ptf26(**inputs, out=None)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF26, QrfInputs(**inputs))
+        .calc()
+    )
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
 
 
@@ -4291,7 +5467,11 @@ def test_calc_ptf_szabo2021_vg_ptf26_out():
     inputs, expected, out = prepare_vector_case(
         CASES_CALC_PTF_SZABO2021_VG_PTF26, Euptf2VgStatistics
     )
-    result = Euptf2Model('VG_PTF26').calc_ptf_szabo2021_vg_ptf26(**inputs, out=out)
+    result = (
+        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+        .prepare_vg(Vg.PTF26, QrfInputs(**inputs))
+        .calc(out=out)
+    )
     for actual, expected_out in zip(result, out, strict=True):
         assert actual is expected_out
     assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)

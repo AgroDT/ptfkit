@@ -28,7 +28,7 @@ jobs:
         with:
           ref: ${{ github.event.release.tag_name }}
       - name: Fetch model weights
-        run: git lfs pull --include="specs/models/*.npy,specs/models/*.npz"
+        run: git lfs pull --include="specs/models/*.npy"
       - uses: astral-sh/setup-uv@v10.0.1
       - name: Set up development toolchains
         uses: jdx/mise-action@v4
@@ -65,7 +65,7 @@ jobs:
         with:
           ref: ${{ github.event.release.tag_name }}
       - name: Fetch model weights
-        run: git lfs pull --include="specs/models/*.npy,specs/models/*.npz"
+        run: git lfs pull --include="specs/models/*.npy"
       - uses: astral-sh/setup-uv@v10.0.1
       - name: Set up development toolchains
         uses: jdx/mise-action@v4
@@ -117,7 +117,7 @@ jobs:
         with:
           ref: ${{ github.event.release.tag_name }}
       - name: Fetch model weights
-        run: git lfs pull --include="specs/models/*.npy,specs/models/*.npz"
+        run: git lfs pull --include="specs/models/*.npy"
       - name: Set up development toolchains
         uses: jdx/mise-action@v4
       - name: Prepare native model arrays
@@ -147,7 +147,7 @@ jobs:
         with:
           ref: ${{ github.event.release.tag_name }}
       - name: Fetch model weights
-        run: git lfs pull --include="specs/models/*.npy,specs/models/*.npz"
+        run: git lfs pull --include="specs/models/*.npy"
       - name: Set up development toolchains
         uses: jdx/mise-action@v4
       - name: Prepare native model arrays
@@ -161,7 +161,8 @@ jobs:
           archive="${package}.tar.gz"
           staging="${RUNNER_TEMP}/${package}"
           cmake -S targets/ptfkit-native -B targets/ptfkit-native/build-release \
-            -GNinja -DBUILD_TESTING=OFF -DPTFKIT_BUILD_CPP_MODULES=ON
+            -GNinja -DBUILD_TESTING=OFF -DPTFKIT_BUILD_CPP_MODULES=ON \
+            -DPTFKIT_BUNDLE_EUPTF2_WEIGHTS=ON
           cmake --install targets/ptfkit-native/build-release --prefix "$staging"
           tar --sort=name --mtime="UTC 1970-01-01" --owner=0 --group=0 --numeric-owner \
             -C "$RUNNER_TEMP" -czf "$archive" "$package"

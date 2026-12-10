@@ -1,4 +1,5 @@
 //! Dense backend selected by declared implementation operations.
+
 use crate::{
     model::{Entry, Function, ImplementationVariable},
     output::GeneratedFile,
@@ -58,6 +59,7 @@ pub(crate) fn validate(entries: &[Entry]) -> Result<()> {
 pub(crate) struct Files {
     pub(crate) rust: Vec<GeneratedFile>,
     pub(crate) c: Vec<GeneratedFile>,
+    pub(crate) cmake: Vec<GeneratedFile>,
     pub(crate) cpp: Vec<GeneratedFile>,
     pub(crate) extension: Vec<GeneratedFile>,
     pub(crate) python: Vec<GeneratedFile>,
@@ -66,6 +68,7 @@ pub(crate) struct Files {
     pub(crate) c_tests: Vec<GeneratedFile>,
     pub(crate) cpp_tests: Vec<GeneratedFile>,
 }
+
 pub(crate) fn file(
     path: impl Into<std::path::PathBuf>,
     header: &str,
@@ -132,6 +135,7 @@ impl Files {
     pub(crate) fn append(&mut self, other: Self) {
         self.rust.extend(other.rust);
         self.c.extend(other.c);
+        self.cmake.extend(other.cmake);
         self.cpp.extend(other.cpp);
         self.extension.extend(other.extension);
         self.python.extend(other.python);
@@ -178,7 +182,7 @@ fn render_entry(entry: &Entry, mixed: bool, files: &mut Files) -> Result<()> {
         writeln!(cpp_stats, "double {};", f.name)?;
         writeln!(py_stats, "    {}: T_co", f.name)?;
     }
-    rs_stats.push_str("}\n");
+    rs_stats.push_str("}\n\n");
     writeln!(
         rs_stats,
         "impl {result} {{fn from_values(v:[f64;{size}])->Self{{Self{{"
@@ -204,7 +208,7 @@ fn render_entry(entry: &Entry, mixed: bool, files: &mut Files) -> Result<()> {
             .join(",");
         writeln!(
             rs_stats,
-            "pub fn {method}(&self)->[f64;{len}]{{[{values}]}}"
+            "\npub fn {method}(&self)->[f64;{len}]{{[{values}]}}"
         )?;
         writeln!(
             cpp_stats,
@@ -234,7 +238,19 @@ fn render_entry(entry: &Entry, mixed: bool, files: &mut Files) -> Result<()> {
         slug.clone()
     };
     let mut rs = format!(
-        "//! Bundled dense calculation methods.\nuse crate::dense_models::{{Model,engine}};\npub use crate::dense_models::ModelError;\nmod bundled{{include!({model_path:?});}}\n#[derive(Clone,Copy,Debug)]\n#[repr(usize)]\npub enum Estimate{{Arithmetic=0,Log10=1,Geometric=2}}\n{rs_stats}\n#[derive(Debug)]\npub struct {class}{{model:Model}}\nimpl {class}{{\n/// Initialize shared immutable bundled parameters.\npub fn builtin()->Result<Self,ModelError>{{Ok(Self{{model:bundled::builtin()}})}}\n"
+        "//! Bundled dense calculation methods.\n\n\
+         use crate::dense_models::{{Model,engine}};\n\
+         pub use crate::dense_models::ModelError;\n\n\
+         mod bundled{{include!({model_path:?});}}\n\n\
+         #[derive(Clone,Copy,Debug)]\n\
+         #[repr(usize)]\n\
+         pub enum Estimate{{Arithmetic=0,Log10=1,Geometric=2}}\n\n\
+         {rs_stats}\n\
+         #[derive(Debug)]\n\
+         pub struct {class}{{model:Model}}\n\n\
+         impl {class}{{\n\
+         /// Initialize shared immutable bundled parameters.\n\
+         pub fn builtin()->Result<Self,ModelError>{{Ok(Self{{model:bundled::builtin()}})}}\n"
     );
     let guard = if mixed {
         format!("PTFKIT_DETAIL_{slug}_H")
@@ -248,7 +264,8 @@ fn render_entry(entry: &Entry, mixed: bool, files: &mut Files) -> Result<()> {
         "module;\n#include <ptfkit/{header}.h>\n#include <array>\n#include <span>\n#include <new>\n#include <utility>\nexport module ptfkit.{native_module};\nexport import ptfkit.detail.neural;\nexport namespace ptfkit{{\n{cpp_stats}\nclass {class}{{\n::ptfkit_model *model_;\ninline explicit {class}(::ptfkit_model *model):model_(model){{}}\npublic:\ninline ~{class}(){{::ptfkit_{prefix}_free(model_);}}\n{class}(const {class}&)=delete;\n{class}& operator=(const {class}&)=delete;\ninline {class}({class}&& other) noexcept:model_(std::exchange(other.model_,nullptr)){{}}\ninline {class}& operator=({class}&& other) noexcept{{if(this!=&other){{::ptfkit_{prefix}_free(model_);model_=std::exchange(other.model_,nullptr);}}return *this;}}\nstatic inline {class} builtin(){{::ptfkit_model *model=nullptr;if(::ptfkit_{prefix}_builtin(&model)!=PTFKIT_MODEL_OK)throw std::bad_alloc();return {class}(model);}}\n"
     );
     let mut py_methods = String::new();
-    let mut rs_contract = String::from("mod contract {use super::engine::{Network,statistics};\n");
+    let mut rs_contract =
+        String::from("\nmod contract {use super::engine::{Network,statistics};\n");
     let mut c_switch = String::new();
     let mut input_switch = String::new();
     for (index, function) in &functions {
@@ -263,6 +280,7 @@ fn render_entry(entry: &Entry, mixed: bool, files: &mut Files) -> Result<()> {
                 &format!("ptfkit_detail_{slug}_mod"),
             ),
         );
+        rs_contract.push('\n');
         rs_contract.push_str(
             &super::computation::render_function(ir, &outputs, *index, true)?.replacen(
                 "fn mod",
@@ -277,7 +295,7 @@ fn render_entry(entry: &Entry, mixed: bool, files: &mut Files) -> Result<()> {
             .join(",");
         writeln!(
             rs,
-            "/// {}\npub fn {}(&self,{rs_args},estimate:Estimate)->Result<{result},ModelError>{{contract::mod{index}(&self.model.networks,self.model.data,estimate as usize,&[{names}]).map({result}::from_values).ok_or(ModelError::Input)}}",
+            "\n/// {}\npub fn {}(&self,{rs_args},estimate:Estimate)->Result<{result},ModelError>{{contract::mod{index}(&self.model.networks,self.model.data,estimate as usize,&[{names}]).map({result}::from_values).ok_or(ModelError::Input)}}",
             function.public_api.summary, function.name
         )?;
         let c_args = args
@@ -350,7 +368,7 @@ fn render_entry(entry: &Entry, mixed: bool, files: &mut Files) -> Result<()> {
             .replace("@SUMMARY@", &entry.spec.source.summary)
     };
     for (alias, target) in &entry.spec.generation.result_aliases {
-        writeln!(rs, "pub type {alias} = {target};")?;
+        writeln!(rs, "\npub type {alias} = {target};")?;
         // Aliases retain established public result names; calculations still use the YAML record.
     }
     let mut py = replace(include_str!("dense.py.in"))

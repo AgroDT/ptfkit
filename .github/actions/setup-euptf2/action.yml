@@ -1,0 +1,19 @@
+name: Set up EU-PTF v2 weights
+description: Cache and fetch the pinned EU-PTF v2 weights for testing.
+
+runs:
+  using: composite
+  steps:
+    - name: Cache EU-PTF v2 weights
+      uses: actions/cache@v5
+      with:
+        path: ${{ runner.temp }}/ptfkit-euptf2
+        key: euptf2-${{ hashFiles('targets/ptfkit-native/cmake/Euptf2Weights.cmake', 'targets/ptfkit-native/cmake/qrf_szabo_weynants_weber2021.cmake') }}
+
+    - name: Fetch pinned EU-PTF v2 weights
+      shell: bash
+      run: |
+        weights="$RUNNER_TEMP/ptfkit-euptf2"
+        cmake "-DPTFKIT_EUPTF2_WEIGHTS_DIR=$weights" \
+          -P targets/ptfkit-native/cmake/DownloadEuptf2.cmake
+        echo "PTFKIT_EUPTF2_WEIGHTS_DIR=$weights" >> "$GITHUB_ENV"
