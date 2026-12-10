@@ -59,7 +59,7 @@ hf = [
 
 [dependency-groups]
 dev = [
-    "pytest~=9.1",
+    "pytest~=9.2",
     "pytest-cov~=7.0",
 ]
 
