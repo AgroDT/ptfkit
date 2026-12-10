@@ -5,6 +5,14 @@
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
+#ifdef _WIN32
+#pragma push_macro("NOMINMAX")
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#pragma pop_macro("NOMINMAX")
+#endif
 #include <ptfkit/detail/qrf_limits.h>
 
 typedef struct ptfkit_qrf_model {
@@ -169,7 +177,24 @@ PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_open_forest(
     }
 
     snprintf(path, length, "%s/%s", directory, forest->file);
+#ifdef _WIN32
+    int count = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, path, -1, NULL, 0);
+    if (!count) {
+        free(path);
+        return PTFKIT_MODEL_INPUT;
+    }
+    wchar_t *wide = (wchar_t *)calloc((size_t)count, sizeof(*wide));
+    if (!wide) {
+        free(path);
+        return PTFKIT_MODEL_MEMORY;
+    }
+    FILE *stream = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, path, -1, wide, count)
+                       ? _wfopen(wide, L"rb")
+                       : NULL;
+    free(wide);
+#else
     FILE *stream = fopen(path, "rb");
+#endif
     free(path);
     if (!stream) {
         return PTFKIT_MODEL_INPUT;

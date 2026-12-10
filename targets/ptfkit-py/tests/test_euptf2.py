@@ -34,14 +34,29 @@ def test_from_dir_loads_only_the_requested_forest(tmp_path: Path):
     )
     forest['value'] = 0.125
     forest['sample'] = 0.25
-    path = tmp_path / 'awc_2_ptf01.npy'
+    directory = tmp_path / 'weights-\u571f\u58e4'
+    directory.mkdir()
+    path = directory / 'awc_2_ptf01.npy'
     np.save(path, forest)
 
     def predict() -> Euptf2Awc2Statistics[float] | Euptf2Awc2Statistics[NDArray[np.floating]]:
         inputs = Euptf2Inputs(ussand=50.0, ussilt=30.0, usclay=20.0, depth_m=0.1)
-        return Euptf2.from_dir(tmp_path).prepare_awc2(Awc2.PTF01, inputs).calc()
+        return Euptf2.from_dir(directory).prepare_awc2(Awc2.PTF01, inputs).calc()
 
     assert predict() == (0.125, 0.25, 0.25, 0.25, 0.25, 0.25)
+
+    def unaligned() -> NDArray[np.float64]:
+        return np.ndarray((2,), dtype=np.float64, buffer=bytearray(17), offset=1)
+
+    sand = unaligned()
+    sand[:] = [40.0, 50.0]
+    prepared = Euptf2.from_dir(directory).prepare_awc2(
+        Awc2.PTF01, Euptf2Inputs(sand, 30.0, 20.0, 0.1)
+    )
+    out = Euptf2Awc2Statistics(*(unaligned() for _ in range(6)))
+    assert prepared.calc(out=out) is out
+    for field, expected in zip(out, (0.125, 0.25, 0.25, 0.25, 0.25, 0.25), strict=True):
+        np.testing.assert_array_equal(field, [expected, expected])
 
     path.write_bytes(path.read_bytes()[:-1])
     with pytest.raises(OSError, match=r'awc_2_ptf01\.npy'):

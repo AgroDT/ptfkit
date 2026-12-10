@@ -130,7 +130,21 @@ static PyObject *ptfkit_python_qrf_predict(PyObject *module, PyObject *args) {
     return result;
 }
 
-/* Broadcasting and dtype conversion happen in Python; iteration stays native. */
+/* Broadcast inputs arrive as float64 views with a common shape and arbitrary strides. */
+static bool ptfkit_python_matching_buffer(const Py_buffer *buffer, const Py_buffer *first) {
+    if (buffer->itemsize != sizeof(double) || !buffer->format ||
+        (strcmp(buffer->format, "d") && strcmp(buffer->format, "=d")) || buffer->suboffsets ||
+        buffer->ndim != first->ndim) {
+        return false;
+    }
+    for (int d = 0; d < buffer->ndim; ++d) {
+        if (buffer->shape[d] != first->shape[d]) {
+            return false;
+        }
+    }
+    return true;
+}
+
 static PyObject *ptfkit_python_qrf_batch(PyObject *module, PyObject *args) {
     PyObject *capsule, *inputs, *outputs;
     if (!PyArg_ParseTuple(args, "OOO", &capsule, &inputs, &outputs))
@@ -161,13 +175,8 @@ static PyObject *ptfkit_python_qrf_batch(PyObject *module, PyObject *args) {
                                PyBUF_STRIDES | PyBUF_FORMAT | (i < count ? 0 : PyBUF_WRITABLE)) < 0)
             goto cleanup;
         ++acquired;
-        if (buffers[i].itemsize != sizeof(double) || !buffers[i].format ||
-            strcmp(buffers[i].format, "d") || buffers[i].suboffsets ||
-            buffers[i].ndim != buffers[0].ndim)
+        if (!ptfkit_python_matching_buffer(&buffers[i], &buffers[0]))
             goto cleanup;
-        for (int d = 0; d < buffers[0].ndim; ++d)
-            if (buffers[i].shape[d] != buffers[0].shape[d])
-                goto cleanup;
     }
     for (int d = 0; d < buffers[0].ndim; ++d) {
         Py_ssize_t length = buffers[0].shape[d];
@@ -328,20 +337,6 @@ static void ptfkit_python_prepared_free(ptfkit_python_prepared *prepared) {
 
 static void ptfkit_python_prepared_capsule_free(PyObject *capsule) {
     ptfkit_python_prepared_free(PyCapsule_GetPointer(capsule, "ptfkit.QrfPrepared"));
-}
-
-/* Broadcast inputs arrive as float64 views with a common shape and arbitrary strides. */
-static bool ptfkit_python_matching_buffer(const Py_buffer *buffer, const Py_buffer *first) {
-    if (buffer->itemsize != sizeof(double) || !buffer->format || strcmp(buffer->format, "d") ||
-        buffer->suboffsets || buffer->ndim != first->ndim) {
-        return false;
-    }
-    for (int d = 0; d < buffer->ndim; ++d) {
-        if (buffer->shape[d] != first->shape[d]) {
-            return false;
-        }
-    }
-    return true;
 }
 
 static char *ptfkit_python_buffer_address(const Py_buffer *buffer, Py_ssize_t sample) {

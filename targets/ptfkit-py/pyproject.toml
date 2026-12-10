@@ -81,4 +81,4 @@ wheel.exclude = ["*.c", "*.h"]
 
 [tool.scikit-build.sdist.force-include]
 "../ptfkit-native/include" = "vendor/ptfkit-native/include"
-"../ptfkit-native/model_data/rosetta3.c" = "vendor/ptfkit-native/model_data/rosetta3.c"
+"../ptfkit-native/model_data" = "vendor/ptfkit-native/model_data"

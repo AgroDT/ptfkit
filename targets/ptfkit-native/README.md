@@ -94,7 +94,8 @@ double k_sat = ptfkit::jabro1992::calc_ptf_jabro1992(20.0, 30.0, 1.3);
 In C++ import `ptfkit.szabo_weynants_weber2021` and prepare a calculation
 with the desired target and typed PTF. The `Auto` selector uses the published
 recommendation for the available predictors. Depth is in centimetres and
-organic carbon (`oc`) is a mass percentage.
+organic carbon (`oc`) is a mass percentage. On Windows, pass the weights
+directory as a UTF-8 string to the C and C++ APIs.
 
 ```cpp
 import ptfkit.szabo_weynants_weber2021;
