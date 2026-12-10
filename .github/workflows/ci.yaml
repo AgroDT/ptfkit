@@ -124,7 +124,7 @@ jobs:
       - name: Check ptfkit-rs tests
         id: ptfkit-rs-tests
         continue-on-error: true
-        run: cargo test --manifest-path targets/ptfkit-rs/Cargo.toml
+        run: cargo test --manifest-path targets/ptfkit-rs/Cargo.toml -- --include-ignored
 
       - name: Fail if any step failed
         if: |

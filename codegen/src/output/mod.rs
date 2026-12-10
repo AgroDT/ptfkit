@@ -82,6 +82,13 @@ layout!(
     Formatter::Rust
 );
 layout!(
+    RUST_TEST,
+    "targets/ptfkit-rs/tests",
+    "targets/ptfkit-rs/tests",
+    RUST_HEADER,
+    Formatter::Rust
+);
+layout!(
     PYTHON_EXTENSION,
     "targets/ptfkit-py",
     "targets/ptfkit-py/src/ptfkit",
@@ -138,13 +145,14 @@ layout!(
     Formatter::Cpp
 );
 
-pub(crate) const LAYOUTS: [&Layout; 14] = [
+pub(crate) const LAYOUTS: [&Layout; 15] = [
     &CATALOG,
     &CATALOG_DEFINITIONS,
     &REFERENCE_C,
     &REFERENCE_CPP,
     &REFERENCE_PYTHON,
     &RUST,
+    &RUST_TEST,
     &PYTHON_EXTENSION,
     &PYTHON_WRAPPER,
     &PYTHON_TEST,

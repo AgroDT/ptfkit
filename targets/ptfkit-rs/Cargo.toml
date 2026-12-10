@@ -26,6 +26,7 @@ npyz = "0.9"
 
 [dev-dependencies]
 assertables = "10.1"
+rstest = { version = "0.29", default-features = false }
 
 [lints.clippy]
 approx_constant = "allow"

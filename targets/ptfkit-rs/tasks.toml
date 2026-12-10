@@ -13,7 +13,10 @@ run = "cargo fmt --all --check"
 depends = ["models:prepare"]
 description = "Run the Rust target test suite"
 dir = "targets/ptfkit-rs"
-run = "cargo test --all-features"
+run = '''
+cargo test --all-features
+{%- if get_env(name="PTFKIT_EUPTF2_WEIGHTS_DIR", default="") != "" %} -- --include-ignored{% endif %}
+'''
 
 ["rust:verify"]
 description = "Run all Rust target quality checks"
