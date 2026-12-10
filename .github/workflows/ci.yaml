@@ -176,6 +176,47 @@ jobs:
       - name: Run pytest
         run: uv run --directory targets/ptfkit-py pytest --no-cov
 
+  pytest-hf:
+    name: Tests Python Hugging Face Hub ${{ matrix.hub.version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        hub:
+          - version: '0.x'
+            requirement: '==0.36.2'
+          - version: '1.x'
+            requirement: '>=1,<2'
+          - version: '2.x'
+            requirement: '>=2,<3'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Fetch model weights
+        run: git lfs pull --include="specs/models/*.npy"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.0.1
+        with:
+          enable-cache: true
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Set up development toolchains
+        uses: jdx/mise-action@v4
+
+      - name: Prepare native model arrays
+        run: mise run models:prepare
+
+      - name: Test model downloads and cache
+        working-directory: targets/ptfkit-py
+        env:
+          HF_REQUIREMENT: ${{ matrix.hub.requirement }}
+        run: uv run --locked --python 3.13 --with "huggingface-hub${HF_REQUIREMENT}" pytest --no-cov tests/test_hf.py
+
   native:
     name: Tests Native
     runs-on: ubuntu-26.04
@@ -259,11 +300,12 @@ jobs:
     name: CI Summary
     runs-on: ubuntu-latest
     if: always()
-    needs: [code-quality, docs, native, pytest]
+    needs: [code-quality, docs, native, pytest, pytest-hf]
     steps:
       - run: >
           test
           "${{ needs.code-quality.result }}" = "success" -a
           "${{ needs.docs.result }}" = "success" -a
           "${{ needs.native.result }}" = "success" -a
-          "${{ needs.pytest.result }}" = "success"
+          "${{ needs.pytest.result }}" = "success" -a
+          "${{ needs.pytest-hf.result }}" = "success"
