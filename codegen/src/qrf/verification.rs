@@ -1,7 +1,7 @@
 //! Specification verification through the public model APIs.
 
 use crate::{
-    model::{CompiledFunction, CompiledInput, ToleranceSource},
+    model::{CompiledFunction, CompiledInput, CompiledVerificationCase, ToleranceSource},
     neural::public::{Files, file},
 };
 use std::{
@@ -11,12 +11,35 @@ use std::{
     path::Path,
 };
 
+fn rust_uses_inline_cases(function: &CompiledFunction) -> bool {
+    function.entry.slug == "szabo_weynants_weber2021" && function.entry.spec.qrf_selection.is_some()
+}
+
+fn case_values(case: &CompiledVerificationCase, separator: &str) -> (String, String) {
+    let inputs = case
+        .inputs
+        .iter()
+        .map(|value| match value {
+            CompiledInput::Number(n) => format!("{n:?}"),
+            _ => unreachable!("QRF accepts numeric inputs"),
+        })
+        .collect::<Vec<_>>()
+        .join(separator);
+    let expected = case
+        .expected
+        .iter()
+        .map(|v| format!("{v:?}"))
+        .collect::<Vec<_>>()
+        .join(separator);
+    (inputs, expected)
+}
+
 /// Write target-native literals from the same ordered verification rows.
 pub(crate) fn prepare(root: &Path, functions: &[CompiledFunction]) -> anyhow::Result<()> {
     let rust = root.join("targets/ptfkit-rs/src/model_cases");
     let native = root.join("targets/ptfkit-native/tests/prepared");
     let python = root.join("targets/ptfkit-py/tests/prepared");
-    for dir in [&rust, &native, &python] {
+    for dir in [&native, &python] {
         fs::create_dir_all(dir)?;
     }
     let mut prepared = BTreeSet::new();
@@ -28,7 +51,7 @@ pub(crate) fn prepare(root: &Path, functions: &[CompiledFunction]) -> anyhow::Re
                 continue;
             }
             let name = &function.public_api.name;
-            let mut rs = String::from("[\n");
+            let mut rs = (!rust_uses_inline_cases(resolved)).then(|| String::from("[\n"));
             let mut c = String::new();
             let mut rows = Vec::new();
             for (case, spec) in resolved
@@ -36,32 +59,22 @@ pub(crate) fn prepare(root: &Path, functions: &[CompiledFunction]) -> anyhow::Re
                 .iter()
                 .zip(&function.verification_cases)
             {
-                let x = case
-                    .inputs
-                    .iter()
-                    .map(|value| match value {
-                        CompiledInput::Number(n) => format!("{n:?}"),
-                        _ => unreachable!("QRF accepts numeric inputs"),
-                    })
-                    .collect::<Vec<_>>()
-                    .join(",");
-                let y = case
-                    .expected
-                    .iter()
-                    .map(|v| format!("{v:?}"))
-                    .collect::<Vec<_>>()
-                    .join(",");
+                let (x, y) = case_values(case, ",");
                 let id = &case.id;
-                writeln!(rs, "({id:?}, [{x}], [{y}]),")?;
+                if let Some(rs) = &mut rs {
+                    writeln!(rs, "({id:?}, [{x}], [{y}]),")?;
+                }
                 writeln!(c, "{{{id:?}, {{{x}}}, {{{y}}}}},")?;
                 rows.push((&spec.id, &spec.inputs, &spec.expected));
             }
-            rs.push_str("]\n");
-            for (path, contents) in [
-                (rust.join(format!("{name}.rs")), rs),
-                (native.join(format!("{name}.inc")), c),
-            ] {
-                fs::write(&path, contents)?;
+            let path = native.join(format!("{name}.inc"));
+            fs::write(&path, c)?;
+            prepared.insert(path);
+            if let Some(mut rs) = rs {
+                rs.push_str("]\n");
+                fs::create_dir_all(&rust)?;
+                let path = rust.join(format!("{name}.rs"));
+                fs::write(&path, rs)?;
                 prepared.insert(path);
             }
             python_cases.insert(name, rows);
@@ -72,7 +85,10 @@ pub(crate) fn prepare(root: &Path, functions: &[CompiledFunction]) -> anyhow::Re
             prepared.insert(path);
         }
     }
-    for dir in [rust, native, python] {
+    for dir in [rust, native, python]
+        .into_iter()
+        .filter(|dir| dir.is_dir())
+    {
         for entry in fs::read_dir(dir)? {
             let path = entry?.path();
             if path.is_file() && !prepared.contains(&path) {
@@ -83,15 +99,17 @@ pub(crate) fn prepare(root: &Path, functions: &[CompiledFunction]) -> anyhow::Re
     Ok(())
 }
 
-pub(crate) fn render(functions: &[CompiledFunction]) -> Files {
+pub(crate) fn render(functions: &[CompiledFunction]) -> (Files, Vec<crate::output::GeneratedFile>) {
     let functions = functions
         .iter()
         .filter(|f| super::enabled(&f.entry.spec.functions[f.function_index]))
         .cloned()
         .collect::<Vec<_>>();
+    const EMPTY_RUST_MODULE: &str = "\n#[cfg(test)]\nmod qrf_verification {\n";
     let mut files = Files::default();
+    let mut rust_tests = BTreeMap::new();
     for (slug, functions) in crate::targets::group_by_source(&functions) {
-        let mut rust = String::from("\n#[cfg(test)]\nmod qrf_verification {\n");
+        let mut rust = String::from(EMPTY_RUST_MODULE);
         let mut c_helpers = format!(
             "#include <ptfkit/{slug}.h>\n#include \"support/close_enough.h\"\n#include \"support/qrf.h\"\n"
         );
@@ -122,7 +140,7 @@ pub(crate) fn render(functions: &[CompiledFunction]) -> Files {
             .unwrap();
         }
         let mut comparisons = BTreeMap::new();
-        let mut rust_helpers = String::new();
+        let mut rust_checks = BTreeMap::new();
         for resolved in functions {
             let function = &resolved.entry.spec.functions[resolved.function_index];
             let binding = function
@@ -142,6 +160,26 @@ pub(crate) fn render(functions: &[CompiledFunction]) -> Files {
                 .map(|i| format!("x[{i}]"))
                 .collect::<Vec<_>>()
                 .join(",");
+            let rust_cases = rust_uses_inline_cases(resolved);
+            let rust = if rust_cases {
+                rust_tests
+                    .entry(format!("qrf_{}.rs", model.to_ascii_lowercase()))
+                    .or_insert_with(|| {
+                        format!(
+                            r#"
+// Each test binary uses the checks for its own model.
+#[allow(dead_code)]
+#[path = "support/qrf_{slug}.rs"]
+mod support;
+
+use support::collection;
+
+"#
+                        )
+                    })
+            } else {
+                &mut rust
+            };
             if let Some(selection) = &resolved.entry.spec.qrf_selection {
                 let target = binding.target.as_deref().expect("validated QRF target");
                 let (method, ty) = super::selection::target_names(target);
@@ -170,7 +208,39 @@ pub(crate) fn render(functions: &[CompiledFunction]) -> Files {
                     })
                     .map(|(index, input)| format!(".with_{}(x[{index}])", input.name()))
                     .collect::<String>();
-                writeln!(rust,"#[test] fn {name}(){{let Some(directory)=crate::test_support::qrf_weights_dir({slug:?}) else{{return;}};let collection=super::QrfCollection::from_dir(directory);for (id,x,y) in include!(\"model_cases/{name}.rs\"){{let soil=super::QrfInputs::new({required}){optional};let result=collection.prepare_{method}(super::{ty}::{variant},&soil).unwrap().calc().unwrap();").unwrap();
+                if rust_cases {
+                    writeln!(rust, "#[rstest::rstest]").unwrap();
+                    for case in &resolved.verification_cases {
+                        let description: String = case
+                            .id
+                            .chars()
+                            .map(|ch| {
+                                if ch.is_ascii_alphanumeric() {
+                                    ch.to_ascii_lowercase()
+                                } else {
+                                    '_'
+                                }
+                            })
+                            .collect();
+                        let (x, y) = case_values(case, ", ");
+                        writeln!(rust, "#[case::yaml_{description}([{x}], [{y}])]").unwrap();
+                    }
+                    writeln!(
+                        rust,
+                        r#"#[ignore = "requires PTFKIT_EUPTF2_WEIGHTS_DIR"]
+                        fn {name}(
+                            collection: &ptfkit::{slug}::QrfCollection,
+                            #[case] x: [f64; {ni}],
+                            #[case] y: [f64; {no}],
+                        ) {{
+                            let soil = ptfkit::{slug}::QrfInputs::new({required}){optional};
+                            let result = collection.prepare_{method}(ptfkit::{slug}::{ty}::{variant}, &soil)
+                                .unwrap().calc().unwrap();"#
+                    )
+                    .unwrap();
+                } else {
+                    writeln!(rust,"#[test] fn {name}(){{let Some(directory)=crate::test_support::qrf_weights_dir({slug:?}) else{{return;}};let collection=super::QrfCollection::from_dir(directory);for (id,x,y) in include!(\"model_cases/{name}.rs\"){{let soil=super::QrfInputs::new({required}){optional};let result=collection.prepare_{method}(super::{ty}::{variant},&soil).unwrap().calc().unwrap();").unwrap();
+                }
             } else {
                 writeln!(rust,"#[test] fn {name}(){{let Some(directory)=crate::test_support::qrf_weights_dir({slug:?}) else{{return;}};let model=super::QrfModel::from_dir(directory,{model:?}).unwrap();for (id,x,y) in include!(\"model_cases/{name}.rs\"){{let result=model.{name}({args}).unwrap();").unwrap();
             }
@@ -283,25 +353,51 @@ pub(crate) fn render(functions: &[CompiledFunction]) -> Files {
             let helper=comparisons.entry((ty.to_owned(),ct.clone(),fields.clone())).or_insert_with(||{
                 let helper=format!("check_fields_{next}");
                 // Use the entire field/tolerance contract: overrides can vary between methods returning the same record.
-                let mut rs=format!("fn {helper}(result: super::{ty},y:&[f64;{no}],id:&str){{\n");
                 writeln!(c_helpers,"static void {helper}({ct} result,const double *y,const char *id){{").unwrap();
                 writeln!(cpp_helpers,"static void {helper}(const ptfkit::{ty} &result,const double *y,const char *id){{").unwrap();
                 for args in &fields {
-                    writeln!(rs,"crate::test_support::assert_case_close({args},id);").unwrap();
                     let assertion=format!("assert_close({args},id);\n");
                     c_helpers.push_str(&assertion);
                     cpp_helpers.push_str(&assertion);
                 }
-                rs.push_str("}\n\n");
-                rust_helpers.push_str(&rs);
                 c_helpers.push_str("}\n\n");
                 cpp_helpers.push_str("}\n\n");
                 helper
             });
-            writeln!(rust, "{helper}(result,&y,id);").unwrap();
+            if rust_cases {
+                rust_checks.entry(helper.clone()).or_insert_with(|| {
+                    let mut check = format!(
+                        "pub(crate) fn {helper}(result: ptfkit::{slug}::{ty}, expected: [f64; {no}]) {{\n"
+                    );
+                    for (i, (field, tolerance)) in function.outputs.fields().iter()
+                        .zip(&resolved.output_tolerances).enumerate()
+                    {
+                        writeln!(
+                            check,
+                            "assertables::assert_in_delta!(result.{}, expected[{i}], resolved_tolerance(expected[{i}], {:?}, {:?}));",
+                            field.name, tolerance.absolute, tolerance.relative
+                        ).unwrap();
+                    }
+                    check.push_str("}\n\n");
+                    check
+                });
+                writeln!(rust, "support::{helper}(result,y);").unwrap();
+            } else {
+                for args in &fields {
+                    writeln!(
+                        rust,
+                        "crate::test_support::compare::assert_case_close({args},id);"
+                    )
+                    .unwrap();
+                }
+            }
             writeln!(c, "{helper}(result,y,id);").unwrap();
             writeln!(cpp, "{helper}(result,y,id);").unwrap();
-            rust.push_str("}}\n\n");
+            if rust_cases {
+                rust.push_str("}\n\n");
+            } else {
+                rust.push_str("}}\n\n");
+            }
             if api.is_some() {
                 c.push_str("}}\n\n");
             } else {
@@ -309,14 +405,38 @@ pub(crate) fn render(functions: &[CompiledFunction]) -> Files {
             }
             cpp.push_str("}}\n\n");
         }
-        rust.push_str(&rust_helpers);
-        rust.push_str("}\n");
+        if !rust_checks.is_empty() {
+            let mut support = format!(
+                r#"
+#[path = "../../src/test_support/compare.rs"]
+mod compare;
+
+use compare::resolved_tolerance;
+
+#[rstest::fixture]
+#[once]
+pub(crate) fn collection() -> ptfkit::{slug}::QrfCollection {{
+    let directory = std::env::var_os("PTFKIT_EUPTF2_WEIGHTS_DIR")
+        .expect("set PTFKIT_EUPTF2_WEIGHTS_DIR to the pinned EU-PTF v2 weights directory");
+    ptfkit::{slug}::QrfCollection::from_dir(directory)
+}}
+
+"#
+            );
+            for check in rust_checks.into_values() {
+                support.push_str(&check);
+            }
+            rust_tests.insert(format!("support/qrf_{slug}.rs"), support);
+        }
+        if rust != EMPTY_RUST_MODULE {
+            rust.push_str("}\n");
+            files.rust.push(file(format!("{slug}.rs"), "", rust));
+        }
         if let Some(api) = api {
             writeln!(c, "ptfkit_{api}_free(collection);").unwrap();
         }
         c.push_str("return 0;}\n");
         cpp.push_str("return 0;}\n");
-        files.rust.push(file(format!("{slug}.rs"), "", rust));
         files.c_tests.push(file(
             format!("qrf_{slug}.c"),
             "/* @generated by ptfkit-codegen; DO NOT EDIT. */\n",
@@ -328,5 +448,9 @@ pub(crate) fn render(functions: &[CompiledFunction]) -> Files {
             cpp_helpers + &cpp,
         ));
     }
-    files
+    let rust_tests = rust_tests
+        .into_iter()
+        .map(|(path, body)| file(path, "// @generated by ptfkit-codegen; DO NOT EDIT.", body))
+        .collect();
+    (files, rust_tests)
 }

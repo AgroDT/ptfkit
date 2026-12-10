@@ -136,7 +136,7 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
     let catalog = catalog::render(&entries, &definitions);
     let all_compiled = compile::functions(entries.clone())?;
     let python_tests = python::render_tests(&all_compiled);
-    let verification = crate::qrf::verification::render(&all_compiled);
+    let (verification, rust_tests) = crate::qrf::verification::render(&all_compiled);
     let compiled = all_compiled
         .into_iter()
         .filter(|f| {
@@ -263,6 +263,7 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
             Output::new(&output::REFERENCE_CPP, reference_cpp),
             Output::new(&output::REFERENCE_PYTHON, reference_python),
             Output::new(&output::RUST, rust),
+            Output::new(&output::RUST_TEST, rust_tests),
             Output::new(&output::PYTHON_EXTENSION, python.extension),
             Output::new(&output::PYTHON_WRAPPER, python.wrappers),
             Output::new(&output::PYTHON_TEST, python_tests),

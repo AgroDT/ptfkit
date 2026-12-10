@@ -53,9 +53,10 @@ cases in `verification_cases`. Each target runs the same inputs and expected
 statistics through the named public methods. The declared absolute and relative
 tolerances allow for binary64 rounding in averaging and output transformations.
 
-`mise run models:prepare` emits the verification tables. C and C++ share
-the same test table. The SDK installs the license and attribution beside
-the weights when `PTFKIT_BUNDLE_EUPTF2_WEIGHTS` is enabled.
+`mise run generate` embeds the reference rows directly in the Rust test cases.
+`mise run models:prepare` emits the verification tables for the native and
+Python tests. C and C++ share the same test table. The SDK installs the license
+and attribution beside the weights when `PTFKIT_BUNDLE_EUPTF2_WEIGHTS` is enabled.
 
 To fetch the pinned files for local tests, run the SDK download script from the
 repository root and export the same directory for the test runners.
@@ -65,3 +66,18 @@ export PTFKIT_EUPTF2_WEIGHTS_DIR=/path/to/weights
 cmake "-DPTFKIT_EUPTF2_WEIGHTS_DIR=$PTFKIT_EUPTF2_WEIGHTS_DIR" \
   -P targets/ptfkit-native/cmake/DownloadEuptf2.cmake
 ```
+
+`mise run rust:test` runs the Rust verification cases when
+`PTFKIT_EUPTF2_WEIGHTS_DIR` is set. Cargo marks the generated cases as ignored
+in a default run so they remain visible when weights are unavailable. After
+`mise run models:prepare`, run them directly from the repository root with:
+
+```sh
+cargo test --manifest-path targets/ptfkit-rs/Cargo.toml --test 'qrf_*' -- --ignored
+```
+
+Each model has its own integration test binary. Its cases share the loaded
+forest, and the process releases it on exit. To run one model, replace
+`'qrf_*'` with its test target, such as `qrf_awc_2_ptf01`. To select one
+case, pass its name before `-- --ignored`, for example
+`calc_ptf_szabo2021_awc_2_ptf01::case_01_yaml_original_sample_1`.

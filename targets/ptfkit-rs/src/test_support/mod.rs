@@ -1,6 +1,4 @@
-fn resolved_tolerance(expected: f64, absolute: f64, relative: f64) -> f64 {
-    absolute.max(relative * expected.abs()).max(1e-14)
-}
+pub(crate) mod compare;
 
 pub(crate) fn assert_close(
     actual: f64,
@@ -11,32 +9,14 @@ pub(crate) fn assert_close(
     unit: &str,
     source: &str,
 ) {
-    assert_case_close(
+    compare::assert_case_close(
         actual, expected, absolute, relative, quantity, unit, source, "",
     );
 }
 
-#[allow(clippy::too_many_arguments)]
-pub(crate) fn assert_case_close(
-    actual: f64,
-    expected: f64,
-    absolute: f64,
-    relative: f64,
-    quantity: &str,
-    unit: &str,
-    source: &str,
-    case_id: &str,
-) {
-    let difference = (actual - expected).abs();
-    let tolerance = resolved_tolerance(expected, absolute, relative);
-    assert!(
-        difference <= tolerance,
-        "case={case_id}, actual={actual}, expected={expected}, difference={difference}, tolerance={tolerance}, quantity={quantity}, unit={unit}, source={source}"
-    );
-}
-
 mod comparator_tests {
-    use super::*;
+    use super::assert_close;
+    use super::compare::resolved_tolerance;
 
     #[test]
     fn checks_independent_tolerances_and_boundaries() {
@@ -67,6 +47,7 @@ mod comparator_tests {
     }
 }
 
+#[allow(dead_code)] // Used by generated QRF unit tests outside the EU-PTF v2 suite.
 pub(crate) fn qrf_weights_dir(source: &str) -> Option<std::ffi::OsString> {
     match source {
         "szabo_weynants_weber2021" => std::env::var_os("PTFKIT_EUPTF2_WEIGHTS_DIR"),
