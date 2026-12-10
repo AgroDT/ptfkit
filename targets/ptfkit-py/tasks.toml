@@ -1,8 +1,8 @@
 ["python:sync"]
 depends = ["models:prepare"]
-description = "Synchronize the locked Python development environment"
+description = "Synchronize the locked Python development environment with all extras"
 dir = "targets/ptfkit-py"
-run = "uv sync --frozen --all-groups"
+run = "uv sync --frozen --all-groups --all-extras"
 
 ["python:lock"]
 description = "Verify that the Python lockfile is current"
@@ -17,9 +17,10 @@ run = "uv build"
 
 ["python:test"]
 depends = ["models:prepare"]
+wait_for = ["python:sync", "python:typecheck", "python:typecheck-fix"]
 description = "Rebuild the local extension and run the Python test suite"
 dir = "targets/ptfkit-py"
-run = "uv run --frozen --reinstall-package ptfkit pytest"
+run = "uv run --frozen --all-groups --all-extras --reinstall-package ptfkit pytest"
 
 ["python:lint"]
 description = "Run Ruff lint checks for the Python target"
@@ -42,14 +43,16 @@ dir = "targets/ptfkit-py"
 run = "ruff format"
 
 ["python:typecheck"]
+depends = ["python:sync"]
 description = "Run ty for the Python target"
 dir = "targets/ptfkit-py"
-run = "ty check"
+run = "uv run --no-sync ty check"
 
 ["python:typecheck-fix"]
+depends = ["python:sync"]
 description = "Apply ty fixes for the Python target"
 dir = "targets/ptfkit-py"
-run = "ty check --fix"
+run = "uv run --no-sync ty check --fix"
 
 ["python:verify"]
 description = "Run all Python target quality checks"

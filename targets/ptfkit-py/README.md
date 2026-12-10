@@ -29,6 +29,42 @@ k_sat = calc_ptf_jabro1992(
 Inputs are keyword-only. Array inputs follow NumPy broadcasting rules, and an
 optional `out` array can be supplied for in-place calculation.
 
+## EU-PTF v2
+
+Use `ptfkit.models.Euptf2.from_dir(path)` with a local directory of model files.
+To download the pinned collection, install `ptfkit[hf]` and call
+`ptfkit.models.Euptf2.download()`. Downloads use the Hugging Face Hub cache.
+Set `HF_HUB_OFFLINE=1` to reuse the complete cached collection without network
+requests.
+
+Prepare an automatic or explicitly selected PTF for one observation or a
+broadcastable batch. Predictor names follow the published models.
+Depth is in centimetres and `oc` is an organic carbon mass percentage.
+
+```python
+import numpy as np
+
+from ptfkit.models import Awc2, Euptf2, Euptf2Inputs
+
+euptf2 = Euptf2.download()
+inputs = Euptf2Inputs(
+    ussand=np.array([1.0, 3.4]),
+    ussilt=np.array([53.0, 58.1]),
+    usclay=np.array([46.0, 38.6]),
+    depth_m=np.array([60.0, 20.0]),
+    oc=np.array([1.69, 3.16]),
+)
+prepared = euptf2.prepare_awc2(Awc2.AUTO, inputs)
+awc = prepared.calc()
+```
+
+The same PTF applies to the whole batch. Use `prepared.ptf()` to retrieve the
+chosen variant or pass `Awc2.PTF02` to prepare an explicit variant. An optional
+`out` accepts a result record of writable output arrays.
+
+Do not modify or resize the input arrays while the prepared calculation is
+in use. Prepare a new calculation to change its inputs.
+
 ## Documentation
 
 - [PTF source catalogue](https://agrodt.github.io/ptfkit/ptf-catalog/)

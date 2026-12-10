@@ -110,6 +110,13 @@ layout!(
     Formatter::Cpp
 );
 layout!(
+    NATIVE_CMAKE,
+    "targets/ptfkit-native/cmake",
+    "targets/ptfkit-native/cmake",
+    PYTHON_HEADER,
+    Formatter::None
+);
+layout!(
     NATIVE_CPP_MODULE,
     "targets/ptfkit-native/cpp",
     "targets/ptfkit-native/cpp",
@@ -131,7 +138,7 @@ layout!(
     Formatter::Cpp
 );
 
-pub(crate) const LAYOUTS: [&Layout; 13] = [
+pub(crate) const LAYOUTS: [&Layout; 14] = [
     &CATALOG,
     &CATALOG_DEFINITIONS,
     &REFERENCE_C,
@@ -142,6 +149,7 @@ pub(crate) const LAYOUTS: [&Layout; 13] = [
     &PYTHON_WRAPPER,
     &PYTHON_TEST,
     &NATIVE_C,
+    &NATIVE_CMAKE,
     &NATIVE_CPP_MODULE,
     &NATIVE_C_TEST,
     &NATIVE_CPP_TEST,

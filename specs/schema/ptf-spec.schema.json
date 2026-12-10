@@ -9,6 +9,8 @@
     "source": { "$ref": "#/$defs/source" },
     "scope": { "$ref": "#/$defs/commonScope" },
     "generation": { "$ref": "#/$defs/generation" },
+    "qrf_weights": { "$ref": "#/$defs/qrfWeights" },
+    "qrf_selection": { "$ref": "#/$defs/qrfSelection" },
     "$defs": { "$ref": "#/$defs/sourceDefinitions" },
     "scientific_notes": { "type": "string" },
     "functions": {
@@ -18,6 +20,52 @@
     }
   },
   "$defs": {
+    "qrfSelectionIdentifier": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "qrfPredictorNames": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" }
+    },
+    "qrfSelection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_predictors", "sets"],
+      "properties": {
+        "api_name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "required_predictors": { "$ref": "#/$defs/qrfPredictorNames" },
+        "sets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "optional_predictors", "models"],
+            "properties": {
+              "name": { "$ref": "#/$defs/qrfSelectionIdentifier" },
+              "optional_predictors": { "$ref": "#/$defs/qrfPredictorNames" },
+              "models": {
+                "type": "object",
+                "minProperties": 1,
+                "propertyNames": { "$ref": "#/$defs/qrfSelectionIdentifier" },
+                "additionalProperties": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "qrfWeights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hf_repo", "revision"],
+      "properties": {
+        "hf_repo": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*$" },
+        "revision": { "type": "string", "pattern": "^[0-9a-f]{40}$" }
+      }
+    },
     "generation": {
       "type": "object",
       "additionalProperties": false,
@@ -347,6 +395,44 @@
               }
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "qrf_statistics"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "qrf_statistics": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "component",
+                "arguments"
+              ],
+              "properties": {
+                "component": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "arguments": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 64,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -500,10 +586,19 @@
                   "artifact": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": ["path", "license"],
+                    "required": [
+                      "path",
+                      "license"
+                    ],
                     "properties": {
-                      "path": {"type": "string", "minLength": 1},
-                      "license": {"type": "string", "minLength": 1}
+                      "path": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "license": {
+                        "type": "string",
+                        "minLength": 1
+                      }
                     }
                   },
                   "network": {
@@ -613,10 +708,134 @@
               }
             }
           }
+        },
+        "qrf_model": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "trees",
+            "name",
+            "means",
+            "quantiles"
+          ],
+          "properties": {
+            "trees": {"type": "integer", "minimum": 1},
+            "file": {
+              "type": "string",
+              "pattern": "^([A-Za-z0-9_][A-Za-z0-9_.-]*/)*[A-Za-z0-9_][A-Za-z0-9_.-]*\\.npy$"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "target": { "$ref": "#/$defs/qrfSelectionIdentifier" },
+            "means": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "variable"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "variable": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*$"
+                  }
+                }
+              }
+            },
+            "quantiles": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "variable",
+                  "probabilities"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "variable": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*$"
+                  },
+                  "probabilities": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*$"
+                    },
+                    "additionalProperties": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "exclusiveMaximum": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       },
       "required": [
         "variables"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "qrf_model"
+            ]
+          },
+          "then": {
+            "properties": {
+              "variables": {
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "qrf_statistics"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "variables"
+            ],
+            "properties": {
+              "variables": {
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "qrf_statistics"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "qrf_model"
+            ]
+          }
+        }
       ]
     },
     "lookupDefinition": {

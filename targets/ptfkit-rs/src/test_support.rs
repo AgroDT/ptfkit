@@ -11,11 +11,27 @@ pub(crate) fn assert_close(
     unit: &str,
     source: &str,
 ) {
+    assert_case_close(
+        actual, expected, absolute, relative, quantity, unit, source, "",
+    );
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn assert_case_close(
+    actual: f64,
+    expected: f64,
+    absolute: f64,
+    relative: f64,
+    quantity: &str,
+    unit: &str,
+    source: &str,
+    case_id: &str,
+) {
     let difference = (actual - expected).abs();
     let tolerance = resolved_tolerance(expected, absolute, relative);
     assert!(
         difference <= tolerance,
-        "actual={actual}, expected={expected}, difference={difference}, tolerance={tolerance}, quantity={quantity}, unit={unit}, source={source}"
+        "case={case_id}, actual={actual}, expected={expected}, difference={difference}, tolerance={tolerance}, quantity={quantity}, unit={unit}, source={source}"
     );
 }
 
@@ -48,5 +64,12 @@ mod comparator_tests {
                 "{name}: above-threshold value must panic"
             );
         }
+    }
+}
+
+pub(crate) fn qrf_weights_dir(source: &str) -> Option<std::ffi::OsString> {
+    match source {
+        "szabo_weynants_weber2021" => std::env::var_os("PTFKIT_EUPTF2_WEIGHTS_DIR"),
+        _ => None,
     }
 }

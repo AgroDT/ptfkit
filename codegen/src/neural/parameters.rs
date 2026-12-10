@@ -26,7 +26,7 @@ pub(super) fn model_name(entry: &Entry) -> anyhow::Result<&str> {
 }
 
 // Encode punctuation so distinct artifact stems remain distinct C identifiers.
-pub(super) fn model_symbol(name: &str) -> String {
+pub(crate) fn model_symbol(name: &str) -> String {
     let mut symbol = String::new();
     for byte in name.bytes() {
         if byte.is_ascii_alphanumeric() {
@@ -104,7 +104,7 @@ pub(super) fn render(model: &Model, slug: &str) -> (String, String) {
         "{HEADER}/* Exact binary64 hexadecimal literals. */\n#include <ptfkit/detail/models.h>\nstatic const double weights[]={{\n"
     );
     let mut rust = format!(
-        "{HEADER}use crate::models::{{Model,engine::{{Network,Scale}}}};\nstatic WEIGHTS:[f64;{}]=[\n",
+        "{HEADER}use crate::dense_models::{{Model,engine::{{Network,Scale}}}};\nstatic WEIGHTS:[f64;{}]=[\n",
         model.data.len()
     );
     for values in model.data.chunks(8) {
@@ -239,9 +239,6 @@ pub(crate) fn prepare(root: &Path, entries: &[Entry]) -> anyhow::Result<()> {
         prepared.insert(rs_path);
     }
     for directory in [
-        // Remove arrays left by earlier checkouts before packaging src/**.
-        root.join("targets/ptfkit-rs/src/prepared"),
-        root.join("targets/ptfkit-native/prepared"),
         root.join("targets/ptfkit-native/model_data"),
         root.join("targets/ptfkit-rs/src/model_data"),
     ] {
@@ -252,6 +249,14 @@ pub(crate) fn prepare(root: &Path, entries: &[Entry]) -> anyhow::Result<()> {
             let path = file?.path();
             if path.is_file()
                 && !prepared.contains(&path)
+                && path
+                    .extension()
+                    .is_some_and(|ext| ext == "c" || ext == "rs")
+                && !path
+                    .file_name()
+                    .unwrap()
+                    .to_string_lossy()
+                    .starts_with("qrf_")
                 && std::fs::read_to_string(&path)?.starts_with(HEADER)
             {
                 std::fs::remove_file(path)?;

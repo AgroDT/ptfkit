@@ -17,7 +17,7 @@ pub(crate) fn render(entries: &[Entry], functions: &[CompiledFunction]) -> Vec<G
                     .spec
                     .functions
                     .iter()
-                    .any(crate::neural::public::enabled)
+                    .any(|f| crate::neural::public::enabled(f) || crate::qrf::enabled(f))
                 || matches!(
                     entry.spec.generation.public_python,
                     crate::model::PythonGeneration::Manual

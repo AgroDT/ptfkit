@@ -1,9 +1,14 @@
 from __future__ import annotations
 
+import json
 from enum import Enum
+from functools import cache
+from os import environ
+from pathlib import Path
 from typing import TYPE_CHECKING, NamedTuple, TypeVar, overload
 
 import numpy as np
+import pytest
 
 from ptfkit.enums import EnumArray
 
@@ -12,12 +17,63 @@ if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
     from typing import Any
 
+    from ptfkit._qrf import ForestCollection, ForestModel
+
     R = TypeVar('R', bound=NamedTuple)
+    T = TypeVar('T', bound=ForestCollection | ForestModel)
     Expected = dict[str, float]
     VerificationCase = tuple[Mapping[str, Any], Expected] | tuple[Mapping[str, Any], Expected, Enum]
     VectorCasePart = tuple[dict[str, Any], Expected]
     VectorCaseScalar = tuple[*VectorCasePart, np.ndarray]
     VectorCaseTuple = tuple[*VectorCasePart, R]
+
+
+@cache
+def qrf_model(model: type[T], source: str) -> T:
+    if source != 'szabo_weynants_weber2021':
+        pytest.skip(f'weights directory not configured for {source}')
+
+    directory = environ.get('PTFKIT_EUPTF2_WEIGHTS_DIR')
+    if directory is None:
+        pytest.skip('set PTFKIT_EUPTF2_WEIGHTS_DIR to run EU-PTF v2 verification')
+    return model.from_dir(directory)
+
+
+@cache
+def _qrf_tables(source: str) -> dict[str, list[tuple[str, dict[str, float], dict[str, float]]]]:
+    path = Path(__file__).parent / 'prepared' / f'{source}.json'
+    return json.loads(path.read_bytes())
+
+
+def load_qrf_cases(
+    source: str, function: str
+) -> tuple[list[tuple[dict[str, float], dict[str, float]]], list[str]]:
+    rows = _qrf_tables(source)[function]
+    return [(inputs, expected) for _, inputs, expected in rows], [case_id for case_id, _, _ in rows]
+
+
+def assert_qrf_record(
+    result: object,
+    expected: Mapping[str, float],
+    tolerances: Mapping[str, tuple[float, float, str, str, str]],
+    *,
+    index: int | None = None,
+) -> None:
+    assert expected.keys() == tolerances.keys()
+    for name, value in expected.items():
+        actual = getattr(result, name)
+        if index is not None:
+            actual = actual[index]
+        absolute, relative, quantity, unit, source = tolerances[name]
+        assert_close(
+            actual,
+            value,
+            absolute=absolute,
+            relative=relative,
+            quantity=quantity,
+            unit=unit,
+            source=source,
+        )
 
 
 @overload

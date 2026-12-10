@@ -1,8 +1,10 @@
 mod error;
 mod neural;
+mod qrf;
 pub(crate) use error::DefinitionError;
 use error::{RandomForestError, RandomForestErrorKind, TreeError, TreeErrorKind};
 pub(crate) use neural::*;
+pub(crate) use qrf::*;
 
 use std::{
     collections::BTreeMap,
@@ -22,6 +24,10 @@ pub(crate) struct Spec {
     pub(crate) scope: Scope,
     #[serde(default)]
     pub(crate) generation: Generation,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) qrf_weights: Option<QrfWeights>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) qrf_selection: Option<QrfSelection>,
     #[serde(default)]
     pub(crate) scientific_notes: String,
     pub(crate) functions: Vec<Function>,
@@ -34,6 +40,8 @@ struct RawSpec {
     scope: Scope,
     #[serde(default)]
     generation: Generation,
+    qrf_weights: Option<QrfWeights>,
+    qrf_selection: Option<QrfSelection>,
     #[serde(default)]
     scientific_notes: String,
     #[serde(default, rename = "$defs")]
@@ -223,7 +231,8 @@ impl<'de> Deserialize<'de> for Spec {
                                 }
                                 ImplementationVariable::Expression { .. }
                                 | ImplementationVariable::Forest { .. }
-                                | ImplementationVariable::Neural { .. } => {}
+                                | ImplementationVariable::Neural { .. }
+                                | ImplementationVariable::Qrf { .. } => {}
                             }
                         }
                         Ok::<_, DefinitionError>(implementation)
@@ -249,6 +258,8 @@ impl<'de> Deserialize<'de> for Spec {
             source: raw.source,
             scope: raw.scope,
             generation: raw.generation,
+            qrf_weights: raw.qrf_weights,
+            qrf_selection: raw.qrf_selection,
             scientific_notes: raw.scientific_notes,
             functions,
         })
@@ -714,7 +725,8 @@ impl Spec {
                         }
                         ImplementationVariable::Expression { .. }
                         | ImplementationVariable::Forest { .. }
-                        | ImplementationVariable::Neural { .. } => {}
+                        | ImplementationVariable::Neural { .. }
+                        | ImplementationVariable::Qrf { .. } => {}
                     }
                 }
             }
@@ -1099,6 +1111,8 @@ pub(crate) struct Generation {
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub(crate) struct Implementation {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) qrf_model: Option<QrfModel>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub(crate) networks: BTreeMap<String, DenseEnsembleDefinition>,
     #[serde(default)]
@@ -1108,6 +1122,10 @@ pub(crate) struct Implementation {
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(untagged)]
 pub(crate) enum ImplementationVariable {
+    Qrf {
+        name: String,
+        qrf_statistics: Box<QrfStatistics>,
+    },
     Neural {
         name: String,
         #[serde(flatten)]
@@ -1599,6 +1617,7 @@ pub(crate) struct RawVariable {
 
 #[derive(Clone, Debug)]
 pub(crate) enum RawVariableValue {
+    Qrf(Box<RawQrfStatistics>),
     Neural(Box<RawNeuralVariable>),
     Expression(RawExpression),
     Lookup(Box<RawLookup>),

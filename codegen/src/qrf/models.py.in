@@ -1,0 +1,21 @@
+"""Quantile regression forest bindings."""
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Generic, NamedTuple, TypeVar, cast, overload
+
+from ptfkit._qrf import ForestModel
+
+
+if TYPE_CHECKING:
+    from numpy import floating
+    from numpy.typing import ArrayLike, NDArray
+
+T_co = TypeVar('T_co', covariant=True)
+
+@RESULTS@
+
+@SOURCE@class QrfModel(ForestModel):
+    """Predict using locally installed weights from this collection."""
+
+    _collection = '@SLUG@'
+@HF_SOURCE@@NAMED_METHODS@

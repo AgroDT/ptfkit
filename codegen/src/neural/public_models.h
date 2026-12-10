@@ -6,11 +6,6 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
-typedef enum {
-    PTFKIT_MODEL_OK = 0,
-    PTFKIT_MODEL_MEMORY = 4,
-    PTFKIT_MODEL_INPUT = 5
-} ptfkit_model_status;
 /* Private runtime storage: arrays are borrowed from immutable bundled data. */
 typedef struct {
     const ptfkit_detail_network *detail_networks;

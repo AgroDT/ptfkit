@@ -11,7 +11,7 @@ Retrieval recorded with the initial bundle: 2026-10-30. Upstream license:
 CC0-1.0. Upstream attributes the trained parameters to Marcel Schaap and
 Yonggen Zhang. The imported binary is redistributed under that upstream notice.
 
-Git LFS stores the NumPy file. If the checkout contains a pointer, run
+Model preparation reads the Rosetta3 array. If the checkout contains a Git LFS pointer, run
 `git lfs pull --include="specs/models/rosetta3.npy"` before preparing model data.
 
 The YAML specification declares the artifact path, license,

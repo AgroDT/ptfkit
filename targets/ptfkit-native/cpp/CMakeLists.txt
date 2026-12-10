@@ -1,4 +1,8 @@
 file(GLOB_RECURSE PTFKIT_CPP_MODULES CONFIGURE_DEPENDS *.cppm)
+if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../include/ptfkit/detail/qrf.h")
+    list(REMOVE_ITEM PTFKIT_CPP_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/qrf.cppm")
+endif()
+
 
 add_library(ptfkit_cpp STATIC)
 add_library(ptfkit::cpp ALIAS ptfkit_cpp)

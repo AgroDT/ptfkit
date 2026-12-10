@@ -61,4 +61,6 @@ ptfkit's C API is organized around installed headers.
 
 See the [function index](functions.md) for all public C functions.
 
+- [szabo_weynants_weber2021](headers/szabo_weynants_weber2021.md)
+
 - [zhang_schaap2017](headers/zhang_schaap2017.md)
