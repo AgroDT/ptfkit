@@ -45,7 +45,7 @@ pub fn calc_ptf_ferrerjulia2004_campbell_shiozawa(sand: f64, clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_campbell_shiozawa_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 ,) , [0.025071690110308933f64])]
@@ -94,7 +94,7 @@ pub fn calc_ptf_ferrerjulia2004_saxton(sand: f64, clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_saxton_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 ,) , [0.00022673430784327228f64])]
@@ -133,7 +133,7 @@ pub fn calc_ptf_ferrerjulia2004_dane_puckett(clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_dane_puckett_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((25f64 ,) , [8.302039828385373f64])]
@@ -172,7 +172,7 @@ pub fn calc_ptf_ferrerjulia2004_puckett(clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_puckett_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((25f64 ,) , [1.1257967371765654f64])]
@@ -212,7 +212,7 @@ pub fn calc_ptf_ferrerjulia2004_cosby(sand: f64, clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_cosby_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 ,) , [26.091830970918934f64])]
@@ -251,7 +251,7 @@ pub fn calc_ptf_ferrerjulia2004_humic_acrisol_sand(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_humic_acrisol_sand_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [14.529879794648146f64])]
@@ -296,7 +296,7 @@ pub fn calc_ptf_ferrerjulia2004_humic_acrisol_texture_organic_matter(
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_humic_acrisol_texture_organic_matter_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [19.563475f64])]
@@ -337,7 +337,7 @@ pub fn calc_ptf_ferrerjulia2004_calcic_cambisol_sand(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_calcic_cambisol_sand_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [9.995162000935244f64])]
@@ -382,7 +382,7 @@ pub fn calc_ptf_ferrerjulia2004_calcic_cambisol_texture_organic_matter(
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_calcic_cambisol_texture_organic_matter_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [16.51625f64])]
@@ -423,7 +423,7 @@ pub fn calc_ptf_ferrerjulia2004_dystric_cambisol_sand(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_dystric_cambisol_sand_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [13.413573870265868f64])]
@@ -468,7 +468,7 @@ pub fn calc_ptf_ferrerjulia2004_dystric_cambisol_texture_organic_matter(
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_dystric_cambisol_texture_organic_matter_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [20.79f64])]
@@ -509,7 +509,7 @@ pub fn calc_ptf_ferrerjulia2004_eutric_cambisol_sand(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_eutric_cambisol_sand_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [11.570199173737363f64])]
@@ -554,7 +554,7 @@ pub fn calc_ptf_ferrerjulia2004_eutric_cambisol_texture_organic_matter(
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_eutric_cambisol_texture_organic_matter_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [19.5235f64])]
@@ -595,7 +595,7 @@ pub fn calc_ptf_ferrerjulia2004_gleyic_cambisol_sand(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_gleyic_cambisol_sand_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [6.559110321079926f64])]
@@ -640,7 +640,7 @@ pub fn calc_ptf_ferrerjulia2004_gleyic_cambisol_texture_organic_matter(
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_gleyic_cambisol_texture_organic_matter_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [11.514f64])]
@@ -681,7 +681,7 @@ pub fn calc_ptf_ferrerjulia2004_humic_cambisol_sand(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_humic_cambisol_sand_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [13.820129957492508f64])]
@@ -726,7 +726,7 @@ pub fn calc_ptf_ferrerjulia2004_humic_cambisol_texture_organic_matter(
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_humic_cambisol_texture_organic_matter_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [20.9029f64])]
@@ -767,7 +767,7 @@ pub fn calc_ptf_ferrerjulia2004_calcaric_fluvisol_sand(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_calcaric_fluvisol_sand_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [10.959482760491376f64])]
@@ -812,7 +812,7 @@ pub fn calc_ptf_ferrerjulia2004_calcaric_fluvisol_texture_organic_matter(
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_calcaric_fluvisol_texture_organic_matter_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [13.101f64])]
@@ -857,7 +857,7 @@ pub fn calc_ptf_ferrerjulia2004_calcic_luvisol_sand(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_calcic_luvisol_sand_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [6.931067612606957f64])]
@@ -906,7 +906,7 @@ pub fn calc_ptf_ferrerjulia2004_calcic_luvisol_texture_organic_matter(
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_calcic_luvisol_texture_organic_matter_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [8.9332f64])]
@@ -947,7 +947,7 @@ pub fn calc_ptf_ferrerjulia2004_chromic_luvisol_sand(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_chromic_luvisol_sand_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [10.61655727277843f64])]
@@ -992,7 +992,7 @@ pub fn calc_ptf_ferrerjulia2004_chromic_luvisol_texture_organic_matter(
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_chromic_luvisol_texture_organic_matter_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [17.1465f64])]
@@ -1033,7 +1033,7 @@ pub fn calc_ptf_ferrerjulia2004_gleyic_luvisol_sand(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_gleyic_luvisol_sand_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [7.049012285884197f64])]
@@ -1078,7 +1078,7 @@ pub fn calc_ptf_ferrerjulia2004_gleyic_luvisol_texture_organic_matter(
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_gleyic_luvisol_texture_organic_matter_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [19.55f64])]
@@ -1119,7 +1119,7 @@ pub fn calc_ptf_ferrerjulia2004_orthic_luvisol_sand(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_orthic_luvisol_sand_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [12.04280911180458f64])]
@@ -1164,7 +1164,7 @@ pub fn calc_ptf_ferrerjulia2004_orthic_luvisol_texture_organic_matter(
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_orthic_luvisol_texture_organic_matter_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [21.40425f64])]
@@ -1205,7 +1205,7 @@ pub fn calc_ptf_ferrerjulia2004_ranker_sand(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_ranker_sand_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [12.423399456061938f64])]
@@ -1250,7 +1250,7 @@ pub fn calc_ptf_ferrerjulia2004_ranker_texture_organic_matter(
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_ranker_texture_organic_matter_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [22.4515f64])]
@@ -1290,7 +1290,7 @@ pub fn calc_ptf_ferrerjulia2004_calcaric_regosol_sand(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_calcaric_regosol_sand_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [12.267374733833096f64])]
@@ -1335,7 +1335,7 @@ pub fn calc_ptf_ferrerjulia2004_calcaric_regosol_texture_organic_matter(
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_calcaric_regosol_texture_organic_matter_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [20.532f64])]
@@ -1376,7 +1376,7 @@ pub fn calc_ptf_ferrerjulia2004_dystric_regosol_sand(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_dystric_regosol_sand_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [12.081401313183196f64])]
@@ -1421,7 +1421,7 @@ pub fn calc_ptf_ferrerjulia2004_dystric_regosol_texture_organic_matter(
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_dystric_regosol_texture_organic_matter_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [17.1335f64])]
@@ -1462,7 +1462,7 @@ pub fn calc_ptf_ferrerjulia2004_eutric_regosol_sand(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_eutric_regosol_sand_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [13.674049986082728f64])]
@@ -1507,7 +1507,7 @@ pub fn calc_ptf_ferrerjulia2004_eutric_regosol_texture_organic_matter(
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_eutric_regosol_texture_organic_matter_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [24.06375f64])]
@@ -1554,7 +1554,7 @@ pub fn calc_ptf_ferrerjulia2004_rendzina_sand(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_rendzina_sand_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [12.515763717130312f64])]
@@ -1603,7 +1603,7 @@ pub fn calc_ptf_ferrerjulia2004_rendzina_texture_organic_matter(
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_rendzina_texture_organic_matter_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [16.2905f64])]
@@ -1647,7 +1647,7 @@ pub fn calc_ptf_ferrerjulia2004_gleyic_solonchak_sand(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_gleyic_solonchak_sand_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [4.883324693640427f64])]
@@ -1698,7 +1698,7 @@ pub fn calc_ptf_ferrerjulia2004_gleyic_solonchak_texture_organic_matter(
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_gleyic_solonchak_texture_organic_matter_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [10.53583f64])]
@@ -1744,7 +1744,7 @@ pub fn calc_ptf_ferrerjulia2004_general_sand(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_general_sand_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [10.714718864969111f64])]
@@ -1794,7 +1794,7 @@ pub fn calc_ptf_ferrerjulia2004_general_texture_organic_matter(
 #[cfg(test)]
 mod calc_ptf_ferrerjulia2004_general_texture_organic_matter_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [20.06325f64])]

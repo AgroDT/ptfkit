@@ -57,7 +57,7 @@ pub fn calc_ptf_zhao2016_m2_1(bulk_density: f64, silt: f64, clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_zhao2016_m2_1_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_published_predictor_means ((1.32f64 , 63.33f64 , 17.41f64 ,) , [0.378f64])]
@@ -109,7 +109,7 @@ pub fn calc_ptf_zhao2016_m2_2(bulk_density: f64, silt: f64, clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_zhao2016_m2_2_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_published_predictor_means ((1.32f64 , 63.33f64 , 17.41f64 ,) , [0.371f64])]
@@ -161,7 +161,7 @@ pub fn calc_ptf_zhao2016_m2_3(bulk_density: f64, silt: f64, clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_zhao2016_m2_3_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_published_predictor_means ((1.32f64 , 63.33f64 , 17.41f64 ,) , [0.371f64])]
@@ -213,7 +213,7 @@ pub fn calc_ptf_zhao2016_m2_4(bulk_density: f64, silt: f64, clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_zhao2016_m2_4_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_published_predictor_means ((1.32f64 , 63.33f64 , 17.41f64 ,) , [0.371f64])]
@@ -265,7 +265,7 @@ pub fn calc_ptf_zhao2016_m2_5(bulk_density: f64, silt: f64, clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_zhao2016_m2_5_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_published_predictor_means ((1.32f64 , 63.33f64 , 17.41f64 ,) , [0.3705f64])]
@@ -317,7 +317,7 @@ pub fn calc_ptf_zhao2016_m2_6(bulk_density: f64, silt: f64, clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_zhao2016_m2_6_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_published_predictor_means ((1.32f64 , 63.33f64 , 17.41f64 ,) , [0.3655f64])]

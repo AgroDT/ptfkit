@@ -51,7 +51,7 @@ pub fn calc_ptf_jabro1992(silt: f64, clay: f64, bulk_density: f64) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_loamy_sand_min_bd ((10f64 , 5f64 , 1.26f64 ,) , [0.0003849640675896946f64])]

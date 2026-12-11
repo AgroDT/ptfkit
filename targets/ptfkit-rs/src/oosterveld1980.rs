@@ -45,7 +45,7 @@ pub fn calc_ptf_oosterveld1980_field_capacity_tension(clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_oosterveld1980_field_capacity_tension_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_table_1_loamy_sand ((6.6f64 ,) , [11.8540994164288f64])]
@@ -97,7 +97,7 @@ pub fn calc_ptf_oosterveld1980_retention(
 #[cfg(test)]
 mod calc_ptf_oosterveld1980_retention_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_table_1_loamy_sand_inputs ((6.6f64 , 86.3f64 , 105f64 , 11.8f64 ,) , [8.2782468100413f64])]
@@ -140,7 +140,7 @@ pub fn calc_ptf_oosterveld1980_field_capacity(clay: f64, sand: f64, mean_depth: 
 #[cfg(test)]
 mod calc_ptf_oosterveld1980_field_capacity_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_table_1_loamy_sand ((6.6f64 , 86.3f64 , 105f64 ,) , [8.14707947394088f64])]
@@ -183,7 +183,7 @@ pub fn calc_ptf_oosterveld1980_wilting_point(clay: f64, sand: f64, mean_depth: f
 #[cfg(test)]
 mod calc_ptf_oosterveld1980_wilting_point_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_table_1_loamy_sand ((6.6f64 , 86.3f64 , 105f64 ,) , [1.3942f64])]
@@ -232,7 +232,7 @@ pub fn calc_ptf_oosterveld1980_available_water(clay: f64, sand: f64, mean_depth:
 #[cfg(test)]
 mod calc_ptf_oosterveld1980_available_water_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_table_1_loamy_sand ((6.6f64 , 86.3f64 , 105f64 ,) , [6.75287947394088f64])]

@@ -41,7 +41,7 @@ pub fn calc_ptf_rawls1982_theta_1500(clay: f64, organic_matter: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_rawls1982_theta_1500_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64);
     #[rstest::rstest]
     # [case :: yaml_loamy_sand ((5.12f64 , 0.1f64 ,) , [0.05318f64])]
@@ -81,7 +81,7 @@ pub fn calc_ptf_rawls1982_theta_33(sand: f64, organic_matter: f64, theta_1500: f
 #[cfg(test)]
 mod calc_ptf_rawls1982_theta_33_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_loamy_sand_with_estimated_theta_1500 ((85f64 , 0.1f64 , 0.05318f64 ,) , [0.1179896f64])]
@@ -195,7 +195,7 @@ pub fn calc_ptf_rawls1982_full_wrc(
 #[cfg(test)]
 mod calc_ptf_rawls1982_full_wrc_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_loamy_sand ((85f64 , 0.66f64 , 1.22f64 , 0.091f64 , 0.033f64 ,) , [0.247242f64 , 0.968738f64 , 0.145588f64 , 0.10483f64 , 0.091f64 , 0.075428f64 , 0.063192f64 , 0.052946f64 , 0.045826f64 , 0.041824f64 , 0.038932f64 , 0.033f64])]

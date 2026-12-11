@@ -73,7 +73,7 @@ pub fn calc_ptf_chakraborty2011_eq1(clay: f64, silt: f64) -> Chakraborty2011PTFR
 #[cfg(test)]
 mod calc_ptf_chakraborty2011_eq1_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64);
     #[rstest::rstest]
     # [case :: yaml_representative_case ((20f64 , 30f64 ,) , [0.2488f64 , 0.19758f64 , 0.13528f64 , 0.11702f64])]
@@ -144,7 +144,7 @@ pub fn calc_ptf_chakraborty2011_eq2(sand: f64, bulk_density: f64) -> Chakraborty
 #[cfg(test)]
 mod calc_ptf_chakraborty2011_eq2_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64);
     #[rstest::rstest]
     # [case :: yaml_representative_case ((50f64 , 1.5f64 ,) , [0.219415f64 , 0.175765f64 , 0.141025f64 , 0.118315f64])]
@@ -224,7 +224,7 @@ pub fn calc_ptf_chakraborty2011_eq3(
 #[cfg(test)]
 mod calc_ptf_chakraborty2011_eq3_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_representative_case ((20f64 , 30f64 , 1.5f64 ,) , [0.25776f64 , 0.201085f64 , 0.139175f64 , 0.117865f64])]
@@ -300,7 +300,7 @@ pub fn calc_ptf_chakraborty2011_eq4(clay: f64, silt: f64, sand: f64) -> Chakrabo
 #[cfg(test)]
 mod calc_ptf_chakraborty2011_eq4_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_representative_case ((20f64 , 30f64 , 50f64 ,) , [0.24397f64 , 0.19235f64 , 0.13116f64 , 0.11325f64])]
@@ -386,7 +386,7 @@ pub fn calc_ptf_chakraborty2011_eq5(
 #[cfg(test)]
 mod calc_ptf_chakraborty2011_eq5_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_representative_case ((20f64 , 30f64 , 50f64 , 1.5f64 ,) , [0.249785f64 , 0.19166f64 , 0.131065f64 , 0.110595f64])]
@@ -482,7 +482,7 @@ pub fn calc_ptf_chakraborty2011_eq6(
 #[cfg(test)]
 mod calc_ptf_chakraborty2011_eq6_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_representative_case ((20f64 , 30f64 , 50f64 , 0.5f64 , 1.5f64 ,) , [0.25207f64 , 0.19695f64 , 0.13364f64 , 0.113175f64])]

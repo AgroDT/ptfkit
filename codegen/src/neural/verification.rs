@@ -16,7 +16,7 @@ pub(super) fn render(
 ) -> anyhow::Result<String> {
     let slug = &entry.slug;
     let mut rust = String::from(
-        "\n#[cfg(test)] mod tests {use super::*;use crate::test_support::compare::resolved_tolerance;\n\n#[test]fn bundled_instances_share_weights(){let a=bundled::builtin();let b=bundled::builtin();assert!(std::ptr::eq(a.data,b.data));}\n",
+        "\n#[cfg(test)] mod tests {use super::*;use crate::test_support::resolved_tolerance;\n\n#[test]fn bundled_instances_share_weights(){let a=bundled::builtin();let b=bundled::builtin();assert!(std::ptr::eq(a.data,b.data));}\n",
     );
     let mut c = format!(
         "#include <ptfkit/{slug}.h>\n#include \"support/close_enough.h\"\nint main(void){{ptfkit_model *model=NULL;if(ptfkit_{prefix}_builtin(&model)!=PTFKIT_MODEL_OK)return 1;ptfkit_model *other=NULL;if(ptfkit_{prefix}_builtin(&other)!=PTFKIT_MODEL_OK)return 2;if(model->detail_data!=other->detail_data||model->detail_networks!=other->detail_networks)return 3;ptfkit_{prefix}_free(other);\n"

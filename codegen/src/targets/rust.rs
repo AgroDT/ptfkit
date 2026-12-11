@@ -1081,7 +1081,7 @@ fn verification_test_tokens(
         #[cfg(test)]
         mod #module {
             use super::*;
-            use crate::test_support::compare::resolved_tolerance;
+            use crate::test_support::resolved_tolerance;
 
             type Inputs = (#(#input_types,)*);
 

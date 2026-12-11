@@ -106,7 +106,7 @@ pub fn calc_ptf_mayr1999(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_representative_loam ((40f64 , 40f64 , 20f64 , 1.3f64 , 2f64 ,) , [9.19922782578422f64 , 8.52432443785475f64 , 0.48733161333f64])]

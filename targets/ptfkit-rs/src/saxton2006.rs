@@ -135,7 +135,7 @@ pub fn calc_ptf_saxton2006(sand: f64, clay: f64, organic_matter: f64) -> Saxton2
 #[cfg(test)]
 mod calc_ptf_saxton2006_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_table_3_sand ((0.88f64 , 0.05f64 , 2.5f64 ,) , [0.05022058f64 , 0.10282792364858702f64 , 0.46172240764858724f64 , 0.05260734364858702f64 , 0.5986789729513293f64 , 0.00018076452552206025f64 , 5.325903100453899f64 , 0.18776158355467926f64 , 108.1478278507403f64 , 1.4264356197312436f64])]
@@ -252,7 +252,7 @@ pub fn calc_ptf_saxton2006_density(
 #[cfg(test)]
 mod calc_ptf_saxton2006_density_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_table_3_sand_compacted ((1.4264356197312436f64 , 0.46172240764858724f64 , 0.10282792364858702f64 , 1.1f64 ,) , [1.569079181704368f64 , 0.407894648413446f64 , 0.09206237180155877f64 , 0.3158322766118873f64])]
@@ -315,7 +315,7 @@ pub fn calc_ptf_saxton2006_tension_dry(theta: f64, theta_1500: f64, theta_33: f6
 #[cfg(test)]
 mod calc_ptf_saxton2006_tension_dry_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_table_3_sand_midpoint ((0.07652425182429351f64 , 0.05022058f64 , 0.10282792364858702f64 ,) , [159.18094591362183f64])]
@@ -366,7 +366,7 @@ pub fn calc_ptf_saxton2006_tension_wet(
 #[cfg(test)]
 mod calc_ptf_saxton2006_tension_wet_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_table_3_sand_theta_0_2 ((0.2f64 , 0.10282792364858702f64 , 0.46172240764858724f64 , 0.5986789729513293f64 ,) , [24.227216407352152f64])]
@@ -416,7 +416,7 @@ pub fn calc_ptf_saxton2006_conductivity(
 #[cfg(test)]
 mod calc_ptf_saxton2006_conductivity_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_table_3_sand_theta_0_3 ((0.3f64 , 0.46172240764858724f64 , 108.1478278507403f64 , 0.18776158355467926f64 ,) , [0.3003203142764693f64])]
@@ -495,7 +495,7 @@ pub fn calc_ptf_saxton2006_gravel(
 #[cfg(test)]
 mod calc_ptf_saxton2006_gravel_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_table_3_sand_twenty_percent_gravel ((0.2f64 , 1.4264356197312436f64 , 0.05260734364858702f64 , 108.1478278507403f64 ,) , [0.11860834455314037f64 , 1.5715605653291098f64 , 0.04636767370708995f64 , 97.54880510583706f64])]
@@ -573,7 +573,7 @@ pub fn calc_ptf_saxton2006_salinity(
 #[cfg(test)]
 mod calc_ptf_saxton2006_salinity_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_saline_partly_saturated_soil ((4f64 , 0.3f64 , 0.46172240764858724f64 ,) , [144f64 , 221.6267556713219f64])]

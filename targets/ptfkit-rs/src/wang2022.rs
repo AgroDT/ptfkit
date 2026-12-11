@@ -327904,7 +327904,7 @@ pub fn calc_ptf_wang2022_h2(sand: f64, silt: f64, clay: f64) -> Wang2022PTFResul
 #[cfg(test)]
 mod calc_ptf_wang2022_h2_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_official_workbook_row_1 ((91.5f64 , 4.5f64 , 4f64 ,) , [0.04672305218475889f64 , 2.9739608834375892f64 , 0.8442846059214891f64 , 0.3527198426004445f64 , 130.13546772434788f64 , 99.9538753671727f64])]
@@ -328008,7 +328008,7 @@ pub fn calc_ptf_wang2022_h3(
 #[cfg(test)]
 mod calc_ptf_wang2022_h3_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_typical_sandy_soil_with_bulk_density ((91.5f64 , 4.5f64 , 4f64 , 1.5f64 ,) , [0.045579274786619876f64 , 3.324218274405845f64 , 0.8469166621126708f64 , 0.3667741442688739f64 , 133.97812239745727f64 , 107.33272261055596f64])]

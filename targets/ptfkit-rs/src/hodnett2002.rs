@@ -118,7 +118,7 @@ pub fn calc_ptf_hodnett2002(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_calibration_dataset_mean_properties ((39.2f64 , 24.2f64 , 36.7f64 , 1.4f64 , 1.2f64 , 15.9f64 , 5.85f64 ,) , [0.245183615037873f64 , 1.36739326352383f64 , 0.4993353f64 , 0.21344216f64])]

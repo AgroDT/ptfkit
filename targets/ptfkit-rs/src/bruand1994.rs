@@ -65,7 +65,7 @@ pub fn calc_ptf_bruand1994_clay_water_retention(clay_content: f64) -> Bruand1994
 #[cfg(test)]
 mod calc_ptf_bruand1994_clay_water_retention_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_table_1_oxfordian_horizon_1 ((62.1f64 ,) , [0.2914f64 , 0.235907f64])]
@@ -132,7 +132,7 @@ pub fn calc_ptf_bruand1994_bulk_volume_water_retention(
 #[cfg(test)]
 mod calc_ptf_bruand1994_bulk_volume_water_retention_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_table_1_oxfordian_horizon_1 ((0.695f64 ,) , [0.261315f64 , 0.208595f64])]
@@ -187,7 +187,7 @@ pub fn calc_ptf_bruand1994_clay_available_water(clay_content: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_bruand1994_clay_available_water_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_table_1_oxfordian_horizon_1 ((62.1f64 ,) , [0.07641232610560551f64])]
@@ -236,7 +236,7 @@ pub fn calc_ptf_bruand1994_bulk_volume_available_water(bulk_volume: f64) -> f64 
 #[cfg(test)]
 mod calc_ptf_bruand1994_bulk_volume_available_water_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_table_1_oxfordian_horizon_1 ((0.695f64 ,) , [0.07585611510791367f64])]

@@ -107,7 +107,7 @@ pub fn calc_ptf_puckett1985(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_cahaba_ap ((70.9f64 , 36.4f64 , 11.8f64 , 1.67f64 , 0.38f64 ,) , [0.34288f64 , 0.33926f64 , 0.3938615f64 , 0.39330438f64 , 0.34432936f64 , 0.31153562f64 , 0.29292896f64 , 0.2513588f64 , 0.25187788f64 , 0.22746346f64 , 0.0000042399741f64])]

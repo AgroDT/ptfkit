@@ -90,7 +90,7 @@ pub fn calc_ptf_cosby1984_univariate(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_scalar_mid_texture ((50f64 , 30f64 , 20f64 ,) , [6.09f64 , 1.225f64 , - 0.119f64 , 42.6f64 , 2.34f64 , 0.5553f64 , 6.27f64])]
