@@ -98,7 +98,7 @@ pub fn calc_ptf_weynants2009(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_documented_software_example ((0.4f64 , 0.4f64 , 1.6f64 , 0.5f64 ,) , [0f64 , 0.37510324355999997f64 , 0.012928448646402616f64 , 1.3337333705101033f64 , 2.4832320757840964f64 , - 1.91420819274f64])]

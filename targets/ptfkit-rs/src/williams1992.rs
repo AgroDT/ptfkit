@@ -181,7 +181,7 @@ pub fn calc_ptf_williams1992_function_1(
 #[cfg(test)]
 mod calc_ptf_williams1992_function_1_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_interior_texture_at_point_33_bar ((20f64 , 30f64 , 20f64 , 2f64 , 0.33f64 ,) , [28.2755655845185f64])]
@@ -243,7 +243,7 @@ pub fn calc_ptf_williams1992_function_2(
 #[cfg(test)]
 mod calc_ptf_williams1992_function_2_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, SoilStructure, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_massive_interior_texture_at_point_33_bar ((20f64 , SoilStructure :: Massive , 30f64 , 1.4f64 , 0.33f64 ,) , [20.9768341600005f64])]
@@ -302,7 +302,7 @@ pub fn calc_ptf_williams1992_function_3(
 #[cfg(test)]
 mod calc_ptf_williams1992_function_3_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (TextureClass, SoilStructure, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_massive_class_3_at_point_33_bar ((TextureClass :: Class3 , SoilStructure :: Massive , 1.4f64 , 0.33f64 ,) , [20.7537841359773f64])]
@@ -363,7 +363,7 @@ pub fn calc_ptf_williams1992_function_4(
 #[cfg(test)]
 mod calc_ptf_williams1992_function_4_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, TextureClass, f64);
     #[rstest::rstest]
     # [case :: yaml_class_3_interior_texture_at_point_33_bar ((20f64 , 30f64 , 30f64 , TextureClass :: Class3 , 0.33f64 ,) , [29.9978842554146f64])]
@@ -428,7 +428,7 @@ pub fn calc_ptf_williams1992_function_5(
 #[cfg(test)]
 mod calc_ptf_williams1992_function_5_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (TextureClass, f64, f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_class_3_interior_texture_at_point_33_bar ((TextureClass :: Class3 , 1.4f64 , 30f64 , 20f64 , 30f64 , 0.33f64 ,) , [27.8098108084288f64])]
@@ -499,7 +499,7 @@ pub fn calc_ptf_williams1992_function_6(
 #[cfg(test)]
 mod calc_ptf_williams1992_function_6_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, TextureClass, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_class_3_interior_texture_at_point_33_bar ((20f64 , 30f64 , TextureClass :: Class3 , 2f64 , 30f64 , 0.33f64 ,) , [20.1550007697425f64])]
@@ -566,7 +566,7 @@ pub fn calc_ptf_williams1992_function_7(
 #[cfg(test)]
 mod calc_ptf_williams1992_function_7_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (TextureClass, SoilStructure, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_massive_class_3_at_point_33_bar ((TextureClass :: Class3 , SoilStructure :: Massive , 1.4f64 , 0.33f64 ,) , [22.095370643213f64])]
@@ -627,7 +627,7 @@ pub fn calc_ptf_williams1992_function_8(
 #[cfg(test)]
 mod calc_ptf_williams1992_function_8_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, TextureClass, f64);
     #[rstest::rstest]
     # [case :: yaml_class_3_interior_texture_at_point_33_bar ((20f64 , 30f64 , 30f64 , TextureClass :: Class3 , 0.33f64 ,) , [26.867913402677f64])]
@@ -679,7 +679,7 @@ pub fn calc_ptf_williams1992_table5(soil_group: Table5SoilGroup) -> Williams1992
 #[cfg(test)]
 mod calc_ptf_williams1992_table5_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (Table5SoilGroup,);
     #[rstest::rstest]
     # [case :: yaml_table_5_massive_class_1 ((Table5SoilGroup :: MassiveClass1 ,) , [4.1f64 , 4.5f64])]

@@ -82,7 +82,7 @@ pub fn calc_ptf_varallyai1982_meadow(
 #[cfg(test)]
 mod calc_ptf_varallyai1982_meadow_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_representative_review_case ((1.4f64 , 0.3f64 , 0.25f64 ,) , [46.54495f64 , 0.10029f64 , 3.62445f64])]
@@ -155,7 +155,7 @@ pub fn calc_ptf_varallyai1982_chernozem_a(
 #[cfg(test)]
 mod calc_ptf_varallyai1982_chernozem_a_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64);
     #[rstest::rstest]
     # [case :: yaml_representative_review_case ((1.4f64 , 0.35f64 ,) , [52.005f64 , 0.4174f64 , 4.00469f64])]
@@ -228,7 +228,7 @@ pub fn calc_ptf_varallyai1982_chernozem_b(
 #[cfg(test)]
 mod calc_ptf_varallyai1982_chernozem_b_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64);
     #[rstest::rstest]
     # [case :: yaml_representative_review_case ((1.4f64 , 0.35f64 ,) , [47.60035f64 , 0.407f64 , 3.9299f64])]
@@ -302,7 +302,7 @@ pub fn calc_ptf_varallyai1982_chernozem_c(
 #[cfg(test)]
 mod calc_ptf_varallyai1982_chernozem_c_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64);
     #[rstest::rstest]
     # [case :: yaml_representative_review_case ((1.4f64 , 0.35f64 ,) , [49.87f64 , 0.84011f64 , 3.59772f64])]

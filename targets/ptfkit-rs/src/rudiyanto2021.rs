@@ -4701,7 +4701,7 @@ pub fn calc_ptf_rudiyanto2021_sscbd(
 #[cfg(test)]
 mod calc_ptf_rudiyanto2021_sscbd_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_supplementary_grid_interior_1 ((0.4f64 , 0.4f64 , 0.2f64 , 1.3f64 ,) , [0.5027197622352826f64 , 0.10173785014587847f64 , 1.137427106472391f64 , 0.26042209910111946f64 , 137.74901843564234f64 , 3.029799268158129f64])]
@@ -9946,7 +9946,7 @@ pub fn calc_ptf_rudiyanto2021_ssc(sand: f64, silt: f64, clay: f64) -> Rudiyanto2
 #[cfg(test)]
 mod calc_ptf_rudiyanto2021_ssc_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_supplementary_grid_interior_1 ((0.4f64 , 0.4f64 , 0.2f64 ,) , [0.5200499275170891f64 , 0.058766316457723865f64 , 1.130957465749847f64 , 0.2760382563773228f64 , 108.61206972683756f64 , 3.1185147518010767f64])]
@@ -10023,7 +10023,7 @@ pub fn calc_ptf_rudiyanto2021_texture(
 #[cfg(test)]
 mod calc_ptf_rudiyanto2021_texture_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (NeuroFXTextureClass,);
     #[rstest::rstest]
     # [case :: yaml_table_1_clay_medians ((NeuroFXTextureClass :: Clay ,) , [0.521f64 , 0.027f64 , 1.1f64 , 0.128f64 , 13.703f64 , 5.078f64])]

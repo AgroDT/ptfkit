@@ -103,7 +103,7 @@ pub fn calc_ptf_weber2020(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_representative_vgm_parameters ((0.05f64 , 0.45f64 , 0.02f64 , 1.6f64 , - 0.5f64 , 100f64 ,) , [0.06267f64 , 0.38607f64 , 0.0201472407335197f64 , 1.71980542683289f64 , - 0.887f64 , 172.186857498601f64 , 0.0190546071796325f64])]

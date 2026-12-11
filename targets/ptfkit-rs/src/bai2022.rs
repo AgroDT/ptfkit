@@ -50,7 +50,7 @@ pub fn calc_ptf_bai2022_bulk_density(sand: f64, slope: f64, clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_bai2022_bulk_density_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_mean_texture_interior_slope ((18.13f64 , 0.9f64 , 17.2f64 ,) , [1.13782f64])]
@@ -174,7 +174,7 @@ pub fn calc_ptf_bai2022(
 #[cfg(test)]
 mod calc_ptf_bai2022_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_mean_texture_positive_transforms ((18.13f64 , 64.67f64 , 17.2f64 , 100f64 , 500f64 , 0.9f64 , 1000f64 ,) , [0.011921759728631647f64 , 1.7433930000000002f64 , 0.09204291885824034f64 , 0.4984116325806734f64 , 0.02655529995752791f64])]

@@ -47,7 +47,7 @@ pub fn calc_ptf_gunarathna2019_vwc10_set1(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_gunarathna2019_vwc10_set1_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_published_predictor_means ((65.1f64 ,) , [0.23933f64])]
@@ -88,7 +88,7 @@ pub fn calc_ptf_gunarathna2019_vwc10_set2(sand: f64, silt: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_gunarathna2019_vwc10_set2_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64);
     #[rstest::rstest]
     # [case :: yaml_published_predictor_means ((65.1f64 , 13.1f64 ,) , [0.24066f64])]
@@ -130,7 +130,7 @@ pub fn calc_ptf_gunarathna2019_vwc10_set3(sand: f64, silt: f64, bulk_density: f6
 #[cfg(test)]
 mod calc_ptf_gunarathna2019_vwc10_set3_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_published_predictor_means ((65.1f64 , 13.1f64 , 1.49f64 ,) , [0.2421f64])]
@@ -172,7 +172,7 @@ pub fn calc_ptf_gunarathna2019_vwc10_set4(sand: f64, silt: f64, organic_carbon: 
 #[cfg(test)]
 mod calc_ptf_gunarathna2019_vwc10_set4_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_published_predictor_means ((65.1f64 , 13.1f64 , 0.6f64 ,) , [0.238312f64])]
@@ -213,7 +213,7 @@ pub fn calc_ptf_gunarathna2019_vwc33_set1(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_gunarathna2019_vwc33_set1_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_published_predictor_means ((65.1f64 ,) , [0.20785f64])]
@@ -254,7 +254,7 @@ pub fn calc_ptf_gunarathna2019_vwc33_set2(sand: f64, silt: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_gunarathna2019_vwc33_set2_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64);
     #[rstest::rstest]
     # [case :: yaml_published_predictor_means ((65.1f64 , 13.1f64 ,) , [0.20751f64])]
@@ -296,7 +296,7 @@ pub fn calc_ptf_gunarathna2019_vwc33_set3(sand: f64, silt: f64, bulk_density: f6
 #[cfg(test)]
 mod calc_ptf_gunarathna2019_vwc33_set3_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_published_predictor_means ((65.1f64 , 13.1f64 , 1.49f64 ,) , [0.207088f64])]
@@ -338,7 +338,7 @@ pub fn calc_ptf_gunarathna2019_vwc33_set4(sand: f64, silt: f64, organic_carbon: 
 #[cfg(test)]
 mod calc_ptf_gunarathna2019_vwc33_set4_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_published_predictor_means ((65.1f64 , 13.1f64 , 0.6f64 ,) , [0.205046f64])]
@@ -379,7 +379,7 @@ pub fn calc_ptf_gunarathna2019_vwc1500_set1(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_gunarathna2019_vwc1500_set1_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_published_predictor_means ((65.1f64 ,) , [0.1473f64])]
@@ -420,7 +420,7 @@ pub fn calc_ptf_gunarathna2019_vwc1500_set3(sand: f64, bulk_density: f64) -> f64
 #[cfg(test)]
 mod calc_ptf_gunarathna2019_vwc1500_set3_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64);
     #[rstest::rstest]
     # [case :: yaml_published_predictor_means ((65.1f64 , 1.49f64 ,) , [0.14329969f64])]
@@ -461,7 +461,7 @@ pub fn calc_ptf_gunarathna2019_vwc1500_set4(sand: f64, organic_carbon: f64) -> f
 #[cfg(test)]
 mod calc_ptf_gunarathna2019_vwc1500_set4_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64);
     #[rstest::rstest]
     # [case :: yaml_published_predictor_means ((65.1f64 , 0.6f64 ,) , [0.148472f64])]

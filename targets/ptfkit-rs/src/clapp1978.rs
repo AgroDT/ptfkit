@@ -195,7 +195,7 @@ pub fn calc_ptf_clapp1978(soil_texture: UsdaTextureClass) -> Clapp1978Parameters
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (UsdaTextureClass,);
     #[rstest::rstest]
     # [case :: yaml_table_2_sand ((UsdaTextureClass :: Sand ,) , [4.05f64 , 3.5f64 , 4.66f64 , 0.395f64 , 1.056f64 , 1.52f64])]

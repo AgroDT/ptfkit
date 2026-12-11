@@ -1420,7 +1420,7 @@ pub type Rosetta3ArithmeticStatistics = Rosetta3Statistics;
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
 
     #[test]
     fn bundled_instances_share_weights() {

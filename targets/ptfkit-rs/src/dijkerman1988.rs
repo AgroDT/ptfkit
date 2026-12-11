@@ -65,7 +65,7 @@ pub fn calc_ptf_dijkerman1988(clay: f64, sand: f64) -> Dijkerman1988WaterContent
 #[cfg(test)]
 mod calc_ptf_dijkerman1988_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64);
     #[rstest::rstest]
     # [case :: yaml_veeneklaas_table_2_2_a ((5f64 , 92.5f64 ,) , [2.7f64 , 4.6f64])]
@@ -120,7 +120,7 @@ pub fn calc_ptf_dijkerman1988_available_water(clay: f64, silt: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_dijkerman1988_available_water_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64);
     #[rstest::rstest]
     # [case :: yaml_veeneklaas_c_texture_calculated ((10f64 , 30f64 ,) , [11.33f64])]

@@ -51,7 +51,7 @@ pub fn calc_ptf_myeni2021_fc(clay: f64, silt: f64, soc: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_myeni2021_fc_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_development_predictor_means ((27.65f64 , 16.34f64 , 0.75f64 ,) , [0.19168f64])]
@@ -94,7 +94,7 @@ pub fn calc_ptf_myeni2021_pwp(clay: f64, silt: f64, soc: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_myeni2021_pwp_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_development_predictor_means ((27.65f64 , 16.34f64 , 0.75f64 ,) , [0.10454f64])]

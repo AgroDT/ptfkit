@@ -101,7 +101,7 @@ pub fn calc_ptf_tomasella1998(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_calcptf_predictors_point_regressions ((2.2f64 , 30.3f64 , 11.1f64 ,) , [53.6593f64 , 42.7285f64 , 38.1288f64 , 33.1158f64 , 29.822f64 , 21.4382f64 , 18.2748f64 , 13.3915f64 , 9.8506f64])]

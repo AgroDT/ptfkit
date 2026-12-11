@@ -103,7 +103,7 @@ pub fn calc_ptf_wang2012(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_derivation_minimum_soc_case ((85f64 , 10f64 , 5f64 , 1.22f64 , 0.033f64 , 1193f64 ,) , [0.61540575f64 , 0.38491949f64 , 0.00003872974f64])]

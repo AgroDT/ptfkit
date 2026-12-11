@@ -73,7 +73,7 @@ pub fn calc_ptf_ahuja1984(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_exponent_four ((0.45f64 , 0.25f64 , 100f64 , 4f64 ,) , [0.16f64])]

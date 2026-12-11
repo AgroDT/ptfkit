@@ -78,7 +78,7 @@ pub fn calc_ptf_dharumarajan2019_nkp(
 #[cfg(test)]
 mod calc_ptf_dharumarajan2019_nkp_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_northern_study_mean_case ((43.2f64 , 39.8f64 , 33.6f64 ,) , [29.7912f64 , 18.9276f64])]
@@ -139,7 +139,7 @@ pub fn calc_ptf_dharumarajan2019_nkp_clay(clay: f64) -> Dharumarajan2019WaterRet
 #[cfg(test)]
 mod calc_ptf_dharumarajan2019_nkp_clay_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_northern_study_mean_clay_case ((43.2f64 ,) , [30.2832f64 , 19.157f64])]
@@ -206,7 +206,7 @@ pub fn calc_ptf_dharumarajan2019_skp(
 #[cfg(test)]
 mod calc_ptf_dharumarajan2019_skp_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_southern_study_mean_case ((31.5f64 , 53.5f64 , 14.7f64 ,) , [21.8169f64 , 11.3054f64])]
@@ -265,7 +265,7 @@ pub fn calc_ptf_dharumarajan2019_skp_clay(clay: f64) -> Dharumarajan2019WaterRet
 #[cfg(test)]
 mod calc_ptf_dharumarajan2019_skp_clay_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_southern_study_mean_clay_case ((31.5f64 ,) , [22.0255f64 , 11.503f64])]
@@ -320,7 +320,7 @@ pub fn calc_ptf_dharumarajan2019_infiltration(sand: f64, silt: f64, clay: f64) -
 #[cfg(test)]
 mod calc_ptf_dharumarajan2019_infiltration_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_balanced_texture_case ((50f64 , 20f64 , 30f64 ,) , [18.45f64])]

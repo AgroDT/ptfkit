@@ -150,7 +150,7 @@ pub fn calc_ptf_gupta1979(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_calcptf_predictors_point_regressions ((58.6f64 , 30.3f64 , 11.1f64 , 3.7928f64 , 1.42f64 ,) , [0.4033312024f64 , 0.3540531584f64 , 0.3258745448f64 , 0.2793909176f64 , 0.2525202024f64 , 0.2263572248f64 , 0.2079666064f64 , 0.1872239376f64 , 0.16339464f64 , 0.157275044f64 , 0.1497972984f64 , 0.1415263584f64])]

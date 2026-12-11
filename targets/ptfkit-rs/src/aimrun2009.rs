@@ -58,7 +58,7 @@ pub fn calc_ptf_aimrun2009(clay: f64, bulk_density: f64, organic_matter: f64, gm
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_mean_topsoil_layer ((43.88f64 , 0.94f64 , 12.07f64 , 0.01f64 ,) , [0.00000007358406556179513f64])]

@@ -86,7 +86,7 @@ pub fn calc_ptf_vereecken1989(
 #[cfg(test)]
 mod calc_ptf_vereecken1989_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_dataset_mean_properties ((52.14f64 , 10.93f64 , 1.03f64 , 1.466f64 ,) , [0.08406999999999999f64 , 0.4060520000000001f64 , 0.003581613076579849f64 , 0.8602234826041976f64])]
@@ -238,7 +238,7 @@ pub fn calc_ptf_vereecken1989_detailed(
 #[cfg(test)]
 mod calc_ptf_vereecken1989_detailed_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (
         f64,
         f64,

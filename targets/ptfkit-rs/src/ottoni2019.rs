@@ -53,7 +53,7 @@ pub fn calc_ptf_ottoni2019_wm330(effective_porosity: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ottoni2019_wm330_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
     # [case :: yaml_representative_effective_porosity ((0.2f64 ,) , [83.98248196067098f64])]
@@ -99,7 +99,7 @@ pub fn calc_ptf_ottoni2019_wmssc(silt: f64, clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ottoni2019_wmssc_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64);
     #[rstest::rstest]
     # [case :: yaml_representative_loam_texture ((30f64 , 20f64 ,) , [42.874591973376624f64])]
@@ -146,7 +146,7 @@ pub fn calc_ptf_ottoni2019_wmsscbd(silt: f64, clay: f64, bulk_density: f64) -> f
 #[cfg(test)]
 mod calc_ptf_ottoni2019_wmsscbd_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_representative_loam_texture ((30f64 , 20f64 , 1.3f64 ,) , [75.7007182299966f64])]

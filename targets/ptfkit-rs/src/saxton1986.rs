@@ -95,7 +95,7 @@ pub fn calc_ptf_saxton1986_calcptf_parameters(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_calcptf_shipped_example ((58.6f64 , 11.1f64 , 1.42f64 , 2.6f64 ,) , [0f64 , 0.45385f64 , 0.11593f64 , 0.2109f64])]

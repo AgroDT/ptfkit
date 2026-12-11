@@ -104,8 +104,10 @@ abs(actual - expected) <= max(scientific_tolerance, floating_point_guard)
 optional and dimensionless. The floating-point guard in each target's handwritten test helper only
 absorbs insignificant implementation and math-library variation and is much
 smaller than normal scientific tolerances. Failure messages report actual and
-expected values, their difference, the resolved tolerance, quantity, unit, and
-whether the policy came from the registry or a cited source override.
+expected values, their difference, and the resolved tolerance. Rust reports
+the case in the test name and the compared expressions in the assertion.
+Python, C, and C++ also report quantity, unit, and whether the tolerance came
+from the registry or a cited source override.
 Specification compilation rejects any case whose resolved scientific tolerance
 is greater than or equal to the magnitude of a non-zero expected value, because
 such a comparison would accept zero.

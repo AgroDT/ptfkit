@@ -193,7 +193,7 @@ pub fn calc_ptf_rawls2003_soc_theta33_tree(
 #[cfg(test)]
 mod calc_ptf_rawls2003_soc_theta33_tree_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (crate::soil::UsdaTextureClass, f64);
     #[rstest::rstest]
     # [case :: yaml_figure_2_leaf_01_sand ((crate :: soil :: UsdaTextureClass :: Sand , 1f64 ,) , [0.108f64])]
@@ -278,7 +278,7 @@ pub fn calc_ptf_rawls2003_soc_theta1500_tree(
 #[cfg(test)]
 mod calc_ptf_rawls2003_soc_theta1500_tree_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_figure_3_leaf_01_low_corg ((5f64 , 70f64 , 1f64 ,) , [0.061f64])]
@@ -369,7 +369,7 @@ pub fn calc_ptf_rawls2003_soc_theta33_gmdh(soil_organic_carbon: f64, clay: f64, 
 #[cfg(test)]
 mod calc_ptf_rawls2003_soc_theta33_gmdh_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_calculated_diagnostic_probe ((1f64 , 20f64 , 60f64 ,) , [0.24651660127906824f64])]
@@ -449,7 +449,7 @@ pub fn calc_ptf_rawls2003_soc_theta1500_gmdh(
 #[cfg(test)]
 mod calc_ptf_rawls2003_soc_theta1500_gmdh_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_calculated_diagnostic_probe ((1f64 , 20f64 , 60f64 ,) , [0.12978036954714564f64])]

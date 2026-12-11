@@ -373,12 +373,18 @@ use support::collection;
                 });
                 writeln!(rust, "support::{helper}(result,y);").unwrap();
             } else {
-                for args in &fields {
+                for (i, (field, tolerance)) in function
+                    .outputs
+                    .fields()
+                    .iter()
+                    .zip(&resolved.output_tolerances)
+                    .enumerate()
+                {
                     writeln!(
                         rust,
-                        "crate::test_support::compare::assert_case_close({args},id);"
-                    )
-                    .unwrap();
+                        r#"assertables::assert_in_delta!(result.{}, y[{i}], crate::test_support::resolved_tolerance(y[{i}], {:?}, {:?}), "{{id}}");"#,
+                        field.name, tolerance.absolute, tolerance.relative
+                    ).unwrap();
                 }
             }
             writeln!(c, "{helper}(result,y,id);").unwrap();
@@ -398,10 +404,10 @@ use support::collection;
         if !rust_checks.is_empty() {
             let mut support = format!(
                 r#"
-#[path = "../../src/test_support/compare.rs"]
-mod compare;
+#[path = "../../src/test_support.rs"]
+mod test_support;
 
-use compare::resolved_tolerance;
+use test_support::resolved_tolerance;
 
 #[rstest::fixture]
 #[once]

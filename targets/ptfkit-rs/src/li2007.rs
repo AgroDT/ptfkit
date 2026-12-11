@@ -102,7 +102,7 @@ pub fn calc_ptf_li2007(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_loamy_sand ((85f64 , 10f64 , 5f64 , 1.2f64 , 0.21f64 ,) , [0.5256803583157499f64 , 0.9491464758307142f64 , 1.1657804980997006f64 , 0.000006549110367333547f64])]

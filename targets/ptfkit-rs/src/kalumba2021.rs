@@ -70,7 +70,7 @@ pub fn calc_ptf_kalumba2021_mlr_pf00(
 #[cfg(test)]
 mod calc_ptf_kalumba2021_mlr_pf00_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64, f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_table1_mean_pf00 ((1179f64 , 0.508f64 , 0.219f64 , 0.062f64 , 0.04f64 , 0.016f64 , 5.97f64 , 1.53f64 ,) , [0.397597f64])]
@@ -137,7 +137,7 @@ pub fn calc_ptf_kalumba2021_mlr_pf10(
 #[cfg(test)]
 mod calc_ptf_kalumba2021_mlr_pf10_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64, f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_table1_mean_pf10 ((1179f64 , 0.508f64 , 0.219f64 , 0.062f64 , 0.04f64 , 0.016f64 , 5.97f64 , 1.53f64 ,) , [0.3771963f64])]
@@ -212,7 +212,7 @@ pub fn calc_ptf_kalumba2021_mlr_pf20(
 #[cfg(test)]
 mod calc_ptf_kalumba2021_mlr_pf20_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64, f64, f64, f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_table1_mean_pf20 ((75f64 , 1179f64 , 0.508f64 , 0.273f64 , 0.219f64 , 0.062f64 , 0.04f64 , 0.016f64 , 5.97f64 , 1.53f64 ,) , [0.247092f64])]
@@ -289,7 +289,7 @@ pub fn calc_ptf_kalumba2021_mlr_pf28(
 #[cfg(test)]
 mod calc_ptf_kalumba2021_mlr_pf28_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64, f64, f64, f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_table1_mean_pf28 ((75f64 , 1179f64 , 0.508f64 , 0.273f64 , 0.219f64 , 0.062f64 , 0.337f64 , 0.04f64 , 0.016f64 , 1.53f64 ,) , [0.166616f64])]
@@ -366,7 +366,7 @@ pub fn calc_ptf_kalumba2021_mlr_pf34(
 #[cfg(test)]
 mod calc_ptf_kalumba2021_mlr_pf34_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64, f64, f64, f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_table1_mean_pf34 ((75f64 , 1179f64 , 0.508f64 , 0.273f64 , 0.219f64 , 0.062f64 , 0.337f64 , 0.04f64 , 0.016f64 , 1.53f64 ,) , [0.152364f64])]
@@ -439,7 +439,7 @@ pub fn calc_ptf_kalumba2021_mlr_pf42(
 #[cfg(test)]
 mod calc_ptf_kalumba2021_mlr_pf42_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64, f64, f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_table1_mean_pf42 ((75f64 , 1179f64 , 0.508f64 , 0.273f64 , 0.219f64 , 0.062f64 , 0.337f64 , 0.04f64 , 0.016f64 ,) , [0.13411f64])]
@@ -497,7 +497,7 @@ pub fn calc_ptf_kalumba2021_mlr_ksat(
 #[cfg(test)]
 mod calc_ptf_kalumba2021_mlr_ksat_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_table1_mean_ksat ((0.508f64 , 0.062f64 , 0.04f64 , 1.53f64 ,) , [122.656f64])]

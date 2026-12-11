@@ -447,7 +447,7 @@ pub fn calc_ptf_wosten2001_class_parameters(
 #[cfg(test)]
 mod calc_ptf_wosten2001_class_parameters_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (Wosten2001SoilClass,);
     #[rstest::rstest]
     # [case :: yaml_table_3_b1 ((Wosten2001SoilClass :: B1 ,) , [0.02f64 , 0.43f64 , 23.41f64 , 0.0234f64 , 0f64 , 1.801f64])]
@@ -585,7 +585,7 @@ pub fn calc_ptf_wosten2001_hydraulic(
 #[cfg(test)]
 mod calc_ptf_wosten2001_hydraulic_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64, f64, f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_table_4_b1_topsoil_mineral_h100 ((0.02f64 , 0.43f64 , 23.41f64 , 0.0234f64 , 0f64 , 1.801f64 , 100f64 ,) , [0.21f64 , 0.16f64])]
@@ -730,7 +730,7 @@ pub fn calc_ptf_wosten2001_sand_topsoil_table5(
 #[cfg(test)]
 mod calc_ptf_wosten2001_sand_topsoil_table5_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_figure_1_predictors_as_topsoil ((24f64 , 2f64 , 160f64 ,) , [1.469860509980007f64 , 0.4611829739101765f64 , 44.64230473213631f64 , 0.017492180519232788f64 , 1.999999478489978f64 , 1.5261145383023824f64])]
@@ -873,7 +873,7 @@ pub fn calc_ptf_wosten2001_sand_subsoil_table5(
 #[cfg(test)]
 mod calc_ptf_wosten2001_sand_subsoil_table5_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64, f64);
     #[rstest::rstest]
     # [case :: yaml_figure_1_subsoil_predictors ((24f64 , 2f64 , 160f64 ,) , [1.5438372586842584f64 , 0.447549059123979f64 , 37.877428084848056f64 , 0.019769994693243722f64 , 1.9999995187508137f64 , 1.541904034937096f64])]
@@ -994,7 +994,7 @@ pub fn calc_ptf_wosten2001_loam_clay_table5(
 #[cfg(test)]
 mod calc_ptf_wosten2001_loam_clay_table5_tests {
     use super::*;
-    use crate::test_support::compare::resolved_tolerance;
+    use crate::test_support::resolved_tolerance;
     type Inputs = (f64, f64);
     #[rstest::rstest]
     # [case :: yaml_interior_mineral_loam ((20f64 , 2f64 ,) , [1.4198586200084602f64 , 0.44529807370986707f64 , 55.79484942214282f64 , 0.06962286410058446f64 , - 3.252787330870209f64 , 1.1501521612949224f64])]
