@@ -1382,123 +1382,125 @@ functions:
         fs::remove_dir_all(root).unwrap();
     }
 
-    #[test]
-    fn rejects_invalid_named_tree_arguments_leaves_and_match_groups() {
-        for (label, edit, expected) in [
-            (
-                "tree-missing-argument",
-                (
-                    "arguments: {category: category, predictor: x}",
-                    "arguments: {category: category}",
-                ),
-                "missing [\"predictor\"]",
-            ),
-            (
-                "tree-unknown-argument",
-                (
-                    "arguments: {category: category, predictor: x}",
-                    "arguments: {category: category, predictor: x, other: y}",
-                ),
-                "unknown [\"other\"]",
-            ),
-            (
-                "tree-wrong-argument-type",
-                (
-                    "arguments: {category: category, predictor: x}",
-                    "arguments: {category: x, predictor: x}",
-                ),
-                "input `category` requires enum `Category`",
-            ),
-            (
-                "tree-later-argument",
-                (
-                    "arguments: {category: category, predictor: x}",
-                    "arguments: {category: category, predictor: value}",
-                ),
-                "cannot reference a later variable",
-            ),
-            (
-                "tree-record-leaf-shape",
-                ("{leaf: {low: 1.0, high: 2.0}}", "{leaf: {low: 1.0}}"),
-                "keys must exactly match output fields",
-            ),
-            (
-                "tree-overlapping-match",
-                (
-                    "- values: [fine]\n            then: {leaf: 3.0}",
-                    "- values: [coarse, fine]\n            then: {leaf: 3.0}",
-                ),
-                "match cases overlap on enum member `coarse`",
-            ),
-            (
-                "tree-incomplete-match",
-                (
-                    "          - values: [fine]\n            then: {leaf: 3.0}\n  record_tree:",
-                    "  record_tree:",
-                ),
-                "match cases must cover every member",
-            ),
-        ] {
-            let root = fixture_root(label);
-            let specification = named_tree_specification().replacen(edit.0, edit.1, 1);
-            fs::write(root.join("specs/functions/named_tree.yaml"), specification).unwrap();
-            let failure = load(&root).expect_err("invalid named tree must fail");
-            if label == "tree-missing-argument" {
-                let report = failure
-                    .downcast_ref::<crate::diagnostics::ValidationReport>()
-                    .unwrap();
-                assert!(report.diagnostics.iter().any(|diagnostic| matches!(
-                    diagnostic,
-                    crate::diagnostics::Diagnostic::Semantic(error)
-                        if matches!(&error.kind, crate::semantic::SemanticErrorKind::TreeArguments { tree, missing, unknown }
-                            if tree == "scalar_tree" && missing == &["predictor"] && unknown.is_empty())
-                )));
-            }
-            let error = failure.to_string();
-            assert!(error.contains(expected), "{error}");
-            fs::remove_dir_all(root).unwrap();
+    #[rstest::rstest]
+    #[case::tree_missing_argument(
+        "tree-missing-argument",
+        (
+            "arguments: {category: category, predictor: x}",
+            "arguments: {category: category}",
+        ),
+        "missing [\"predictor\"]",
+    )]
+    #[case::tree_unknown_argument(
+        "tree-unknown-argument",
+        (
+            "arguments: {category: category, predictor: x}",
+            "arguments: {category: category, predictor: x, other: y}",
+        ),
+        "unknown [\"other\"]",
+    )]
+    #[case::tree_wrong_argument_type(
+        "tree-wrong-argument-type",
+        (
+            "arguments: {category: category, predictor: x}",
+            "arguments: {category: x, predictor: x}",
+        ),
+        "input `category` requires enum `Category`",
+    )]
+    #[case::tree_later_argument(
+        "tree-later-argument",
+        (
+            "arguments: {category: category, predictor: x}",
+            "arguments: {category: category, predictor: value}",
+        ),
+        "cannot reference a later variable",
+    )]
+    #[case::tree_record_leaf_shape(
+        "tree-record-leaf-shape",
+        ("{leaf: {low: 1.0, high: 2.0}}", "{leaf: {low: 1.0}}"),
+        "keys must exactly match output fields",
+    )]
+    #[case::tree_overlapping_match(
+        "tree-overlapping-match",
+        (
+            "- values: [fine]\n            then: {leaf: 3.0}",
+            "- values: [coarse, fine]\n            then: {leaf: 3.0}",
+        ),
+        "match cases overlap on enum member `coarse`",
+    )]
+    #[case::tree_incomplete_match(
+        "tree-incomplete-match",
+        (
+            "          - values: [fine]\n            then: {leaf: 3.0}\n  record_tree:",
+            "  record_tree:",
+        ),
+        "match cases must cover every member",
+    )]
+    fn rejects_invalid_named_tree_arguments_leaves_and_match_groups(
+        #[case] label: &str,
+        #[case] edit: (&str, &str),
+        #[case] expected: &str,
+    ) {
+        let root = fixture_root(label);
+        let specification = named_tree_specification().replacen(edit.0, edit.1, 1);
+        fs::write(root.join("specs/functions/named_tree.yaml"), specification).unwrap();
+        let failure = load(&root).expect_err("invalid named tree must fail");
+        if label == "tree-missing-argument" {
+            let report = failure
+                .downcast_ref::<crate::diagnostics::ValidationReport>()
+                .unwrap();
+            assert!(report.diagnostics.iter().any(|diagnostic| matches!(
+                diagnostic,
+                crate::diagnostics::Diagnostic::Semantic(error)
+                    if matches!(&error.kind, crate::semantic::SemanticErrorKind::TreeArguments { tree, missing, unknown }
+                        if tree == "scalar_tree" && missing == &["predictor"] && unknown.is_empty())
+            )));
         }
+        let error = failure.to_string();
+        assert!(error.contains(expected), "{error}");
+        fs::remove_dir_all(root).unwrap();
     }
 
-    #[test]
-    fn rejects_named_tree_predicates_with_wrong_input_types_or_members() {
-        for (label, edit, expected) in [
-            (
-                "numeric-enum",
-                (
-                    "split: {input: category, operator: in, values: [coarse]}",
-                    "split: {input: category, operator: lt, value: 2.0}",
-                ),
-                "must be numeric for operator `lt`",
-            ),
-            (
-                "enum-numeric",
-                (
-                    "split: {input: category, operator: in, values: [coarse]}",
-                    "split: {input: predictor, operator: in, values: [coarse]}",
-                ),
-                "must be an enum for operator `in`",
-            ),
-            (
-                "unknown-member",
-                ("values: [coarse]", "values: [missing]"),
-                "unknown member `missing` of enum `Category`",
-            ),
-            (
-                "unknown-input",
-                ("input: category", "input: missing"),
-                "unknown input `missing`",
-            ),
-        ] {
-            let root = fixture_root(label);
-            let text = scalar_tree_specification().replacen(edit.0, edit.1, 1);
-            fs::write(root.join("specs/functions/tree_branch.yaml"), text).unwrap();
-            let error = load(&root)
-                .expect_err("invalid decision tree must fail")
-                .to_string();
-            assert!(error.contains(expected), "{error}");
-            fs::remove_dir_all(root).unwrap();
-        }
+    #[rstest::rstest]
+    #[case::numeric_enum(
+        "numeric-enum",
+        (
+            "split: {input: category, operator: in, values: [coarse]}",
+            "split: {input: category, operator: lt, value: 2.0}",
+        ),
+        "must be numeric for operator `lt`",
+    )]
+    #[case::enum_numeric(
+        "enum-numeric",
+        (
+            "split: {input: category, operator: in, values: [coarse]}",
+            "split: {input: predictor, operator: in, values: [coarse]}",
+        ),
+        "must be an enum for operator `in`",
+    )]
+    #[case::unknown_member(
+        "unknown-member",
+        ("values: [coarse]", "values: [missing]"),
+        "unknown member `missing` of enum `Category`",
+    )]
+    #[case::unknown_input(
+        "unknown-input",
+        ("input: category", "input: missing"),
+        "unknown input `missing`",
+    )]
+    fn rejects_named_tree_predicates_with_wrong_input_types_or_members(
+        #[case] label: &str,
+        #[case] edit: (&str, &str),
+        #[case] expected: &str,
+    ) {
+        let root = fixture_root(label);
+        let text = scalar_tree_specification().replacen(edit.0, edit.1, 1);
+        fs::write(root.join("specs/functions/tree_branch.yaml"), text).unwrap();
+        let error = load(&root)
+            .expect_err("invalid decision tree must fail")
+            .to_string();
+        assert!(error.contains(expected), "{error}");
+        fs::remove_dir_all(root).unwrap();
     }
 
     #[test]
@@ -1524,33 +1526,30 @@ functions:
         fs::remove_dir_all(root).unwrap();
     }
 
-    #[test]
-    fn rejects_shared_modules_that_shadow_target_infrastructure() {
-        for module in [
-            "enums",
-            "lib",
-            "mod",
-            "ptfkit",
-            "test_support",
-            "models",
-            "dense_models",
-        ] {
-            let root = fixture_root(&format!("reserved-shared-module-{module}"));
-            crate::test_support::copy_shared_definition_fixture(&root);
-            let path = root.join(format!("specs/definitions/{module}.yaml"));
-            fs::rename(root.join("specs/definitions/soil.yaml"), &path).unwrap();
-            let error = load(&root).unwrap_err();
-            let super::SpecificationError::ReservedModule {
-                module: actual,
-                path: actual_path,
-            } = error.downcast_ref::<super::SpecificationError>().unwrap()
-            else {
-                panic!("expected a reserved module error: {error:?}");
-            };
-            assert_eq!(actual, module);
-            assert_eq!(actual_path, &path);
-            fs::remove_dir_all(root).unwrap();
-        }
+    #[rstest::rstest]
+    #[case::enums("enums")]
+    #[case::lib("lib")]
+    #[case::mod_module("mod")]
+    #[case::ptfkit("ptfkit")]
+    #[case::test_support("test_support")]
+    #[case::models("models")]
+    #[case::dense_models("dense_models")]
+    fn rejects_shared_modules_that_shadow_target_infrastructure(#[case] module: &str) {
+        let root = fixture_root(&format!("reserved-shared-module-{module}"));
+        crate::test_support::copy_shared_definition_fixture(&root);
+        let path = root.join(format!("specs/definitions/{module}.yaml"));
+        fs::rename(root.join("specs/definitions/soil.yaml"), &path).unwrap();
+        let error = load(&root).unwrap_err();
+        let super::SpecificationError::ReservedModule {
+            module: actual,
+            path: actual_path,
+        } = error.downcast_ref::<super::SpecificationError>().unwrap()
+        else {
+            panic!("expected a reserved module error: {error:?}");
+        };
+        assert_eq!(actual, module);
+        assert_eq!(actual_path, &path);
+        fs::remove_dir_all(root).unwrap();
     }
 
     #[test]
@@ -2209,64 +2208,65 @@ functions:
         fs::remove_dir_all(root).unwrap();
     }
 
-    #[test]
-    fn rejects_invalid_verification_case_provenance() {
-        for (slug, valid, invalid) in [
-            (
-                "unknown_kind",
-                "kind: calculated\n        rationale: Test input.",
-                "kind: external\n        rationale: Test input.",
-            ),
-            (
-                "published_without_location",
-                "kind: published\n        source_location: Table 1",
-                "kind: published",
-            ),
-            (
-                "calculated_without_rationale",
-                "kind: calculated\n        rationale: Test input.",
-                "kind: calculated",
-            ),
-        ] {
-            let root = fixture_root(slug);
-            let path = root.join(format!("specs/functions/{slug}.yaml"));
-            let text = verification_specification(
-                slug,
-                &format!("        expected: {{value: 1.0}}\n        {valid}\n"),
-            );
-            fs::write(&path, &text).unwrap();
-            load(&root)
-                .expect("provenance control must be valid before removing its required metadata");
-            fs::write(&path, text.replace(valid, invalid)).unwrap();
-            let error = load(&root)
-                .expect_err("invalid provenance must fail")
-                .to_string();
-            assert!(
-                error.contains("functions.0.verification_cases.0"),
-                "{error}"
-            );
-            fs::remove_dir_all(root).unwrap();
-        }
+    #[rstest::rstest]
+    #[case::unknown_kind(
+        "unknown_kind",
+        "kind: calculated\n        rationale: Test input.",
+        "kind: external\n        rationale: Test input."
+    )]
+    #[case::published_without_location(
+        "published_without_location",
+        "kind: published\n        source_location: Table 1",
+        "kind: published"
+    )]
+    #[case::calculated_without_rationale(
+        "calculated_without_rationale",
+        "kind: calculated\n        rationale: Test input.",
+        "kind: calculated"
+    )]
+    fn rejects_invalid_verification_case_provenance(
+        #[case] slug: &str,
+        #[case] valid: &str,
+        #[case] invalid: &str,
+    ) {
+        let root = fixture_root(slug);
+        let path = root.join(format!("specs/functions/{slug}.yaml"));
+        let text = verification_specification(
+            slug,
+            &format!("        expected: {{value: 1.0}}\n        {valid}\n"),
+        );
+        fs::write(&path, &text).unwrap();
+        load(&root)
+            .expect("provenance control must be valid before removing its required metadata");
+        fs::write(&path, text.replace(valid, invalid)).unwrap();
+        let error = load(&root)
+            .expect_err("invalid provenance must fail")
+            .to_string();
+        assert!(
+            error.contains("functions.0.verification_cases.0"),
+            "{error}"
+        );
+        fs::remove_dir_all(root).unwrap();
     }
 
-    #[test]
-    fn rejects_missing_and_unknown_expected_outputs() {
-        for (missing, diagnostic) in [
-            (true, "missing expected output `first`"),
-            (false, "references unknown output `other`"),
-        ] {
-            let mut entries = crate::test_support::entries();
-            let expected = &mut entries[0].spec.functions[1].verification_cases[0].expected;
-            if missing {
-                expected.remove("first");
-            } else {
-                expected.insert("other".into(), 3.0);
-            }
-            let error = crate::compile::functions(entries)
-                .expect_err("invalid expected outputs must fail")
-                .to_string();
-            assert!(error.contains(diagnostic), "{error}");
+    #[rstest::rstest]
+    #[case::missing_output(true, "missing expected output `first`")]
+    #[case::unknown_output(false, "references unknown output `other`")]
+    fn rejects_missing_and_unknown_expected_outputs(
+        #[case] missing: bool,
+        #[case] diagnostic: &str,
+    ) {
+        let mut entries = crate::test_support::entries();
+        let expected = &mut entries[0].spec.functions[1].verification_cases[0].expected;
+        if missing {
+            expected.remove("first");
+        } else {
+            expected.insert("other".into(), 3.0);
         }
+        let error = crate::compile::functions(entries)
+            .expect_err("invalid expected outputs must fail")
+            .to_string();
+        assert!(error.contains(diagnostic), "{error}");
     }
 
     #[test]
@@ -2426,255 +2426,242 @@ functions:
         fs::remove_dir_all(root).unwrap();
     }
 
-    #[test]
-    fn rejects_missing_unknown_and_unregistered_output_quantities() {
-        for (label, replacement, expected) in [
-            (
-                "missing-quantity",
-                "name: value, symbol: y",
-                "not valid under any of the schemas",
+    #[rstest::rstest]
+    #[case::missing_quantity(
+        "missing-quantity",
+        "name: value, symbol: y",
+        "not valid under any of the schemas"
+    )]
+    #[case::unknown_quantity("unknown-quantity", "quantity: unknown_quantity", "unknown quantity")]
+    #[case::unregistered_unit("unregistered-unit", "unit: 'unregistered'", "no registered unit")]
+    fn rejects_missing_unknown_and_unregistered_output_quantities(
+        #[case] label: &str,
+        #[case] replacement: &str,
+        #[case] expected: &str,
+    ) {
+        let root = fixture_root(label);
+        let mut text = specification(
+            &label.replace('-', "_"),
+            "    implementation:\n      variables: [{name: value, expr: x}]\n",
+            "",
+        );
+        text = match label {
+            "missing-quantity" => text.replace(
+                "name: value, quantity: volumetric_water_content, symbol: y",
+                replacement,
             ),
-            (
-                "unknown-quantity",
-                "quantity: unknown_quantity",
-                "unknown quantity",
-            ),
-            (
-                "unregistered-unit",
-                "unit: 'unregistered'",
-                "no registered unit",
-            ),
-        ] {
-            let root = fixture_root(label);
-            let mut text = specification(
-                &label.replace('-', "_"),
-                "    implementation:\n      variables: [{name: value, expr: x}]\n",
-                "",
-            );
-            text = match label {
-                "missing-quantity" => text.replace(
-                    "name: value, quantity: volumetric_water_content, symbol: y",
-                    replacement,
-                ),
-                "unknown-quantity" => {
-                    text.replace("quantity: volumetric_water_content", replacement)
-                }
-                _ => text.replace("unit: volume_fraction", replacement),
-            };
-            fs::write(
-                root.join(format!("specs/functions/{}.yaml", label.replace('-', "_"))),
-                text,
-            )
-            .unwrap();
-            let error = crate::load_validated_specifications(&root)
-                .expect_err("invalid quantity contract must fail")
-                .to_string();
-            assert!(error.contains(expected), "{error}");
-            fs::remove_dir_all(root).unwrap();
-        }
+            "unknown-quantity" => text.replace("quantity: volumetric_water_content", replacement),
+            _ => text.replace("unit: volume_fraction", replacement),
+        };
+        fs::write(
+            root.join(format!("specs/functions/{}.yaml", label.replace('-', "_"))),
+            text,
+        )
+        .unwrap();
+        let error = crate::load_validated_specifications(&root)
+            .expect_err("invalid quantity contract must fail")
+            .to_string();
+        assert!(error.contains(expected), "{error}");
+        fs::remove_dir_all(root).unwrap();
     }
 
-    #[test]
-    fn rejects_invalid_and_unknown_tolerance_overrides() {
-        for (label, tolerance, expected) in [
-            (
-                "missing-location",
-                "    verification_tolerances: {value: {absolute: 0.1}}\n",
-                "required property",
+    #[rstest::rstest]
+    #[case::missing_location(
+        "missing-location",
+        "    verification_tolerances: {value: {absolute: 0.1}}\n",
+        "required property"
+    )]
+    #[case::unknown_output(
+        "unknown-output",
+        "    verification_tolerances: {other: {absolute: 0.1, source_location: Table 1}}\n",
+        "unknown output"
+    )]
+    #[case::zero_absolute(
+        "zero-absolute",
+        "    verification_tolerances: {value: {absolute: 0.0, source_location: Table 1}}\n",
+        "less than or equal to the minimum"
+    )]
+    fn rejects_invalid_and_unknown_tolerance_overrides(
+        #[case] label: &str,
+        #[case] tolerance: &str,
+        #[case] expected: &str,
+    ) {
+        let root = fixture_root(label);
+        let text = specification(
+            &label.replace('-', "_"),
+            &format!(
+                "{tolerance}    implementation:\n      variables: [{{name: value, expr: x}}]\n"
             ),
-            (
-                "unknown-output",
-                "    verification_tolerances: {other: {absolute: 0.1, source_location: Table 1}}\n",
-                "unknown output",
-            ),
-            (
-                "zero-absolute",
-                "    verification_tolerances: {value: {absolute: 0.0, source_location: Table 1}}\n",
-                "less than or equal to the minimum",
-            ),
-        ] {
-            let root = fixture_root(label);
-            let text = specification(
-                &label.replace('-', "_"),
-                &format!(
-                    "{tolerance}    implementation:\n      variables: [{{name: value, expr: x}}]\n"
-                ),
-                "",
-            );
-            fs::write(
-                root.join(format!("specs/functions/{}.yaml", label.replace('-', "_"))),
-                text,
-            )
-            .unwrap();
-            let error = crate::load_validated_specifications(&root)
-                .expect_err("invalid override must fail")
-                .to_string();
-            assert!(error.contains(expected), "{error}");
-            fs::remove_dir_all(root).unwrap();
-        }
+            "",
+        );
+        fs::write(
+            root.join(format!("specs/functions/{}.yaml", label.replace('-', "_"))),
+            text,
+        )
+        .unwrap();
+        let error = crate::load_validated_specifications(&root)
+            .expect_err("invalid override must fail")
+            .to_string();
+        assert!(error.contains(expected), "{error}");
+        fs::remove_dir_all(root).unwrap();
     }
 
-    #[test]
-    fn rejects_invalid_registry_tolerances_and_duplicate_identifiers() {
-        for (label, edit, expected) in [
-            (
-                "zero",
-                "zero",
-                "absolute tolerance must be finite and positive",
-            ),
-            (
-                "negative_relative",
-                "negative_relative",
-                "relative tolerance must be finite and non-negative",
-            ),
-            (
-                "duplicate_identifier",
-                "duplicate_identifier",
-                "duplicate entry",
-            ),
-            ("duplicate_unit", "duplicate_unit", "duplicate entry"),
-        ] {
-            let root = fixture_root(label);
-            write(
-                &root,
-                label,
-                "    implementation:\n      variables: [{name: value, expr: x}]\n",
-                "",
-            );
-            let registry_path = root.join("specs/quantities.yaml");
-            let mut registry = fs::read_to_string(&registry_path)
-                .unwrap()
-                .replace("\r\n", "\n");
-            match edit {
-                "zero" => {
-                    registry = registry.replacen("absolute: 0.001", "absolute: 0.0", 1);
-                }
-                "negative_relative" => {
-                    registry = registry.replacen("relative: 0.01", "relative: -0.01", 1);
-                }
-                "duplicate_identifier" => registry.push_str(
-                    "\nvolumetric_water_content:\n  description: Duplicate.\n  units:\n    '1':\n      absolute: 0.1\n      rationale: Duplicate.\n",
-                ),
-                _ => registry = registry.replacen(
-                    "    volume_fraction:\n      absolute: 0.001",
-                    "    volume_fraction:\n      absolute: 0.001\n      rationale: First.\n    volume_fraction:\n      absolute: 0.002",
-                    1,
-                ),
+    #[rstest::rstest]
+    #[case::zero("zero", "zero", "absolute tolerance must be finite and positive")]
+    #[case::negative_relative(
+        "negative_relative",
+        "negative_relative",
+        "relative tolerance must be finite and non-negative"
+    )]
+    #[case::duplicate_identifier("duplicate_identifier", "duplicate_identifier", "duplicate entry")]
+    #[case::duplicate_unit("duplicate_unit", "duplicate_unit", "duplicate entry")]
+    fn rejects_invalid_registry_tolerances_and_duplicate_identifiers(
+        #[case] label: &str,
+        #[case] edit: &str,
+        #[case] expected: &str,
+    ) {
+        let root = fixture_root(label);
+        write(
+            &root,
+            label,
+            "    implementation:\n      variables: [{name: value, expr: x}]\n",
+            "",
+        );
+        let registry_path = root.join("specs/quantities.yaml");
+        let mut registry = fs::read_to_string(&registry_path)
+            .unwrap()
+            .replace("\r\n", "\n");
+        match edit {
+            "zero" => {
+                registry = registry.replacen("absolute: 0.001", "absolute: 0.0", 1);
             }
-            fs::write(registry_path, registry).unwrap();
-            let error = format!(
-                "{:#}",
-                crate::load_validated_specifications(&root)
-                    .expect_err("invalid registry must fail")
-            );
-            assert!(error.contains(expected), "{error}");
-            fs::remove_dir_all(root).unwrap();
+            "negative_relative" => {
+                registry = registry.replacen("relative: 0.01", "relative: -0.01", 1);
+            }
+            "duplicate_identifier" => registry.push_str(
+                "\nvolumetric_water_content:\n  description: Duplicate.\n  units:\n    '1':\n      absolute: 0.1\n      rationale: Duplicate.\n",
+            ),
+            _ => registry = registry.replacen(
+                "    volume_fraction:\n      absolute: 0.001",
+                "    volume_fraction:\n      absolute: 0.001\n      rationale: First.\n    volume_fraction:\n      absolute: 0.002",
+                1,
+            ),
         }
+        fs::write(registry_path, registry).unwrap();
+        let error = format!(
+            "{:#}",
+            crate::load_validated_specifications(&root).expect_err("invalid registry must fail")
+        );
+        assert!(error.contains(expected), "{error}");
+        fs::remove_dir_all(root).unwrap();
     }
-    #[test]
-    fn aliases_preserve_values_and_quantity_specific_tolerances() {
-        for (unit, notation, tolerance) in [
-            ("volume_percent", "vol.%", 0.1),
-            ("volume_percent", "% v/v", 0.1),
-            ("volume_percent", "% volume/volume", 0.1),
-            ("volume_percent", "%", 0.1),
-            ("volume_fraction", "cm\u{00b3}/cm\u{00b3}", 0.001),
-            ("volume_fraction", "cm^3/cm^3", 0.001),
-        ] {
-            let root = fixture_root("unit-alias");
-            let text = specification("alias", "    implementation:\n      variables: [{name: value, expr: x}]\n    verification_cases:\n      - {id: unchanged, kind: calculated, inputs: {x: 42.0}, expected: {value: 42.0}, rationale: Unchanged source value.}\n", "")
-                .replace("unit: volume_fraction, reported_unit: '1'", &format!("unit: {unit}, reported_unit: '{notation}'"));
-            fs::write(root.join("specs/functions/alias.yaml"), text).unwrap();
-            let entries = crate::load_validated_specifications(&root).unwrap();
-            let compiled = crate::compile::functions(entries).unwrap();
-            assert_eq!(compiled[0].verification_cases[0].expected, vec![42.0]);
-            assert_eq!(compiled[0].output_tolerances[0].absolute, tolerance);
-            assert_eq!(compiled[0].output_tolerances[0].unit, unit);
-            fs::remove_dir_all(root).unwrap();
-        }
+    #[rstest::rstest]
+    #[case::volume_percent_abbreviation("volume_percent", "vol.%", 0.1)]
+    #[case::volume_percent_ratio("volume_percent", "% v/v", 0.1)]
+    #[case::volume_percent_words("volume_percent", "% volume/volume", 0.1)]
+    #[case::percent_symbol("volume_percent", "%", 0.1)]
+    #[case::superscript_fraction("volume_fraction", "cm\u{00b3}/cm\u{00b3}", 0.001)]
+    #[case::caret_fraction("volume_fraction", "cm^3/cm^3", 0.001)]
+    fn aliases_preserve_values_and_quantity_specific_tolerances(
+        #[case] unit: &str,
+        #[case] notation: &str,
+        #[case] tolerance: f64,
+    ) {
+        let root = fixture_root("unit-alias");
+        let text = specification("alias", "    implementation:\n      variables: [{name: value, expr: x}]\n    verification_cases:\n      - {id: unchanged, kind: calculated, inputs: {x: 42.0}, expected: {value: 42.0}, rationale: Unchanged source value.}\n", "")
+            .replace("unit: volume_fraction, reported_unit: '1'", &format!("unit: {unit}, reported_unit: '{notation}'"));
+        fs::write(root.join("specs/functions/alias.yaml"), text).unwrap();
+        let entries = crate::load_validated_specifications(&root).unwrap();
+        let compiled = crate::compile::functions(entries).unwrap();
+        assert_eq!(compiled[0].verification_cases[0].expected, vec![42.0]);
+        assert_eq!(compiled[0].output_tolerances[0].absolute, tolerance);
+        assert_eq!(compiled[0].output_tolerances[0].unit, unit);
+        fs::remove_dir_all(root).unwrap();
     }
 
-    #[test]
-    fn rejects_unit_conversion_and_wrong_quantity_context() {
-        for (unit, notation, expected) in [
-            ("volume_fraction", "% v/v", "not an equivalent notation"),
-            ("volume_percent", "m^3/m^3", "not an equivalent notation"),
-            ("millimeter_per_hour", "cm/h", "not an equivalent notation"),
-            ("kilopascal", "cm H2O", "not an equivalent notation"),
-            ("mass_percent", "%", "no registered unit"),
-            ("dimensionless", "1", "no registered unit"),
-            ("unknown", "1", "unknown unit identifier"),
-        ] {
-            let root = fixture_root("invalid-unit");
-            let text = specification(
-                "invalid_unit",
-                "    implementation:\n      variables: [{name: value, expr: x}]\n",
-                "",
-            )
-            .replace(
-                "unit: volume_fraction, reported_unit: '1'",
-                &format!("unit: {unit}, reported_unit: '{notation}'"),
-            );
-            fs::write(root.join("specs/functions/invalid_unit.yaml"), text).unwrap();
-            let error = crate::load_validated_specifications(&root)
-                .unwrap_err()
-                .to_string();
-            assert!(error.contains(expected), "{error}");
-            fs::remove_dir_all(root).unwrap();
-        }
+    #[rstest::rstest]
+    #[case::fraction_as_percent("volume_fraction", "% v/v", "not an equivalent notation")]
+    #[case::percent_as_fraction("volume_percent", "m^3/m^3", "not an equivalent notation")]
+    #[case::centimeters_per_hour("millimeter_per_hour", "cm/h", "not an equivalent notation")]
+    #[case::centimeters_of_water("kilopascal", "cm H2O", "not an equivalent notation")]
+    #[case::mass_percent("mass_percent", "%", "no registered unit")]
+    #[case::dimensionless("dimensionless", "1", "no registered unit")]
+    #[case::unknown_unit("unknown", "1", "unknown unit identifier")]
+    fn rejects_unit_conversion_and_wrong_quantity_context(
+        #[case] unit: &str,
+        #[case] notation: &str,
+        #[case] expected: &str,
+    ) {
+        let root = fixture_root("invalid-unit");
+        let text = specification(
+            "invalid_unit",
+            "    implementation:\n      variables: [{name: value, expr: x}]\n",
+            "",
+        )
+        .replace(
+            "unit: volume_fraction, reported_unit: '1'",
+            &format!("unit: {unit}, reported_unit: '{notation}'"),
+        );
+        fs::write(root.join("specs/functions/invalid_unit.yaml"), text).unwrap();
+        let error = crate::load_validated_specifications(&root)
+            .unwrap_err()
+            .to_string();
+        assert!(error.contains(expected), "{error}");
+        fs::remove_dir_all(root).unwrap();
     }
-    #[test]
-    fn rejects_invalid_unit_registry_contracts() {
-        for (label, extra, expected) in [
-            (
-                "duplicate",
-                "volume_fraction: {preferred_notation: other}\n",
-                "duplicate entry",
-            ),
-            (
-                "invalid_id",
-                "Bad-id: {preferred_notation: other}\n",
-                "invalid unit identifier",
-            ),
-            (
-                "empty",
-                "empty: {preferred_notation: ''}\n",
-                "empty or duplicate notation",
-            ),
-            (
-                "duplicate_alias",
-                "duplicate_alias: {preferred_notation: x, aliases: [x]}\n",
-                "empty or duplicate notation",
-            ),
-            (
-                "conversion",
-                "conversion: {preferred_notation: x, scale: 100}\n",
-                "unknown field",
-            ),
-            (
-                "tolerance",
-                "tolerance: {preferred_notation: x, absolute: 0.1}\n",
-                "unknown field",
-            ),
-        ] {
-            let root = fixture_root(label);
-            write(
-                &root,
-                label,
-                "    implementation:\n      variables: [{name: value, expr: x}]\n",
-                "",
-            );
-            let path = root.join("specs/units.yaml");
-            let mut registry = fs::read_to_string(&path).unwrap();
-            registry.push_str(extra);
-            fs::write(path, registry).unwrap();
-            let error = format!(
-                "{:#}",
-                crate::load_validated_specifications(&root).unwrap_err()
-            );
-            assert!(error.contains(expected), "{error}");
-            fs::remove_dir_all(root).unwrap();
-        }
+    #[rstest::rstest]
+    #[case::duplicate(
+        "duplicate",
+        "volume_fraction: {preferred_notation: other}\n",
+        "duplicate entry"
+    )]
+    #[case::invalid_id(
+        "invalid_id",
+        "Bad-id: {preferred_notation: other}\n",
+        "invalid unit identifier"
+    )]
+    #[case::empty(
+        "empty",
+        "empty: {preferred_notation: ''}\n",
+        "empty or duplicate notation"
+    )]
+    #[case::duplicate_alias(
+        "duplicate_alias",
+        "duplicate_alias: {preferred_notation: x, aliases: [x]}\n",
+        "empty or duplicate notation"
+    )]
+    #[case::conversion(
+        "conversion",
+        "conversion: {preferred_notation: x, scale: 100}\n",
+        "unknown field"
+    )]
+    #[case::tolerance(
+        "tolerance",
+        "tolerance: {preferred_notation: x, absolute: 0.1}\n",
+        "unknown field"
+    )]
+    fn rejects_invalid_unit_registry_contracts(
+        #[case] label: &str,
+        #[case] extra: &str,
+        #[case] expected: &str,
+    ) {
+        let root = fixture_root(label);
+        write(
+            &root,
+            label,
+            "    implementation:\n      variables: [{name: value, expr: x}]\n",
+            "",
+        );
+        let path = root.join("specs/units.yaml");
+        let mut registry = fs::read_to_string(&path).unwrap();
+        registry.push_str(extra);
+        fs::write(path, registry).unwrap();
+        let error = format!(
+            "{:#}",
+            crate::load_validated_specifications(&root).unwrap_err()
+        );
+        assert!(error.contains(expected), "{error}");
+        fs::remove_dir_all(root).unwrap();
     }
 
     #[test]
@@ -2741,24 +2728,24 @@ functions:
         );
         fs::remove_dir_all(root).unwrap();
     }
-    #[test]
-    fn requires_normalized_and_reported_output_units() {
-        for missing in ["unit: volume_fraction, ", "reported_unit: '1', "] {
-            let root = fixture_root("missing-unit-metadata");
-            let text = specification(
-                "missing_unit",
-                "    implementation:\n      variables: [{name: value, expr: x}]\n",
-                "",
-            )
-            .replace(missing, "");
-            fs::write(root.join("specs/functions/missing_unit.yaml"), text).unwrap();
-            assert!(
-                load(&root)
-                    .unwrap_err()
-                    .to_string()
-                    .contains("not valid under any of the schemas")
-            );
-            fs::remove_dir_all(root).unwrap();
-        }
+    #[rstest::rstest]
+    #[case::normalized("unit: volume_fraction, ")]
+    #[case::reported("reported_unit: '1', ")]
+    fn requires_normalized_and_reported_output_units(#[case] missing: &str) {
+        let root = fixture_root("missing-unit-metadata");
+        let text = specification(
+            "missing_unit",
+            "    implementation:\n      variables: [{name: value, expr: x}]\n",
+            "",
+        )
+        .replace(missing, "");
+        fs::write(root.join("specs/functions/missing_unit.yaml"), text).unwrap();
+        assert!(
+            load(&root)
+                .unwrap_err()
+                .to_string()
+                .contains("not valid under any of the schemas")
+        );
+        fs::remove_dir_all(root).unwrap();
     }
 }

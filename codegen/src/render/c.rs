@@ -364,44 +364,46 @@ mod tests {
         );
     }
 
-    #[test]
-    fn renders_each_math_function_for_c_and_cpp() {
-        for (function, args, expected_c, expected_cpp) in [
-            (
-                MathFunction::Sqrt,
-                vec![input(0)],
-                "sqrt(x)",
-                "std::sqrt(x)",
-            ),
-            (MathFunction::Exp, vec![input(0)], "exp(x)", "std::exp(x)"),
-            (MathFunction::Ln, vec![input(0)], "log(x)", "std::log(x)"),
-            (
-                MathFunction::Log10,
-                vec![input(0)],
-                "log10(x)",
-                "std::log10(x)",
-            ),
-            (MathFunction::Abs, vec![input(0)], "fabs(x)", "std::abs(x)"),
-            (
-                MathFunction::Min,
-                vec![input(0), input(1)],
-                "fmin(x, y)",
-                "std::fmin(x, y)",
-            ),
-            (
-                MathFunction::Max,
-                vec![input(0), input(1)],
-                "fmax(x, y)",
-                "std::fmax(x, y)",
-            ),
-        ] {
-            let expression = Expr::Call { function, args };
-            for (dialect, expected) in [(Dialect::C, expected_c), (Dialect::Cpp, expected_cpp)] {
-                assert_eq!(
-                    super::expression(&expression, &inputs(), &[], dialect).to_string(),
-                    expected
-                );
-            }
+    #[rstest::rstest]
+    #[case::sqrt(
+        MathFunction::Sqrt,
+        vec![input(0)],
+        "sqrt(x)",
+        "std::sqrt(x)",
+    )]
+    #[case::exp(MathFunction::Exp, vec![input(0)], "exp(x)", "std::exp(x)")]
+    #[case::ln(MathFunction::Ln, vec![input(0)], "log(x)", "std::log(x)")]
+    #[case::log10(
+        MathFunction::Log10,
+        vec![input(0)],
+        "log10(x)",
+        "std::log10(x)",
+    )]
+    #[case::abs(MathFunction::Abs, vec![input(0)], "fabs(x)", "std::abs(x)")]
+    #[case::min(
+        MathFunction::Min,
+        vec![input(0), input(1)],
+        "fmin(x, y)",
+        "std::fmin(x, y)",
+    )]
+    #[case::max(
+        MathFunction::Max,
+        vec![input(0), input(1)],
+        "fmax(x, y)",
+        "std::fmax(x, y)",
+    )]
+    fn renders_each_math_function_for_c_and_cpp(
+        #[case] function: MathFunction,
+        #[case] args: Vec<Expr>,
+        #[case] expected_c: &str,
+        #[case] expected_cpp: &str,
+    ) {
+        let expression = Expr::Call { function, args };
+        for (dialect, expected) in [(Dialect::C, expected_c), (Dialect::Cpp, expected_cpp)] {
+            assert_eq!(
+                super::expression(&expression, &inputs(), &[], dialect).to_string(),
+                expected
+            );
         }
     }
 
@@ -443,25 +445,29 @@ mod tests {
         );
     }
 
-    #[test]
-    fn renders_small_integer_powers_as_multiplication_for_all_c_dialects() {
-        for (exponent, expected) in [(2.0, "x * x"), (3.0, "x * x * x"), (4.0, "ptfkit_pow4(x)")] {
-            let expression = Expr::Binary {
-                op: BinaryOp::Power,
-                left: Box::new(input(0)),
-                right: Box::new(number(exponent)),
-            };
-            assert_eq!(
-                super::expression(&expression, &inputs(), &[], Dialect::C).to_string(),
-                expected
-            );
-            assert_eq!(
-                super::expression(&expression, &inputs(), &[], Dialect::Cpp).to_string(),
-                expected
-            );
-            assert!(!requires_math(&expression));
-            assert_eq!(requires_pow4(&expression), exponent == 4.0);
-        }
+    #[rstest::rstest]
+    #[case::square(2.0, "x * x")]
+    #[case::cube(3.0, "x * x * x")]
+    #[case::fourth_power(4.0, "ptfkit_pow4(x)")]
+    fn renders_small_integer_powers_as_multiplication_for_all_c_dialects(
+        #[case] exponent: f64,
+        #[case] expected: &str,
+    ) {
+        let expression = Expr::Binary {
+            op: BinaryOp::Power,
+            left: Box::new(input(0)),
+            right: Box::new(number(exponent)),
+        };
+        assert_eq!(
+            super::expression(&expression, &inputs(), &[], Dialect::C).to_string(),
+            expected
+        );
+        assert_eq!(
+            super::expression(&expression, &inputs(), &[], Dialect::Cpp).to_string(),
+            expected
+        );
+        assert!(!requires_math(&expression));
+        assert_eq!(requires_pow4(&expression), exponent == 4.0);
     }
 
     #[test]
