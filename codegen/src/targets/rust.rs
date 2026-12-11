@@ -1189,70 +1189,71 @@ mod tests {
             lexeme: format!("{value:?}"),
         })
     }
-    #[test]
-    fn renders_each_operator_and_math_function_without_substitution() {
-        let inputs = vec![format_ident!("x"), format_ident!("y")];
-        let input = |index| Expr::Reference(Reference::Input(index));
-        for (op, expected) in [
-            (BinaryOp::Add, "x + y"),
-            (BinaryOp::Subtract, "x - y"),
-            (BinaryOp::Multiply, "x * y"),
-            (BinaryOp::Divide, "x / y"),
-            (BinaryOp::Power, "x . powf (y)"),
-        ] {
-            let expression = Expr::Binary {
-                op,
-                left: Box::new(input(0)),
-                right: Box::new(input(1)),
-            };
-            assert_eq!(
-                expression_tokens(&expression, &inputs, &[])
-                    .unwrap()
-                    .tokens
-                    .to_string(),
-                expected
-            );
-        }
-        for (function, expected) in [
-            (MathFunction::Sqrt, "x . sqrt ()"),
-            (MathFunction::Exp, "x . exp ()"),
-            (MathFunction::Ln, "x . ln ()"),
-            (MathFunction::Log10, "x . log10 ()"),
-            (MathFunction::Abs, "x . abs ()"),
-            (MathFunction::Min, "x . min (y)"),
-            (MathFunction::Max, "x . max (y)"),
-        ] {
-            let args = if matches!(function, MathFunction::Min | MathFunction::Max) {
-                vec![input(0), input(1)]
-            } else {
-                vec![input(0)]
-            };
-            assert_eq!(
-                expression_tokens(&Expr::Call { function, args }, &inputs, &[])
-                    .unwrap()
-                    .tokens
-                    .to_string(),
-                expected
-            );
-        }
-        for (exponent, expected) in [
-            (2.0, "x . powi (2)"),
-            (3.0, "x . powi (3)"),
-            (4.0, "x . powi (4)"),
-        ] {
-            let expression = Expr::Binary {
-                op: BinaryOp::Power,
-                left: Box::new(input(0)),
-                right: Box::new(number(exponent)),
-            };
-            assert_eq!(
-                expression_tokens(&expression, &inputs, &[])
-                    .unwrap()
-                    .tokens
-                    .to_string(),
-                expected
-            );
-        }
+    #[rstest::rstest]
+    #[case::add(BinaryOp::Add, "x + y")]
+    #[case::subtract(BinaryOp::Subtract, "x - y")]
+    #[case::multiply(BinaryOp::Multiply, "x * y")]
+    #[case::divide(BinaryOp::Divide, "x / y")]
+    #[case::power(BinaryOp::Power, "x . powf (y)")]
+    fn renders_binary_operator(#[case] op: BinaryOp, #[case] expected: &str) {
+        let inputs = [format_ident!("x"), format_ident!("y")];
+        let expression = Expr::Binary {
+            op,
+            left: Box::new(Expr::Reference(Reference::Input(0))),
+            right: Box::new(Expr::Reference(Reference::Input(1))),
+        };
+        assert_eq!(
+            expression_tokens(&expression, &inputs, &[])
+                .unwrap()
+                .tokens
+                .to_string(),
+            expected
+        );
+    }
+
+    #[rstest::rstest]
+    #[case::sqrt(MathFunction::Sqrt, 1, "x . sqrt ()")]
+    #[case::exp(MathFunction::Exp, 1, "x . exp ()")]
+    #[case::ln(MathFunction::Ln, 1, "x . ln ()")]
+    #[case::log10(MathFunction::Log10, 1, "x . log10 ()")]
+    #[case::abs(MathFunction::Abs, 1, "x . abs ()")]
+    #[case::min(MathFunction::Min, 2, "x . min (y)")]
+    #[case::max(MathFunction::Max, 2, "x . max (y)")]
+    fn renders_math_function(
+        #[case] function: MathFunction,
+        #[case] arity: usize,
+        #[case] expected: &str,
+    ) {
+        let inputs = [format_ident!("x"), format_ident!("y")];
+        let args = (0..arity)
+            .map(|index| Expr::Reference(Reference::Input(index)))
+            .collect();
+        assert_eq!(
+            expression_tokens(&Expr::Call { function, args }, &inputs, &[])
+                .unwrap()
+                .tokens
+                .to_string(),
+            expected
+        );
+    }
+
+    #[rstest::rstest]
+    #[case::square(2.0, "x . powi (2)")]
+    #[case::cube(3.0, "x . powi (3)")]
+    #[case::fourth_power(4.0, "x . powi (4)")]
+    fn renders_small_integer_power(#[case] exponent: f64, #[case] expected: &str) {
+        let expression = Expr::Binary {
+            op: BinaryOp::Power,
+            left: Box::new(Expr::Reference(Reference::Input(0))),
+            right: Box::new(number(exponent)),
+        };
+        assert_eq!(
+            expression_tokens(&expression, &[format_ident!("x")], &[])
+                .unwrap()
+                .tokens
+                .to_string(),
+            expected
+        );
     }
 
     #[test]

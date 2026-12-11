@@ -370,27 +370,18 @@ mod tests {
         }
     }
 
-    #[test]
-    fn parses_operator_precedence_and_associativity() {
-        let cases = [
-            ("a + b", "(+ a b)"),
-            ("a - b - c", "(- (- a b) c)"),
-            ("a * b / c", "(/ (* a b) c)"),
-            ("a + b * c", "(+ a (* b c))"),
-            ("-x ^ y", "(- (^ x y))"),
-            ("(-x) ^ y", "(^ (group (- x)) y)"),
-            ("a ^ b ^ c", "(^ a (^ b c))"),
-            ("a ^ -b", "(^ a (- b))"),
-            ("a / b ^ c", "(/ a (^ b c))"),
-        ];
-
-        for (source, expected) in cases {
-            assert_eq!(
-                shape(&parse("formula", source).unwrap()),
-                expected,
-                "{source}"
-            );
-        }
+    #[rstest::rstest]
+    #[case::addition("a + b", "(+ a b)")]
+    #[case::left_associative_subtraction("a - b - c", "(- (- a b) c)")]
+    #[case::multiplication_then_division("a * b / c", "(/ (* a b) c)")]
+    #[case::multiplication_before_addition("a + b * c", "(+ a (* b c))")]
+    #[case::power_before_negation("-x ^ y", "(- (^ x y))")]
+    #[case::grouped_negation("(-x) ^ y", "(^ (group (- x)) y)")]
+    #[case::right_associative_power("a ^ b ^ c", "(^ a (^ b c))")]
+    #[case::negated_exponent("a ^ -b", "(^ a (- b))")]
+    #[case::power_before_division("a / b ^ c", "(/ a (^ b c))")]
+    fn parses_operator_precedence_and_associativity(#[case] source: &str, #[case] expected: &str) {
+        assert_eq!(shape(&parse("formula", source).unwrap()), expected);
     }
 
     #[test]
@@ -449,25 +440,35 @@ mod tests {
         assert_eq!(operand.span.end, 3);
     }
 
-    #[test]
-    fn preserves_all_initial_function_spellings_without_semantic_validation() {
-        for name in ["sqrt", "exp", "ln", "log10", "abs", "min", "max"] {
-            let expression = parse("formula", &format!("{name}(x)")).unwrap();
-            assert_eq!(shape(&expression), format!("{name}(x)"));
-        }
-        assert_eq!(
-            shape(&parse("formula", "unknown(x, y, z)").unwrap()),
-            "unknown(x, y, z)"
-        );
+    #[rstest::rstest]
+    #[case::sqrt("sqrt(x)", "sqrt(x)")]
+    #[case::exp("exp(x)", "exp(x)")]
+    #[case::ln("ln(x)", "ln(x)")]
+    #[case::log10("log10(x)", "log10(x)")]
+    #[case::abs("abs(x)", "abs(x)")]
+    #[case::min("min(x)", "min(x)")]
+    #[case::max("max(x)", "max(x)")]
+    #[case::unknown("unknown(x, y, z)", "unknown(x, y, z)")]
+    fn preserves_function_spellings_without_semantic_validation(
+        #[case] source: &str,
+        #[case] expected: &str,
+    ) {
+        assert_eq!(shape(&parse("formula", source).unwrap()), expected);
     }
 
-    #[test]
-    fn rejects_non_canonical_and_malformed_syntax() {
-        for source in [
-            "2x", "x**2", "√x", "sqrt x", "f(,x)", "f(x,)", "1e", "1.2.3", ".", "1e9999",
-        ] {
-            assert!(parse("spec.yaml:9", source).is_err(), "{source}");
-        }
+    #[rstest::rstest]
+    #[case::implicit_multiplication("2x")]
+    #[case::double_asterisk("x**2")]
+    #[case::unicode_operator("√x")]
+    #[case::call_without_parens("sqrt x")]
+    #[case::missing_first_argument("f(,x)")]
+    #[case::missing_last_argument("f(x,)")]
+    #[case::incomplete_exponent("1e")]
+    #[case::extra_decimal_point("1.2.3")]
+    #[case::bare_decimal_point(".")]
+    #[case::overflow("1e9999")]
+    fn rejects_non_canonical_and_malformed_syntax(#[case] source: &str) {
+        assert!(parse("spec.yaml:9", source).is_err());
     }
 
     #[test]
