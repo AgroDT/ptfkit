@@ -24,6 +24,7 @@ mod mayr1999;
 mod myeni2021;
 mod oosterveld1980;
 mod ottoni2019;
+mod petersen1968;
 mod pidgeon1972;
 mod puckett1985;
 mod rawls1982;
@@ -315,6 +316,45 @@ pub(super) const SUITES: &[Suite] = &[
             function!(ottoni2019::calc_ptf_ottoni2019_wm330),
             function!(ottoni2019::calc_ptf_ottoni2019_wmssc),
             function!(ottoni2019::calc_ptf_ottoni2019_wmsscbd),
+        ],
+    },
+    Suite {
+        file: "petersen1968.yaml",
+        functions: &[
+            function!(petersen1968::calc_ptf_petersen1968_clay),
+            function!(petersen1968::calc_ptf_petersen1968_usda_means),
+            function!(petersen1968::calc_ptf_petersen1968_family_means),
+            function!(petersen1968::calc_ptf_petersen1968_table3_usda_loamy_sand),
+            function!(petersen1968::calc_ptf_petersen1968_table3_usda_sandy_loam),
+            function!(petersen1968::calc_ptf_petersen1968_table3_usda_loam),
+            function!(petersen1968::calc_ptf_petersen1968_table3_usda_silt_loam),
+            function!(petersen1968::calc_ptf_petersen1968_table3_usda_sandy_clay_loam),
+            function!(petersen1968::calc_ptf_petersen1968_table3_usda_clay_loam),
+            function!(petersen1968::calc_ptf_petersen1968_table3_usda_silty_clay_loam),
+            function!(petersen1968::calc_ptf_petersen1968_table3_usda_silty_clay),
+            function!(petersen1968::calc_ptf_petersen1968_table3_usda_clay),
+            function!(petersen1968::calc_ptf_petersen1968_table3_family_sandy),
+            function!(petersen1968::calc_ptf_petersen1968_table3_family_coarse_loamy),
+            function!(petersen1968::calc_ptf_petersen1968_table3_family_fine_loamy),
+            function!(petersen1968::calc_ptf_petersen1968_table3_family_fine_silty),
+            function!(petersen1968::calc_ptf_petersen1968_table3_family_fine_clayey),
+            function!(petersen1968::calc_ptf_petersen1968_table3_family_very_fine_clayey),
+            function!(petersen1968::calc_ptf_petersen1968_table4_usda_loamy_sand),
+            function!(petersen1968::calc_ptf_petersen1968_table4_usda_sandy_loam),
+            function!(petersen1968::calc_ptf_petersen1968_table4_usda_loam),
+            function!(petersen1968::calc_ptf_petersen1968_table4_usda_silt_loam),
+            function!(petersen1968::calc_ptf_petersen1968_table4_usda_sandy_clay_loam),
+            function!(petersen1968::calc_ptf_petersen1968_table4_usda_clay_loam),
+            function!(petersen1968::calc_ptf_petersen1968_table4_usda_silty_clay_loam),
+            function!(petersen1968::calc_ptf_petersen1968_table4_usda_silty_clay),
+            function!(petersen1968::calc_ptf_petersen1968_table4_usda_clay),
+            function!(petersen1968::calc_ptf_petersen1968_table4_family_sandy),
+            function!(petersen1968::calc_ptf_petersen1968_table4_family_coarse_loamy),
+            function!(petersen1968::calc_ptf_petersen1968_table4_family_fine_loamy),
+            function!(petersen1968::calc_ptf_petersen1968_table4_family_coarse_silty),
+            function!(petersen1968::calc_ptf_petersen1968_table4_family_fine_silty),
+            function!(petersen1968::calc_ptf_petersen1968_table4_family_fine_clayey),
+            function!(petersen1968::calc_ptf_petersen1968_table4_family_very_fine_clayey),
         ],
     },
     Suite {

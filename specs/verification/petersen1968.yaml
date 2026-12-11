@@ -1,0 +1,671 @@
+calc_ptf_petersen1968_clay:
+  cases:
+  - id: loam_mean_clay
+    kind: calculated
+    inputs:
+      clay: 18.8
+    expected:
+      water_content_third_atm: 27.05048
+      water_content_15_atm: 14.2608
+      available_water_capacity: 12.78968
+    source_location: Figure 3, p. 274; Table 1, p. 272, USDA Loam row supplies clay.
+    rationale: The published Loam mean clay content of 18.8% is an interior, physically meaningful predictor. Expected
+      values were calculated with Python decimal arithmetic directly from the two printed quadratics and their difference;
+      the Table 1 measured mean water contents are not regression outputs.
+calc_ptf_petersen1968_usda_means:
+  cases:
+  - id: sand_published_means
+    kind: published
+    inputs:
+      texture: sand
+    expected:
+      water_content_third_atm: 6.8
+      water_content_15_atm: 2.8
+      available_water_capacity: 4.0
+    source_location: Table 1, p. 272, USDA Textural Classification, Sand row.
+    notes: Direct published class means; these values are not input-output examples for the regression equations.
+  - id: loamy_sand_published_means
+    kind: published
+    inputs:
+      texture: loamy_sand
+    expected:
+      water_content_third_atm: 11.3
+      water_content_15_atm: 3.8
+      available_water_capacity: 7.5
+    source_location: Table 1, p. 272, USDA Textural Classification, Loamy sand row.
+    notes: Direct published class means; these values are not input-output examples for the regression equations.
+  - id: sandy_loam_published_means
+    kind: published
+    inputs:
+      texture: sandy_loam
+    expected:
+      water_content_third_atm: 22.0
+      water_content_15_atm: 8.9
+      available_water_capacity: 13.1
+    source_location: Table 1, p. 272, USDA Textural Classification, Sandy loam row.
+    notes: Direct published class means; these values are not input-output examples for the regression equations.
+  - id: loam_published_means
+    kind: published
+    inputs:
+      texture: loam
+    expected:
+      water_content_third_atm: 28.0
+      water_content_15_atm: 14.6
+      available_water_capacity: 13.4
+    source_location: Table 1, p. 272, USDA Textural Classification, Loam row.
+    notes: Direct published class means; these values are not input-output examples for the regression equations.
+  - id: silt_loam_published_means
+    kind: published
+    inputs:
+      texture: silt_loam
+    expected:
+      water_content_third_atm: 32.3
+      water_content_15_atm: 14.4
+      available_water_capacity: 17.9
+    source_location: Table 1, p. 272, USDA Textural Classification, Silt loam row.
+    notes: Direct published class means; these values are not input-output examples for the regression equations.
+  - id: silt_published_means
+    kind: published
+    inputs:
+      texture: silt
+    expected:
+      water_content_third_atm: 27.7
+      water_content_15_atm: 10.7
+      available_water_capacity: 17.0
+    source_location: Table 1, p. 272, USDA Textural Classification, Silt row.
+    notes: Direct published class means; these values are not input-output examples for the regression equations.
+  - id: sandy_clay_loam_published_means
+    kind: published
+    inputs:
+      texture: sandy_clay_loam
+    expected:
+      water_content_third_atm: 27.2
+      water_content_15_atm: 16.8
+      available_water_capacity: 10.4
+    source_location: Table 1, p. 272, USDA Textural Classification, Sandy clay loam row.
+    notes: Direct published class means; these values are not input-output examples for the regression equations.
+  - id: clay_loam_published_means
+    kind: published
+    inputs:
+      texture: clay_loam
+    expected:
+      water_content_third_atm: 32.7
+      water_content_15_atm: 21.2
+      available_water_capacity: 11.5
+    source_location: Table 1, p. 272, USDA Textural Classification, Clay loam row.
+    notes: Direct published class means; these values are not input-output examples for the regression equations.
+  - id: silty_clay_loam_published_means
+    kind: published
+    inputs:
+      texture: silty_clay_loam
+    expected:
+      water_content_third_atm: 35.2
+      water_content_15_atm: 20.7
+      available_water_capacity: 14.5
+    source_location: Table 1, p. 272, USDA Textural Classification, Silty clay loam row.
+    notes: Direct published class means; these values are not input-output examples for the regression equations.
+  - id: silty_clay_published_means
+    kind: published
+    inputs:
+      texture: silty_clay
+    expected:
+      water_content_third_atm: 38.9
+      water_content_15_atm: 26.8
+      available_water_capacity: 12.1
+    source_location: Table 1, p. 272, USDA Textural Classification, Silty clay row.
+    notes: Direct published class means; these values are not input-output examples for the regression equations.
+  - id: clay_published_means
+    kind: published
+    inputs:
+      texture: clay
+    expected:
+      water_content_third_atm: 40.2
+      water_content_15_atm: 29.2
+      available_water_capacity: 11.0
+    source_location: Table 1, p. 272, USDA Textural Classification, Clay row.
+    notes: Direct published class means; these values are not input-output examples for the regression equations.
+calc_ptf_petersen1968_family_means:
+  cases:
+  - id: sandy_published_means
+    kind: published
+    inputs:
+      texture: sandy
+    expected:
+      water_content_third_atm: 10.6
+      water_content_15_atm: 3.4
+      available_water_capacity: 7.2
+    source_location: Table 1, p. 272, family grouping within the New Classification System, Sandy row.
+    notes: Direct published class means; these values are not input-output examples for the regression equations.
+  - id: coarse_loamy_published_means
+    kind: published
+    inputs:
+      texture: coarse_loamy
+    expected:
+      water_content_third_atm: 26.2
+      water_content_15_atm: 10.9
+      available_water_capacity: 15.3
+    source_location: Table 1, p. 272, family grouping within the New Classification System, Coarse loamy row.
+    notes: Direct published class means; these values are not input-output examples for the regression equations.
+  - id: fine_loamy_published_means
+    kind: published
+    inputs:
+      texture: fine_loamy
+    expected:
+      water_content_third_atm: 31.1
+      water_content_15_atm: 17.3
+      available_water_capacity: 13.8
+    source_location: Table 1, p. 272, family grouping within the New Classification System, Fine loamy row.
+    notes: Direct published class means; these values are not input-output examples for the regression equations.
+  - id: coarse_silty_published_means
+    kind: published
+    inputs:
+      texture: coarse_silty
+    expected:
+      water_content_third_atm: 33.9
+      water_content_15_atm: 11.9
+      available_water_capacity: 22.0
+    source_location: Table 1, p. 272, family grouping within the New Classification System, Coarse silty row.
+    notes: Direct published class means; these values are not input-output examples for the regression equations.
+  - id: fine_silty_published_means
+    kind: published
+    inputs:
+      texture: fine_silty
+    expected:
+      water_content_third_atm: 34.9
+      water_content_15_atm: 17.5
+      available_water_capacity: 17.4
+    source_location: Table 1, p. 272, family grouping within the New Classification System, Fine silty row.
+    notes: Direct published class means; these values are not input-output examples for the regression equations.
+  - id: fine_clayey_published_means
+    kind: published
+    inputs:
+      texture: fine_clayey
+    expected:
+      water_content_third_atm: 37.4
+      water_content_15_atm: 25.2
+      available_water_capacity: 12.2
+    source_location: Table 1, p. 272, family grouping within the New Classification System, Fine clayey row.
+    notes: Direct published class means; these values are not input-output examples for the regression equations.
+  - id: very_fine_clayey_published_means
+    kind: published
+    inputs:
+      texture: very_fine_clayey
+    expected:
+      water_content_third_atm: 42.3
+      water_content_15_atm: 31.0
+      available_water_capacity: 11.3
+    source_location: Table 1, p. 272, family grouping within the New Classification System, Very fine clayey row.
+    notes: Direct published class means; these values are not input-output examples for the regression equations.
+calc_ptf_petersen1968_table3_usda_loamy_sand:
+  cases:
+  - id: loamy_sand_mean_predictors
+    kind: calculated
+    inputs:
+      sand: 80.5
+      clay: 4.1
+    expected:
+      available_water_capacity: 7.527
+    source_location: Table 3, p. 274, usda Loamy sand equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table3_usda_sandy_loam:
+  cases:
+  - id: sandy_loam_mean_predictors
+    kind: calculated
+    inputs:
+      silt: 28.0
+      bulk_density: 1.56
+      clay: 10.9
+    expected:
+      available_water_capacity: 14.2702
+    source_location: Table 3, p. 274, usda Sandy loam equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table3_usda_loam:
+  cases:
+  - id: loam_mean_predictors
+    kind: calculated
+    inputs:
+      bulk_density: 1.6
+      coarse_fragments: 29.8
+    expected:
+      available_water_capacity: 13.21
+    source_location: Table 3, p. 274, usda Loam equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table3_usda_silt_loam:
+  cases:
+  - id: silt_loam_mean_predictors
+    kind: calculated
+    inputs:
+      silt: 61.3
+      bulk_density: 1.46
+    expected:
+      available_water_capacity: 18.11
+    source_location: Table 3, p. 274, usda Silt loam equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table3_usda_sandy_clay_loam:
+  cases:
+  - id: sandy_clay_loam_mean_predictors
+    kind: calculated
+    inputs:
+      bulk_density: 1.61
+      clay: 23.3
+    expected:
+      available_water_capacity: 10.3211
+    source_location: Table 3, p. 274, usda Sandy clay loam equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table3_usda_clay_loam:
+  cases:
+  - id: clay_loam_mean_predictors
+    kind: calculated
+    inputs:
+      bulk_density: 1.56
+    expected:
+      available_water_capacity: 11.5508
+    source_location: Table 3, p. 274, usda Clay loam equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table3_usda_silty_clay_loam:
+  cases:
+  - id: silty_clay_loam_mean_predictors
+    kind: calculated
+    inputs:
+      bulk_density: 1.5
+      silt: 56.5
+    expected:
+      available_water_capacity: 14.735
+    source_location: Table 3, p. 274, usda Silty clay loam equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table3_usda_silty_clay:
+  cases:
+  - id: silty_clay_mean_predictors
+    kind: calculated
+    inputs:
+      bulk_density: 1.46
+      clay: 46.2
+    expected:
+      available_water_capacity: 12.026
+    source_location: Table 3, p. 274, usda Silty clay equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table3_usda_clay:
+  cases:
+  - id: clay_mean_predictors
+    kind: calculated
+    inputs:
+      bulk_density: 1.44
+      silt: 31.0
+    expected:
+      available_water_capacity: 10.7512
+    source_location: Table 3, p. 274, usda Clay equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table3_family_sandy:
+  cases:
+  - id: sandy_mean_predictors
+    kind: calculated
+    inputs:
+      sand: 82.0
+      clay: 3.7
+    expected:
+      available_water_capacity: 7.418
+    source_location: Table 3, p. 274, family Sandy equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table3_family_coarse_loamy:
+  cases:
+  - id: coarse_loamy_mean_predictors
+    kind: calculated
+    inputs:
+      silt: 42.8
+    expected:
+      available_water_capacity: 15.304
+    source_location: Table 3, p. 274, family Coarse loamy equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table3_family_fine_loamy:
+  cases:
+  - id: fine_loamy_mean_predictors
+    kind: calculated
+    inputs:
+      bulk_density: 1.56
+      silt: 46.9
+      clay: 24.0
+    expected:
+      available_water_capacity: 13.8782
+    source_location: Table 3, p. 274, family Fine loamy equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table3_family_fine_silty:
+  cases:
+  - id: fine_silty_mean_predictors
+    kind: calculated
+    inputs:
+      bulk_density: 1.46
+      sand: 9.8
+      clay: 26.7
+    expected:
+      available_water_capacity: 17.527
+    source_location: Table 3, p. 274, family Fine silty equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table3_family_fine_clayey:
+  cases:
+  - id: fine_clayey_mean_predictors
+    kind: calculated
+    inputs:
+      bulk_density: 1.49
+      silt: 46.3
+    expected:
+      available_water_capacity: 12.1365
+    source_location: Table 3, p. 274, family Fine clayey equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table3_family_very_fine_clayey:
+  cases:
+  - id: very_fine_clayey_mean_predictors
+    kind: calculated
+    inputs:
+      bulk_density: 1.39
+      silt: 27.6
+    expected:
+      available_water_capacity: 11.2765
+    source_location: Table 3, p. 274, family Very fine clayey equation; Table 1, p. 272, corresponding class-mean
+      predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table4_usda_loamy_sand:
+  cases:
+  - id: loamy_sand_mean_predictors
+    kind: calculated
+    inputs:
+      water_content_third_atm: 11.3
+      clay: 4.1
+      sand: 80.5
+    expected:
+      available_water_capacity: 7.773
+    source_location: Table 4, p. 275, usda Loamy sand equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table4_usda_sandy_loam:
+  cases:
+  - id: sandy_loam_mean_predictors
+    kind: calculated
+    inputs:
+      water_content_third_atm: 22.0
+      clay: 10.9
+    expected:
+      available_water_capacity: 12.966
+    source_location: Table 4, p. 275, usda Sandy loam equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table4_usda_loam:
+  cases:
+  - id: loam_mean_predictors
+    kind: calculated
+    inputs:
+      water_content_third_atm: 28.0
+      clay: 18.8
+    expected:
+      available_water_capacity: 17.628
+    source_location: Table 4, p. 275, usda Loam equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table4_usda_silt_loam:
+  cases:
+  - id: silt_loam_mean_predictors
+    kind: calculated
+    inputs:
+      water_content_third_atm: 32.3
+      clay: 19.1
+    expected:
+      available_water_capacity: 18.123
+    source_location: Table 4, p. 275, usda Silt loam equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table4_usda_sandy_clay_loam:
+  cases:
+  - id: sandy_clay_loam_mean_predictors
+    kind: calculated
+    inputs:
+      water_content_third_atm: 27.2
+      clay: 23.3
+    expected:
+      available_water_capacity: 10.583
+    source_location: Table 4, p. 275, usda Sandy clay loam equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table4_usda_clay_loam:
+  cases:
+  - id: clay_loam_mean_predictors
+    kind: calculated
+    inputs:
+      water_content_third_atm: 32.7
+      clay: 31.3
+    expected:
+      available_water_capacity: 11.635
+    source_location: Table 4, p. 275, usda Clay loam equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table4_usda_silty_clay_loam:
+  cases:
+  - id: silty_clay_loam_mean_predictors
+    kind: calculated
+    inputs:
+      water_content_third_atm: 35.2
+      clay: 32.2
+      bulk_density: 1.5
+    expected:
+      available_water_capacity: 14.418
+    source_location: Table 4, p. 275, usda Silty clay loam equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table4_usda_silty_clay:
+  cases:
+  - id: silty_clay_mean_predictors
+    kind: calculated
+    inputs:
+      water_content_third_atm: 38.9
+      clay: 46.2
+      bulk_density: 1.46
+    expected:
+      available_water_capacity: 12.3478
+    source_location: Table 4, p. 275, usda Silty clay equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table4_usda_clay:
+  cases:
+  - id: clay_mean_predictors
+    kind: calculated
+    inputs:
+      water_content_third_atm: 40.2
+      clay: 58.8
+      bulk_density: 1.44
+    expected:
+      available_water_capacity: 11.072
+    source_location: Table 4, p. 275, usda Clay equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table4_family_sandy:
+  cases:
+  - id: sandy_mean_predictors
+    kind: calculated
+    inputs:
+      water_content_third_atm: 10.6
+      clay: 3.7
+    expected:
+      available_water_capacity: 7.162
+    source_location: Table 4, p. 275, family Sandy equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table4_family_coarse_loamy:
+  cases:
+  - id: coarse_loamy_mean_predictors
+    kind: calculated
+    inputs:
+      water_content_third_atm: 26.2
+      clay: 12.7
+    expected:
+      available_water_capacity: 15.351
+    source_location: Table 4, p. 275, family Coarse loamy equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table4_family_fine_loamy:
+  cases:
+  - id: fine_loamy_mean_predictors
+    kind: calculated
+    inputs:
+      water_content_third_atm: 31.1
+      clay: 24.0
+    expected:
+      available_water_capacity: 13.706
+    source_location: Table 4, p. 275, family Fine loamy equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table4_family_coarse_silty:
+  cases:
+  - id: coarse_silty_mean_predictors
+    kind: calculated
+    inputs:
+      water_content_third_atm: 33.9
+    expected:
+      available_water_capacity: 21.966
+    source_location: Table 4, p. 275, family Coarse silty equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table4_family_fine_silty:
+  cases:
+  - id: fine_silty_mean_predictors
+    kind: calculated
+    inputs:
+      water_content_third_atm: 34.9
+      clay: 26.7
+    expected:
+      available_water_capacity: 17.469
+    source_location: Table 4, p. 275, family Fine silty equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table4_family_fine_clayey:
+  cases:
+  - id: fine_clayey_mean_predictors
+    kind: calculated
+    inputs:
+      water_content_third_atm: 37.4
+      clay: 42.8
+      bulk_density: 1.49
+    expected:
+      available_water_capacity: 12.1334
+    source_location: Table 4, p. 275, family Fine clayey equation; Table 1, p. 272, corresponding class-mean predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.
+calc_ptf_petersen1968_table4_family_very_fine_clayey:
+  cases:
+  - id: very_fine_clayey_mean_predictors
+    kind: calculated
+    inputs:
+      bulk_density: 1.39
+      silt: 27.6
+      water_content_third_atm: 42.3
+    expected:
+      available_water_capacity: 12.9384
+    source_location: Table 4, p. 275, family Very fine clayey equation; Table 1, p. 272, corresponding class-mean
+      predictors.
+    rationale: Use the published predictor means for this same textural class, rather than combining marginal extrema.
+      The complete mean texture sums to 100%; core bulk density is positive and the calculated available moisture
+      lies between zero and the published 1/3-atm content. Expected output was calculated with Python decimal arithmetic
+      as the printed intercept plus the sum of each printed coefficient times its predictor; it is not the measured
+      Table 1 mean.

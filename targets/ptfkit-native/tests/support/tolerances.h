@@ -11,6 +11,9 @@ static const ptfkit_test_tolerance AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER
 static const ptfkit_test_tolerance AVAILABLE_WATER_CAPACITY_VOLUME_FRACTION = {
     0.001, 0.0, "available_water_capacity", "volume_fraction", "registry"};
 
+static const ptfkit_test_tolerance AVAILABLE_WATER_CAPACITY_VOLUME_PERCENT = {
+    0.1, 0.0, "available_water_capacity", "volume_percent", "registry"};
+
 static const ptfkit_test_tolerance BROOKS_COREY_ALPHA_INVERSE_CENTIMETER = {
     1e-5, 0.0, "brooks_corey_alpha", "inverse_centimeter", "registry"};
 
