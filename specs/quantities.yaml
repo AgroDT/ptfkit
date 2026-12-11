@@ -31,6 +31,11 @@ available_water_capacity:
       rationale: >-
         Project-default meaningful resolution when available water capacity is
         reported as a volumetric fraction.
+    volume_percent:
+      absolute: 0.1
+      rationale: >-
+        Equivalent to the reviewed volume-fraction resolution of 0.001,
+        expressed in volume percentage points for available water capacity.
     millimeter_per_meter:
       absolute: 0.1
       rationale: Project-default meaningful resolution for water-storage depth.

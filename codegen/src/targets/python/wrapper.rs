@@ -630,7 +630,7 @@ fn function_docstring_from_document(
     let mut arguments = document
         .parameters
         .iter()
-        .map(parameter_documentation)
+        .map(input_documentation)
         .collect::<Vec<_>>();
     arguments.push("out: Optional output arrays for in-place calculation.".into());
     let returns = if let Some(result_class) = result_class {
@@ -693,6 +693,19 @@ fn result_class_docstring(function: &Function) -> PythonDocstring {
                 .collect(),
         )],
     }
+}
+
+fn input_documentation(input: &crate::model::Input) -> String {
+    if input.description().is_empty()
+        && let Some(definition) = input.enum_type()
+    {
+        return format!(
+            "{}: Member of {}.",
+            input.name(),
+            enum_type_name(&definition.enum_type)
+        );
+    }
+    parameter_documentation(input)
 }
 
 fn parameter_documentation(parameter: &impl docs::ParameterMetadata) -> String {
@@ -846,6 +859,42 @@ mod tests {
                 .sections
                 .iter()
                 .all(|(title, _)| *title != "Territory")
+        );
+    }
+
+    #[test]
+    fn documents_enum_arguments_without_requiring_binding_descriptions() {
+        let mut definition: crate::model::EnumDefinition = serde_yaml::from_str(
+            "type: enum\ndescription: Source-defined categories.\nvalues:\n- name: first\n  value: First\n",
+        )
+        .expect("valid enum definition");
+        definition.enum_type.name = "TestCategory".into();
+        let mut function = function(None);
+        function.inputs = vec![
+            crate::model::Input::Enum {
+                name: "texture".into(),
+                description: None,
+                definition: definition.clone(),
+            },
+            crate::model::Input::Enum {
+                name: "subsoil_texture".into(),
+                description: Some("Category of the subsoil horizon.".into()),
+                definition,
+            },
+        ];
+        let docstring = function_docstring(&function);
+        let arguments = docstring
+            .sections
+            .iter()
+            .find(|(title, _)| *title == "Arguments")
+            .expect("argument documentation")
+            .1
+            .join("\n");
+        snapbox::assert_data_eq!(
+            arguments,
+            snapbox::str![
+                "texture: Member of TestCategory.\nsubsoil_texture: Category of the subsoil horizon.\nout: Optional output arrays for in-place calculation."
+            ]
         );
     }
 
