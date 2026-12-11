@@ -53,18 +53,16 @@ pub fn calc_ptf_ottoni2019_wm330(effective_porosity: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ottoni2019_wm330_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn representative_effective_porosity() {
-        let result = calc_ptf_ottoni2019_wm330(0.2f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64,);
+    #[rstest::rstest]
+    # [case :: yaml_representative_effective_porosity ((0.2f64 ,) , [83.98248196067098f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_ottoni2019_wm330(inputs.0);
+        assertables::assert_in_delta!(
             result,
-            83.98248196067098f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
         );
     }
 }
@@ -101,18 +99,16 @@ pub fn calc_ptf_ottoni2019_wmssc(silt: f64, clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_ottoni2019_wmssc_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn representative_loam_texture() {
-        let result = calc_ptf_ottoni2019_wmssc(30f64, 20f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_loam_texture ((30f64 , 20f64 ,) , [42.874591973376624f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_ottoni2019_wmssc(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
             result,
-            42.874591973376624f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
         );
     }
 }
@@ -150,18 +146,16 @@ pub fn calc_ptf_ottoni2019_wmsscbd(silt: f64, clay: f64, bulk_density: f64) -> f
 #[cfg(test)]
 mod calc_ptf_ottoni2019_wmsscbd_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn representative_loam_texture() {
-        let result = calc_ptf_ottoni2019_wmsscbd(30f64, 20f64, 1.3f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_loam_texture ((30f64 , 20f64 , 1.3f64 ,) , [75.7007182299966f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_ottoni2019_wmsscbd(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            75.7007182299966f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
         );
     }
 }

@@ -82,36 +82,26 @@ pub fn calc_ptf_varallyai1982_meadow(
 #[cfg(test)]
 mod calc_ptf_varallyai1982_meadow_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn representative_review_case() {
-        let result = calc_ptf_varallyai1982_meadow(1.4f64, 0.3f64, 0.25f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_review_case ((1.4f64 , 0.3f64 , 0.25f64 ,) , [46.54495f64 , 0.10029f64 , 3.62445f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 3]) {
+        let result = calc_ptf_varallyai1982_meadow(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result.theta_0,
-            46.54495f64,
-            0.1f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_percent",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.m,
-            0.10029f64,
-            0.001f64,
-            0f64,
-            "varallyai_m",
-            "dimensionless",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.pf_star,
-            3.62445f64,
-            0.001f64,
-            0f64,
-            "varallyai_pf_star",
-            "dimensionless",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
     }
 }
@@ -165,36 +155,26 @@ pub fn calc_ptf_varallyai1982_chernozem_a(
 #[cfg(test)]
 mod calc_ptf_varallyai1982_chernozem_a_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn representative_review_case() {
-        let result = calc_ptf_varallyai1982_chernozem_a(1.4f64, 0.35f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_review_case ((1.4f64 , 0.35f64 ,) , [52.005f64 , 0.4174f64 , 4.00469f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 3]) {
+        let result = calc_ptf_varallyai1982_chernozem_a(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
             result.theta_0,
-            52.005f64,
-            0.1f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_percent",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.m,
-            0.4174f64,
-            0.001f64,
-            0f64,
-            "varallyai_m",
-            "dimensionless",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.pf_star,
-            4.00469f64,
-            0.001f64,
-            0f64,
-            "varallyai_pf_star",
-            "dimensionless",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
     }
 }
@@ -248,36 +228,26 @@ pub fn calc_ptf_varallyai1982_chernozem_b(
 #[cfg(test)]
 mod calc_ptf_varallyai1982_chernozem_b_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn representative_review_case() {
-        let result = calc_ptf_varallyai1982_chernozem_b(1.4f64, 0.35f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_review_case ((1.4f64 , 0.35f64 ,) , [47.60035f64 , 0.407f64 , 3.9299f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 3]) {
+        let result = calc_ptf_varallyai1982_chernozem_b(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
             result.theta_0,
-            47.60035f64,
-            0.1f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_percent",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.m,
-            0.407f64,
-            0.001f64,
-            0f64,
-            "varallyai_m",
-            "dimensionless",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.pf_star,
-            3.9299f64,
-            0.001f64,
-            0f64,
-            "varallyai_pf_star",
-            "dimensionless",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
     }
 }
@@ -332,36 +302,26 @@ pub fn calc_ptf_varallyai1982_chernozem_c(
 #[cfg(test)]
 mod calc_ptf_varallyai1982_chernozem_c_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn representative_review_case() {
-        let result = calc_ptf_varallyai1982_chernozem_c(1.4f64, 0.35f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_review_case ((1.4f64 , 0.35f64 ,) , [49.87f64 , 0.84011f64 , 3.59772f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 3]) {
+        let result = calc_ptf_varallyai1982_chernozem_c(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
             result.theta_0,
-            49.87f64,
-            0.1f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_percent",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.m,
-            0.84011f64,
-            0.001f64,
-            0f64,
-            "varallyai_m",
-            "dimensionless",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.pf_star,
-            3.59772f64,
-            0.001f64,
-            0f64,
-            "varallyai_pf_star",
-            "dimensionless",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
     }
 }

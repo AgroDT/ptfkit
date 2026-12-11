@@ -44,18 +44,16 @@ pub fn calc_ptf_pidgeon1972_fc(silt: f64, clay: f64, organic_matter: f64) -> f64
 #[cfg(test)]
 mod calc_ptf_pidgeon1972_fc_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn regression_case() {
-        let result = calc_ptf_pidgeon1972_fc(30f64, 20f64, 2f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_regression_case ((30f64 , 20f64 , 2f64 ,) , [21.26f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_pidgeon1972_fc(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            21.26f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
     }
 }
@@ -84,18 +82,16 @@ pub fn calc_ptf_pidgeon1972_fc_sand(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_pidgeon1972_fc_sand_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn regression_case() {
-        let result = calc_ptf_pidgeon1972_fc_sand(50f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64,);
+    #[rstest::rstest]
+    # [case :: yaml_regression_case ((50f64 ,) , [23.66f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_pidgeon1972_fc_sand(inputs.0);
+        assertables::assert_in_delta!(
             result,
-            23.66f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
     }
 }
@@ -125,18 +121,16 @@ pub fn calc_ptf_pidgeon1972_fc_sand_organic_matter(sand: f64, organic_matter: f6
 #[cfg(test)]
 mod calc_ptf_pidgeon1972_fc_sand_organic_matter_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn regression_case() {
-        let result = calc_ptf_pidgeon1972_fc_sand_organic_matter(50f64, 2f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_regression_case ((50f64 , 2f64 ,) , [23.27f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_pidgeon1972_fc_sand_organic_matter(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
             result,
-            23.27f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
     }
 }
@@ -166,18 +160,16 @@ pub fn calc_ptf_pidgeon1972_fc_vol_sand_organic_matter(sand: f64, organic_matter
 #[cfg(test)]
 mod calc_ptf_pidgeon1972_fc_vol_sand_organic_matter_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn regression_case() {
-        let result = calc_ptf_pidgeon1972_fc_vol_sand_organic_matter(50f64, 2f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_regression_case ((50f64 , 2f64 ,) , [31.19f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_pidgeon1972_fc_vol_sand_organic_matter(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
             result,
-            31.19f64,
-            0.1f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_percent",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
     }
 }
@@ -208,18 +200,16 @@ pub fn calc_ptf_pidgeon1972_pwp(silt: f64, clay: f64, organic_matter: f64) -> f6
 #[cfg(test)]
 mod calc_ptf_pidgeon1972_pwp_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn regression_case() {
-        let result = calc_ptf_pidgeon1972_pwp(30f64, 20f64, 2f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_regression_case ((30f64 , 20f64 , 2f64 ,) , [11.11f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_pidgeon1972_pwp(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            11.11f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
     }
 }
@@ -248,18 +238,16 @@ pub fn calc_ptf_pidgeon1972_pwp_sand(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_pidgeon1972_pwp_sand_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn regression_case() {
-        let result = calc_ptf_pidgeon1972_pwp_sand(50f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64,);
+    #[rstest::rstest]
+    # [case :: yaml_regression_case ((50f64 ,) , [13.91f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_pidgeon1972_pwp_sand(inputs.0);
+        assertables::assert_in_delta!(
             result,
-            13.91f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
     }
 }
@@ -289,18 +277,16 @@ pub fn calc_ptf_pidgeon1972_pwp_sand_organic_matter(sand: f64, organic_matter: f
 #[cfg(test)]
 mod calc_ptf_pidgeon1972_pwp_sand_organic_matter_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn regression_case() {
-        let result = calc_ptf_pidgeon1972_pwp_sand_organic_matter(50f64, 2f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_regression_case ((50f64 , 2f64 ,) , [15.28f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_pidgeon1972_pwp_sand_organic_matter(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
             result,
-            15.28f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
     }
 }
@@ -330,18 +316,16 @@ pub fn calc_ptf_pidgeon1972_awc(clay: f64, organic_matter: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_pidgeon1972_awc_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn regression_case() {
-        let result = calc_ptf_pidgeon1972_awc(20f64, 2f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_regression_case ((20f64 , 2f64 ,) , [151.48f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_pidgeon1972_awc(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
             result,
-            151.48f64,
-            0.1f64,
-            0f64,
-            "available_water_capacity",
-            "millimeter_per_meter",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
     }
 }
@@ -371,18 +355,16 @@ pub fn calc_ptf_pidgeon1972_awc_sand_organic_matter(sand: f64, organic_matter: f
 #[cfg(test)]
 mod calc_ptf_pidgeon1972_awc_sand_organic_matter_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn regression_case() {
-        let result = calc_ptf_pidgeon1972_awc_sand_organic_matter(50f64, 2f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_regression_case ((50f64 , 2f64 ,) , [109.24f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_pidgeon1972_awc_sand_organic_matter(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
             result,
-            109.24f64,
-            0.1f64,
-            0f64,
-            "available_water_capacity",
-            "millimeter_per_meter",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
     }
 }
@@ -411,18 +393,16 @@ pub fn calc_ptf_pidgeon1972_awc_coarse_sand(coarse_sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_pidgeon1972_awc_coarse_sand_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn regression_case() {
-        let result = calc_ptf_pidgeon1972_awc_coarse_sand(20f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64,);
+    #[rstest::rstest]
+    # [case :: yaml_regression_case ((20f64 ,) , [115.1f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_pidgeon1972_awc_coarse_sand(inputs.0);
+        assertables::assert_in_delta!(
             result,
-            115.1f64,
-            0.1f64,
-            0f64,
-            "available_water_capacity",
-            "millimeter_per_meter",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
     }
 }
@@ -451,18 +431,16 @@ pub fn calc_ptf_pidgeon1972_awc_fine_sand(fine_sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_pidgeon1972_awc_fine_sand_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn regression_case() {
-        let result = calc_ptf_pidgeon1972_awc_fine_sand(20f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64,);
+    #[rstest::rstest]
+    # [case :: yaml_regression_case ((20f64 ,) , [119.9f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_pidgeon1972_awc_fine_sand(inputs.0);
+        assertables::assert_in_delta!(
             result,
-            119.9f64,
-            0.1f64,
-            0f64,
-            "available_water_capacity",
-            "millimeter_per_meter",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
     }
 }
@@ -491,18 +469,16 @@ pub fn calc_ptf_pidgeon1972_awc_very_fine_sand(very_fine_sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_pidgeon1972_awc_very_fine_sand_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn regression_case() {
-        let result = calc_ptf_pidgeon1972_awc_very_fine_sand(10f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64,);
+    #[rstest::rstest]
+    # [case :: yaml_regression_case ((10f64 ,) , [112.7f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_pidgeon1972_awc_very_fine_sand(inputs.0);
+        assertables::assert_in_delta!(
             result,
-            112.7f64,
-            0.1f64,
-            0f64,
-            "available_water_capacity",
-            "millimeter_per_meter",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
     }
 }
@@ -533,18 +509,16 @@ pub fn calc_ptf_pidgeon1972_eawc(silt: f64, clay: f64, organic_matter: f64) -> f
 #[cfg(test)]
 mod calc_ptf_pidgeon1972_eawc_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn regression_case() {
-        let result = calc_ptf_pidgeon1972_eawc(30f64, 20f64, 2f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_regression_case ((30f64 , 20f64 , 2f64 ,) , [16.12f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_pidgeon1972_eawc(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            16.12f64,
-            0.1f64,
-            0f64,
-            "available_water_capacity",
-            "millimeter_per_meter",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
     }
 }
@@ -573,18 +547,16 @@ pub fn calc_ptf_pidgeon1972_eawc_sand(sand: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_pidgeon1972_eawc_sand_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn regression_case() {
-        let result = calc_ptf_pidgeon1972_eawc_sand(50f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64,);
+    #[rstest::rstest]
+    # [case :: yaml_regression_case ((50f64 ,) , [51.7f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_pidgeon1972_eawc_sand(inputs.0);
+        assertables::assert_in_delta!(
             result,
-            51.7f64,
-            0.1f64,
-            0f64,
-            "available_water_capacity",
-            "millimeter_per_meter",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
     }
 }
@@ -614,18 +586,16 @@ pub fn calc_ptf_pidgeon1972_eawc_sand_organic_matter(sand: f64, organic_matter: 
 #[cfg(test)]
 mod calc_ptf_pidgeon1972_eawc_sand_organic_matter_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn regression_case() {
-        let result = calc_ptf_pidgeon1972_eawc_sand_organic_matter(50f64, 2f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_regression_case ((50f64 , 2f64 ,) , [56.26f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_pidgeon1972_eawc_sand_organic_matter(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
             result,
-            56.26f64,
-            0.1f64,
-            0f64,
-            "available_water_capacity",
-            "millimeter_per_meter",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
     }
 }
@@ -658,18 +628,16 @@ pub fn calc_ptf_pidgeon1972_eawc_coarse_sand_organic_matter(
 #[cfg(test)]
 mod calc_ptf_pidgeon1972_eawc_coarse_sand_organic_matter_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn regression_case() {
-        let result = calc_ptf_pidgeon1972_eawc_coarse_sand_organic_matter(20f64, 2f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_regression_case ((20f64 , 2f64 ,) , [53.72f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_pidgeon1972_eawc_coarse_sand_organic_matter(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
             result,
-            53.72f64,
-            0.1f64,
-            0f64,
-            "available_water_capacity",
-            "millimeter_per_meter",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
     }
 }
@@ -702,18 +670,16 @@ pub fn calc_ptf_pidgeon1972_eawc_fine_sand_organic_matter(
 #[cfg(test)]
 mod calc_ptf_pidgeon1972_eawc_fine_sand_organic_matter_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn regression_case() {
-        let result = calc_ptf_pidgeon1972_eawc_fine_sand_organic_matter(20f64, 2f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_regression_case ((20f64 , 2f64 ,) , [59.58f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_pidgeon1972_eawc_fine_sand_organic_matter(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
             result,
-            59.58f64,
-            0.1f64,
-            0f64,
-            "available_water_capacity",
-            "millimeter_per_meter",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
     }
 }

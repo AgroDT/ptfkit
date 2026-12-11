@@ -193,504 +193,51 @@ pub fn calc_ptf_rawls2003_soc_theta33_tree(
 #[cfg(test)]
 mod calc_ptf_rawls2003_soc_theta33_tree_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn figure_2_leaf_01_sand() {
-        let result = calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::Sand, 1f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (crate::soil::UsdaTextureClass, f64);
+    #[rstest::rstest]
+    # [case :: yaml_figure_2_leaf_01_sand ((crate :: soil :: UsdaTextureClass :: Sand , 1f64 ,) , [0.108f64])]
+    # [case :: yaml_figure_2_leaf_02_loamy_sand ((crate :: soil :: UsdaTextureClass :: LoamySand , 1f64 ,) , [0.151f64])]
+    # [case :: yaml_figure_2_leaf_03_sandy_loam_low_corg ((crate :: soil :: UsdaTextureClass :: SandyLoam , 1f64 ,) , [0.204f64])]
+    # [case :: yaml_figure_2_leaf_04_corg_1_1_boundary ((crate :: soil :: UsdaTextureClass :: SandyLoam , 1.1f64 ,) , [0.244f64])]
+    # [case :: yaml_figure_2_leaf_05_corg_2_1_boundary ((crate :: soil :: UsdaTextureClass :: Sand , 2.1f64 ,) , [0.28f64])]
+    # [case :: yaml_figure_2_leaf_06_corg_4_8_boundary ((crate :: soil :: UsdaTextureClass :: LoamySand , 4.8f64 ,) , [0.35f64])]
+    # [case :: yaml_figure_2_leaf_07_corg_7_7_boundary ((crate :: soil :: UsdaTextureClass :: Sand , 7.7f64 ,) , [0.394f64])]
+    # [case :: yaml_figure_2_leaf_08_sandy_loam_high_corg ((crate :: soil :: UsdaTextureClass :: SandyLoam , 7.7f64 ,) , [0.549f64])]
+    # [case :: yaml_figure_2_leaf_09_loam_low_corg ((crate :: soil :: UsdaTextureClass :: Loam , 1f64 ,) , [0.272f64])]
+    # [case :: yaml_figure_2_leaf_10_corg_1_7_boundary ((crate :: soil :: UsdaTextureClass :: Loam , 1.7f64 ,) , [0.305f64])]
+    # [case :: yaml_figure_2_leaf_11_silt_loam_low_corg ((crate :: soil :: UsdaTextureClass :: SiltLoam , 1f64 ,) , [0.315f64])]
+    # [case :: yaml_figure_2_leaf_12_corg_1_5_boundary ((crate :: soil :: UsdaTextureClass :: SiltLoam , 1.5f64 ,) , [0.338f64])]
+    # [case :: yaml_figure_2_leaf_13_corg_4_2_loam_boundary ((crate :: soil :: UsdaTextureClass :: Loam , 4.2f64 ,) , [0.353f64])]
+    # [case :: yaml_figure_2_leaf_14_corg_4_2_silt_boundary ((crate :: soil :: UsdaTextureClass :: SiltLoam , 4.2f64 ,) , [0.393f64])]
+    # [case :: yaml_figure_2_leaf_15_corg_8_5_loam_boundary ((crate :: soil :: UsdaTextureClass :: Loam , 8.5f64 ,) , [0.383f64])]
+    # [case :: yaml_figure_2_leaf_16_corg_8_5_silt_boundary ((crate :: soil :: UsdaTextureClass :: SiltLoam , 8.5f64 ,) , [0.464f64])]
+    # [case :: yaml_figure_2_leaf_17_silty_clay_loam_low_corg ((crate :: soil :: UsdaTextureClass :: SiltyClayLoam , 4f64 ,) , [0.361f64])]
+    # [case :: yaml_figure_2_leaf_18_corg_4_2_very_fine_boundary ((crate :: soil :: UsdaTextureClass :: SiltyClayLoam , 4.2f64 ,) , [0.548f64])]
+    # [case :: yaml_figure_2_leaf_19_silty_clay ((crate :: soil :: UsdaTextureClass :: SiltyClay , 1f64 ,) , [0.397f64])]
+    # [case :: yaml_figure_2_leaf_20_clay ((crate :: soil :: UsdaTextureClass :: Clay , 1f64 ,) , [0.426f64])]
+    # [case :: yaml_figure_2_clay_loam_low ((crate :: soil :: UsdaTextureClass :: ClayLoam , 1f64 ,) , [0.315f64])]
+    # [case :: yaml_figure_2_clay_loam_mid_low ((crate :: soil :: UsdaTextureClass :: ClayLoam , 2f64 ,) , [0.338f64])]
+    # [case :: yaml_figure_2_clay_loam_mid_high ((crate :: soil :: UsdaTextureClass :: ClayLoam , 5f64 ,) , [0.353f64])]
+    # [case :: yaml_figure_2_clay_loam_high ((crate :: soil :: UsdaTextureClass :: ClayLoam , 9f64 ,) , [0.464f64])]
+    # [case :: yaml_figure_2_sandy_clay_low ((crate :: soil :: UsdaTextureClass :: SandyClay , 1f64 ,) , [0.272f64])]
+    # [case :: yaml_figure_2_sandy_clay_mid_low ((crate :: soil :: UsdaTextureClass :: SandyClay , 2f64 ,) , [0.305f64])]
+    # [case :: yaml_figure_2_sandy_clay_mid_high ((crate :: soil :: UsdaTextureClass :: SandyClay , 5f64 ,) , [0.353f64])]
+    # [case :: yaml_figure_2_sandy_clay_high ((crate :: soil :: UsdaTextureClass :: SandyClay , 9f64 ,) , [0.383f64])]
+    # [case :: yaml_figure_2_sandy_clay_loam_low ((crate :: soil :: UsdaTextureClass :: SandyClayLoam , 1f64 ,) , [0.272f64])]
+    # [case :: yaml_figure_2_sandy_clay_loam_mid_low ((crate :: soil :: UsdaTextureClass :: SandyClayLoam , 2f64 ,) , [0.305f64])]
+    # [case :: yaml_figure_2_sandy_clay_loam_mid_high ((crate :: soil :: UsdaTextureClass :: SandyClayLoam , 5f64 ,) , [0.393f64])]
+    # [case :: yaml_figure_2_sandy_clay_loam_high ((crate :: soil :: UsdaTextureClass :: SandyClayLoam , 9f64 ,) , [0.464f64])]
+    # [case :: yaml_figure_2_silt_low ((crate :: soil :: UsdaTextureClass :: Silt , 1f64 ,) , [0.315f64])]
+    # [case :: yaml_figure_2_silt_mid_low ((crate :: soil :: UsdaTextureClass :: Silt , 2f64 ,) , [0.338f64])]
+    # [case :: yaml_figure_2_silt_mid_high ((crate :: soil :: UsdaTextureClass :: Silt , 5f64 ,) , [0.393f64])]
+    # [case :: yaml_figure_2_silt_high ((crate :: soil :: UsdaTextureClass :: Silt , 9f64 ,) , [0.464f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_rawls2003_soc_theta33_tree(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
             result,
-            0.108f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_leaf_02_loamy_sand() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::LoamySand, 1f64);
-        assert_close(
-            result,
-            0.151f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_leaf_03_sandy_loam_low_corg() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::SandyLoam, 1f64);
-        assert_close(
-            result,
-            0.204f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_leaf_04_corg_1_1_boundary() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::SandyLoam, 1.1f64);
-        assert_close(
-            result,
-            0.244f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_leaf_05_corg_2_1_boundary() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::Sand, 2.1f64);
-        assert_close(
-            result,
-            0.28f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_leaf_06_corg_4_8_boundary() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::LoamySand, 4.8f64);
-        assert_close(
-            result,
-            0.35f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_leaf_07_corg_7_7_boundary() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::Sand, 7.7f64);
-        assert_close(
-            result,
-            0.394f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_leaf_08_sandy_loam_high_corg() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::SandyLoam, 7.7f64);
-        assert_close(
-            result,
-            0.549f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_leaf_09_loam_low_corg() {
-        let result = calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::Loam, 1f64);
-        assert_close(
-            result,
-            0.272f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_leaf_10_corg_1_7_boundary() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::Loam, 1.7f64);
-        assert_close(
-            result,
-            0.305f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_leaf_11_silt_loam_low_corg() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::SiltLoam, 1f64);
-        assert_close(
-            result,
-            0.315f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_leaf_12_corg_1_5_boundary() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::SiltLoam, 1.5f64);
-        assert_close(
-            result,
-            0.338f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_leaf_13_corg_4_2_loam_boundary() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::Loam, 4.2f64);
-        assert_close(
-            result,
-            0.353f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_leaf_14_corg_4_2_silt_boundary() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::SiltLoam, 4.2f64);
-        assert_close(
-            result,
-            0.393f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_leaf_15_corg_8_5_loam_boundary() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::Loam, 8.5f64);
-        assert_close(
-            result,
-            0.383f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_leaf_16_corg_8_5_silt_boundary() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::SiltLoam, 8.5f64);
-        assert_close(
-            result,
-            0.464f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_leaf_17_silty_clay_loam_low_corg() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::SiltyClayLoam, 4f64);
-        assert_close(
-            result,
-            0.361f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_leaf_18_corg_4_2_very_fine_boundary() {
-        let result = calc_ptf_rawls2003_soc_theta33_tree(
-            crate::soil::UsdaTextureClass::SiltyClayLoam,
-            4.2f64,
-        );
-        assert_close(
-            result,
-            0.548f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_leaf_19_silty_clay() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::SiltyClay, 1f64);
-        assert_close(
-            result,
-            0.397f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_leaf_20_clay() {
-        let result = calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::Clay, 1f64);
-        assert_close(
-            result,
-            0.426f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_clay_loam_low() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::ClayLoam, 1f64);
-        assert_close(
-            result,
-            0.315f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_clay_loam_mid_low() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::ClayLoam, 2f64);
-        assert_close(
-            result,
-            0.338f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_clay_loam_mid_high() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::ClayLoam, 5f64);
-        assert_close(
-            result,
-            0.353f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_clay_loam_high() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::ClayLoam, 9f64);
-        assert_close(
-            result,
-            0.464f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_sandy_clay_low() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::SandyClay, 1f64);
-        assert_close(
-            result,
-            0.272f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_sandy_clay_mid_low() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::SandyClay, 2f64);
-        assert_close(
-            result,
-            0.305f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_sandy_clay_mid_high() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::SandyClay, 5f64);
-        assert_close(
-            result,
-            0.353f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_sandy_clay_high() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::SandyClay, 9f64);
-        assert_close(
-            result,
-            0.383f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_sandy_clay_loam_low() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::SandyClayLoam, 1f64);
-        assert_close(
-            result,
-            0.272f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_sandy_clay_loam_mid_low() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::SandyClayLoam, 2f64);
-        assert_close(
-            result,
-            0.305f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_sandy_clay_loam_mid_high() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::SandyClayLoam, 5f64);
-        assert_close(
-            result,
-            0.393f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_sandy_clay_loam_high() {
-        let result =
-            calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::SandyClayLoam, 9f64);
-        assert_close(
-            result,
-            0.464f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_silt_low() {
-        let result = calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::Silt, 1f64);
-        assert_close(
-            result,
-            0.315f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_silt_mid_low() {
-        let result = calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::Silt, 2f64);
-        assert_close(
-            result,
-            0.338f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_silt_mid_high() {
-        let result = calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::Silt, 5f64);
-        assert_close(
-            result,
-            0.393f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_2_silt_high() {
-        let result = calc_ptf_rawls2003_soc_theta33_tree(crate::soil::UsdaTextureClass::Silt, 9f64);
-        assert_close(
-            result,
-            0.464f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
     }
 }
@@ -731,265 +278,35 @@ pub fn calc_ptf_rawls2003_soc_theta1500_tree(
 #[cfg(test)]
 mod calc_ptf_rawls2003_soc_theta1500_tree_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn figure_3_leaf_01_low_corg() {
-        let result = calc_ptf_rawls2003_soc_theta1500_tree(5f64, 70f64, 1f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_figure_3_leaf_01_low_corg ((5f64 , 70f64 , 1f64 ,) , [0.061f64])]
+    # [case :: yaml_figure_3_leaf_02_corg_1_5_boundary ((5f64 , 70f64 , 1.5f64 ,) , [0.085f64])]
+    # [case :: yaml_figure_3_leaf_03_sand_80_boundary ((5f64 , 80f64 , 1f64 ,) , [0.04f64])]
+    # [case :: yaml_figure_3_leaf_04_clay_8_boundary ((8f64 , 20f64 , 2f64 ,) , [0.082f64])]
+    # [case :: yaml_figure_3_leaf_05_clay_12_boundary ((12f64 , 20f64 , 2f64 ,) , [0.1f64])]
+    # [case :: yaml_figure_3_leaf_06_corg_2_3_boundary ((13f64 , 20f64 , 2.3f64 ,) , [0.11f64])]
+    # [case :: yaml_figure_3_leaf_07_corg_6_5_boundary ((13f64 , 20f64 , 6.5f64 ,) , [0.159f64])]
+    # [case :: yaml_figure_3_leaf_08_clay_14_boundary ((14f64 , 20f64 , 5f64 ,) , [0.116f64])]
+    # [case :: yaml_figure_3_leaf_09_clay_17_boundary ((17f64 , 20f64 , 5f64 ,) , [0.128f64])]
+    # [case :: yaml_figure_3_leaf_10_corg_5_8_boundary ((18f64 , 20f64 , 5.8f64 ,) , [0.167f64])]
+    # [case :: yaml_figure_3_leaf_11_clay_19_boundary ((19f64 , 20f64 , 1f64 ,) , [0.143f64])]
+    # [case :: yaml_figure_3_leaf_12_clay_23_boundary ((23f64 , 20f64 , 1f64 ,) , [0.16f64])]
+    # [case :: yaml_figure_3_leaf_13_clay_26_boundary ((26f64 , 20f64 , 1f64 ,) , [0.173f64])]
+    # [case :: yaml_figure_3_leaf_14_clay_29_boundary ((29f64 , 20f64 , 1f64 ,) , [0.193f64])]
+    # [case :: yaml_figure_3_leaf_15_clay_33_boundary ((33f64 , 20f64 , 1f64 ,) , [0.211f64])]
+    # [case :: yaml_figure_3_leaf_16_clay_37_4_boundary ((37.4f64 , 20f64 , 1f64 ,) , [0.229f64])]
+    # [case :: yaml_figure_3_leaf_17_clay_44_boundary ((44f64 , 20f64 , 1f64 ,) , [0.253f64])]
+    # [case :: yaml_figure_3_leaf_18_clay_48_boundary ((48f64 , 20f64 , 1f64 ,) , [0.275f64])]
+    # [case :: yaml_figure_3_leaf_19_clay_54_boundary ((54f64 , 20f64 , 1f64 ,) , [0.296f64])]
+    # [case :: yaml_figure_3_leaf_20_clay_67_boundary ((67f64 , 20f64 , 1f64 ,) , [0.323f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_rawls2003_soc_theta1500_tree(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            0.061f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_3_leaf_02_corg_1_5_boundary() {
-        let result = calc_ptf_rawls2003_soc_theta1500_tree(5f64, 70f64, 1.5f64);
-        assert_close(
-            result,
-            0.085f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_3_leaf_03_sand_80_boundary() {
-        let result = calc_ptf_rawls2003_soc_theta1500_tree(5f64, 80f64, 1f64);
-        assert_close(
-            result,
-            0.04f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_3_leaf_04_clay_8_boundary() {
-        let result = calc_ptf_rawls2003_soc_theta1500_tree(8f64, 20f64, 2f64);
-        assert_close(
-            result,
-            0.082f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_3_leaf_05_clay_12_boundary() {
-        let result = calc_ptf_rawls2003_soc_theta1500_tree(12f64, 20f64, 2f64);
-        assert_close(
-            result,
-            0.1f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_3_leaf_06_corg_2_3_boundary() {
-        let result = calc_ptf_rawls2003_soc_theta1500_tree(13f64, 20f64, 2.3f64);
-        assert_close(
-            result,
-            0.11f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_3_leaf_07_corg_6_5_boundary() {
-        let result = calc_ptf_rawls2003_soc_theta1500_tree(13f64, 20f64, 6.5f64);
-        assert_close(
-            result,
-            0.159f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_3_leaf_08_clay_14_boundary() {
-        let result = calc_ptf_rawls2003_soc_theta1500_tree(14f64, 20f64, 5f64);
-        assert_close(
-            result,
-            0.116f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_3_leaf_09_clay_17_boundary() {
-        let result = calc_ptf_rawls2003_soc_theta1500_tree(17f64, 20f64, 5f64);
-        assert_close(
-            result,
-            0.128f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_3_leaf_10_corg_5_8_boundary() {
-        let result = calc_ptf_rawls2003_soc_theta1500_tree(18f64, 20f64, 5.8f64);
-        assert_close(
-            result,
-            0.167f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_3_leaf_11_clay_19_boundary() {
-        let result = calc_ptf_rawls2003_soc_theta1500_tree(19f64, 20f64, 1f64);
-        assert_close(
-            result,
-            0.143f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_3_leaf_12_clay_23_boundary() {
-        let result = calc_ptf_rawls2003_soc_theta1500_tree(23f64, 20f64, 1f64);
-        assert_close(
-            result,
-            0.16f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_3_leaf_13_clay_26_boundary() {
-        let result = calc_ptf_rawls2003_soc_theta1500_tree(26f64, 20f64, 1f64);
-        assert_close(
-            result,
-            0.173f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_3_leaf_14_clay_29_boundary() {
-        let result = calc_ptf_rawls2003_soc_theta1500_tree(29f64, 20f64, 1f64);
-        assert_close(
-            result,
-            0.193f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_3_leaf_15_clay_33_boundary() {
-        let result = calc_ptf_rawls2003_soc_theta1500_tree(33f64, 20f64, 1f64);
-        assert_close(
-            result,
-            0.211f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_3_leaf_16_clay_37_4_boundary() {
-        let result = calc_ptf_rawls2003_soc_theta1500_tree(37.4f64, 20f64, 1f64);
-        assert_close(
-            result,
-            0.229f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_3_leaf_17_clay_44_boundary() {
-        let result = calc_ptf_rawls2003_soc_theta1500_tree(44f64, 20f64, 1f64);
-        assert_close(
-            result,
-            0.253f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_3_leaf_18_clay_48_boundary() {
-        let result = calc_ptf_rawls2003_soc_theta1500_tree(48f64, 20f64, 1f64);
-        assert_close(
-            result,
-            0.275f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_3_leaf_19_clay_54_boundary() {
-        let result = calc_ptf_rawls2003_soc_theta1500_tree(54f64, 20f64, 1f64);
-        assert_close(
-            result,
-            0.296f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn figure_3_leaf_20_clay_67_boundary() {
-        let result = calc_ptf_rawls2003_soc_theta1500_tree(67f64, 20f64, 1f64);
-        assert_close(
-            result,
-            0.323f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
     }
 }
@@ -1052,44 +369,18 @@ pub fn calc_ptf_rawls2003_soc_theta33_gmdh(soil_organic_carbon: f64, clay: f64, 
 #[cfg(test)]
 mod calc_ptf_rawls2003_soc_theta33_gmdh_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn calculated_diagnostic_probe() {
-        let result = calc_ptf_rawls2003_soc_theta33_gmdh(1f64, 20f64, 60f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_calculated_diagnostic_probe ((1f64 , 20f64 , 60f64 ,) , [0.24651660127906824f64])]
+    # [case :: yaml_calculated_high_carbon_probe ((10f64 , 20f64 , 60f64 ,) , [0.3652565811155751f64])]
+    # [case :: yaml_calculated_varied_predictors_probe ((5f64 , 35f64 , 40f64 ,) , [0.3580247775824793f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_rawls2003_soc_theta33_gmdh(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            0.24651660127906824f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn calculated_high_carbon_probe() {
-        let result = calc_ptf_rawls2003_soc_theta33_gmdh(10f64, 20f64, 60f64);
-        assert_close(
-            result,
-            0.3652565811155751f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn calculated_varied_predictors_probe() {
-        let result = calc_ptf_rawls2003_soc_theta33_gmdh(5f64, 35f64, 40f64);
-        assert_close(
-            result,
-            0.3580247775824793f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
     }
 }
@@ -1158,44 +449,18 @@ pub fn calc_ptf_rawls2003_soc_theta1500_gmdh(
 #[cfg(test)]
 mod calc_ptf_rawls2003_soc_theta1500_gmdh_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn calculated_diagnostic_probe() {
-        let result = calc_ptf_rawls2003_soc_theta1500_gmdh(1f64, 20f64, 60f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_calculated_diagnostic_probe ((1f64 , 20f64 , 60f64 ,) , [0.12978036954714564f64])]
+    # [case :: yaml_calculated_high_carbon_probe ((10f64 , 20f64 , 60f64 ,) , [0.1477870187688732f64])]
+    # [case :: yaml_calculated_varied_predictors_probe ((15f64 , 60f64 , 20f64 ,) , [0.22146307675008264f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_rawls2003_soc_theta1500_gmdh(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            0.12978036954714564f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn calculated_high_carbon_probe() {
-        let result = calc_ptf_rawls2003_soc_theta1500_gmdh(10f64, 20f64, 60f64);
-        assert_close(
-            result,
-            0.1477870187688732f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn calculated_varied_predictors_probe() {
-        let result = calc_ptf_rawls2003_soc_theta1500_gmdh(15f64, 60f64, 20f64);
-        assert_close(
-            result,
-            0.22146307675008264f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
     }
 }

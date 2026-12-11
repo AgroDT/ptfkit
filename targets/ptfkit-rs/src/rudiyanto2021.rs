@@ -4701,179 +4701,43 @@ pub fn calc_ptf_rudiyanto2021_sscbd(
 #[cfg(test)]
 mod calc_ptf_rudiyanto2021_sscbd_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn supplementary_grid_interior_1() {
-        let result = calc_ptf_rudiyanto2021_sscbd(0.4f64, 0.4f64, 0.2f64, 1.3f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_supplementary_grid_interior_1 ((0.4f64 , 0.4f64 , 0.2f64 , 1.3f64 ,) , [0.5027197622352826f64 , 0.10173785014587847f64 , 1.137427106472391f64 , 0.26042209910111946f64 , 137.74901843564234f64 , 3.029799268158129f64])]
+    # [case :: yaml_supplementary_grid_interior_2 ((0.6f64 , 0.2f64 , 0.2f64 , 1.38f64 ,) , [0.43075881091024226f64 , 0.10872851822757343f64 , 1.3564179521379245f64 , 0.24341272424512878f64 , 157.96206622634435f64 , 2.9838755248163222f64])]
+    # [case :: yaml_supplementary_grid_interior_3 ((0.2f64 , 0.4f64 , 0.4f64 , 1.27f64 ,) , [0.5276977260189039f64 , 0.1503023055865966f64 , 1.0774474515878412f64 , 0.13588651786215242f64 , 344.2553994176192f64 , 3.067488216331624f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 6]) {
+        let result = calc_ptf_rudiyanto2021_sscbd(inputs.0, inputs.1, inputs.2, inputs.3);
+        assertables::assert_in_delta!(
             result.theta_s,
-            0.5027197622352826f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.alpha,
-            0.10173785014587847f64,
-            0.00001f64,
-            0f64,
-            "fredlund_xing_alpha",
-            "inverse_centimeter",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.00001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.n,
-            1.137427106472391f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_n",
-            "dimensionless",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.m,
-            0.26042209910111946f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_m",
-            "dimensionless",
-            "registry",
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.k_sat,
-            137.74901843564234f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
+            expected[4],
+            resolved_tolerance(expected[4], 0.0001f64, 0.01f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.tortuosity,
-            3.029799268158129f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
-        );
-    }
-    #[test]
-    fn supplementary_grid_interior_2() {
-        let result = calc_ptf_rudiyanto2021_sscbd(0.6f64, 0.2f64, 0.2f64, 1.38f64);
-        assert_close(
-            result.theta_s,
-            0.43075881091024226f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-        assert_close(
-            result.alpha,
-            0.10872851822757343f64,
-            0.00001f64,
-            0f64,
-            "fredlund_xing_alpha",
-            "inverse_centimeter",
-            "registry",
-        );
-        assert_close(
-            result.n,
-            1.3564179521379245f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_n",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.m,
-            0.24341272424512878f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_m",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.k_sat,
-            157.96206622634435f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
-        );
-        assert_close(
-            result.tortuosity,
-            2.9838755248163222f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
-        );
-    }
-    #[test]
-    fn supplementary_grid_interior_3() {
-        let result = calc_ptf_rudiyanto2021_sscbd(0.2f64, 0.4f64, 0.4f64, 1.27f64);
-        assert_close(
-            result.theta_s,
-            0.5276977260189039f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-        assert_close(
-            result.alpha,
-            0.1503023055865966f64,
-            0.00001f64,
-            0f64,
-            "fredlund_xing_alpha",
-            "inverse_centimeter",
-            "registry",
-        );
-        assert_close(
-            result.n,
-            1.0774474515878412f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_n",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.m,
-            0.13588651786215242f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_m",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.k_sat,
-            344.2553994176192f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
-        );
-        assert_close(
-            result.tortuosity,
-            3.067488216331624f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
+            expected[5],
+            resolved_tolerance(expected[5], 0.001f64, 0f64)
         );
     }
 }
@@ -10082,179 +9946,43 @@ pub fn calc_ptf_rudiyanto2021_ssc(sand: f64, silt: f64, clay: f64) -> Rudiyanto2
 #[cfg(test)]
 mod calc_ptf_rudiyanto2021_ssc_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn supplementary_grid_interior_1() {
-        let result = calc_ptf_rudiyanto2021_ssc(0.4f64, 0.4f64, 0.2f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_supplementary_grid_interior_1 ((0.4f64 , 0.4f64 , 0.2f64 ,) , [0.5200499275170891f64 , 0.058766316457723865f64 , 1.130957465749847f64 , 0.2760382563773228f64 , 108.61206972683756f64 , 3.1185147518010767f64])]
+    # [case :: yaml_supplementary_grid_interior_2 ((0.6f64 , 0.2f64 , 0.2f64 ,) , [0.4586127168232324f64 , 0.07375295288663096f64 , 3.4923570171206464f64 , 0.30385311567522616f64 , 63.841572071479725f64 , 2.317574831458068f64])]
+    # [case :: yaml_supplementary_grid_interior_3 ((0.2f64 , 0.4f64 , 0.4f64 ,) , [0.5718136967542563f64 , 0.09879079868183584f64 , 1.565898971520277f64 , 0.166026973406822f64 , 47.63639242718038f64 , 2.7590178799251306f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 6]) {
+        let result = calc_ptf_rudiyanto2021_ssc(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result.theta_s,
-            0.5200499275170891f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.alpha,
-            0.058766316457723865f64,
-            0.00001f64,
-            0f64,
-            "fredlund_xing_alpha",
-            "inverse_centimeter",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.00001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.n,
-            1.130957465749847f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_n",
-            "dimensionless",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.m,
-            0.2760382563773228f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_m",
-            "dimensionless",
-            "registry",
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.k_sat,
-            108.61206972683756f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
+            expected[4],
+            resolved_tolerance(expected[4], 0.0001f64, 0.01f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.tortuosity,
-            3.1185147518010767f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
-        );
-    }
-    #[test]
-    fn supplementary_grid_interior_2() {
-        let result = calc_ptf_rudiyanto2021_ssc(0.6f64, 0.2f64, 0.2f64);
-        assert_close(
-            result.theta_s,
-            0.4586127168232324f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-        assert_close(
-            result.alpha,
-            0.07375295288663096f64,
-            0.00001f64,
-            0f64,
-            "fredlund_xing_alpha",
-            "inverse_centimeter",
-            "registry",
-        );
-        assert_close(
-            result.n,
-            3.4923570171206464f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_n",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.m,
-            0.30385311567522616f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_m",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.k_sat,
-            63.841572071479725f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
-        );
-        assert_close(
-            result.tortuosity,
-            2.317574831458068f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
-        );
-    }
-    #[test]
-    fn supplementary_grid_interior_3() {
-        let result = calc_ptf_rudiyanto2021_ssc(0.2f64, 0.4f64, 0.4f64);
-        assert_close(
-            result.theta_s,
-            0.5718136967542563f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-        assert_close(
-            result.alpha,
-            0.09879079868183584f64,
-            0.00001f64,
-            0f64,
-            "fredlund_xing_alpha",
-            "inverse_centimeter",
-            "registry",
-        );
-        assert_close(
-            result.n,
-            1.565898971520277f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_n",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.m,
-            0.166026973406822f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_m",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.k_sat,
-            47.63639242718038f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
-        );
-        assert_close(
-            result.tortuosity,
-            2.7590178799251306f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
+            expected[5],
+            resolved_tolerance(expected[5], 0.001f64, 0f64)
         );
     }
 }
@@ -10295,643 +10023,51 @@ pub fn calc_ptf_rudiyanto2021_texture(
 #[cfg(test)]
 mod calc_ptf_rudiyanto2021_texture_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn table_1_clay_medians() {
-        let result = calc_ptf_rudiyanto2021_texture(NeuroFXTextureClass::Clay);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (NeuroFXTextureClass,);
+    #[rstest::rstest]
+    # [case :: yaml_table_1_clay_medians ((NeuroFXTextureClass :: Clay ,) , [0.521f64 , 0.027f64 , 1.1f64 , 0.128f64 , 13.703f64 , 5.078f64])]
+    # [case :: yaml_table_1_clay_loam_medians ((NeuroFXTextureClass :: ClayLoam ,) , [0.536f64 , 0.068f64 , 1.311f64 , 0.261f64 , 171.747f64 , 1f64])]
+    # [case :: yaml_table_1_loam_medians ((NeuroFXTextureClass :: Loam ,) , [0.491f64 , 0.073f64 , 1.158f64 , 0.233f64 , 40.876f64 , 2.76f64])]
+    # [case :: yaml_table_1_loamy_sand_medians ((NeuroFXTextureClass :: LoamySand ,) , [0.376f64 , 0.025f64 , 3.576f64 , 0.62f64 , 82.551f64 , 2.994f64])]
+    # [case :: yaml_table_1_sand_medians ((NeuroFXTextureClass :: Sand ,) , [0.376f64 , 0.036f64 , 10f64 , 0.836f64 , 669.753f64 , 2.98f64])]
+    # [case :: yaml_table_1_sandy_clay_loam_medians ((NeuroFXTextureClass :: SandyClayLoam ,) , [0.483f64 , 0.043f64 , 2.46f64 , 0.225f64 , 741.395f64 , 6.452f64])]
+    # [case :: yaml_table_1_sandy_loam_medians ((NeuroFXTextureClass :: SandyLoam ,) , [0.414f64 , 0.025f64 , 1.1f64 , 0.55f64 , 29.782f64 , 3.527f64])]
+    # [case :: yaml_table_1_silt_medians ((NeuroFXTextureClass :: Silt ,) , [0.406f64 , 0.003f64 , 1.1f64 , 0.812f64 , 36.411f64 , 4.073f64])]
+    # [case :: yaml_table_1_silt_loam_medians ((NeuroFXTextureClass :: SiltLoam ,) , [0.405f64 , 0.01f64 , 1.1f64 , 0.458f64 , 9.194f64 , 3.466f64])]
+    # [case :: yaml_table_1_silty_clay_medians ((NeuroFXTextureClass :: SiltyClay ,) , [0.457f64 , 0.042f64 , 1.1f64 , 0.126f64 , 37.726f64 , 2.764f64])]
+    # [case :: yaml_table_1_silty_clay_loam_medians ((NeuroFXTextureClass :: SiltyClayLoam ,) , [0.569f64 , 0.032f64 , 1.331f64 , 0.35f64 , 2.325f64 , 1f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 6]) {
+        let result = calc_ptf_rudiyanto2021_texture(inputs.0);
+        assertables::assert_in_delta!(
             result.theta_s,
-            0.521f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.alpha,
-            0.027f64,
-            0.00001f64,
-            0f64,
-            "fredlund_xing_alpha",
-            "inverse_centimeter",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.00001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.n,
-            1.1f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_n",
-            "dimensionless",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.m,
-            0.128f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_m",
-            "dimensionless",
-            "registry",
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.k_sat,
-            13.703f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
+            expected[4],
+            resolved_tolerance(expected[4], 0.0001f64, 0.01f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.tortuosity,
-            5.078f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
-        );
-    }
-    #[test]
-    fn table_1_clay_loam_medians() {
-        let result = calc_ptf_rudiyanto2021_texture(NeuroFXTextureClass::ClayLoam);
-        assert_close(
-            result.theta_s,
-            0.536f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-        assert_close(
-            result.alpha,
-            0.068f64,
-            0.00001f64,
-            0f64,
-            "fredlund_xing_alpha",
-            "inverse_centimeter",
-            "registry",
-        );
-        assert_close(
-            result.n,
-            1.311f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_n",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.m,
-            0.261f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_m",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.k_sat,
-            171.747f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
-        );
-        assert_close(
-            result.tortuosity,
-            1f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
-        );
-    }
-    #[test]
-    fn table_1_loam_medians() {
-        let result = calc_ptf_rudiyanto2021_texture(NeuroFXTextureClass::Loam);
-        assert_close(
-            result.theta_s,
-            0.491f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-        assert_close(
-            result.alpha,
-            0.073f64,
-            0.00001f64,
-            0f64,
-            "fredlund_xing_alpha",
-            "inverse_centimeter",
-            "registry",
-        );
-        assert_close(
-            result.n,
-            1.158f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_n",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.m,
-            0.233f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_m",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.k_sat,
-            40.876f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
-        );
-        assert_close(
-            result.tortuosity,
-            2.76f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
-        );
-    }
-    #[test]
-    fn table_1_loamy_sand_medians() {
-        let result = calc_ptf_rudiyanto2021_texture(NeuroFXTextureClass::LoamySand);
-        assert_close(
-            result.theta_s,
-            0.376f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-        assert_close(
-            result.alpha,
-            0.025f64,
-            0.00001f64,
-            0f64,
-            "fredlund_xing_alpha",
-            "inverse_centimeter",
-            "registry",
-        );
-        assert_close(
-            result.n,
-            3.576f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_n",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.m,
-            0.62f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_m",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.k_sat,
-            82.551f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
-        );
-        assert_close(
-            result.tortuosity,
-            2.994f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
-        );
-    }
-    #[test]
-    fn table_1_sand_medians() {
-        let result = calc_ptf_rudiyanto2021_texture(NeuroFXTextureClass::Sand);
-        assert_close(
-            result.theta_s,
-            0.376f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-        assert_close(
-            result.alpha,
-            0.036f64,
-            0.00001f64,
-            0f64,
-            "fredlund_xing_alpha",
-            "inverse_centimeter",
-            "registry",
-        );
-        assert_close(
-            result.n,
-            10f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_n",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.m,
-            0.836f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_m",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.k_sat,
-            669.753f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
-        );
-        assert_close(
-            result.tortuosity,
-            2.98f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
-        );
-    }
-    #[test]
-    fn table_1_sandy_clay_loam_medians() {
-        let result = calc_ptf_rudiyanto2021_texture(NeuroFXTextureClass::SandyClayLoam);
-        assert_close(
-            result.theta_s,
-            0.483f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-        assert_close(
-            result.alpha,
-            0.043f64,
-            0.00001f64,
-            0f64,
-            "fredlund_xing_alpha",
-            "inverse_centimeter",
-            "registry",
-        );
-        assert_close(
-            result.n,
-            2.46f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_n",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.m,
-            0.225f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_m",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.k_sat,
-            741.395f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
-        );
-        assert_close(
-            result.tortuosity,
-            6.452f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
-        );
-    }
-    #[test]
-    fn table_1_sandy_loam_medians() {
-        let result = calc_ptf_rudiyanto2021_texture(NeuroFXTextureClass::SandyLoam);
-        assert_close(
-            result.theta_s,
-            0.414f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-        assert_close(
-            result.alpha,
-            0.025f64,
-            0.00001f64,
-            0f64,
-            "fredlund_xing_alpha",
-            "inverse_centimeter",
-            "registry",
-        );
-        assert_close(
-            result.n,
-            1.1f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_n",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.m,
-            0.55f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_m",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.k_sat,
-            29.782f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
-        );
-        assert_close(
-            result.tortuosity,
-            3.527f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
-        );
-    }
-    #[test]
-    fn table_1_silt_medians() {
-        let result = calc_ptf_rudiyanto2021_texture(NeuroFXTextureClass::Silt);
-        assert_close(
-            result.theta_s,
-            0.406f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-        assert_close(
-            result.alpha,
-            0.003f64,
-            0.00001f64,
-            0f64,
-            "fredlund_xing_alpha",
-            "inverse_centimeter",
-            "registry",
-        );
-        assert_close(
-            result.n,
-            1.1f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_n",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.m,
-            0.812f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_m",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.k_sat,
-            36.411f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
-        );
-        assert_close(
-            result.tortuosity,
-            4.073f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
-        );
-    }
-    #[test]
-    fn table_1_silt_loam_medians() {
-        let result = calc_ptf_rudiyanto2021_texture(NeuroFXTextureClass::SiltLoam);
-        assert_close(
-            result.theta_s,
-            0.405f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-        assert_close(
-            result.alpha,
-            0.01f64,
-            0.00001f64,
-            0f64,
-            "fredlund_xing_alpha",
-            "inverse_centimeter",
-            "registry",
-        );
-        assert_close(
-            result.n,
-            1.1f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_n",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.m,
-            0.458f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_m",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.k_sat,
-            9.194f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
-        );
-        assert_close(
-            result.tortuosity,
-            3.466f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
-        );
-    }
-    #[test]
-    fn table_1_silty_clay_medians() {
-        let result = calc_ptf_rudiyanto2021_texture(NeuroFXTextureClass::SiltyClay);
-        assert_close(
-            result.theta_s,
-            0.457f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-        assert_close(
-            result.alpha,
-            0.042f64,
-            0.00001f64,
-            0f64,
-            "fredlund_xing_alpha",
-            "inverse_centimeter",
-            "registry",
-        );
-        assert_close(
-            result.n,
-            1.1f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_n",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.m,
-            0.126f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_m",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.k_sat,
-            37.726f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
-        );
-        assert_close(
-            result.tortuosity,
-            2.764f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
-        );
-    }
-    #[test]
-    fn table_1_silty_clay_loam_medians() {
-        let result = calc_ptf_rudiyanto2021_texture(NeuroFXTextureClass::SiltyClayLoam);
-        assert_close(
-            result.theta_s,
-            0.569f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-        assert_close(
-            result.alpha,
-            0.032f64,
-            0.00001f64,
-            0f64,
-            "fredlund_xing_alpha",
-            "inverse_centimeter",
-            "registry",
-        );
-        assert_close(
-            result.n,
-            1.331f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_n",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.m,
-            0.35f64,
-            0.001f64,
-            0f64,
-            "fredlund_xing_m",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.k_sat,
-            2.325f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
-        );
-        assert_close(
-            result.tortuosity,
-            1f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
+            expected[5],
+            resolved_tolerance(expected[5], 0.001f64, 0f64)
         );
     }
 }

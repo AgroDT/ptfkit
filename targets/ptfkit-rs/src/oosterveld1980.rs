@@ -45,18 +45,16 @@ pub fn calc_ptf_oosterveld1980_field_capacity_tension(clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_oosterveld1980_field_capacity_tension_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn table_1_loamy_sand() {
-        let result = calc_ptf_oosterveld1980_field_capacity_tension(6.6f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64,);
+    #[rstest::rstest]
+    # [case :: yaml_table_1_loamy_sand ((6.6f64 ,) , [11.8540994164288f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_oosterveld1980_field_capacity_tension(inputs.0);
+        assertables::assert_in_delta!(
             result,
-            11.8540994164288f64,
-            0.01f64,
-            0f64,
-            "matric_potential",
-            "kilopascal",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.01f64, 0f64)
         );
     }
 }
@@ -99,18 +97,16 @@ pub fn calc_ptf_oosterveld1980_retention(
 #[cfg(test)]
 mod calc_ptf_oosterveld1980_retention_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn table_1_loamy_sand_inputs() {
-        let result = calc_ptf_oosterveld1980_retention(6.6f64, 86.3f64, 105f64, 11.8f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_table_1_loamy_sand_inputs ((6.6f64 , 86.3f64 , 105f64 , 11.8f64 ,) , [8.2782468100413f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_oosterveld1980_retention(inputs.0, inputs.1, inputs.2, inputs.3);
+        assertables::assert_in_delta!(
             result,
-            8.2782468100413f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
     }
 }
@@ -144,18 +140,16 @@ pub fn calc_ptf_oosterveld1980_field_capacity(clay: f64, sand: f64, mean_depth: 
 #[cfg(test)]
 mod calc_ptf_oosterveld1980_field_capacity_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn table_1_loamy_sand() {
-        let result = calc_ptf_oosterveld1980_field_capacity(6.6f64, 86.3f64, 105f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_table_1_loamy_sand ((6.6f64 , 86.3f64 , 105f64 ,) , [8.14707947394088f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_oosterveld1980_field_capacity(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            8.14707947394088f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
     }
 }
@@ -189,18 +183,16 @@ pub fn calc_ptf_oosterveld1980_wilting_point(clay: f64, sand: f64, mean_depth: f
 #[cfg(test)]
 mod calc_ptf_oosterveld1980_wilting_point_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn table_1_loamy_sand() {
-        let result = calc_ptf_oosterveld1980_wilting_point(6.6f64, 86.3f64, 105f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_table_1_loamy_sand ((6.6f64 , 86.3f64 , 105f64 ,) , [1.3942f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_oosterveld1980_wilting_point(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            1.3942f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
     }
 }
@@ -240,18 +232,16 @@ pub fn calc_ptf_oosterveld1980_available_water(clay: f64, sand: f64, mean_depth:
 #[cfg(test)]
 mod calc_ptf_oosterveld1980_available_water_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn table_1_loamy_sand() {
-        let result = calc_ptf_oosterveld1980_available_water(6.6f64, 86.3f64, 105f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_table_1_loamy_sand ((6.6f64 , 86.3f64 , 105f64 ,) , [6.75287947394088f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_oosterveld1980_available_water(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            6.75287947394088f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
     }
 }

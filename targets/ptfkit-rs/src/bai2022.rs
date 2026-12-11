@@ -50,18 +50,16 @@ pub fn calc_ptf_bai2022_bulk_density(sand: f64, slope: f64, clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_bai2022_bulk_density_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn mean_texture_interior_slope() {
-        let result = calc_ptf_bai2022_bulk_density(18.13f64, 0.9f64, 17.2f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_mean_texture_interior_slope ((18.13f64 , 0.9f64 , 17.2f64 ,) , [1.13782f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_bai2022_bulk_density(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            1.13782f64,
-            0.001f64,
-            0f64,
-            "dry_bulk_density",
-            "gram_per_cubic_centimeter",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
     }
 }
@@ -176,54 +174,38 @@ pub fn calc_ptf_bai2022(
 #[cfg(test)]
 mod calc_ptf_bai2022_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn mean_texture_positive_transforms() {
-        let result = calc_ptf_bai2022(18.13f64, 64.67f64, 17.2f64, 100f64, 500f64, 0.9f64, 1000f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_mean_texture_positive_transforms ((18.13f64 , 64.67f64 , 17.2f64 , 100f64 , 500f64 , 0.9f64 , 1000f64 ,) , [0.011921759728631647f64 , 1.7433930000000002f64 , 0.09204291885824034f64 , 0.4984116325806734f64 , 0.02655529995752791f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 5]) {
+        let result = calc_ptf_bai2022(
+            inputs.0, inputs.1, inputs.2, inputs.3, inputs.4, inputs.5, inputs.6,
+        );
+        assertables::assert_in_delta!(
             result.alpha,
-            0.011921759728631647f64,
-            0.00001f64,
-            0f64,
-            "van_genuchten_alpha",
-            "inverse_centimeter",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.00001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.n,
-            1.7433930000000002f64,
-            0.001f64,
-            0f64,
-            "van_genuchten_n",
-            "dimensionless",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_r,
-            0.09204291885824034f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_s,
-            0.4984116325806734f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.k_sat,
-            0.02655529995752791f64,
-            0.00001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_minute",
-            "registry",
+            expected[4],
+            resolved_tolerance(expected[4], 0.00001f64, 0.01f64)
         );
     }
 }

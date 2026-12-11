@@ -78,27 +78,21 @@ pub fn calc_ptf_dharumarajan2019_nkp(
 #[cfg(test)]
 mod calc_ptf_dharumarajan2019_nkp_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn northern_study_mean_case() {
-        let result = calc_ptf_dharumarajan2019_nkp(43.2f64, 39.8f64, 33.6f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_northern_study_mean_case ((43.2f64 , 39.8f64 , 33.6f64 ,) , [29.7912f64 , 18.9276f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 2]) {
+        let result = calc_ptf_dharumarajan2019_nkp(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result.field_capacity,
-            29.7912f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.permanent_wilting_point,
-            18.9276f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.1f64, 0f64)
         );
     }
 }
@@ -145,27 +139,21 @@ pub fn calc_ptf_dharumarajan2019_nkp_clay(clay: f64) -> Dharumarajan2019WaterRet
 #[cfg(test)]
 mod calc_ptf_dharumarajan2019_nkp_clay_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn northern_study_mean_clay_case() {
-        let result = calc_ptf_dharumarajan2019_nkp_clay(43.2f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64,);
+    #[rstest::rstest]
+    # [case :: yaml_northern_study_mean_clay_case ((43.2f64 ,) , [30.2832f64 , 19.157f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 2]) {
+        let result = calc_ptf_dharumarajan2019_nkp_clay(inputs.0);
+        assertables::assert_in_delta!(
             result.field_capacity,
-            30.2832f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.permanent_wilting_point,
-            19.157f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.1f64, 0f64)
         );
     }
 }
@@ -218,27 +206,21 @@ pub fn calc_ptf_dharumarajan2019_skp(
 #[cfg(test)]
 mod calc_ptf_dharumarajan2019_skp_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn southern_study_mean_case() {
-        let result = calc_ptf_dharumarajan2019_skp(31.5f64, 53.5f64, 14.7f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_southern_study_mean_case ((31.5f64 , 53.5f64 , 14.7f64 ,) , [21.8169f64 , 11.3054f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 2]) {
+        let result = calc_ptf_dharumarajan2019_skp(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result.field_capacity,
-            21.8169f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.permanent_wilting_point,
-            11.3054f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.1f64, 0f64)
         );
     }
 }
@@ -283,27 +265,21 @@ pub fn calc_ptf_dharumarajan2019_skp_clay(clay: f64) -> Dharumarajan2019WaterRet
 #[cfg(test)]
 mod calc_ptf_dharumarajan2019_skp_clay_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn southern_study_mean_clay_case() {
-        let result = calc_ptf_dharumarajan2019_skp_clay(31.5f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64,);
+    #[rstest::rstest]
+    # [case :: yaml_southern_study_mean_clay_case ((31.5f64 ,) , [22.0255f64 , 11.503f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 2]) {
+        let result = calc_ptf_dharumarajan2019_skp_clay(inputs.0);
+        assertables::assert_in_delta!(
             result.field_capacity,
-            22.0255f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.permanent_wilting_point,
-            11.503f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.1f64, 0f64)
         );
     }
 }
@@ -344,18 +320,16 @@ pub fn calc_ptf_dharumarajan2019_infiltration(sand: f64, silt: f64, clay: f64) -
 #[cfg(test)]
 mod calc_ptf_dharumarajan2019_infiltration_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn balanced_texture_case() {
-        let result = calc_ptf_dharumarajan2019_infiltration(50f64, 20f64, 30f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_balanced_texture_case ((50f64 , 20f64 , 30f64 ,) , [18.45f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_dharumarajan2019_infiltration(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            18.45f64,
-            0.0001f64,
-            0.01f64,
-            "infiltration_rate",
-            "millimeter_per_hour",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
         );
     }
 }

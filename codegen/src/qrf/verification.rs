@@ -211,19 +211,9 @@ use support::collection;
                 if rust_cases {
                     writeln!(rust, "#[rstest::rstest]").unwrap();
                     for case in &resolved.verification_cases {
-                        let description: String = case
-                            .id
-                            .chars()
-                            .map(|ch| {
-                                if ch.is_ascii_alphanumeric() {
-                                    ch.to_ascii_lowercase()
-                                } else {
-                                    '_'
-                                }
-                            })
-                            .collect();
+                        let label = crate::targets::rust::verification_case_label(&case.id);
                         let (x, y) = case_values(case, ", ");
-                        writeln!(rust, "#[case::yaml_{description}([{x}], [{y}])]").unwrap();
+                        writeln!(rust, "#[case::{label}([{x}], [{y}])]").unwrap();
                     }
                     writeln!(
                         rust,

@@ -135,99 +135,61 @@ pub fn calc_ptf_saxton2006(sand: f64, clay: f64, organic_matter: f64) -> Saxton2
 #[cfg(test)]
 mod calc_ptf_saxton2006_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn table_3_sand() {
-        let result = calc_ptf_saxton2006(0.88f64, 0.05f64, 2.5f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_table_3_sand ((0.88f64 , 0.05f64 , 2.5f64 ,) , [0.05022058f64 , 0.10282792364858702f64 , 0.46172240764858724f64 , 0.05260734364858702f64 , 0.5986789729513293f64 , 0.00018076452552206025f64 , 5.325903100453899f64 , 0.18776158355467926f64 , 108.1478278507403f64 , 1.4264356197312436f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 10]) {
+        let result = calc_ptf_saxton2006(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result.theta_1500,
-            0.05022058f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_33,
-            0.10282792364858702f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_s,
-            0.46172240764858724f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.plant_available_water,
-            0.05260734364858702f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.air_entry_tension,
-            0.5986789729513293f64,
-            0.01f64,
-            0f64,
-            "matric_potential",
-            "kilopascal",
-            "registry",
+            expected[4],
+            resolved_tolerance(expected[4], 0.01f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.retention_a,
-            0.00018076452552206025f64,
-            0.000000001f64,
-            0.01f64,
-            "retention_coefficient_a",
-            "kilopascal",
-            "registry",
+            expected[5],
+            resolved_tolerance(expected[5], 0.000000001f64, 0.01f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.retention_b,
-            5.325903100453899f64,
-            0.001f64,
-            0f64,
-            "retention_coefficient_b",
-            "dimensionless",
-            "registry",
+            expected[6],
+            resolved_tolerance(expected[6], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.conductivity_lambda,
-            0.18776158355467926f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
+            expected[7],
+            resolved_tolerance(expected[7], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.saturated_conductivity,
-            108.1478278507403f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "millimeter_per_hour",
-            "registry",
+            expected[8],
+            resolved_tolerance(expected[8], 0.0001f64, 0.01f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.normal_density,
-            1.4264356197312436f64,
-            0.001f64,
-            0f64,
-            "dry_bulk_density",
-            "gram_per_cubic_centimeter",
-            "registry",
+            expected[9],
+            resolved_tolerance(expected[9], 0.001f64, 0f64)
         );
     }
 }
@@ -290,50 +252,31 @@ pub fn calc_ptf_saxton2006_density(
 #[cfg(test)]
 mod calc_ptf_saxton2006_density_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn table_3_sand_compacted() {
-        let result = calc_ptf_saxton2006_density(
-            1.4264356197312436f64,
-            0.46172240764858724f64,
-            0.10282792364858702f64,
-            1.1f64,
-        );
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_table_3_sand_compacted ((1.4264356197312436f64 , 0.46172240764858724f64 , 0.10282792364858702f64 , 1.1f64 ,) , [1.569079181704368f64 , 0.407894648413446f64 , 0.09206237180155877f64 , 0.3158322766118873f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
+        let result = calc_ptf_saxton2006_density(inputs.0, inputs.1, inputs.2, inputs.3);
+        assertables::assert_in_delta!(
             result.adjusted_density,
-            1.569079181704368f64,
-            0.001f64,
-            0f64,
-            "dry_bulk_density",
-            "gram_per_cubic_centimeter",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.adjusted_theta_s,
-            0.407894648413446f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.adjusted_theta_33,
-            0.09206237180155877f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.adjusted_theta_s_minus_33,
-            0.3158322766118873f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
         );
     }
 }
@@ -372,22 +315,16 @@ pub fn calc_ptf_saxton2006_tension_dry(theta: f64, theta_1500: f64, theta_33: f6
 #[cfg(test)]
 mod calc_ptf_saxton2006_tension_dry_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn table_3_sand_midpoint() {
-        let result = calc_ptf_saxton2006_tension_dry(
-            0.07652425182429351f64,
-            0.05022058f64,
-            0.10282792364858702f64,
-        );
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_table_3_sand_midpoint ((0.07652425182429351f64 , 0.05022058f64 , 0.10282792364858702f64 ,) , [159.18094591362183f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_saxton2006_tension_dry(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            159.18094591362183f64,
-            0.01f64,
-            0f64,
-            "matric_potential",
-            "kilopascal",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.01f64, 0f64)
         );
     }
 }
@@ -429,23 +366,16 @@ pub fn calc_ptf_saxton2006_tension_wet(
 #[cfg(test)]
 mod calc_ptf_saxton2006_tension_wet_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn table_3_sand_theta_0_2() {
-        let result = calc_ptf_saxton2006_tension_wet(
-            0.2f64,
-            0.10282792364858702f64,
-            0.46172240764858724f64,
-            0.5986789729513293f64,
-        );
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_table_3_sand_theta_0_2 ((0.2f64 , 0.10282792364858702f64 , 0.46172240764858724f64 , 0.5986789729513293f64 ,) , [24.227216407352152f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_saxton2006_tension_wet(inputs.0, inputs.1, inputs.2, inputs.3);
+        assertables::assert_in_delta!(
             result,
-            24.227216407352152f64,
-            0.01f64,
-            0f64,
-            "matric_potential",
-            "kilopascal",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.01f64, 0f64)
         );
     }
 }
@@ -486,23 +416,16 @@ pub fn calc_ptf_saxton2006_conductivity(
 #[cfg(test)]
 mod calc_ptf_saxton2006_conductivity_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn table_3_sand_theta_0_3() {
-        let result = calc_ptf_saxton2006_conductivity(
-            0.3f64,
-            0.46172240764858724f64,
-            108.1478278507403f64,
-            0.18776158355467926f64,
-        );
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_table_3_sand_theta_0_3 ((0.3f64 , 0.46172240764858724f64 , 108.1478278507403f64 , 0.18776158355467926f64 ,) , [0.3003203142764693f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_saxton2006_conductivity(inputs.0, inputs.1, inputs.2, inputs.3);
+        assertables::assert_in_delta!(
             result,
-            0.3003203142764693f64,
-            0.0001f64,
-            0.01f64,
-            "unsaturated_hydraulic_conductivity",
-            "millimeter_per_hour",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
         );
     }
 }
@@ -572,50 +495,31 @@ pub fn calc_ptf_saxton2006_gravel(
 #[cfg(test)]
 mod calc_ptf_saxton2006_gravel_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn table_3_sand_twenty_percent_gravel() {
-        let result = calc_ptf_saxton2006_gravel(
-            0.2f64,
-            1.4264356197312436f64,
-            0.05260734364858702f64,
-            108.1478278507403f64,
-        );
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_table_3_sand_twenty_percent_gravel ((0.2f64 , 1.4264356197312436f64 , 0.05260734364858702f64 , 108.1478278507403f64 ,) , [0.11860834455314037f64 , 1.5715605653291098f64 , 0.04636767370708995f64 , 97.54880510583706f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
+        let result = calc_ptf_saxton2006_gravel(inputs.0, inputs.1, inputs.2, inputs.3);
+        assertables::assert_in_delta!(
             result.gravel_volume_fraction,
-            0.11860834455314037f64,
-            0.001f64,
-            0f64,
-            "gravel_volume_fraction",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.bulk_density,
-            1.5715605653291098f64,
-            0.001f64,
-            0f64,
-            "dry_bulk_density",
-            "gram_per_cubic_centimeter",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.bulk_plant_available_water,
-            0.04636767370708995f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.bulk_saturated_conductivity,
-            97.54880510583706f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "millimeter_per_hour",
-            "registry",
+            expected[3],
+            resolved_tolerance(expected[3], 0.0001f64, 0.01f64)
         );
     }
 }
@@ -669,27 +573,21 @@ pub fn calc_ptf_saxton2006_salinity(
 #[cfg(test)]
 mod calc_ptf_saxton2006_salinity_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn saline_partly_saturated_soil() {
-        let result = calc_ptf_saxton2006_salinity(4f64, 0.3f64, 0.46172240764858724f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_saline_partly_saturated_soil ((4f64 , 0.3f64 , 0.46172240764858724f64 ,) , [144f64 , 221.6267556713219f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 2]) {
+        let result = calc_ptf_saxton2006_salinity(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result.saturated_osmotic_potential,
-            144f64,
-            0.01f64,
-            0f64,
-            "osmotic_potential",
-            "kilopascal",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.01f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.osmotic_potential,
-            221.6267556713219f64,
-            0.01f64,
-            0f64,
-            "osmotic_potential",
-            "kilopascal",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.01f64, 0f64)
         );
     }
 }

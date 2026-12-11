@@ -90,139 +90,47 @@ pub fn calc_ptf_cosby1984_univariate(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn scalar_mid_texture() {
-        let result = calc_ptf_cosby1984_univariate(50f64, 30f64, 20f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_scalar_mid_texture ((50f64 , 30f64 , 20f64 ,) , [6.09f64 , 1.225f64 , - 0.119f64 , 42.6f64 , 2.34f64 , 0.5553f64 , 6.27f64])]
+    # [case :: yaml_scalar_sandy_texture ((80f64 , 15f64 , 5f64 ,) , [3.705f64 , 0.832f64 , 0.34f64 , 38.82f64 , 1.59f64 , 0.50715f64 , 7.365f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 7]) {
+        let result = calc_ptf_cosby1984_univariate(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result.mean_b,
-            6.09f64,
-            0.001f64,
-            0f64,
-            "campbell_b",
-            "dimensionless",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.mean_log_psi_s,
-            1.225f64,
-            0.001f64,
-            0f64,
-            "log_saturation_potential",
-            "reported_log_value",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.mean_log_k_sat,
-            -0.119f64,
-            0.001f64,
-            0f64,
-            "log_saturated_hydraulic_conductivity",
-            "reported_log_value",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.mean_theta_s,
-            42.6f64,
-            0.1f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_percent",
-            "registry",
+            expected[3],
+            resolved_tolerance(expected[3], 0.1f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.sd_b,
-            2.34f64,
-            0.001f64,
-            0f64,
-            "campbell_b",
-            "dimensionless",
-            "registry",
+            expected[4],
+            resolved_tolerance(expected[4], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.sd_log_k_sat,
-            0.5553f64,
-            0.001f64,
-            0f64,
-            "log_saturated_hydraulic_conductivity",
-            "reported_log_value",
-            "registry",
+            expected[5],
+            resolved_tolerance(expected[5], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.sd_theta_s,
-            6.27f64,
-            0.1f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_percent",
-            "registry",
-        );
-    }
-    #[test]
-    fn scalar_sandy_texture() {
-        let result = calc_ptf_cosby1984_univariate(80f64, 15f64, 5f64);
-        assert_close(
-            result.mean_b,
-            3.705f64,
-            0.001f64,
-            0f64,
-            "campbell_b",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.mean_log_psi_s,
-            0.832f64,
-            0.001f64,
-            0f64,
-            "log_saturation_potential",
-            "reported_log_value",
-            "registry",
-        );
-        assert_close(
-            result.mean_log_k_sat,
-            0.34f64,
-            0.001f64,
-            0f64,
-            "log_saturated_hydraulic_conductivity",
-            "reported_log_value",
-            "registry",
-        );
-        assert_close(
-            result.mean_theta_s,
-            38.82f64,
-            0.1f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_percent",
-            "registry",
-        );
-        assert_close(
-            result.sd_b,
-            1.59f64,
-            0.001f64,
-            0f64,
-            "campbell_b",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.sd_log_k_sat,
-            0.50715f64,
-            0.001f64,
-            0f64,
-            "log_saturated_hydraulic_conductivity",
-            "reported_log_value",
-            "registry",
-        );
-        assert_close(
-            result.sd_theta_s,
-            7.365f64,
-            0.1f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_percent",
-            "registry",
+            expected[6],
+            resolved_tolerance(expected[6], 0.1f64, 0f64)
         );
     }
 }

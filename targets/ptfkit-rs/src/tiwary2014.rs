@@ -51,18 +51,16 @@ pub fn calc_ptf_tiwary2014_igp(sand: f64, bulk_density: f64, esp: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_tiwary2014_igp_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn igp_saturated_conductivity_case() {
-        let result = calc_ptf_tiwary2014_igp(37.3f64, 1.674f64, 4.6f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_igp_saturated_conductivity_case ((37.3f64 , 1.674f64 , 4.6f64 ,) , [0.0000005103578f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_tiwary2014_igp(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            0.0000005103578f64,
-            0.0000000001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "meter_per_second",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.0000000001f64, 0.01f64)
         );
     }
 }
@@ -129,45 +127,32 @@ pub fn calc_ptf_tiwary2014_bsr(
 #[cfg(test)]
 mod calc_ptf_tiwary2014_bsr_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn black_soil_compatibility_case() {
-        let result = calc_ptf_tiwary2014_bsr(54.9f64, 7.6f64, 61.6f64, 7.3f64, 21.4f64, 3.32f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_black_soil_compatibility_case ((54.9f64 , 7.6f64 , 61.6f64 , 7.3f64 , 21.4f64 , 3.32f64 ,) , [41.1729f64 , 36.8273f64 , 21.6976f64 , 0.000005373367f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
+        let result =
+            calc_ptf_tiwary2014_bsr(inputs.0, inputs.1, inputs.2, inputs.3, inputs.4, inputs.5);
+        assertables::assert_in_delta!(
             result.w_33,
-            41.1729f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.w_100,
-            36.8273f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.1f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.w_1500,
-            21.6976f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.1f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.k_sat,
-            0.000005373367f64,
-            0.0000000001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "meter_per_second",
-            "registry",
+            expected[3],
+            resolved_tolerance(expected[3], 0.0000000001f64, 0.01f64)
         );
     }
 }

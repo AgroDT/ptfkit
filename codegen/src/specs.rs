@@ -1163,9 +1163,12 @@ functions:
             "{rust}"
         );
         assert!(rust.contains("predictor < 2.0f64"), "{rust}");
-        assert!(rust.contains("fn at_boundary"), "{rust}");
         assert!(
-            rust.contains("calc_ptf_tree_branch (Category :: Coarse , 2f64)"),
+            rust.contains("case :: yaml_at_boundary ((Category :: Coarse , 2f64 ,) , [2f64])"),
+            "{rust}"
+        );
+        assert!(
+            rust.contains("calc_ptf_tree_branch (inputs . 0 , inputs . 1)"),
             "{rust}"
         );
         snapbox::assert_data_eq!(rust, snapbox::file!["fixtures/expected/tree/branch.rs"]);

@@ -41,18 +41,16 @@ pub fn calc_ptf_rawls1982_theta_1500(clay: f64, organic_matter: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_rawls1982_theta_1500_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn loamy_sand() {
-        let result = calc_ptf_rawls1982_theta_1500(5.12f64, 0.1f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_loamy_sand ((5.12f64 , 0.1f64 ,) , [0.05318f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_rawls1982_theta_1500(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
             result,
-            0.05318f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
     }
 }
@@ -83,18 +81,16 @@ pub fn calc_ptf_rawls1982_theta_33(sand: f64, organic_matter: f64, theta_1500: f
 #[cfg(test)]
 mod calc_ptf_rawls1982_theta_33_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn loamy_sand_with_estimated_theta_1500() {
-        let result = calc_ptf_rawls1982_theta_33(85f64, 0.1f64, 0.05318f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_loamy_sand_with_estimated_theta_1500 ((85f64 , 0.1f64 , 0.05318f64 ,) , [0.1179896f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_rawls1982_theta_33(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            0.1179896f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
     }
 }
@@ -199,117 +195,71 @@ pub fn calc_ptf_rawls1982_full_wrc(
 #[cfg(test)]
 mod calc_ptf_rawls1982_full_wrc_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn loamy_sand() {
-        let result = calc_ptf_rawls1982_full_wrc(85f64, 0.66f64, 1.22f64, 0.091f64, 0.033f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_loamy_sand ((85f64 , 0.66f64 , 1.22f64 , 0.091f64 , 0.033f64 ,) , [0.247242f64 , 0.968738f64 , 0.145588f64 , 0.10483f64 , 0.091f64 , 0.075428f64 , 0.063192f64 , 0.052946f64 , 0.045826f64 , 0.041824f64 , 0.038932f64 , 0.033f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 12]) {
+        let result = calc_ptf_rawls1982_full_wrc(inputs.0, inputs.1, inputs.2, inputs.3, inputs.4);
+        assertables::assert_in_delta!(
             result.theta_4,
-            0.247242f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_7,
-            0.968738f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_10,
-            0.145588f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_20,
-            0.10483f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_33,
-            0.091f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[4],
+            resolved_tolerance(expected[4], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_60,
-            0.075428f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[5],
+            resolved_tolerance(expected[5], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_100,
-            0.063192f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[6],
+            resolved_tolerance(expected[6], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_200,
-            0.052946f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[7],
+            resolved_tolerance(expected[7], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_400,
-            0.045826f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[8],
+            resolved_tolerance(expected[8], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_700,
-            0.041824f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[9],
+            resolved_tolerance(expected[9], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_1000,
-            0.038932f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[10],
+            resolved_tolerance(expected[10], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_1500,
-            0.033f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[11],
+            resolved_tolerance(expected[11], 0.001f64, 0f64)
         );
     }
 }

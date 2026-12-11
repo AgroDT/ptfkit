@@ -67,36 +67,26 @@ pub fn calc_ptf_beniaich2023_slr1(clay: f64) -> Beniaich2023PTFResult {
 #[cfg(test)]
 mod calc_ptf_beniaich2023_slr1_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn representative_case() {
-        let result = calc_ptf_beniaich2023_slr1(20f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64,);
+    #[rstest::rstest]
+    # [case :: yaml_representative_case ((20f64 ,) , [0.57427f64 , 0.17577f64 , 0.09621f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 3]) {
+        let result = calc_ptf_beniaich2023_slr1(inputs.0);
+        assertables::assert_in_delta!(
             result.water_saturation,
-            0.57427f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_field_capacity,
-            0.17577f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_wilting_point,
-            0.09621f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
     }
 }
@@ -138,36 +128,26 @@ pub fn calc_ptf_beniaich2023_slr2(silt: f64) -> Beniaich2023PTFResult {
 #[cfg(test)]
 mod calc_ptf_beniaich2023_slr2_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn representative_case() {
-        let result = calc_ptf_beniaich2023_slr2(30f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64,);
+    #[rstest::rstest]
+    # [case :: yaml_representative_case ((30f64 ,) , [0.68478f64 , 0.24878f64 , 0.16131f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 3]) {
+        let result = calc_ptf_beniaich2023_slr2(inputs.0);
+        assertables::assert_in_delta!(
             result.water_saturation,
-            0.68478f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_field_capacity,
-            0.24878f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_wilting_point,
-            0.16131f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
     }
 }
@@ -209,36 +189,26 @@ pub fn calc_ptf_beniaich2023_slr3(sand: f64) -> Beniaich2023PTFResult {
 #[cfg(test)]
 mod calc_ptf_beniaich2023_slr3_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn representative_case() {
-        let result = calc_ptf_beniaich2023_slr3(50f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64,);
+    #[rstest::rstest]
+    # [case :: yaml_representative_case ((50f64 ,) , [0.6007f64 , 0.1848f64 , 0.11077f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 3]) {
+        let result = calc_ptf_beniaich2023_slr3(inputs.0);
+        assertables::assert_in_delta!(
             result.water_saturation,
-            0.6007f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_field_capacity,
-            0.1848f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_wilting_point,
-            0.11077f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
     }
 }
@@ -282,36 +252,26 @@ pub fn calc_ptf_beniaich2023_slr4(clay: f64, silt: f64) -> Beniaich2023PTFResult
 #[cfg(test)]
 mod calc_ptf_beniaich2023_slr4_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn representative_case() {
-        let result = calc_ptf_beniaich2023_slr4(20f64, 30f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_case ((20f64 , 30f64 ,) , [0.74501f64 , 0.30678f64 , 0.19915f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 3]) {
+        let result = calc_ptf_beniaich2023_slr4(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
             result.water_saturation,
-            0.74501f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_field_capacity,
-            0.30678f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_wilting_point,
-            0.19915f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
     }
 }
@@ -355,36 +315,26 @@ pub fn calc_ptf_beniaich2023_slr5(clay: f64, silt: f64) -> Beniaich2023PTFResult
 #[cfg(test)]
 mod calc_ptf_beniaich2023_slr5_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn representative_case() {
-        let result = calc_ptf_beniaich2023_slr5(20f64, 40f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_case ((20f64 , 40f64 ,) , [0.68578f64 , 0.241875f64 , 0.16176f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 3]) {
+        let result = calc_ptf_beniaich2023_slr5(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
             result.water_saturation,
-            0.68578f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_field_capacity,
-            0.241875f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_wilting_point,
-            0.16176f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
     }
 }
@@ -426,36 +376,26 @@ pub fn calc_ptf_beniaich2023_slr6(soil_organic_matter: f64) -> Beniaich2023PTFRe
 #[cfg(test)]
 mod calc_ptf_beniaich2023_slr6_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn representative_case() {
-        let result = calc_ptf_beniaich2023_slr6(2f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64,);
+    #[rstest::rstest]
+    # [case :: yaml_representative_case ((2f64 ,) , [0.66749f64 , 0.24009f64 , 0.15562f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 3]) {
+        let result = calc_ptf_beniaich2023_slr6(inputs.0);
+        assertables::assert_in_delta!(
             result.water_saturation,
-            0.66749f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_field_capacity,
-            0.24009f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_wilting_point,
-            0.15562f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
     }
 }
@@ -506,36 +446,26 @@ pub fn calc_ptf_beniaich2023_mlr1(
 #[cfg(test)]
 mod calc_ptf_beniaich2023_mlr1_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn representative_case() {
-        let result = calc_ptf_beniaich2023_mlr1(30f64, 50f64, 2f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_case ((30f64 , 50f64 , 2f64 ,) , [0.56266f64 , 0.17238f64 , 0.09366f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 3]) {
+        let result = calc_ptf_beniaich2023_mlr1(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result.water_saturation,
-            0.56266f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_field_capacity,
-            0.17238f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_wilting_point,
-            0.09366f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
     }
 }
@@ -581,36 +511,26 @@ pub fn calc_ptf_beniaich2023_mlr2(sand: f64, soil_organic_matter: f64) -> Beniai
 #[cfg(test)]
 mod calc_ptf_beniaich2023_mlr2_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn representative_case() {
-        let result = calc_ptf_beniaich2023_mlr2(50f64, 2f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_case ((50f64 , 2f64 ,) , [0.58954f64 , 0.18025f64 , 0.10825f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 3]) {
+        let result = calc_ptf_beniaich2023_mlr2(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
             result.water_saturation,
-            0.58954f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_field_capacity,
-            0.18025f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_wilting_point,
-            0.10825f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
     }
 }
@@ -656,36 +576,26 @@ pub fn calc_ptf_beniaich2023_mlr3(silt: f64, soil_organic_matter: f64) -> Beniai
 #[cfg(test)]
 mod calc_ptf_beniaich2023_mlr3_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn representative_case() {
-        let result = calc_ptf_beniaich2023_mlr3(30f64, 2f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_case ((30f64 , 2f64 ,) , [0.67031f64 , 0.24275f64 , 0.15755f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 3]) {
+        let result = calc_ptf_beniaich2023_mlr3(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
             result.water_saturation,
-            0.67031f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_field_capacity,
-            0.24275f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_wilting_point,
-            0.15755f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
     }
 }
@@ -731,36 +641,26 @@ pub fn calc_ptf_beniaich2023_mlr4(clay: f64, soil_organic_matter: f64) -> Beniai
 #[cfg(test)]
 mod calc_ptf_beniaich2023_mlr4_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn representative_case() {
-        let result = calc_ptf_beniaich2023_mlr4(20f64, 2f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_case ((20f64 , 2f64 ,) , [0.5589f64 , 0.16859f64 , 0.09157f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 3]) {
+        let result = calc_ptf_beniaich2023_mlr4(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
             result.water_saturation,
-            0.5589f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_field_capacity,
-            0.16859f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_wilting_point,
-            0.09157f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
     }
 }
@@ -811,36 +711,26 @@ pub fn calc_ptf_beniaich2023_mlr5(
 #[cfg(test)]
 mod calc_ptf_beniaich2023_mlr5_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn representative_case() {
-        let result = calc_ptf_beniaich2023_mlr5(20f64, 30f64, 2f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_case ((20f64 , 30f64 , 2f64 ,) , [0.56229f64 , 0.172f64 , 0.09379f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 3]) {
+        let result = calc_ptf_beniaich2023_mlr5(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result.water_saturation,
-            0.56229f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_field_capacity,
-            0.172f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_wilting_point,
-            0.09379f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
     }
 }

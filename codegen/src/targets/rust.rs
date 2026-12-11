@@ -256,7 +256,7 @@ fn module_tokens(
         &ir.variables,
         define_output,
     )?;
-    let tests = verification_test_tokens(resolved, unique_test_module);
+    let tests = verification_test_tokens(resolved, unique_test_module, &input_types);
     Ok(quote! {
         #definition
 
@@ -1010,75 +1010,89 @@ fn power_tokens(
     }
 }
 
-fn verification_test_tokens(resolved: &CompiledFunction, unique_test_module: bool) -> TokenStream {
-    let function = format_ident!("{}", resolved.core.name);
-    let module = match unique_test_module {
-        true => format_ident!("{}_tests", resolved.core.name),
-        false => format_ident!("tests"),
-    };
-    let tests = resolved
-        .verification_cases
-        .iter()
-        .map(|case| {
-            let name = format_ident!("{}", case.id);
-            let values = case
-                .inputs
-                .iter()
-                .map(|value| match value {
-                    CompiledInput::Number(value) => {
-                        let value = Literal::f64_suffixed(*value);
-                        quote!(#value)
-                    }
-                    CompiledInput::Enum {
-                        enum_type,
-                        member_name,
-                        ..
-                    } => {
-                        let enum_name = enum_type_tokens(enum_type);
-                        let member_name = format_ident!("{}", member_name.to_case(Case::Pascal));
-                        quote!(#enum_name::#member_name)
-                    }
-                })
-                .collect::<Vec<_>>();
-            let assertion_for = |actual: TokenStream,
-                                 expected: &f64,
-                                 tolerance: &crate::model::CompiledTolerance| {
-                let expected = Literal::f64_suffixed(*expected);
-                let absolute = Literal::f64_suffixed(tolerance.absolute);
-                let relative = Literal::f64_suffixed(tolerance.relative);
-                let quantity = Literal::string(&tolerance.quantity);
-                let unit = Literal::string(&tolerance.unit);
-                let source = match &tolerance.source {
-                    crate::model::ToleranceSource::Registry => "registry".to_owned(),
-                    crate::model::ToleranceSource::SourceOverride(location) => {
-                        format!("source override: {location}")
-                    }
-                };
-                let source = Literal::string(&source);
-                quote!(assert_close(#actual, #expected, #absolute, #relative, #quantity, #unit, #source);)
-            };
-            let assertions = match &resolved.core.output {
-                Output::Scalar => assertion_for(
-                    quote!(result),
-                    &case.expected[0],
-                    &resolved.output_tolerances[0],
-                ),
-                Output::Struct(fields) => {
-                    let assertions = fields
-                        .iter()
-                        .zip(&case.expected)
-                        .zip(&resolved.output_tolerances)
-                        .map(|((field, expected), tolerance)| {
-                            let field = format_ident!("{field}");
-                            assertion_for(quote!(result.#field), expected, tolerance)
-                        });
-                    quote!(#(#assertions)*)
-                }
-            };
-            quote!(#[test] fn #name() { let result = #function(#(#values),*); #assertions })
+pub(crate) fn verification_case_label(id: &str) -> String {
+    let description: String = id
+        .chars()
+        .map(|ch| {
+            if ch.is_ascii_alphanumeric() {
+                ch.to_ascii_lowercase()
+            } else {
+                '_'
+            }
         })
-        .collect::<Vec<_>>();
-    quote! { #[cfg(test)] mod #module { use super::*; use crate::test_support::assert_close; #(#tests)* } }
+        .collect();
+    format!("yaml_{description}")
+}
+
+fn verification_test_tokens(
+    resolved: &CompiledFunction,
+    unique_test_module: bool,
+    input_types: &[TokenStream],
+) -> TokenStream {
+    if resolved.verification_cases.is_empty() {
+        return TokenStream::new();
+    }
+    let function = format_ident!("{}", resolved.core.name);
+    let module = if unique_test_module {
+        format_ident!("{}_tests", resolved.core.name)
+    } else {
+        format_ident!("tests")
+    };
+    let cases = resolved.verification_cases.iter().map(|case| {
+        let label = format_ident!("{}", verification_case_label(&case.id));
+        let values = case.inputs.iter().map(|value| match value {
+            CompiledInput::Number(value) => {
+                let value = Literal::f64_suffixed(*value);
+                quote!(#value)
+            }
+            CompiledInput::Enum {
+                enum_type,
+                member_name,
+                ..
+            } => {
+                let enum_name = enum_type_tokens(enum_type);
+                let member_name = format_ident!("{}", member_name.to_case(Case::Pascal));
+                quote!(#enum_name::#member_name)
+            }
+        });
+        let expected = case.expected.iter().map(|v| Literal::f64_suffixed(*v));
+        quote!(#[case::#label((#(#values,)*), [#(#expected),*])])
+    });
+    let args = (0..input_types.len()).map(Literal::usize_unsuffixed);
+    let output_count = Literal::usize_unsuffixed(resolved.output_tolerances.len());
+    let assertions = resolved.output_tolerances.iter().enumerate().map(|(i, tolerance)| {
+        let actual = match &resolved.core.output {
+            Output::Scalar => quote!(result),
+            Output::Struct(fields) => {
+                let field = format_ident!("{}", fields[i]);
+                quote!(result.#field)
+            }
+        };
+        let index = Literal::usize_unsuffixed(i);
+        let absolute = Literal::f64_suffixed(tolerance.absolute);
+        let relative = Literal::f64_suffixed(tolerance.relative);
+        quote! {
+            assertables::assert_in_delta!(
+                #actual, expected[#index], resolved_tolerance(expected[#index], #absolute, #relative)
+            );
+        }
+    });
+    quote! {
+        #[cfg(test)]
+        mod #module {
+            use super::*;
+            use crate::test_support::compare::resolved_tolerance;
+
+            type Inputs = (#(#input_types,)*);
+
+            #[rstest::rstest]
+            #(#cases)*
+            fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; #output_count]) {
+                let result = #function(#(inputs.#args),*);
+                #(#assertions)*
+            }
+        }
+    }
 }
 
 fn render_tokens(module_docs: TokenStream, tokens: TokenStream) -> String {
