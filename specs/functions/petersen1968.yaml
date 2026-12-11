@@ -1,0 +1,1277 @@
+source:
+  summary: "Petersen et al. (1968), Pennsylvania retention and available-moisture estimates."
+  citation_apa: "Petersen, G. W., Cunningham, R. L., & Matelski, R. P. (1968). Moisture characteristics of Pennsylvania soils: I. Moisture retention as related to texture. Soil Science Society of America Proceedings, 32, 271-275."
+  doi: null
+scope:
+  territory: "Pennsylvania, USA; samples collected from 27 counties."
+  dataset: "1,267 surface and subsoil samples for Table 1 class means; 232 selected samples with equal textural-class representation for Figure 2."
+$defs:
+  sand:
+    name: "sand"
+    symbol: "Sand"
+    unit: "%"
+    domain: null
+    description: "Sand content by weight."
+  silt:
+    name: "silt"
+    symbol: "Silt"
+    unit: "%"
+    domain: null
+    description: "Silt content by weight."
+  clay:
+    name: "clay"
+    symbol: "Clay"
+    unit: "%"
+    domain: null
+    description: "Clay content by weight."
+  coarse_fragments:
+    name: "coarse_fragments"
+    symbol: "CF"
+    unit: "%"
+    domain: null
+    description: "Coarse-fragment content by weight."
+  bulk_density:
+    name: "bulk_density"
+    symbol: "BD"
+    unit: "g/cc"
+    domain: null
+    description: "Bulk density measured on core samples."
+  water_content_third_atm:
+    name: "water_content_third_atm"
+    symbol: "W_1/3"
+    unit: "%"
+    domain: null
+    description: "Water content of undisturbed cores equilibrated at 1/3 atm tension, in percent by volume."
+  Petersen1968WaterContents:
+    type: "record"
+    name: "Petersen1968WaterContents"
+    fields:
+      - name: "water_content_third_atm"
+        quantity: "volumetric_water_content"
+        symbol: "W_1/3"
+        unit: "volume_percent"
+        reported_unit: "%"
+        domain: null
+        description: "Water content at 1/3 atm tension, in percent by volume."
+      - name: "water_content_15_atm"
+        quantity: "volumetric_water_content"
+        symbol: "W_15"
+        unit: "volume_percent"
+        reported_unit: "%"
+        domain: null
+        description: "Water content at 15 atm tension, in percent by volume."
+      - name: "available_water_capacity"
+        quantity: "available_water_capacity"
+        symbol: "W_A"
+        unit: "volume_percent"
+        reported_unit: "%"
+        domain: null
+        description: "Available soil moisture between 1/3 and 15 atm tension, in percent by volume."
+  available_water_capacity:
+    type: "scalar"
+    name: "available_water_capacity"
+    quantity: "available_water_capacity"
+    symbol: "W_A"
+    unit: "volume_percent"
+    reported_unit: "%"
+    domain: null
+    description: "Available soil moisture between 1/3 and 15 atm tension, in percent by volume."
+  Petersen1968UsdaTextureClass:
+    type: "enum"
+    description: "Table 1 textural classes for the USDA Textural Classification."
+    values:
+      - name: "sand"
+        value: "Sand"
+      - name: "loamy_sand"
+        value: "Loamy sand"
+      - name: "sandy_loam"
+        value: "Sandy loam"
+      - name: "loam"
+        value: "Loam"
+      - name: "silt_loam"
+        value: "Silt loam"
+      - name: "silt"
+        value: "Silt"
+      - name: "sandy_clay_loam"
+        value: "Sandy clay loam"
+      - name: "clay_loam"
+        value: "Clay loam"
+      - name: "silty_clay_loam"
+        value: "Silty clay loam"
+      - name: "silty_clay"
+        value: "Silty clay"
+      - name: "clay"
+        value: "Clay"
+  mean_water_contents_by_usda_texture:
+    type: "lookup"
+    input:
+      $ref: "#/$defs/Petersen1968UsdaTextureClass"
+    output:
+      $ref: "#/$defs/Petersen1968WaterContents"
+    values:
+      - key: "sand"
+        value:
+          water_content_third_atm: 6.8
+          water_content_15_atm: 2.8
+          available_water_capacity: 4.0
+      - key: "loamy_sand"
+        value:
+          water_content_third_atm: 11.3
+          water_content_15_atm: 3.8
+          available_water_capacity: 7.5
+      - key: "sandy_loam"
+        value:
+          water_content_third_atm: 22.0
+          water_content_15_atm: 8.9
+          available_water_capacity: 13.1
+      - key: "loam"
+        value:
+          water_content_third_atm: 28.0
+          water_content_15_atm: 14.6
+          available_water_capacity: 13.4
+      - key: "silt_loam"
+        value:
+          water_content_third_atm: 32.3
+          water_content_15_atm: 14.4
+          available_water_capacity: 17.9
+      - key: "silt"
+        value:
+          water_content_third_atm: 27.7
+          water_content_15_atm: 10.7
+          available_water_capacity: 17.0
+      - key: "sandy_clay_loam"
+        value:
+          water_content_third_atm: 27.2
+          water_content_15_atm: 16.8
+          available_water_capacity: 10.4
+      - key: "clay_loam"
+        value:
+          water_content_third_atm: 32.7
+          water_content_15_atm: 21.2
+          available_water_capacity: 11.5
+      - key: "silty_clay_loam"
+        value:
+          water_content_third_atm: 35.2
+          water_content_15_atm: 20.7
+          available_water_capacity: 14.5
+      - key: "silty_clay"
+        value:
+          water_content_third_atm: 38.9
+          water_content_15_atm: 26.8
+          available_water_capacity: 12.1
+      - key: "clay"
+        value:
+          water_content_third_atm: 40.2
+          water_content_15_atm: 29.2
+          available_water_capacity: 11.0
+  Petersen1968FamilyTextureClass:
+    type: "enum"
+    description: "Table 1 textural classes for the family grouping within the New Classification System."
+    values:
+      - name: "sandy"
+        value: "Sandy"
+      - name: "coarse_loamy"
+        value: "Coarse loamy"
+      - name: "fine_loamy"
+        value: "Fine loamy"
+      - name: "coarse_silty"
+        value: "Coarse silty"
+      - name: "fine_silty"
+        value: "Fine silty"
+      - name: "fine_clayey"
+        value: "Fine clayey"
+      - name: "very_fine_clayey"
+        value: "Very fine clayey"
+  mean_water_contents_by_family_texture:
+    type: "lookup"
+    input:
+      $ref: "#/$defs/Petersen1968FamilyTextureClass"
+    output:
+      $ref: "#/$defs/Petersen1968WaterContents"
+    values:
+      - key: "sandy"
+        value:
+          water_content_third_atm: 10.6
+          water_content_15_atm: 3.4
+          available_water_capacity: 7.2
+      - key: "coarse_loamy"
+        value:
+          water_content_third_atm: 26.2
+          water_content_15_atm: 10.9
+          available_water_capacity: 15.3
+      - key: "fine_loamy"
+        value:
+          water_content_third_atm: 31.1
+          water_content_15_atm: 17.3
+          available_water_capacity: 13.8
+      - key: "coarse_silty"
+        value:
+          water_content_third_atm: 33.9
+          water_content_15_atm: 11.9
+          available_water_capacity: 22.0
+      - key: "fine_silty"
+        value:
+          water_content_third_atm: 34.9
+          water_content_15_atm: 17.5
+          available_water_capacity: 17.4
+      - key: "fine_clayey"
+        value:
+          water_content_third_atm: 37.4
+          water_content_15_atm: 25.2
+          available_water_capacity: 12.2
+      - key: "very_fine_clayey"
+        value:
+          water_content_third_atm: 42.3
+          water_content_15_atm: 31.0
+          available_water_capacity: 11.3
+functions:
+  - name: "calc_ptf_petersen1968_clay"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_clay"
+      result_class: "Petersen1968WaterContents"
+      summary: "Estimate 1/3-atm and 15-atm water contents and available moisture from clay."
+    scope:
+      prediction_target: "Volumetric water contents at 1/3 and 15 atm tension and their difference."
+      models:
+        h_theta: "Figure 3 quadratic regressions"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/clay"
+    outputs:
+      $ref: "#/$defs/Petersen1968WaterContents"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Water contents are percent by volume; clay is percent by weight."
+        - "The paper explicitly permits obtaining available soil moisture by subtracting the two quadratic estimates."
+      warnings:
+        - "The article provides no explicit numerical calibration range; Figure 3 displays clay contents through 70%."
+        - "The regressions are estimates and may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "clay_squared"
+          expr: "clay * clay"
+        - name: "water_content_third_atm"
+          expr: "11.83 + .96 * clay - .008 * clay_squared"
+        - name: "water_content_15_atm"
+          expr: "1.74 + .76 * clay - .005 * clay_squared"
+        - name: "available_water_capacity"
+          expr: "water_content_third_atm - water_content_15_atm"
+  - name: "calc_ptf_petersen1968_usda_means"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_usda_means"
+      result_class: "Petersen1968WaterContents"
+      summary: "Return published mean water contents for a usda textural class."
+    scope:
+      prediction_target: "Table 1 class-mean volumetric retention and available soil moisture."
+      models:
+        h_theta: "Published class means"
+        k_h: null
+    inputs:
+      - name: "texture"
+        $ref: "#/$defs/Petersen1968UsdaTextureClass"
+    outputs:
+      $ref: "#/$defs/Petersen1968WaterContents"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Table 1, p. 272; all three outputs are percent by volume."
+      warnings:
+        - "These are class averages and may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "water_contents"
+          lookup:
+            table:
+              $ref: "#/$defs/mean_water_contents_by_usda_texture"
+            key: "texture"
+  - name: "calc_ptf_petersen1968_family_means"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_family_means"
+      result_class: "Petersen1968WaterContents"
+      summary: "Return published mean water contents for a family textural class."
+    scope:
+      prediction_target: "Table 1 class-mean volumetric retention and available soil moisture."
+      models:
+        h_theta: "Published class means"
+        k_h: null
+    inputs:
+      - name: "texture"
+        $ref: "#/$defs/Petersen1968FamilyTextureClass"
+    outputs:
+      $ref: "#/$defs/Petersen1968WaterContents"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Table 1, p. 272; all three outputs are percent by volume."
+      warnings:
+        - "These are class averages and may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "water_contents"
+          lookup:
+            table:
+              $ref: "#/$defs/mean_water_contents_by_family_texture"
+            key: "texture"
+  - name: "calc_ptf_petersen1968_table3_usda_loamy_sand"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table3_usda_loamy_sand"
+      result_class: null
+      summary: "Estimate available moisture for Loamy sand (usda) using Table 3."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Loamy sand, USDA Textural Classification."
+      models:
+        h_theta: "Table 3 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/sand"
+      - $ref: "#/$defs/clay"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Loamy sand class in the USDA Textural Classification."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "40.7 - .38 * sand - .63 * clay"
+  - name: "calc_ptf_petersen1968_table3_usda_sandy_loam"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table3_usda_sandy_loam"
+      result_class: null
+      summary: "Estimate available moisture for Sandy loam (usda) using Table 3."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Sandy loam, USDA Textural Classification."
+      models:
+        h_theta: "Table 3 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/silt"
+      - $ref: "#/$defs/bulk_density"
+      - $ref: "#/$defs/clay"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Sandy loam class in the USDA Textural Classification."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+        - "Table 3 notes that bulk density and clay coefficients are exceptions to the highly significant independent variables."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "13.9 + .40 * silt - 8.13 * bulk_density + .17 * clay"
+  - name: "calc_ptf_petersen1968_table3_usda_loam"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table3_usda_loam"
+      result_class: null
+      summary: "Estimate available moisture for Loam (usda) using Table 3."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Loam, USDA Textural Classification."
+      models:
+        h_theta: "Table 3 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/bulk_density"
+      - $ref: "#/$defs/coarse_fragments"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Loam class in the USDA Textural Classification."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "31.5 - 10.50 * bulk_density - .05 * coarse_fragments"
+  - name: "calc_ptf_petersen1968_table3_usda_silt_loam"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table3_usda_silt_loam"
+      result_class: null
+      summary: "Estimate available moisture for Silt loam (usda) using Table 3."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Silt loam, USDA Textural Classification."
+      models:
+        h_theta: "Table 3 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/silt"
+      - $ref: "#/$defs/bulk_density"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Silt loam class in the USDA Textural Classification."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "12.1 + .26 * silt - 6.80 * bulk_density"
+  - name: "calc_ptf_petersen1968_table3_usda_sandy_clay_loam"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table3_usda_sandy_clay_loam"
+      result_class: null
+      summary: "Estimate available moisture for Sandy clay loam (usda) using Table 3."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Sandy clay loam, USDA Textural Classification."
+      models:
+        h_theta: "Table 3 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/bulk_density"
+      - $ref: "#/$defs/clay"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Sandy clay loam class in the USDA Textural Classification."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "99.3 - 32.69 * bulk_density - 1.56 * clay"
+  - name: "calc_ptf_petersen1968_table3_usda_clay_loam"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table3_usda_clay_loam"
+      result_class: null
+      summary: "Estimate available moisture for Clay loam (usda) using Table 3."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Clay loam, USDA Textural Classification."
+      models:
+        h_theta: "Table 3 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/bulk_density"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Clay loam class in the USDA Textural Classification."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "41.3 - 19.07 * bulk_density"
+  - name: "calc_ptf_petersen1968_table3_usda_silty_clay_loam"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table3_usda_silty_clay_loam"
+      result_class: null
+      summary: "Estimate available moisture for Silty clay loam (usda) using Table 3."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Silty clay loam, USDA Textural Classification."
+      models:
+        h_theta: "Table 3 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/bulk_density"
+      - $ref: "#/$defs/silt"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Silty clay loam class in the USDA Textural Classification."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "31.0 - 23.65 * bulk_density + .34 * silt"
+  - name: "calc_ptf_petersen1968_table3_usda_silty_clay"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table3_usda_silty_clay"
+      result_class: null
+      summary: "Estimate available moisture for Silty clay (usda) using Table 3."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Silty clay, USDA Textural Classification."
+      models:
+        h_theta: "Table 3 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/bulk_density"
+      - $ref: "#/$defs/clay"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Silty clay class in the USDA Textural Classification."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "60.9 - 22.40 * bulk_density - .35 * clay"
+  - name: "calc_ptf_petersen1968_table3_usda_clay"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table3_usda_clay"
+      result_class: null
+      summary: "Estimate available moisture for Clay (usda) using Table 3."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Clay, USDA Textural Classification."
+      models:
+        h_theta: "Table 3 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/bulk_density"
+      - $ref: "#/$defs/silt"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Clay class in the USDA Textural Classification."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "37.8 - 23.52 * bulk_density + .22 * silt"
+  - name: "calc_ptf_petersen1968_table3_family_sandy"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table3_family_sandy"
+      result_class: null
+      summary: "Estimate available moisture for Sandy (family) using Table 3."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Sandy, family grouping within the New Classification System."
+      models:
+        h_theta: "Table 3 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/sand"
+      - $ref: "#/$defs/clay"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Sandy class in the family grouping within the New Classification System."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "40.2 - .37 * sand - .66 * clay"
+  - name: "calc_ptf_petersen1968_table3_family_coarse_loamy"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table3_family_coarse_loamy"
+      result_class: null
+      summary: "Estimate available moisture for Coarse loamy (family) using Table 3."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Coarse loamy, family grouping within the New Classification System."
+      models:
+        h_theta: "Table 3 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/silt"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Coarse loamy class in the family grouping within the New Classification System."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "7.6 + .18 * silt"
+  - name: "calc_ptf_petersen1968_table3_family_fine_loamy"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table3_family_fine_loamy"
+      result_class: null
+      summary: "Estimate available moisture for Fine loamy (family) using Table 3."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Fine loamy, family grouping within the New Classification System."
+      models:
+        h_theta: "Table 3 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/bulk_density"
+      - $ref: "#/$defs/silt"
+      - $ref: "#/$defs/clay"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Fine loamy class in the family grouping within the New Classification System."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "32.5 - 11.23 * bulk_density + .13 * silt - .30 * clay"
+  - name: "calc_ptf_petersen1968_table3_family_fine_silty"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table3_family_fine_silty"
+      result_class: null
+      summary: "Estimate available moisture for Fine silty (family) using Table 3."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Fine silty, family grouping within the New Classification System."
+      models:
+        h_theta: "Table 3 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/bulk_density"
+      - $ref: "#/$defs/sand"
+      - $ref: "#/$defs/clay"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Fine silty class in the family grouping within the New Classification System."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "56.3 - 16.05 * bulk_density - .53 * sand - .38 * clay"
+  - name: "calc_ptf_petersen1968_table3_family_fine_clayey"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table3_family_fine_clayey"
+      result_class: null
+      summary: "Estimate available moisture for Fine clayey (family) using Table 3."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Fine clayey, family grouping within the New Classification System."
+      models:
+        h_theta: "Table 3 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/bulk_density"
+      - $ref: "#/$defs/silt"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Fine clayey class in the family grouping within the New Classification System."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "32.9 - 20.15 * bulk_density + .20 * silt"
+  - name: "calc_ptf_petersen1968_table3_family_very_fine_clayey"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table3_family_very_fine_clayey"
+      result_class: null
+      summary: "Estimate available moisture for Very fine clayey (family) using Table 3."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Very fine clayey, family grouping within the New Classification System."
+      models:
+        h_theta: "Table 3 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/bulk_density"
+      - $ref: "#/$defs/silt"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Very fine clayey class in the family grouping within the New Classification System."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "42.8 - 26.65 * bulk_density + .20 * silt"
+  - name: "calc_ptf_petersen1968_table4_usda_loamy_sand"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table4_usda_loamy_sand"
+      result_class: null
+      summary: "Estimate available moisture for Loamy sand (usda) using Table 4."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Loamy sand, USDA Textural Classification."
+      models:
+        h_theta: "Table 4 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/water_content_third_atm"
+      - $ref: "#/$defs/clay"
+      - $ref: "#/$defs/sand"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Loamy sand class in the USDA Textural Classification."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+        - "Table 4 notes that the Loamy sand predictors are exceptions to the highly significant independent variables."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "18.8 + .57 * water_content_third_atm - .53 * clay - .19 * sand"
+  - name: "calc_ptf_petersen1968_table4_usda_sandy_loam"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table4_usda_sandy_loam"
+      result_class: null
+      summary: "Estimate available moisture for Sandy loam (usda) using Table 4."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Sandy loam, USDA Textural Classification."
+      models:
+        h_theta: "Table 4 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/water_content_third_atm"
+      - $ref: "#/$defs/clay"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Sandy loam class in the USDA Textural Classification."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "2.8 + .69 * water_content_third_atm - .46 * clay"
+  - name: "calc_ptf_petersen1968_table4_usda_loam"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table4_usda_loam"
+      result_class: null
+      summary: "Estimate available moisture for Loam (usda) using Table 4."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Loam, USDA Textural Classification."
+      models:
+        h_theta: "Table 4 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/water_content_third_atm"
+      - $ref: "#/$defs/clay"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Loam class in the USDA Textural Classification."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "2.2 + .88 * water_content_third_atm - .49 * clay"
+  - name: "calc_ptf_petersen1968_table4_usda_silt_loam"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table4_usda_silt_loam"
+      result_class: null
+      summary: "Estimate available moisture for Silt loam (usda) using Table 4."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Silt loam, USDA Textural Classification."
+      models:
+        h_theta: "Table 4 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/water_content_third_atm"
+      - $ref: "#/$defs/clay"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Silt loam class in the USDA Textural Classification."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "-6.2 + .96 * water_content_third_atm - .35 * clay"
+  - name: "calc_ptf_petersen1968_table4_usda_sandy_clay_loam"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table4_usda_sandy_clay_loam"
+      result_class: null
+      summary: "Estimate available moisture for Sandy clay loam (usda) using Table 4."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Sandy clay loam, USDA Textural Classification."
+      models:
+        h_theta: "Table 4 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/water_content_third_atm"
+      - $ref: "#/$defs/clay"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Sandy clay loam class in the USDA Textural Classification."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "20.9 + .76 * water_content_third_atm - 1.33 * clay"
+  - name: "calc_ptf_petersen1968_table4_usda_clay_loam"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table4_usda_clay_loam"
+      result_class: null
+      summary: "Estimate available moisture for Clay loam (usda) using Table 4."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Clay loam, USDA Textural Classification."
+      models:
+        h_theta: "Table 4 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/water_content_third_atm"
+      - $ref: "#/$defs/clay"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Clay loam class in the USDA Textural Classification."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: ".2 + .79 * water_content_third_atm - .46 * clay"
+  - name: "calc_ptf_petersen1968_table4_usda_silty_clay_loam"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table4_usda_silty_clay_loam"
+      result_class: null
+      summary: "Estimate available moisture for Silty clay loam (usda) using Table 4."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Silty clay loam, USDA Textural Classification."
+      models:
+        h_theta: "Table 4 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/water_content_third_atm"
+      - $ref: "#/$defs/clay"
+      - $ref: "#/$defs/bulk_density"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Silty clay loam class in the USDA Textural Classification."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "17.1 + .84 * water_content_third_atm - .45 * clay - 11.84 * bulk_density"
+  - name: "calc_ptf_petersen1968_table4_usda_silty_clay"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table4_usda_silty_clay"
+      result_class: null
+      summary: "Estimate available moisture for Silty clay (usda) using Table 4."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Silty clay, USDA Textural Classification."
+      models:
+        h_theta: "Table 4 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/water_content_third_atm"
+      - $ref: "#/$defs/clay"
+      - $ref: "#/$defs/bulk_density"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Silty clay class in the USDA Textural Classification."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "15.6 + .94 * water_content_third_atm - .61 * clay - 7.97 * bulk_density"
+  - name: "calc_ptf_petersen1968_table4_usda_clay"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table4_usda_clay"
+      result_class: null
+      summary: "Estimate available moisture for Clay (usda) using Table 4."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Clay, USDA Textural Classification."
+      models:
+        h_theta: "Table 4 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/water_content_third_atm"
+      - $ref: "#/$defs/clay"
+      - $ref: "#/$defs/bulk_density"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Clay class in the USDA Textural Classification."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "16.1 + .62 * water_content_third_atm - .18 * clay - 13.45 * bulk_density"
+  - name: "calc_ptf_petersen1968_table4_family_sandy"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table4_family_sandy"
+      result_class: null
+      summary: "Estimate available moisture for Sandy (family) using Table 4."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Sandy, family grouping within the New Classification System."
+      models:
+        h_theta: "Table 4 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/water_content_third_atm"
+      - $ref: "#/$defs/clay"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Sandy class in the family grouping within the New Classification System."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "-.4 + .86 * water_content_third_atm - .42 * clay"
+  - name: "calc_ptf_petersen1968_table4_family_coarse_loamy"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table4_family_coarse_loamy"
+      result_class: null
+      summary: "Estimate available moisture for Coarse loamy (family) using Table 4."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Coarse loamy, family grouping within the New Classification System."
+      models:
+        h_theta: "Table 4 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/water_content_third_atm"
+      - $ref: "#/$defs/clay"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Coarse loamy class in the family grouping within the New Classification System."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: ".9 + .76 * water_content_third_atm - .43 * clay"
+  - name: "calc_ptf_petersen1968_table4_family_fine_loamy"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table4_family_fine_loamy"
+      result_class: null
+      summary: "Estimate available moisture for Fine loamy (family) using Table 4."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Fine loamy, family grouping within the New Classification System."
+      models:
+        h_theta: "Table 4 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/water_content_third_atm"
+      - $ref: "#/$defs/clay"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Fine loamy class in the family grouping within the New Classification System."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: ".4 + .86 * water_content_third_atm - .56 * clay"
+  - name: "calc_ptf_petersen1968_table4_family_coarse_silty"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table4_family_coarse_silty"
+      result_class: null
+      summary: "Estimate available moisture for Coarse silty (family) using Table 4."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Coarse silty, family grouping within the New Classification System."
+      models:
+        h_theta: "Table 4 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/water_content_third_atm"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Coarse silty class in the family grouping within the New Classification System."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "-9.9 + .94 * water_content_third_atm"
+  - name: "calc_ptf_petersen1968_table4_family_fine_silty"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table4_family_fine_silty"
+      result_class: null
+      summary: "Estimate available moisture for Fine silty (family) using Table 4."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Fine silty, family grouping within the New Classification System."
+      models:
+        h_theta: "Table 4 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/water_content_third_atm"
+      - $ref: "#/$defs/clay"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Fine silty class in the family grouping within the New Classification System."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "-2.5 + .97 * water_content_third_atm - .52 * clay"
+  - name: "calc_ptf_petersen1968_table4_family_fine_clayey"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table4_family_fine_clayey"
+      result_class: null
+      summary: "Estimate available moisture for Fine clayey (family) using Table 4."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Fine clayey, family grouping within the New Classification System."
+      models:
+        h_theta: "Table 4 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/water_content_third_atm"
+      - $ref: "#/$defs/clay"
+      - $ref: "#/$defs/bulk_density"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Fine clayey class in the family grouping within the New Classification System."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "12.6 + .79 * water_content_third_atm - .39 * clay - 8.94 * bulk_density"
+  - name: "calc_ptf_petersen1968_table4_family_very_fine_clayey"
+    status: "implemented"
+    public_api:
+      name: "calc_ptf_petersen1968_table4_family_very_fine_clayey"
+      result_class: null
+      summary: "Estimate available moisture for Very fine clayey (family) using Table 4."
+    scope:
+      prediction_target: "Available soil moisture between 1/3 and 15 atm tension for Very fine clayey, family grouping within the New Classification System."
+      models:
+        h_theta: "Table 4 multiple regression"
+        k_h: null
+    inputs:
+      - $ref: "#/$defs/bulk_density"
+      - $ref: "#/$defs/silt"
+      - $ref: "#/$defs/water_content_third_atm"
+    outputs:
+      $ref: "#/$defs/available_water_capacity"
+    edge_cases: []
+    documentation:
+      notes:
+        - "Applicable only to the Very fine clayey class in the family grouping within the New Classification System."
+        - "Texture and coarse fragments are percent by weight; bulk density is g/cc; water contents are percent by volume."
+      warnings:
+        - "Class membership must be established before using this equation; it is not inferred from the predictors."
+        - "The paper gives no numerical within-class predictor ranges. Predictions may be in error for an individual soil."
+    implementation:
+      variables:
+        - name: "available_water_capacity"
+          expr: "17.2 - 22.24 * bulk_density + .23 * silt + .48 * water_content_third_atm"
+scientific_notes: |
+  ## Supported models
+
+  Figure 3 (p. 274) supplies two quadratic regressions for volumetric water
+  contents at 1/3 and 15 atm tension from clay percentage by weight. The text
+  below the figure explicitly permits calculating W_A by their difference.
+  Tables 3 and 4 (pp. 274-275) supply 15 and 16 class-specific available-moisture
+  regressions, respectively. Table 1 (p. 272) supplies 11 USDA class means and
+  seven family-group means, retained as typed categorical lookups.
+
+  ## Source and measurement evidence
+
+  The supplied five-page paper has an unnumbered first page followed by printed
+  pages 272-275, supporting a first-page number of 271. The running header gives
+  Soil Science Society of America Proceedings, volume 32, 1968. No issue number
+  or DOI is supplied; neither is inferred from external bibliographic sources.
+
+  The Materials and Methods section (p. 272) describes samples from 27 counties
+  in Pennsylvania, modified Walkley-Black organic-matter determination, and the
+  Kilmer-Alexander pipette method with Kilmer-Mullins modifications for particle
+  size, using sodium hexametaphosphate dispersant. Numerical particle-size
+  cutoffs are not printed and are not supplied here. Triplicate cores were
+  extracted using a modified 2-inch by 1-inch Uhland sampler. Water retention at
+  1/3 atm was measured on undisturbed cores and at 15 atm on <2 mm sieved material.
+  Weight-based moisture percentages were converted to volume percentages using
+  the corresponding core bulk densities. W_A is W_1/3 minus W_15. Table 1 reports
+  1,267 surface and subsoil samples; the class rows and family-group rows are
+  preserved without attempting to reconcile their different sample totals.
+  The text on p. 273 separately describes 232 selected samples with equal
+  representation of textural classes for the smoothed relationships in Figure 2.
+
+  ## Review decisions
+
+  Pressure labels remain 1/3 atm and 15 atm, without approximating them as kPa.
+  All scalar outputs and record fields use literal reported_unit "%"; the
+  figure axes, table headings, and p. 272 establish that this means percent by
+  volume. The approved available_water_capacity / volume_percent policy uses
+  absolute tolerance 0.1 and no relative tolerance, equivalent to the existing
+  0.001 volume-fraction policy. Statistical R values and coefficient standard
+  errors are not implementation tolerances.
+
+  The source prints different predictor lists for individual class regressions.
+  Each equation therefore has its own function with class applicability in its
+  scope and documentation, accepting only the continuous predictors present in
+  that equation. Class labels are not runtime selectors for these functions.
+  The two Table 1 lookups instead accept explicit source-local enums, preserve
+  the printed categorical labels, and include a published verification case for
+  every row. No generic modern texture-classifier or family-group mapping is
+  introduced. The category labels are retained as printed in Table 1.
+
+  The Table 1 Silt loam W_15 value is 14.4, not the OCR rendering 11.4; the Fine
+  clayey mean clay percentage is 42.8, not the OCR rendering 12.8. Both were
+  checked against the page image. The Table 4 Fine loamy intercept is positive
+  .4. Coefficients were checked visually against Tables 3 and 4, including
+  Table 3 Fine silty's -.53 Sand and -.38 Clay terms.
+
+  No complete numerical regression input-output examples are published. Each
+  regression uses a calculated case based on its corresponding Table 1 mean
+  predictors; these means supply inputs, not regression expected outputs.
+  Reference results use Python decimal arithmetic on the printed coefficients,
+  are fixed in YAML, and are not evidence of predictive model accuracy.
+  Every input, output, field, local-variable, and verification-case identifier
+  was checked for Python, Rust, C11, and C++23 reserved keywords.
+
+  ## Documented limitations
+
+  There are no equations for USDA Sand, Silt, or Sandy clay in Tables 3 and 4.
+  Table 3 explicitly reports "None significant" for Coarse silty; no Table 3
+  function is supplied for that group. Table 4 does supply its equation.
+  Table 2 reports correlations rather than complete predictive regressions and
+  is not implemented. Figures 1 and 2 provide descriptive plots, not additional
+  explicit computational contracts; no plot coordinates are digitized.
+
+  The authors note that 1/3 atm may be unsuitable as a field-capacity estimate
+  for coarse-textured soils and that 1/10 atm might be more appropriate; they
+  nevertheless use 1/3 atm for all soils in this study. Estimates within a
+  textural class may be in error for a particular soil, and field retention
+  also depends on profile morphology. No clipping, extrapolation policy, or
+  numerical within-class calibration bounds are supplied by the paper.
+
+  ## Blockers
+
+  None. The draft requires human review before target generation.

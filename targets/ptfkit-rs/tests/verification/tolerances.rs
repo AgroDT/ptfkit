@@ -18,6 +18,14 @@ pub(crate) const AVAILABLE_WATER_CAPACITY_VOLUME_FRACTION: Tolerance = Tolerance
     source: "registry",
 };
 
+pub(crate) const AVAILABLE_WATER_CAPACITY_VOLUME_PERCENT: Tolerance = Tolerance {
+    absolute: 0.1,
+    relative: 0.0,
+    quantity: "available_water_capacity",
+    unit: "volume_percent",
+    source: "registry",
+};
+
 pub(crate) const BROOKS_COREY_ALPHA_INVERSE_CENTIMETER: Tolerance = Tolerance {
     absolute: 1e-5,
     relative: 0.0,

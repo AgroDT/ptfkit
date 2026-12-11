@@ -19,6 +19,14 @@ AVAILABLE_WATER_CAPACITY_VOLUME_FRACTION = Tolerance(
     source='registry',
 )
 
+AVAILABLE_WATER_CAPACITY_VOLUME_PERCENT = Tolerance(
+    absolute=0.1,
+    relative=0.0,
+    quantity='available_water_capacity',
+    unit='volume_percent',
+    source='registry',
+)
+
 BROOKS_COREY_ALPHA_INVERSE_CENTIMETER = Tolerance(
     absolute=1e-5,
     relative=0.0,
