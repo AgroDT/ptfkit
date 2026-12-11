@@ -54,9 +54,12 @@ run = "cargo run check-generated"
 [tasks.version]
 depends = ["models:prepare"]
 description = "Set the package version and refresh dependent lockfiles"
-usage = 'arg "<version>" help="Package version"'
+usage = '''
+arg "<version>" help="Package version"
+flag "--release-date <date>" help="Release date in YYYY-MM-DD format" default="{{ now(timezone="Europe/Moscow") | date(format="%Y-%m-%d") }}"
+'''
 run = [
-  'cargo run --manifest-path codegen/Cargo.toml -- version "{{ usage.version }}"',
+  'cargo run --manifest-path codegen/Cargo.toml -- version {{ usage.version | quote }} --release-date {{ usage.release_date | quote }}',
   "cargo check --manifest-path targets/ptfkit-rs/Cargo.toml --quiet",
   "cargo update --manifest-path benches/ptfkit-rs/Cargo.toml -p ptfkit",
   "uv lock --project targets/ptfkit-py",

@@ -12,6 +12,8 @@ const CITATION_FILE: &str = "CITATION.cff";
 pub(crate) enum VersionError {
     #[error("invalid version: {version}")]
     Invalid { version: String },
+    #[error("invalid release date: {date} (expected YYYY-MM-DD)")]
+    InvalidReleaseDate { date: String },
     #[error("missing package version in {RUST_MANIFEST}")]
     MissingPackageVersion,
     #[error("missing dependency example version in {RUST_README}")]
@@ -20,15 +22,22 @@ pub(crate) enum VersionError {
     MissingCitationVersion,
 }
 
-pub(crate) fn run(root: &Path, version: &str) -> Result<()> {
+pub(crate) fn run(root: &Path, version: &str, release_date: &str) -> Result<()> {
     validate(version)?;
+    if !valid_release_date(release_date) {
+        return Err(VersionError::InvalidReleaseDate {
+            date: release_date.to_owned(),
+        }
+        .into());
+    }
+
     let readme_path = root.join(RUST_README);
     let readme =
         fs::read_to_string(&readme_path).with_context(|| format!("reading {RUST_README}"))?;
     let readme = replace_rust_readme_version(&readme, version)?;
 
     update_rust_manifest(root, version)?;
-    update_citation_file(root, version)?;
+    update_citation_file(root, version, release_date)?;
     fs::write(readme_path, readme).with_context(|| format!("writing {RUST_README}"))?;
     fs::write(
         root.join(PYTHON_VERSION),
@@ -56,6 +65,34 @@ fn validate(version: &str) -> Result<(), VersionError> {
         });
     }
     Ok(())
+}
+
+fn valid_release_date(date: &str) -> bool {
+    if !matches!(date.as_bytes(), [_, _, _, _, b'-', _, _, b'-', _, _])
+        || !date
+            .bytes()
+            .all(|byte| byte.is_ascii_digit() || byte == b'-')
+    {
+        return false;
+    }
+    let (Ok(year), Ok(month), Ok(day)) = (
+        date[..4].parse::<u16>(),
+        date[5..7].parse::<u8>(),
+        date[8..].parse::<u8>(),
+    ) else {
+        return false;
+    };
+
+    let leap_year =
+        year.is_multiple_of(4) && (!year.is_multiple_of(100) || year.is_multiple_of(400));
+    let days_in_month = match month {
+        2 if leap_year => 29,
+        2 => 28,
+        4 | 6 | 9 | 11 => 30,
+        1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+        _ => return false,
+    };
+    year != 0 && (1..=days_in_month).contains(&day)
 }
 
 fn update_rust_manifest(root: &Path, version: &str) -> Result<()> {
@@ -87,10 +124,10 @@ fn update_rust_manifest(root: &Path, version: &str) -> Result<()> {
     Ok(())
 }
 
-fn update_citation_file(root: &Path, version: &str) -> Result<()> {
+fn update_citation_file(root: &Path, version: &str, release_date: &str) -> Result<()> {
     let path = root.join(CITATION_FILE);
     let citation = fs::read_to_string(&path).with_context(|| format!("reading {CITATION_FILE}"))?;
-    let output = replace_citation_version(&citation, version)?;
+    let output = replace_citation_metadata(&citation, version, release_date)?;
 
     fs::write(path, output).with_context(|| format!("writing {CITATION_FILE}"))?;
     Ok(())
@@ -123,22 +160,33 @@ fn replace_rust_readme_version(readme: &str, version: &str) -> Result<String, Ve
     Ok(output)
 }
 
-fn replace_citation_version(citation: &str, version: &str) -> Result<String, VersionError> {
+fn replace_citation_metadata(
+    citation: &str,
+    version: &str,
+    release_date: &str,
+) -> Result<String, VersionError> {
     let mut output = String::with_capacity(citation.len());
-    let mut updated = false;
+    let mut updated_version = false;
+    let mut updated_date = false;
 
     for line in citation.lines() {
         if line.starts_with("version: ") {
             output.push_str(&format!("version: {version}\n"));
-            updated = true;
+            updated_version = true;
+        } else if line.starts_with("date-released: ") {
+            output.push_str(&format!("date-released: \"{release_date}\"\n"));
+            updated_date = true;
         } else {
             output.push_str(line);
             output.push('\n');
         }
     }
 
-    if !updated {
+    if !updated_version {
         return Err(VersionError::MissingCitationVersion);
+    }
+    if !updated_date {
+        output.push_str(&format!("date-released: \"{release_date}\"\n"));
     }
 
     Ok(output)
@@ -146,17 +194,31 @@ fn replace_citation_version(citation: &str, version: &str) -> Result<String, Ver
 
 #[cfg(test)]
 mod tests {
-    use super::replace_citation_version;
+    use super::{replace_citation_metadata, valid_release_date};
 
     #[test]
-    fn replaces_top_level_citation_version() {
-        let citation = "cff-version: 1.2.0\ntitle: ptfkit\nversion: 0.2.0\n";
+    fn replaces_top_level_citation_version_and_date() {
+        let citation = "cff-version: 1.2.0\nversion: 0.2.0\ndate-released: \"2026-08-20\"\npreferred-citation:\n  date-released: \"2020-01-01\"\n";
 
-        let updated = replace_citation_version(citation, "0.3.0").unwrap();
+        let updated = replace_citation_metadata(citation, "0.3.0", "2026-12-10").unwrap();
 
         snapbox::assert_data_eq!(
             &updated,
-            snapbox::str!["cff-version: 1.2.0\ntitle: ptfkit\nversion: 0.3.0\n\n"]
+            snapbox::str![
+                "cff-version: 1.2.0\nversion: 0.3.0\ndate-released: \"2026-12-10\"\npreferred-citation:\n  date-released: \"2020-01-01\"\n\n"
+            ]
+        );
+    }
+
+    #[test]
+    fn adds_missing_citation_date() {
+        let citation = "cff-version: 1.2.0\nversion: 0.2.0\n";
+
+        let updated = replace_citation_metadata(citation, "0.3.0", "2026-12-10").unwrap();
+
+        snapbox::assert_data_eq!(
+            &updated,
+            snapbox::str!["cff-version: 1.2.0\nversion: 0.3.0\ndate-released: \"2026-12-10\"\n\n"]
         );
     }
 
@@ -164,8 +226,16 @@ mod tests {
     fn rejects_citation_without_version() {
         let citation = "cff-version: 1.2.0\ntitle: ptfkit\n";
 
-        let error = replace_citation_version(citation, "0.3.0").unwrap_err();
+        let error = replace_citation_metadata(citation, "0.3.0", "2026-12-10").unwrap_err();
 
         assert!(matches!(error, super::VersionError::MissingCitationVersion));
+    }
+
+    #[test]
+    fn validates_release_calendar_dates() {
+        assert!(valid_release_date("2000-02-29"));
+        assert!(!valid_release_date("1900-02-29"));
+        assert!(!valid_release_date("2026-04-31"));
+        assert!(!valid_release_date("2026-4-30"));
     }
 }

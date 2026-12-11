@@ -45,6 +45,8 @@ enum Command {
     },
     Version {
         version: String,
+        #[arg(long)]
+        release_date: String,
     },
 }
 
@@ -98,7 +100,10 @@ impl Cli {
                 }
                 Ok(())
             }
-            Command::Version { version } => version::run(root, &version),
+            Command::Version {
+                version,
+                release_date,
+            } => version::run(root, &version, &release_date),
         }
     }
 }
