@@ -57,31 +57,17 @@ pub fn calc_ptf_zhao2016_m2_1(bulk_density: f64, silt: f64, clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_zhao2016_m2_1_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn published_predictor_means() {
-        let result = calc_ptf_zhao2016_m2_1(1.32f64, 63.33f64, 17.41f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_published_predictor_means ((1.32f64 , 63.33f64 , 17.41f64 ,) , [0.378f64])]
+    # [case :: yaml_interior_soil ((1.2f64 , 60f64 , 20f64 ,) , [0.561576533395387f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_zhao2016_m2_1(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            0.378f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "millimeter_per_minute",
-            "registry",
-        );
-    }
-    #[test]
-    fn interior_soil() {
-        let result = calc_ptf_zhao2016_m2_1(1.2f64, 60f64, 20f64);
-        assert_close(
-            result,
-            0.561576533395387f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "millimeter_per_minute",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
         );
     }
 }
@@ -123,31 +109,17 @@ pub fn calc_ptf_zhao2016_m2_2(bulk_density: f64, silt: f64, clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_zhao2016_m2_2_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn published_predictor_means() {
-        let result = calc_ptf_zhao2016_m2_2(1.32f64, 63.33f64, 17.41f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_published_predictor_means ((1.32f64 , 63.33f64 , 17.41f64 ,) , [0.371f64])]
+    # [case :: yaml_interior_soil ((1.2f64 , 60f64 , 20f64 ,) , [0.5567321826328834f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_zhao2016_m2_2(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            0.371f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "millimeter_per_minute",
-            "registry",
-        );
-    }
-    #[test]
-    fn interior_soil() {
-        let result = calc_ptf_zhao2016_m2_2(1.2f64, 60f64, 20f64);
-        assert_close(
-            result,
-            0.5567321826328834f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "millimeter_per_minute",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
         );
     }
 }
@@ -189,31 +161,17 @@ pub fn calc_ptf_zhao2016_m2_3(bulk_density: f64, silt: f64, clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_zhao2016_m2_3_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn published_predictor_means() {
-        let result = calc_ptf_zhao2016_m2_3(1.32f64, 63.33f64, 17.41f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_published_predictor_means ((1.32f64 , 63.33f64 , 17.41f64 ,) , [0.371f64])]
+    # [case :: yaml_interior_soil ((1.2f64 , 60f64 , 20f64 ,) , [0.5595593556871192f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_zhao2016_m2_3(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            0.371f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "millimeter_per_minute",
-            "registry",
-        );
-    }
-    #[test]
-    fn interior_soil() {
-        let result = calc_ptf_zhao2016_m2_3(1.2f64, 60f64, 20f64);
-        assert_close(
-            result,
-            0.5595593556871192f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "millimeter_per_minute",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
         );
     }
 }
@@ -255,31 +213,17 @@ pub fn calc_ptf_zhao2016_m2_4(bulk_density: f64, silt: f64, clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_zhao2016_m2_4_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn published_predictor_means() {
-        let result = calc_ptf_zhao2016_m2_4(1.32f64, 63.33f64, 17.41f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_published_predictor_means ((1.32f64 , 63.33f64 , 17.41f64 ,) , [0.371f64])]
+    # [case :: yaml_interior_soil ((1.2f64 , 60f64 , 20f64 ,) , [0.5615354864546015f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_zhao2016_m2_4(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            0.371f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "millimeter_per_minute",
-            "registry",
-        );
-    }
-    #[test]
-    fn interior_soil() {
-        let result = calc_ptf_zhao2016_m2_4(1.2f64, 60f64, 20f64);
-        assert_close(
-            result,
-            0.5615354864546015f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "millimeter_per_minute",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
         );
     }
 }
@@ -321,31 +265,17 @@ pub fn calc_ptf_zhao2016_m2_5(bulk_density: f64, silt: f64, clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_zhao2016_m2_5_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn published_predictor_means() {
-        let result = calc_ptf_zhao2016_m2_5(1.32f64, 63.33f64, 17.41f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_published_predictor_means ((1.32f64 , 63.33f64 , 17.41f64 ,) , [0.3705f64])]
+    # [case :: yaml_interior_soil ((1.2f64 , 60f64 , 20f64 ,) , [0.5638008258201379f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_zhao2016_m2_5(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            0.3705f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "millimeter_per_minute",
-            "registry",
-        );
-    }
-    #[test]
-    fn interior_soil() {
-        let result = calc_ptf_zhao2016_m2_5(1.2f64, 60f64, 20f64);
-        assert_close(
-            result,
-            0.5638008258201379f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "millimeter_per_minute",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
         );
     }
 }
@@ -387,31 +317,17 @@ pub fn calc_ptf_zhao2016_m2_6(bulk_density: f64, silt: f64, clay: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_zhao2016_m2_6_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn published_predictor_means() {
-        let result = calc_ptf_zhao2016_m2_6(1.32f64, 63.33f64, 17.41f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_published_predictor_means ((1.32f64 , 63.33f64 , 17.41f64 ,) , [0.3655f64])]
+    # [case :: yaml_interior_soil ((1.2f64 , 60f64 , 20f64 ,) , [0.5853502159254489f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_zhao2016_m2_6(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            0.3655f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "millimeter_per_minute",
-            "registry",
-        );
-    }
-    #[test]
-    fn interior_soil() {
-        let result = calc_ptf_zhao2016_m2_6(1.2f64, 60f64, 20f64);
-        assert_close(
-            result,
-            0.5853502159254489f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "millimeter_per_minute",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
         );
     }
 }

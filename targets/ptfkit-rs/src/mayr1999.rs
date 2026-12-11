@@ -106,98 +106,28 @@ pub fn calc_ptf_mayr1999(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn representative_loam() {
-        let result = calc_ptf_mayr1999(40f64, 40f64, 20f64, 1.3f64, 2f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_loam ((40f64 , 40f64 , 20f64 , 1.3f64 , 2f64 ,) , [9.19922782578422f64 , 8.52432443785475f64 , 0.48733161333f64])]
+    # [case :: yaml_representative_clay ((20f64 , 20f64 , 60f64 , 1.2f64 , 2f64 ,) , [14.5305137640911f64 , 18.9375141190925f64 , 0.52145684162f64])]
+    # [case :: yaml_representative_sand ((90f64 , 5f64 , 5f64 , 1.5f64 , 1f64 ,) , [2.40216699550362f64 , 3.2690464531591f64 , 0.4209756915f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 3]) {
+        let result = calc_ptf_mayr1999(inputs.0, inputs.1, inputs.2, inputs.3, inputs.4);
+        assertables::assert_in_delta!(
             result.a_hc,
-            9.19922782578422f64,
-            0.01f64,
-            0f64,
-            "matric_potential",
-            "centimeter_water_head",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.01f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.b_hc,
-            8.52432443785475f64,
-            0.001f64,
-            0f64,
-            "hutson_cass_b",
-            "dimensionless",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_s,
-            0.48733161333f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn representative_clay() {
-        let result = calc_ptf_mayr1999(20f64, 20f64, 60f64, 1.2f64, 2f64);
-        assert_close(
-            result.a_hc,
-            14.5305137640911f64,
-            0.01f64,
-            0f64,
-            "matric_potential",
-            "centimeter_water_head",
-            "registry",
-        );
-        assert_close(
-            result.b_hc,
-            18.9375141190925f64,
-            0.001f64,
-            0f64,
-            "hutson_cass_b",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.theta_s,
-            0.52145684162f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-    }
-    #[test]
-    fn representative_sand() {
-        let result = calc_ptf_mayr1999(90f64, 5f64, 5f64, 1.5f64, 1f64);
-        assert_close(
-            result.a_hc,
-            2.40216699550362f64,
-            0.01f64,
-            0f64,
-            "matric_potential",
-            "centimeter_water_head",
-            "registry",
-        );
-        assert_close(
-            result.b_hc,
-            3.2690464531591f64,
-            0.001f64,
-            0f64,
-            "hutson_cass_b",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.theta_s,
-            0.4209756915f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
     }
 }

@@ -118,46 +118,33 @@ pub fn calc_ptf_hodnett2002(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn calibration_dataset_mean_properties() {
-        let result =
-            calc_ptf_hodnett2002(39.2f64, 24.2f64, 36.7f64, 1.4f64, 1.2f64, 15.9f64, 5.85f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_calibration_dataset_mean_properties ((39.2f64 , 24.2f64 , 36.7f64 , 1.4f64 , 1.2f64 , 15.9f64 , 5.85f64 ,) , [0.245183615037873f64 , 1.36739326352383f64 , 0.4993353f64 , 0.21344216f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
+        let result = calc_ptf_hodnett2002(
+            inputs.0, inputs.1, inputs.2, inputs.3, inputs.4, inputs.5, inputs.6,
+        );
+        assertables::assert_in_delta!(
             result.alpha,
-            0.245183615037873f64,
-            0.00001f64,
-            0f64,
-            "van_genuchten_alpha",
-            "inverse_kilopascal",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.00001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.n,
-            1.36739326352383f64,
-            0.001f64,
-            0f64,
-            "van_genuchten_n",
-            "dimensionless",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_s,
-            0.4993353f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_r,
-            0.21344216f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
         );
     }
 }

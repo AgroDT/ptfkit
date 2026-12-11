@@ -103,72 +103,46 @@ pub fn calc_ptf_weber2020(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn representative_vgm_parameters() {
-        let result = calc_ptf_weber2020(0.05f64, 0.45f64, 0.02f64, 1.6f64, -0.5f64, 100f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_vgm_parameters ((0.05f64 , 0.45f64 , 0.02f64 , 1.6f64 , - 0.5f64 , 100f64 ,) , [0.06267f64 , 0.38607f64 , 0.0201472407335197f64 , 1.71980542683289f64 , - 0.887f64 , 172.186857498601f64 , 0.0190546071796325f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 7]) {
+        let result = calc_ptf_weber2020(inputs.0, inputs.1, inputs.2, inputs.3, inputs.4, inputs.5);
+        assertables::assert_in_delta!(
             result.theta_snc_bw,
-            0.06267f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_sc_bw,
-            0.38607f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.alpha_bw,
-            0.0201472407335197f64,
-            0.00001f64,
-            0f64,
-            "van_genuchten_alpha",
-            "inverse_centimeter",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.00001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.n_bw,
-            1.71980542683289f64,
-            0.001f64,
-            0f64,
-            "brunswick_n",
-            "dimensionless",
-            "registry",
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.tau_bw,
-            -0.887f64,
-            0.001f64,
-            0f64,
-            "brunswick_tau",
-            "dimensionless",
-            "registry",
+            expected[4],
+            resolved_tolerance(expected[4], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.k_sc_bw,
-            172.186857498601f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
+            expected[5],
+            resolved_tolerance(expected[5], 0.0001f64, 0.01f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.k_snc_bw,
-            0.0190546071796325f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
+            expected[6],
+            resolved_tolerance(expected[6], 0.0001f64, 0.01f64)
         );
     }
 }

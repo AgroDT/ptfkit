@@ -70,20 +70,18 @@ pub fn calc_ptf_kalumba2021_mlr_pf00(
 #[cfg(test)]
 mod calc_ptf_kalumba2021_mlr_pf00_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn table1_mean_pf00() {
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64, f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_table1_mean_pf00 ((1179f64 , 0.508f64 , 0.219f64 , 0.062f64 , 0.04f64 , 0.016f64 , 5.97f64 , 1.53f64 ,) , [0.397597f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
         let result = calc_ptf_kalumba2021_mlr_pf00(
-            1179f64, 0.508f64, 0.219f64, 0.062f64, 0.04f64, 0.016f64, 5.97f64, 1.53f64,
+            inputs.0, inputs.1, inputs.2, inputs.3, inputs.4, inputs.5, inputs.6, inputs.7,
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result,
-            0.397597f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
     }
 }
@@ -139,20 +137,18 @@ pub fn calc_ptf_kalumba2021_mlr_pf10(
 #[cfg(test)]
 mod calc_ptf_kalumba2021_mlr_pf10_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn table1_mean_pf10() {
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64, f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_table1_mean_pf10 ((1179f64 , 0.508f64 , 0.219f64 , 0.062f64 , 0.04f64 , 0.016f64 , 5.97f64 , 1.53f64 ,) , [0.3771963f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
         let result = calc_ptf_kalumba2021_mlr_pf10(
-            1179f64, 0.508f64, 0.219f64, 0.062f64, 0.04f64, 0.016f64, 5.97f64, 1.53f64,
+            inputs.0, inputs.1, inputs.2, inputs.3, inputs.4, inputs.5, inputs.6, inputs.7,
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result,
-            0.3771963f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
     }
 }
@@ -216,21 +212,19 @@ pub fn calc_ptf_kalumba2021_mlr_pf20(
 #[cfg(test)]
 mod calc_ptf_kalumba2021_mlr_pf20_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn table1_mean_pf20() {
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64, f64, f64, f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_table1_mean_pf20 ((75f64 , 1179f64 , 0.508f64 , 0.273f64 , 0.219f64 , 0.062f64 , 0.04f64 , 0.016f64 , 5.97f64 , 1.53f64 ,) , [0.247092f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
         let result = calc_ptf_kalumba2021_mlr_pf20(
-            75f64, 1179f64, 0.508f64, 0.273f64, 0.219f64, 0.062f64, 0.04f64, 0.016f64, 5.97f64,
-            1.53f64,
+            inputs.0, inputs.1, inputs.2, inputs.3, inputs.4, inputs.5, inputs.6, inputs.7,
+            inputs.8, inputs.9,
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result,
-            0.247092f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
     }
 }
@@ -295,21 +289,19 @@ pub fn calc_ptf_kalumba2021_mlr_pf28(
 #[cfg(test)]
 mod calc_ptf_kalumba2021_mlr_pf28_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn table1_mean_pf28() {
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64, f64, f64, f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_table1_mean_pf28 ((75f64 , 1179f64 , 0.508f64 , 0.273f64 , 0.219f64 , 0.062f64 , 0.337f64 , 0.04f64 , 0.016f64 , 1.53f64 ,) , [0.166616f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
         let result = calc_ptf_kalumba2021_mlr_pf28(
-            75f64, 1179f64, 0.508f64, 0.273f64, 0.219f64, 0.062f64, 0.337f64, 0.04f64, 0.016f64,
-            1.53f64,
+            inputs.0, inputs.1, inputs.2, inputs.3, inputs.4, inputs.5, inputs.6, inputs.7,
+            inputs.8, inputs.9,
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result,
-            0.166616f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
     }
 }
@@ -374,21 +366,19 @@ pub fn calc_ptf_kalumba2021_mlr_pf34(
 #[cfg(test)]
 mod calc_ptf_kalumba2021_mlr_pf34_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn table1_mean_pf34() {
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64, f64, f64, f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_table1_mean_pf34 ((75f64 , 1179f64 , 0.508f64 , 0.273f64 , 0.219f64 , 0.062f64 , 0.337f64 , 0.04f64 , 0.016f64 , 1.53f64 ,) , [0.152364f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
         let result = calc_ptf_kalumba2021_mlr_pf34(
-            75f64, 1179f64, 0.508f64, 0.273f64, 0.219f64, 0.062f64, 0.337f64, 0.04f64, 0.016f64,
-            1.53f64,
+            inputs.0, inputs.1, inputs.2, inputs.3, inputs.4, inputs.5, inputs.6, inputs.7,
+            inputs.8, inputs.9,
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result,
-            0.152364f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
     }
 }
@@ -449,20 +439,19 @@ pub fn calc_ptf_kalumba2021_mlr_pf42(
 #[cfg(test)]
 mod calc_ptf_kalumba2021_mlr_pf42_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn table1_mean_pf42() {
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64, f64, f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_table1_mean_pf42 ((75f64 , 1179f64 , 0.508f64 , 0.273f64 , 0.219f64 , 0.062f64 , 0.337f64 , 0.04f64 , 0.016f64 ,) , [0.13411f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
         let result = calc_ptf_kalumba2021_mlr_pf42(
-            75f64, 1179f64, 0.508f64, 0.273f64, 0.219f64, 0.062f64, 0.337f64, 0.04f64, 0.016f64,
+            inputs.0, inputs.1, inputs.2, inputs.3, inputs.4, inputs.5, inputs.6, inputs.7,
+            inputs.8,
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result,
-            0.13411f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
     }
 }
@@ -508,18 +497,16 @@ pub fn calc_ptf_kalumba2021_mlr_ksat(
 #[cfg(test)]
 mod calc_ptf_kalumba2021_mlr_ksat_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn table1_mean_ksat() {
-        let result = calc_ptf_kalumba2021_mlr_ksat(0.508f64, 0.062f64, 0.04f64, 1.53f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_table1_mean_ksat ((0.508f64 , 0.062f64 , 0.04f64 , 1.53f64 ,) , [122.656f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_kalumba2021_mlr_ksat(inputs.0, inputs.1, inputs.2, inputs.3);
+        assertables::assert_in_delta!(
             result,
-            122.656f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "millimeter_per_hour",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
         );
     }
 }

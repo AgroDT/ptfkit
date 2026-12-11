@@ -95,45 +95,31 @@ pub fn calc_ptf_saxton1986_calcptf_parameters(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn calcptf_shipped_example() {
-        let result = calc_ptf_saxton1986_calcptf_parameters(58.6f64, 11.1f64, 1.42f64, 2.6f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_calcptf_shipped_example ((58.6f64 , 11.1f64 , 1.42f64 , 2.6f64 ,) , [0f64 , 0.45385f64 , 0.11593f64 , 0.2109f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
+        let result = calc_ptf_saxton1986_calcptf_parameters(inputs.0, inputs.1, inputs.2, inputs.3);
+        assertables::assert_in_delta!(
             result.theta_r,
-            0f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_s,
-            0.45385f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.alpha,
-            0.11593f64,
-            0.00001f64,
-            0f64,
-            "brooks_corey_alpha",
-            "inverse_centimeter",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.00001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.conductivity_lambda,
-            0.2109f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
         );
     }
 }

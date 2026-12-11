@@ -86,45 +86,31 @@ pub fn calc_ptf_vereecken1989(
 #[cfg(test)]
 mod calc_ptf_vereecken1989_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn dataset_mean_properties() {
-        let result = calc_ptf_vereecken1989(52.14f64, 10.93f64, 1.03f64, 1.466f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_dataset_mean_properties ((52.14f64 , 10.93f64 , 1.03f64 , 1.466f64 ,) , [0.08406999999999999f64 , 0.4060520000000001f64 , 0.003581613076579849f64 , 0.8602234826041976f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
+        let result = calc_ptf_vereecken1989(inputs.0, inputs.1, inputs.2, inputs.3);
+        assertables::assert_in_delta!(
             result.theta_r,
-            0.08406999999999999f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_s,
-            0.4060520000000001f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.alpha,
-            0.003581613076579849f64,
-            0.00001f64,
-            0f64,
-            "van_genuchten_alpha",
-            "inverse_centimeter",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.00001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.n,
-            0.8602234826041976f64,
-            0.001f64,
-            0f64,
-            "van_genuchten_n",
-            "dimensionless",
-            "registry",
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
         );
     }
 }
@@ -252,48 +238,48 @@ pub fn calc_ptf_vereecken1989_detailed(
 #[cfg(test)]
 mod calc_ptf_vereecken1989_detailed_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn dataset_mean_properties() {
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (
+        f64,
+        f64,
+        f64,
+        f64,
+        f64,
+        f64,
+        f64,
+        f64,
+        f64,
+        f64,
+        f64,
+        f64,
+        f64,
+    );
+    #[rstest::rstest]
+    # [case :: yaml_dataset_mean_properties ((0.25f64 , 0.88f64 , 13.53f64 , 21.15f64 , 16.3f64 , 24.83f64 , 7f64 , 5.15f64 , 10.93f64 , 0.07f64 , 4.07f64 , 1.03f64 , 1.466f64 ,) , [0.08277820000000001f64 , 0.4060520000000001f64 , 0.02522115884641546f64 , 0.517175605329397f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
         let result = calc_ptf_vereecken1989_detailed(
-            0.25f64, 0.88f64, 13.53f64, 21.15f64, 16.3f64, 24.83f64, 7f64, 5.15f64, 10.93f64,
-            0.07f64, 4.07f64, 1.03f64, 1.466f64,
+            inputs.0, inputs.1, inputs.2, inputs.3, inputs.4, inputs.5, inputs.6, inputs.7,
+            inputs.8, inputs.9, inputs.10, inputs.11, inputs.12,
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_r,
-            0.08277820000000001f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_s,
-            0.4060520000000001f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.alpha,
-            0.02522115884641546f64,
-            0.00001f64,
-            0f64,
-            "van_genuchten_alpha",
-            "inverse_centimeter",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.00001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.n,
-            0.517175605329397f64,
-            0.001f64,
-            0f64,
-            "van_genuchten_n",
-            "dimensionless",
-            "registry",
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
         );
     }
 }

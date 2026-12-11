@@ -327904,63 +327904,41 @@ pub fn calc_ptf_wang2022_h2(sand: f64, silt: f64, clay: f64) -> Wang2022PTFResul
 #[cfg(test)]
 mod calc_ptf_wang2022_h2_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn official_workbook_row_1() {
-        let result = calc_ptf_wang2022_h2(91.5f64, 4.5f64, 4f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_official_workbook_row_1 ((91.5f64 , 4.5f64 , 4f64 ,) , [0.04672305218475889f64 , 2.9739608834375892f64 , 0.8442846059214891f64 , 0.3527198426004445f64 , 130.13546772434788f64 , 99.9538753671727f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 6]) {
+        let result = calc_ptf_wang2022_h2(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result.alpha,
-            0.04672305218475889f64,
-            0.00001f64,
-            0f64,
-            "van_genuchten_alpha",
-            "inverse_centimeter",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.00001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.n,
-            2.9739608834375892f64,
-            0.001f64,
-            0f64,
-            "van_genuchten_n",
-            "dimensionless",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.m,
-            0.8442846059214891f64,
-            0.001f64,
-            0f64,
-            "van_genuchten_m",
-            "dimensionless",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_s,
-            0.3527198426004445f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.k_sat,
-            130.13546772434788f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
+            expected[4],
+            resolved_tolerance(expected[4], 0.0001f64, 0.01f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.sl,
-            99.9538753671727f64,
-            0.001f64,
-            0f64,
-            "soil_hydraulic_slope_parameter",
-            "dimensionless",
-            "registry",
+            expected[5],
+            resolved_tolerance(expected[5], 0.001f64, 0f64)
         );
     }
 }
@@ -328030,63 +328008,41 @@ pub fn calc_ptf_wang2022_h3(
 #[cfg(test)]
 mod calc_ptf_wang2022_h3_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn typical_sandy_soil_with_bulk_density() {
-        let result = calc_ptf_wang2022_h3(91.5f64, 4.5f64, 4f64, 1.5f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_typical_sandy_soil_with_bulk_density ((91.5f64 , 4.5f64 , 4f64 , 1.5f64 ,) , [0.045579274786619876f64 , 3.324218274405845f64 , 0.8469166621126708f64 , 0.3667741442688739f64 , 133.97812239745727f64 , 107.33272261055596f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 6]) {
+        let result = calc_ptf_wang2022_h3(inputs.0, inputs.1, inputs.2, inputs.3);
+        assertables::assert_in_delta!(
             result.alpha,
-            0.045579274786619876f64,
-            0.00001f64,
-            0f64,
-            "van_genuchten_alpha",
-            "inverse_centimeter",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.00001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.n,
-            3.324218274405845f64,
-            0.001f64,
-            0f64,
-            "van_genuchten_n",
-            "dimensionless",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.m,
-            0.8469166621126708f64,
-            0.001f64,
-            0f64,
-            "van_genuchten_m",
-            "dimensionless",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_s,
-            0.3667741442688739f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.k_sat,
-            133.97812239745727f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
+            expected[4],
+            resolved_tolerance(expected[4], 0.0001f64, 0.01f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.sl,
-            107.33272261055596f64,
-            0.001f64,
-            0f64,
-            "soil_hydraulic_slope_parameter",
-            "dimensionless",
-            "registry",
+            expected[5],
+            resolved_tolerance(expected[5], 0.001f64, 0f64)
         );
     }
 }

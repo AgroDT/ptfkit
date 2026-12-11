@@ -16,7 +16,7 @@ pub(super) fn render(
 ) -> anyhow::Result<String> {
     let slug = &entry.slug;
     let mut rust = String::from(
-        "\n#[cfg(test)] mod tests {use super::*;use crate::test_support::assert_close;\n\n#[test]fn bundled_instances_share_weights(){let a=bundled::builtin();let b=bundled::builtin();assert!(std::ptr::eq(a.data,b.data));}\n",
+        "\n#[cfg(test)] mod tests {use super::*;use crate::test_support::compare::resolved_tolerance;\n\n#[test]fn bundled_instances_share_weights(){let a=bundled::builtin();let b=bundled::builtin();assert!(std::ptr::eq(a.data,b.data));}\n",
     );
     let mut c = format!(
         "#include <ptfkit/{slug}.h>\n#include \"support/close_enough.h\"\nint main(void){{ptfkit_model *model=NULL;if(ptfkit_{prefix}_builtin(&model)!=PTFKIT_MODEL_OK)return 1;ptfkit_model *other=NULL;if(ptfkit_{prefix}_builtin(&other)!=PTFKIT_MODEL_OK)return 2;if(model->detail_data!=other->detail_data||model->detail_networks!=other->detail_networks)return 3;ptfkit_{prefix}_free(other);\n"
@@ -42,10 +42,7 @@ pub(super) fn render(
         };
         c.push_str(&native_table("ptfkit_estimate"));
         cpp.push_str(&native_table("ptfkit::Estimate"));
-        writeln!(
-            rust,
-            "\n#[test]fn {name}_verification_cases(){{let model={class}::builtin().unwrap();\nfor (mode, inputs, expected) in ["
-        )?;
+        rust.push_str("\n#[rstest::rstest]\n");
         for case in &function.verification_cases {
             let mode = case.estimate.unwrap_or_default().variant();
             let upper = mode.to_uppercase();
@@ -65,7 +62,11 @@ pub(super) fn render(
                 .collect::<Vec<_>>()
                 .join(",");
             let id = &case.id;
-            writeln!(rust, "(Estimate::{mode},[{values}],[{expected}]),")?;
+            let label = crate::targets::rust::verification_case_label(id);
+            writeln!(
+                rust,
+                "#[case::{label}(Estimate::{mode},[{values}],[{expected}])]"
+            )?;
             writeln!(
                 c,
                 "{{{id:?},PTFKIT_ESTIMATE_{upper},{{{values}}},{{{expected}}}}},"
@@ -83,7 +84,9 @@ pub(super) fn render(
         };
         writeln!(
             rust,
-            "]{{let result=model.{name}({},mode).unwrap();",
+            "fn {name}_verification_cases(#[case] mode: Estimate, #[case] inputs: [f64; {ni}], #[case] expected: [f64; {no}]) {{\n\
+             let model = {class}::builtin().unwrap();\n\
+             let result = model.{name}({}, mode).unwrap();",
             args("inputs")
         )?;
         writeln!(
@@ -107,7 +110,10 @@ pub(super) fn render(
             };
             let f = &field.name;
             let tolerances = format!("{absolute:?},{relative:?},{quantity:?},{unit:?},{source:?}");
-            writeln!(rust, "assert_close(result.{f},expected[{i}],{tolerances});")?;
+            writeln!(
+                rust,
+                "assertables::assert_in_delta!(result.{f}, expected[{i}], resolved_tolerance(expected[{i}], {absolute:?}, {relative:?}));"
+            )?;
             writeln!(
                 c,
                 "assert_close(result.{f},cases[i].expected[{i}],{tolerances},cases[i].id);"
@@ -117,7 +123,8 @@ pub(super) fn render(
                 "assert_close(result.{f},sample.expected[{i}],{tolerances},sample.id);"
             )?;
         }
-        for text in [&mut rust, &mut c, &mut cpp] {
+        rust.push_str("}\n");
+        for text in [&mut c, &mut cpp] {
             text.push_str("}}\n");
         }
     }

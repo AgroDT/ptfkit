@@ -98,237 +98,44 @@ pub fn calc_ptf_weynants2009(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn documented_software_example() {
-        let result = calc_ptf_weynants2009(0.4f64, 0.4f64, 1.6f64, 0.5f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_documented_software_example ((0.4f64 , 0.4f64 , 1.6f64 , 0.5f64 ,) , [0f64 , 0.37510324355999997f64 , 0.012928448646402616f64 , 1.3337333705101033f64 , 2.4832320757840964f64 , - 1.91420819274f64])]
+    # [case :: yaml_texture_boundary_probe ((0f64 , 100f64 , 1.4f64 , 0f64 ,) , [0f64 , 0.40720914046f64 , 0.053788122229093446f64 , 1.568307087699408f64 , 65.55099270919044f64 , - 1.1933718963f64])]
+    # [case :: yaml_retained_audit_probe ((20f64 , 60f64 , 1.4f64 , 1f64 ,) , [0f64 , 0.43282436646f64 , 0.02312826189990409f64 , 1.207423206908189f64 , 16.321357404948603f64 , - 4.0964287543f64])]
+    # [case :: yaml_organic_carbon_unit_regression ((20f64 , 60f64 , 1.4f64 , 10f64 ,) , [0f64 , 0.43282436646f64 , 0.009467859692195048f64 , 1.207423206908189f64 , 3.9887309808464453f64 , - 4.0964287543f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 6]) {
+        let result = calc_ptf_weynants2009(inputs.0, inputs.1, inputs.2, inputs.3);
+        assertables::assert_in_delta!(
             result.theta_r,
-            0f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.theta_s,
-            0.37510324355999997f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.alpha,
-            0.012928448646402616f64,
-            0.00001f64,
-            0f64,
-            "van_genuchten_alpha",
-            "inverse_centimeter",
-            "registry",
+            expected[2],
+            resolved_tolerance(expected[2], 0.00001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.n,
-            1.3337333705101033f64,
-            0.001f64,
-            0f64,
-            "van_genuchten_n",
-            "dimensionless",
-            "registry",
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.k0,
-            2.4832320757840964f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
+            expected[4],
+            resolved_tolerance(expected[4], 0.0001f64, 0.01f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.tau,
-            -1.91420819274f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
-        );
-    }
-    #[test]
-    fn texture_boundary_probe() {
-        let result = calc_ptf_weynants2009(0f64, 100f64, 1.4f64, 0f64);
-        assert_close(
-            result.theta_r,
-            0f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-        assert_close(
-            result.theta_s,
-            0.40720914046f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-        assert_close(
-            result.alpha,
-            0.053788122229093446f64,
-            0.00001f64,
-            0f64,
-            "van_genuchten_alpha",
-            "inverse_centimeter",
-            "registry",
-        );
-        assert_close(
-            result.n,
-            1.568307087699408f64,
-            0.001f64,
-            0f64,
-            "van_genuchten_n",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.k0,
-            65.55099270919044f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
-        );
-        assert_close(
-            result.tau,
-            -1.1933718963f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
-        );
-    }
-    #[test]
-    fn retained_audit_probe() {
-        let result = calc_ptf_weynants2009(20f64, 60f64, 1.4f64, 1f64);
-        assert_close(
-            result.theta_r,
-            0f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-        assert_close(
-            result.theta_s,
-            0.43282436646f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-        assert_close(
-            result.alpha,
-            0.02312826189990409f64,
-            0.00001f64,
-            0f64,
-            "van_genuchten_alpha",
-            "inverse_centimeter",
-            "registry",
-        );
-        assert_close(
-            result.n,
-            1.207423206908189f64,
-            0.001f64,
-            0f64,
-            "van_genuchten_n",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.k0,
-            16.321357404948603f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
-        );
-        assert_close(
-            result.tau,
-            -4.0964287543f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
-        );
-    }
-    #[test]
-    fn organic_carbon_unit_regression() {
-        let result = calc_ptf_weynants2009(20f64, 60f64, 1.4f64, 10f64);
-        assert_close(
-            result.theta_r,
-            0f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-        assert_close(
-            result.theta_s,
-            0.43282436646f64,
-            0.001f64,
-            0f64,
-            "volumetric_water_content",
-            "volume_fraction",
-            "registry",
-        );
-        assert_close(
-            result.alpha,
-            0.009467859692195048f64,
-            0.00001f64,
-            0f64,
-            "van_genuchten_alpha",
-            "inverse_centimeter",
-            "registry",
-        );
-        assert_close(
-            result.n,
-            1.207423206908189f64,
-            0.001f64,
-            0f64,
-            "van_genuchten_n",
-            "dimensionless",
-            "registry",
-        );
-        assert_close(
-            result.k0,
-            3.9887309808464453f64,
-            0.0001f64,
-            0.01f64,
-            "saturated_hydraulic_conductivity",
-            "centimeter_per_day",
-            "registry",
-        );
-        assert_close(
-            result.tau,
-            -4.0964287543f64,
-            0.001f64,
-            0f64,
-            "conductivity_shape_parameter",
-            "dimensionless",
-            "registry",
+            expected[5],
+            resolved_tolerance(expected[5], 0.001f64, 0f64)
         );
     }
 }

@@ -51,18 +51,16 @@ pub fn calc_ptf_myeni2021_fc(clay: f64, silt: f64, soc: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_myeni2021_fc_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn development_predictor_means() {
-        let result = calc_ptf_myeni2021_fc(27.65f64, 16.34f64, 0.75f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_development_predictor_means ((27.65f64 , 16.34f64 , 0.75f64 ,) , [0.19168f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_myeni2021_fc(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            0.19168f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
     }
 }
@@ -96,18 +94,16 @@ pub fn calc_ptf_myeni2021_pwp(clay: f64, silt: f64, soc: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_myeni2021_pwp_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn development_predictor_means() {
-        let result = calc_ptf_myeni2021_pwp(27.65f64, 16.34f64, 0.75f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_development_predictor_means ((27.65f64 , 16.34f64 , 0.75f64 ,) , [0.10454f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_myeni2021_pwp(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
             result,
-            0.10454f64,
-            0.001f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_fraction",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
         );
     }
 }

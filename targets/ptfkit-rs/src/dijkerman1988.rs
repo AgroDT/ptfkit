@@ -65,159 +65,27 @@ pub fn calc_ptf_dijkerman1988(clay: f64, sand: f64) -> Dijkerman1988WaterContent
 #[cfg(test)]
 mod calc_ptf_dijkerman1988_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn veeneklaas_table_2_2_a() {
-        let result = calc_ptf_dijkerman1988(5f64, 92.5f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_veeneklaas_table_2_2_a ((5f64 , 92.5f64 ,) , [2.7f64 , 4.6f64])]
+    # [case :: yaml_veeneklaas_table_2_2_b ((12.5f64 , 77.5f64 ,) , [5.6f64 , 9.8f64])]
+    # [case :: yaml_veeneklaas_table_2_2_c ((10f64 , 60f64 ,) , [4.6f64 , 16f64])]
+    # [case :: yaml_veeneklaas_table_2_2_d ((27.5f64 , 62.5f64 ,) , [11.5f64 , 15.1f64])]
+    # [case :: yaml_veeneklaas_table_2_2_e ((42.5f64 , 10f64 ,) , [17.3f64 , 33.5f64])]
+    # [case :: yaml_veeneklaas_table_2_2_f ((32.5f64 , 32.5f64 ,) , [13.4f64 , 25.6f64])]
+    # [case :: yaml_veeneklaas_table_2_2_g ((17.5f64 , 38.5f64 ,) , [7.6f64 , 23.5f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 2]) {
+        let result = calc_ptf_dijkerman1988(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
             result.water_content_15_bar,
-            2.7f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
-        assert_close(
+        assertables::assert_in_delta!(
             result.water_content_one_third_bar,
-            4.6f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
-        );
-    }
-    #[test]
-    fn veeneklaas_table_2_2_b() {
-        let result = calc_ptf_dijkerman1988(12.5f64, 77.5f64);
-        assert_close(
-            result.water_content_15_bar,
-            5.6f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
-        );
-        assert_close(
-            result.water_content_one_third_bar,
-            9.8f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
-        );
-    }
-    #[test]
-    fn veeneklaas_table_2_2_c() {
-        let result = calc_ptf_dijkerman1988(10f64, 60f64);
-        assert_close(
-            result.water_content_15_bar,
-            4.6f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
-        );
-        assert_close(
-            result.water_content_one_third_bar,
-            16f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
-        );
-    }
-    #[test]
-    fn veeneklaas_table_2_2_d() {
-        let result = calc_ptf_dijkerman1988(27.5f64, 62.5f64);
-        assert_close(
-            result.water_content_15_bar,
-            11.5f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
-        );
-        assert_close(
-            result.water_content_one_third_bar,
-            15.1f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
-        );
-    }
-    #[test]
-    fn veeneklaas_table_2_2_e() {
-        let result = calc_ptf_dijkerman1988(42.5f64, 10f64);
-        assert_close(
-            result.water_content_15_bar,
-            17.3f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
-        );
-        assert_close(
-            result.water_content_one_third_bar,
-            33.5f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
-        );
-    }
-    #[test]
-    fn veeneklaas_table_2_2_f() {
-        let result = calc_ptf_dijkerman1988(32.5f64, 32.5f64);
-        assert_close(
-            result.water_content_15_bar,
-            13.4f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
-        );
-        assert_close(
-            result.water_content_one_third_bar,
-            25.6f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
-        );
-    }
-    #[test]
-    fn veeneklaas_table_2_2_g() {
-        let result = calc_ptf_dijkerman1988(17.5f64, 38.5f64);
-        assert_close(
-            result.water_content_15_bar,
-            7.6f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
-        );
-        assert_close(
-            result.water_content_one_third_bar,
-            23.5f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[1],
+            resolved_tolerance(expected[1], 0.1f64, 0f64)
         );
     }
 }
@@ -252,18 +120,16 @@ pub fn calc_ptf_dijkerman1988_available_water(clay: f64, silt: f64) -> f64 {
 #[cfg(test)]
 mod calc_ptf_dijkerman1988_available_water_tests {
     use super::*;
-    use crate::test_support::assert_close;
-    #[test]
-    fn veeneklaas_c_texture_calculated() {
-        let result = calc_ptf_dijkerman1988_available_water(10f64, 30f64);
-        assert_close(
+    use crate::test_support::compare::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_veeneklaas_c_texture_calculated ((10f64 , 30f64 ,) , [11.33f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
+        let result = calc_ptf_dijkerman1988_available_water(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
             result,
-            11.33f64,
-            0.1f64,
-            0f64,
-            "gravimetric_water_content",
-            "mass_percent",
-            "registry",
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
         );
     }
 }
