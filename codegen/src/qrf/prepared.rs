@@ -21,17 +21,19 @@ pub(super) fn render(collection: &Collection<'_>, plan: &Plan<'_>) -> anyhow::Re
          }}\n"
     );
 
-    for (name, lifetime, element, summary) in [
+    for (name, lifetime, element, constness, summary) in [
         (
             "QrfInputs",
             "",
             "f64",
+            "const ",
             "Predictor values for one observation.",
         ),
         (
             "QrfBatchInputs",
             "<'a>",
             "&'a [f64]",
+            "",
             "Borrowed predictor columns for a batch.",
         ),
     ] {
@@ -56,7 +58,7 @@ pub(super) fn render(collection: &Collection<'_>, plan: &Plan<'_>) -> anyhow::Re
             rust,
             "}}\n\nimpl{lifetime} {name}{lifetime} {{\n\
              /// Create inputs from the required predictors.\n\
-             pub fn new({arguments}) -> Self {{ Self {{ {},",
+             pub {constness}fn new({arguments}) -> Self {{ Self {{ {},",
             required.join(",")
         )?;
         for predictor in &plan.predictors[plan.required_count..] {
@@ -80,7 +82,7 @@ pub(super) fn render(collection: &Collection<'_>, plan: &Plan<'_>) -> anyhow::Re
             });
             writeln!(
                 rust,
-                "\n/// Set `{predictor}`. {}\n#[must_use]\npub fn with_{predictor}(mut self, value: {element}) -> Self {{ self.{predictor}=Some(value); self }}",
+                "\n/// Set `{predictor}`. {}\n#[must_use]\npub {constness}fn with_{predictor}(mut self, value: {element}) -> Self {{ self.{predictor}=Some(value); self }}",
                 description
                     .as_deref()
                     .unwrap_or_default()

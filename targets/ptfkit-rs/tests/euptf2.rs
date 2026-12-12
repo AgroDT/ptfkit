@@ -4,15 +4,16 @@ use ptfkit::models::{Awc, Awc2, Euptf2, Euptf2BatchInputs, Euptf2Inputs, Fc};
 
 #[test]
 fn auto_uses_the_published_model_for_each_target() {
+    const INPUTS: Euptf2Inputs = Euptf2Inputs::new(1.0, 53.0, 46.0, 60.0).with_oc(1.69);
+
     let Some(directory) = std::env::var_os("PTFKIT_EUPTF2_WEIGHTS_DIR") else {
         return;
     };
     let euptf2 = Euptf2::from_dir(directory);
-    let inputs = Euptf2Inputs::new(1.0, 53.0, 46.0, 60.0).with_oc(1.69);
 
     // Upstream Table 11 gives different recommendations for the two targets.
-    let awc2 = euptf2.prepare_awc2(Awc2::Auto, &inputs).unwrap();
-    let awc = euptf2.prepare_awc(Awc::Auto, &inputs).unwrap();
+    let awc2 = euptf2.prepare_awc2(Awc2::Auto, &INPUTS).unwrap();
+    let awc = euptf2.prepare_awc(Awc::Auto, &INPUTS).unwrap();
     assert_eq!(awc2.ptf(), Awc2::Ptf02);
     assert_eq!(awc.ptf(), Awc::Ptf01);
     assert!((awc2.calc().unwrap().mean - 0.264304384920635).abs() < 1e-12);
