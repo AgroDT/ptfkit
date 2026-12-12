@@ -34,7 +34,7 @@ pub struct QrfInputs {
 
 impl QrfInputs {
     /// Create inputs from the required predictors.
-    pub fn new(ussand: f64, ussilt: f64, usclay: f64, depth_m: f64) -> Self {
+    pub const fn new(ussand: f64, ussilt: f64, usclay: f64, depth_m: f64) -> Self {
         Self {
             ussand,
             ussilt,
@@ -50,35 +50,35 @@ impl QrfInputs {
 
     /// Set `bd`. Dry soil bulk density. No normalization, clipping or imputation. (g/cm^3)
     #[must_use]
-    pub fn with_bd(mut self, value: f64) -> Self {
+    pub const fn with_bd(mut self, value: f64) -> Self {
         self.bd = Some(value);
         self
     }
 
     /// Set `caco3`. Calcium carbonate mass percentage. No normalization, clipping or imputation. (%)
     #[must_use]
-    pub fn with_caco3(mut self, value: f64) -> Self {
+    pub const fn with_caco3(mut self, value: f64) -> Self {
         self.caco3 = Some(value);
         self
     }
 
     /// Set `cec`. Cation exchange capacity; numerically equivalent to cmol(+)/kg. No normalization, clipping or imputation. (meq/100g)
     #[must_use]
-    pub fn with_cec(mut self, value: f64) -> Self {
+    pub const fn with_cec(mut self, value: f64) -> Self {
         self.cec = Some(value);
         self
     }
 
     /// Set `oc`. Soil organic carbon mass percentage. No normalization, clipping or imputation. (%)
     #[must_use]
-    pub fn with_oc(mut self, value: f64) -> Self {
+    pub const fn with_oc(mut self, value: f64) -> Self {
         self.oc = Some(value);
         self
     }
 
     /// Set `ph_h2o`. Soil pH measured in water. No normalization, clipping or imputation. (1)
     #[must_use]
-    pub fn with_ph_h2o(mut self, value: f64) -> Self {
+    pub const fn with_ph_h2o(mut self, value: f64) -> Self {
         self.ph_h2o = Some(value);
         self
     }
