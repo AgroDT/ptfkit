@@ -34,6 +34,14 @@ pub(crate) const BROOKS_COREY_ALPHA_INVERSE_CENTIMETER: Tolerance = Tolerance {
     source: "registry",
 };
 
+pub(crate) const BROOKS_COREY_LAMBDA_DIMENSIONLESS: Tolerance = Tolerance {
+    absolute: 0.001,
+    relative: 0.0,
+    quantity: "brooks_corey_lambda",
+    unit: "dimensionless",
+    source: "registry",
+};
+
 pub(crate) const BRUNSWICK_N_DIMENSIONLESS: Tolerance = Tolerance {
     absolute: 0.001,
     relative: 0.0,
@@ -210,6 +218,14 @@ pub(crate) const GRAVEL_VOLUME_FRACTION_VOLUME_FRACTION: Tolerance = Tolerance {
     source: "registry",
 };
 
+pub(crate) const GRAVEL_VOLUME_FRACTION_VOLUME_PERCENT: Tolerance = Tolerance {
+    absolute: 0.1,
+    relative: 0.0,
+    quantity: "gravel_volume_fraction",
+    unit: "volume_percent",
+    source: "registry",
+};
+
 pub(crate) const GRAVIMETRIC_WATER_CONTENT_CUBIC_CENTIMETER_PER_GRAM: Tolerance = Tolerance {
     absolute: 0.001,
     relative: 0.0,
@@ -238,6 +254,14 @@ pub(crate) const HUTSON_CASS_B_DIMENSIONLESS: Tolerance = Tolerance {
     absolute: 0.001,
     relative: 0.0,
     quantity: "hutson_cass_b",
+    unit: "dimensionless",
+    source: "registry",
+};
+
+pub(crate) const HYDRAULIC_CONDUCTIVITY_CORRECTION_FACTOR_DIMENSIONLESS: Tolerance = Tolerance {
+    absolute: 0.001,
+    relative: 0.0,
+    quantity: "hydraulic_conductivity_correction_factor",
     unit: "dimensionless",
     source: "registry",
 };
@@ -370,6 +394,14 @@ pub(crate) const SORPTIVITY_CENTIMETER_PER_SQUARE_ROOT_MINUTE: Tolerance = Toler
     source: "registry",
 };
 
+pub(crate) const TILLAGE_POROSITY_RATIO_DIMENSIONLESS: Tolerance = Tolerance {
+    absolute: 0.001,
+    relative: 0.0,
+    quantity: "tillage_porosity_ratio",
+    unit: "dimensionless",
+    source: "registry",
+};
+
 pub(crate) const UNSATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR: Tolerance = Tolerance {
     absolute: 0.0001,
     relative: 0.01,
@@ -439,5 +471,13 @@ pub(crate) const VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT: Tolerance = Tolerance 
     relative: 0.0,
     quantity: "volumetric_water_content",
     unit: "volume_percent",
+    source: "registry",
+};
+
+pub(crate) const WETTING_FRONT_DEPTH_CENTIMETER: Tolerance = Tolerance {
+    absolute: 0.01,
+    relative: 0.0,
+    quantity: "wetting_front_depth",
+    unit: "centimeter",
     source: "registry",
 };

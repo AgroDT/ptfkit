@@ -207,7 +207,14 @@ fn render_function(
         )
         .map(|variable| {
             let expression = render_value(&variable.value, inputs, &ir.variables);
-            format!("let {} = {expression};", variable.name)
+            if let VariableValue::RecordLookup(lookup) = &variable.value {
+                format!(
+                    "let {}: {} = {expression};",
+                    variable.name, lookup.output.name
+                )
+            } else {
+                format!("let {} = {expression};", variable.name)
+            }
         })
         .collect::<Vec<_>>()
         .join("\n");

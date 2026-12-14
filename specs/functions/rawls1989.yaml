@@ -1,0 +1,3678 @@
+source:
+  summary: Rawls and Brakensiek (1989), soil water retention and hydraulic-property estimation.
+  citation_apa: 'Rawls, W. J., & Brakensiek, D. L. (1989). Estimation of soil water retention and hydraulic properties. In H. J. Morel-Seytoux (Ed.), Unsaturated flow in hydrologic modeling: Theory and practice (pp. 275-300). Kluwer Academic Publishers.'
+  doi:
+    identifier: 10.1007/978-94-009-2352-2_10
+    url: https://doi.org/10.1007/978-94-009-2352-2_10
+scope:
+  territory: USA for the analyses underlying Tables III and IV.
+  dataset: 1323 soils underlying Tables III and IV (Section 2.2, p. 277).
+$defs:
+  sand:
+    name: sand
+    symbol: S
+    unit: '%'
+    domain: 5 < value < 70; sand + clay <= 100
+    description: Sand percentage of the soil fraction smaller than 2 mm; Table II, p. 279.
+  clay:
+    name: clay
+    symbol: C
+    unit: '%'
+    domain: 5 < value < 60; sand + clay <= 100
+    description: Clay percentage of the soil fraction smaller than 2 mm; Table II, p. 279.
+  porosity:
+    name: porosity
+    symbol: φ
+    unit: vol fraction
+    domain: 0 < value < 1
+    description: Soil porosity as a volumetric fraction; Table II, p. 279.
+  UsdaTextureClass:
+    type: enum
+    description: USDA soil texture classes listed in Table III, p. 283; wrapped printed labels are joined with spaces.
+    values:
+    - name: sand
+      value: Sand
+    - name: loamy_sand
+      value: Loamy sand
+    - name: sandy_loam
+      value: Sandy loam
+    - name: loam
+      value: Loam
+    - name: silt_loam
+      value: Silt loam
+    - name: sandy_clay_loam
+      value: Sandy clay loam
+    - name: clay_loam
+      value: Clay loam
+    - name: silty_clay_loam
+      value: Silty clay loam
+    - name: sandy_clay
+      value: Sandy clay
+    - name: silty_clay
+      value: Silty clay
+    - name: clay
+      value: Clay
+  Rawls1989TextureResult:
+    type: record
+    name: Rawls1989TextureResult
+    fields:
+    - name: total_porosity
+      quantity: volumetric_water_content
+      symbol: null
+      unit: volume_fraction
+      reported_unit: cm³/cm³
+      domain: null
+      description: Mean total porosity.
+    - name: residual_water_content
+      quantity: volumetric_water_content
+      symbol: null
+      unit: volume_fraction
+      reported_unit: cm³/cm³
+      domain: null
+      description: Mean residual water content.
+    - name: effective_porosity
+      quantity: volumetric_water_content
+      symbol: null
+      unit: volume_fraction
+      reported_unit: cm³/cm³
+      domain: null
+      description: Mean effective porosity.
+    - name: bubbling_pressure_arithmetic
+      quantity: matric_potential
+      symbol: null
+      unit: centimeter_water_head
+      reported_unit: cm
+      domain: null
+      description: Bubbling pressure arithmetic.
+    - name: bubbling_pressure_geometric
+      quantity: matric_potential
+      symbol: null
+      unit: centimeter_water_head
+      reported_unit: cm
+      domain: null
+      description: Bubbling pressure geometric.
+    - name: pore_size_index_arithmetic
+      quantity: brooks_corey_lambda
+      symbol: λ
+      unit: dimensionless
+      reported_unit: dimensionless
+      domain: null
+      description: Pore size index arithmetic.
+    - name: pore_size_index_geometric
+      quantity: brooks_corey_lambda
+      symbol: λ
+      unit: dimensionless
+      reported_unit: dimensionless
+      domain: null
+      description: Pore size index geometric.
+    - name: water_content_033_bar
+      quantity: volumetric_water_content
+      symbol: null
+      unit: volume_fraction
+      reported_unit: cm³/cm³
+      domain: null
+      description: Mean water content at 0.33 bar suction.
+    - name: water_content_15_bar
+      quantity: volumetric_water_content
+      symbol: null
+      unit: volume_fraction
+      reported_unit: cm³/cm³
+      domain: null
+      description: Mean water content at 15 bar suction.
+    - name: saturated_conductivity
+      quantity: saturated_hydraulic_conductivity
+      symbol: K_s
+      unit: centimeter_per_hour
+      reported_unit: cm/h
+      domain: null
+      description: Saturated hydraulic conductivity obtained from Figure 2.
+  hydraulic_parameters_by_texture:
+    type: lookup
+    input:
+      $ref: '#/$defs/UsdaTextureClass'
+    output:
+      $ref: '#/$defs/Rawls1989TextureResult'
+    values:
+    - key: sand
+      value:
+        total_porosity: 0.437
+        residual_water_content: 0.02
+        effective_porosity: 0.417
+        bubbling_pressure_arithmetic: 15.98
+        bubbling_pressure_geometric: 7.26
+        pore_size_index_arithmetic: 0.694
+        pore_size_index_geometric: 0.592
+        water_content_033_bar: 0.091
+        water_content_15_bar: 0.033
+        saturated_conductivity: 21.0
+    - key: loamy_sand
+      value:
+        total_porosity: 0.437
+        residual_water_content: 0.035
+        effective_porosity: 0.401
+        bubbling_pressure_arithmetic: 20.58
+        bubbling_pressure_geometric: 8.69
+        pore_size_index_arithmetic: 0.553
+        pore_size_index_geometric: 0.474
+        water_content_033_bar: 0.125
+        water_content_15_bar: 0.055
+        saturated_conductivity: 6.11
+    - key: sandy_loam
+      value:
+        total_porosity: 0.453
+        residual_water_content: 0.041
+        effective_porosity: 0.412
+        bubbling_pressure_arithmetic: 30.2
+        bubbling_pressure_geometric: 14.66
+        pore_size_index_arithmetic: 0.378
+        pore_size_index_geometric: 0.322
+        water_content_033_bar: 0.207
+        water_content_15_bar: 0.095
+        saturated_conductivity: 2.59
+    - key: loam
+      value:
+        total_porosity: 0.463
+        residual_water_content: 0.027
+        effective_porosity: 0.434
+        bubbling_pressure_arithmetic: 40.12
+        bubbling_pressure_geometric: 11.15
+        pore_size_index_arithmetic: 0.252
+        pore_size_index_geometric: 0.22
+        water_content_033_bar: 0.27
+        water_content_15_bar: 0.117
+        saturated_conductivity: 0.68
+    - key: silt_loam
+      value:
+        total_porosity: 0.501
+        residual_water_content: 0.015
+        effective_porosity: 0.486
+        bubbling_pressure_arithmetic: 50.87
+        bubbling_pressure_geometric: 20.76
+        pore_size_index_arithmetic: 0.234
+        pore_size_index_geometric: 0.211
+        water_content_033_bar: 0.33
+        water_content_15_bar: 0.133
+        saturated_conductivity: 1.32
+    - key: sandy_clay_loam
+      value:
+        total_porosity: 0.398
+        residual_water_content: 0.068
+        effective_porosity: 0.33
+        bubbling_pressure_arithmetic: 59.41
+        bubbling_pressure_geometric: 28.08
+        pore_size_index_arithmetic: 0.319
+        pore_size_index_geometric: 0.25
+        water_content_033_bar: 0.255
+        water_content_15_bar: 0.148
+        saturated_conductivity: 0.43
+    - key: clay_loam
+      value:
+        total_porosity: 0.464
+        residual_water_content: 0.075
+        effective_porosity: 0.39
+        bubbling_pressure_arithmetic: 56.43
+        bubbling_pressure_geometric: 25.89
+        pore_size_index_arithmetic: 0.242
+        pore_size_index_geometric: 0.194
+        water_content_033_bar: 0.318
+        water_content_15_bar: 0.197
+        saturated_conductivity: 0.23
+    - key: silty_clay_loam
+      value:
+        total_porosity: 0.471
+        residual_water_content: 0.04
+        effective_porosity: 0.432
+        bubbling_pressure_arithmetic: 70.33
+        bubbling_pressure_geometric: 32.56
+        pore_size_index_arithmetic: 0.177
+        pore_size_index_geometric: 0.151
+        water_content_033_bar: 0.366
+        water_content_15_bar: 0.208
+        saturated_conductivity: 0.15
+    - key: sandy_clay
+      value:
+        total_porosity: 0.43
+        residual_water_content: 0.109
+        effective_porosity: 0.321
+        bubbling_pressure_arithmetic: 79.48
+        bubbling_pressure_geometric: 29.17
+        pore_size_index_arithmetic: 0.223
+        pore_size_index_geometric: 0.168
+        water_content_033_bar: 0.339
+        water_content_15_bar: 0.239
+        saturated_conductivity: 0.12
+    - key: silty_clay
+      value:
+        total_porosity: 0.479
+        residual_water_content: 0.056
+        effective_porosity: 0.423
+        bubbling_pressure_arithmetic: 76.54
+        bubbling_pressure_geometric: 34.19
+        pore_size_index_arithmetic: 0.15
+        pore_size_index_geometric: 0.127
+        water_content_033_bar: 0.387
+        water_content_15_bar: 0.25
+        saturated_conductivity: 0.09
+    - key: clay
+      value:
+        total_porosity: 0.475
+        residual_water_content: 0.09
+        effective_porosity: 0.385
+        bubbling_pressure_arithmetic: 85.6
+        bubbling_pressure_geometric: 37.3
+        pore_size_index_arithmetic: 0.165
+        pore_size_index_geometric: 0.131
+        water_content_033_bar: 0.396
+        water_content_15_bar: 0.272
+        saturated_conductivity: 0.06
+  Rawls1989CrustResult:
+    type: record
+    name: Rawls1989CrustResult
+    fields:
+    - name: interface_suction
+      quantity: matric_potential
+      symbol: h_I
+      unit: centimeter_water_head
+      reported_unit: cm
+      domain: null
+      description: Mean steady-state suction increase at the crust/subcrust interface.
+    - name: subcrust_factor
+      quantity: hydraulic_conductivity_correction_factor
+      symbol: SC
+      unit: dimensionless
+      reported_unit: dimensionless
+      domain: null
+      description: Conductivity reduction for partial saturation beneath the crust.
+  crust_parameters_by_texture:
+    type: lookup
+    input:
+      $ref: '#/$defs/UsdaTextureClass'
+    output:
+      $ref: '#/$defs/Rawls1989CrustResult'
+    values:
+    - key: sand
+      value:
+        interface_suction: 2
+        subcrust_factor: 0.91
+    - key: loamy_sand
+      value:
+        interface_suction: 3
+        subcrust_factor: 0.89
+    - key: sandy_loam
+      value:
+        interface_suction: 6
+        subcrust_factor: 0.86
+    - key: loam
+      value:
+        interface_suction: 7
+        subcrust_factor: 0.82
+    - key: silt_loam
+      value:
+        interface_suction: 10
+        subcrust_factor: 0.81
+    - key: sandy_clay_loam
+      value:
+        interface_suction: 5
+        subcrust_factor: 0.85
+    - key: clay_loam
+      value:
+        interface_suction: 8
+        subcrust_factor: 0.82
+    - key: silty_clay_loam
+      value:
+        interface_suction: 10
+        subcrust_factor: 0.76
+    - key: sandy_clay
+      value:
+        interface_suction: 6
+        subcrust_factor: 0.8
+    - key: silty_clay
+      value:
+        interface_suction: 11
+        subcrust_factor: 0.73
+    - key: clay
+      value:
+        interface_suction: 9
+        subcrust_factor: 0.75
+  TillageSystem:
+    type: enum
+    description: Tillage systems explicitly listed in Table VII, p. 292.
+    values:
+    - name: chisel
+      value: Chisel
+    - name: plow_disk_harrow
+      value: Plow-disk-harrow
+    - name: rotary
+      value: Rotary
+    - name: plow_and_pack
+      value: Plow and pack
+  Rawls1989TillageResult:
+    type: record
+    name: Rawls1989TillageResult
+    fields:
+    - name: porosity_ratio
+      quantity: tillage_porosity_ratio
+      symbol: null
+      unit: dimensionless
+      reported_unit: dimensionless
+      domain: null
+      description: Ratio of tillage-induced porosity change to that caused by plowing.
+  porosity_ratios_by_tillage:
+    type: lookup
+    input:
+      $ref: '#/$defs/TillageSystem'
+    output:
+      $ref: '#/$defs/Rawls1989TillageResult'
+    values:
+    - key: chisel
+      value:
+        porosity_ratio: 1.02
+    - key: plow_disk_harrow
+      value:
+        porosity_ratio: 0.97
+    - key: rotary
+      value:
+        porosity_ratio: 0.95
+    - key: plow_and_pack
+      value:
+        porosity_ratio: 0.82
+functions:
+- name: calc_ptf_rawls1989_bulk_density
+  status: blocked
+  public_api:
+    name: calc_ptf_rawls1989_bulk_density
+    result_class: null
+    summary: Bulk density of <2 mm material at the source-stated 1/3 kPa condition.
+  scope:
+    prediction_target: Bulk density of <2 mm material at the source-stated 1/3 kPa condition.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: S
+    unit: '%'
+    domain: 0 <= value <= 100; sand + clay <= 100
+    description: Sand percentage of the <2 mm material.
+  - name: clay
+    symbol: C
+    unit: '%'
+    domain: 0 <= value <= 100; sand + clay <= 100
+    description: Clay percentage of the <2 mm material.
+  - name: organic_matter
+    symbol: OM
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; supplied directly, without deriving it from organic carbon.
+  - name: cec_ratio
+    symbol: CEC
+    unit: source-defined CEC ratio
+    domain: 0.1 <= value <= 0.9
+    description: Cation exchange capacity of clay divided by percent clay, as defined below Eq. (1); no physical unit is supplied.
+  outputs:
+    type: scalar
+    name: bulk_density
+    quantity: dry_bulk_density
+    symbol: BD
+    unit: gram_per_cubic_centimeter
+    reported_unit: g/cm³
+    domain: null
+    description: Bulk density of <2 mm material at the source-stated 1/3 kPa condition.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (1), p. 277. The source labels the bulk-density condition as 1/3 kPa; this label has not been silently changed to 1/3 bar.
+    - CEC is a source-scaled predictor with stated range 0.1-0.9; callers must supply that predictor, not an unscaled whole-soil CEC measurement.
+    - 'Supplementary review: WEPP (1989), Chapter 6, Eq. [6.7.4] and Section 6.17 define a CEC/clay-fraction quantity in cmol/kg, but the chapter uses clay percentage and states range 0.1-0.9. These scale conventions cannot be equated without further evidence; the original CEC blocker is retained. https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/866.pdf'
+    warnings:
+    - 'Blocker: the chapter defines CEC as (cation exchange capacity of clay)/(% clay), with range 0.1-0.9, but does not state the unit of the underlying cation exchange capacity. Confirm the numeric scale before accepting physical inputs.'
+  implementation:
+    variables:
+    - name: bulk_density
+      expr: 1.51 + 0.0025 * sand - 0.0013 * sand * organic_matter - 0.0006 * clay * organic_matter - 0.0048 * clay * cec_ratio
+- name: calc_ptf_rawls1989_porosity
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_porosity
+    result_class: null
+    summary: Soil porosity computed from bulk density.
+  scope:
+    prediction_target: Soil porosity computed from bulk density.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: bulk_density
+    symbol: BD
+    unit: g/cm³
+    domain: 0 < value < 2.65
+    description: Bulk density of the <2 mm material.
+  outputs:
+    type: scalar
+    name: porosity
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: vol fraction
+    domain: null
+    description: Soil porosity computed from bulk density.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (2), p. 277.
+    - The published equation uses the fixed numeric constant 2.65.
+    warnings: []
+  implementation:
+    variables:
+    - name: porosity
+      expr: (2.65 - bulk_density) / 2.65
+- name: calc_ptf_rawls1989_entrapped_air_fraction
+  status: blocked
+  public_api:
+    name: calc_ptf_rawls1989_entrapped_air_fraction
+    result_class: null
+    summary: The source-defined EAC fraction of pore volume.
+  scope:
+    prediction_target: The source-defined EAC fraction of pore volume.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: S
+    unit: '%'
+    domain: 0 <= value <= 100; sand + clay <= 100
+    description: Sand percentage of the <2 mm material.
+  - name: clay
+    symbol: C
+    unit: '%'
+    domain: 0 <= value <= 100; sand + clay <= 100
+    description: Clay percentage of the <2 mm material.
+  - name: organic_matter
+    symbol: OM
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage, supplied directly.
+  - name: cec_ratio
+    symbol: CEC
+    unit: source-defined CEC ratio
+    domain: 0.1 <= value <= 0.9
+    description: Cation exchange capacity of clay divided by percent clay; the chapter gives a numeric range but no underlying CEC unit.
+  outputs:
+    type: scalar
+    name: eac
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: dimensionless
+    domain: null
+    description: The source-defined EAC fraction of pore volume.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (3), p. 277.
+    - 'Supplementary review: WEPP (1989), Chapter 6, Eq. [6.7.4] and Section 6.17 define a CEC/clay-fraction quantity in cmol/kg, but the chapter uses clay percentage and states range 0.1-0.9. These scale conventions cannot be equated without further evidence; the original CEC blocker is retained. https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/866.pdf'
+    - 'Supplementary review: WEPP (1989), Eq. [6.8.2], also calls its factor entrapped-air volume and uses a sand coefficient that differs after conversion to the chapter percentage scale. It therefore does not establish a unique correction of the chapter EAC formula or interpretation. https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/866.pdf'
+    warnings:
+    - 'Blocker: the chapter defines CEC as (cation exchange capacity of clay)/(% clay), with range 0.1-0.9, but does not state the unit of the underlying cation exchange capacity. Confirm the numeric scale before accepting physical inputs.'
+    - 'Blocker: p. 277 calls EAC the fraction of porosity that can be filled with air, while Eqs. (5) and (12) use a porosity correction for entrapped air. Confirm whether the intended EAC is the water-fillable fraction; do not silently invert or clamp it.'
+  implementation:
+    variables:
+    - name: eac
+      expr: 1.0 - (3.8 + 0.00019 * clay * clay - 0.337 * sand + 0.126 * cec_ratio * clay + organic_matter * (sand / 200) ^ 2) / 100
+- name: calc_ptf_rawls1989_residual_water_content_cec
+  status: blocked
+  public_api:
+    name: calc_ptf_rawls1989_residual_water_content_cec
+    result_class: null
+    summary: Residual volumetric water content using the CEC predictor.
+  scope:
+    prediction_target: Residual volumetric water content using the CEC predictor.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: clay
+    symbol: C
+    unit: '%'
+    domain: 0 <= value <= 100; sand + clay <= 100
+    description: Clay percentage of the <2 mm material.
+  - name: organic_matter
+    symbol: OM
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage, supplied directly.
+  - name: cec_ratio
+    symbol: CEC
+    unit: source-defined CEC ratio
+    domain: 0.1 <= value <= 0.9
+    description: Cation exchange capacity of clay divided by percent clay; the chapter gives a numeric range but no underlying CEC unit.
+  - name: bulk_density
+    symbol: BD
+    unit: g/cm³
+    domain: value > 0
+    description: Bulk density of the <2 mm material.
+  outputs:
+    type: scalar
+    name: residual_water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: vol fraction
+    domain: null
+    description: Residual volumetric water content using the CEC predictor.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (4), p. 277; attributed to Rawls and Baumer (1989).
+    - 'Supplementary review: WEPP (1989), Chapter 6, Eq. [6.7.4] and Section 6.17 define a CEC/clay-fraction quantity in cmol/kg, but the chapter uses clay percentage and states range 0.1-0.9. These scale conventions cannot be equated without further evidence; the original CEC blocker is retained. https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/866.pdf'
+    warnings:
+    - 'Blocker: the chapter defines CEC as (cation exchange capacity of clay)/(% clay), with range 0.1-0.9, but does not state the unit of the underlying cation exchange capacity. Confirm the numeric scale before accepting physical inputs.'
+  implementation:
+    variables:
+    - name: residual_water_content
+      expr: (0.2 + 0.1 * organic_matter + 0.25 * clay * cec_ratio ^ 0.45) * bulk_density / 100
+- name: calc_ptf_rawls1989_saturated_conductivity_cec
+  status: blocked
+  public_api:
+    name: calc_ptf_rawls1989_saturated_conductivity_cec
+    result_class: null
+    summary: Saturated hydraulic conductivity using the modified Kozeny-Carman equation.
+  scope:
+    prediction_target: Saturated hydraulic conductivity using the modified Kozeny-Carman equation.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: S
+    unit: '%'
+    domain: 0 <= value <= 100; sand + clay <= 100
+    description: Sand percentage of the <2 mm material.
+  - name: clay
+    symbol: C
+    unit: '%'
+    domain: 0 <= value <= 100; sand + clay <= 100
+    description: Clay percentage of the <2 mm material.
+  - name: bulk_density
+    symbol: BD
+    unit: g/cm³
+    domain: value > 0
+    description: Bulk density of the <2 mm material.
+  - name: porosity
+    symbol: φ
+    unit: vol fraction
+    domain: 0 < value < 1
+    description: Soil porosity as a volumetric fraction.
+  - name: eac
+    symbol: EAC
+    unit: dimensionless
+    domain: 0 < value <= 1
+    description: The EAC fraction used in Eqs. (3) and (5); physical meaning requires review.
+  - name: residual_water_content
+    symbol: θ_r
+    unit: vol fraction
+    domain: 0 < value < porosity * eac
+    description: Residual volumetric water content.
+  outputs:
+    type: scalar
+    name: saturated_conductivity
+    quantity: saturated_hydraulic_conductivity
+    symbol: null
+    unit: centimeter_per_hour
+    reported_unit: cm/hr
+    domain: null
+    description: Saturated hydraulic conductivity using the modified Kozeny-Carman equation.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (5), p. 277; attributed to Rawls and Baumer (1989).
+    - 'Supplementary review: WEPP (1989), Eq. [6.8.2], also calls its factor entrapped-air volume and uses a sand coefficient that differs after conversion to the chapter percentage scale. It therefore does not establish a unique correction of the chapter EAC formula or interpretation. https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/866.pdf'
+    warnings:
+    - 'Blocker: p. 277 calls EAC the fraction of porosity that can be filled with air, while Eqs. (5) and (12) use a porosity correction for entrapped air. Confirm whether the intended EAC is the water-fillable fraction; do not silently invert or clamp it.'
+  implementation:
+    variables:
+    - name: sand_squared
+      expr: sand * sand
+    - name: clay_squared
+      expr: clay * clay
+    - name: bulk_density_squared
+      expr: bulk_density * bulk_density
+    - name: remaining_texture
+      expr: 100 - sand - clay
+    - name: effective_porosity
+      expr: porosity * eac
+    - name: coefficient
+      expr: 0.17 + 0.181 * clay - 0.00000069 * sand_squared * clay_squared - 0.00000041 * sand_squared * remaining_texture ^ 2 + 0.000118 * sand_squared * bulk_density_squared + 0.00069 * clay_squared * bulk_density_squared + 0.000049 * sand_squared * clay - 0.000085 * remaining_texture * clay_squared
+    - name: saturated_conductivity
+      expr: .00035 * (effective_porosity - residual_water_content) ^ 3 / (1 - effective_porosity) ^ 2 * (bulk_density / residual_water_content) ^ 2 * coefficient
+- name: calc_ptf_rawls1989_model_parameters
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_model_parameters
+    result_class: Rawls1989ModelConversionResult
+    summary: Return the published soil-texture hydraulic properties.
+  scope:
+    prediction_target: Return the published soil-texture hydraulic properties.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: pore_size_index
+    symbol: λ
+    unit: dimensionless
+    domain: value > 0
+    description: Brooks-Corey pore-size distribution index.
+  - name: bubbling_pressure
+    symbol: h_b
+    unit: cm
+    domain: value > 0
+    description: Brooks-Corey bubbling pressure.
+  outputs:
+    type: record
+    name: Rawls1989ModelConversionResult
+    fields:
+    - name: campbell_b
+      quantity: campbell_b
+      symbol: b
+      unit: dimensionless
+      reported_unit: dimensionless
+      domain: null
+      description: Campbell moisture-characteristic exponent.
+    - name: van_genuchten_alpha
+      quantity: van_genuchten_alpha
+      symbol: α
+      unit: inverse_centimeter
+      reported_unit: cm^-1
+      domain: null
+      description: Inverse bubbling-pressure scale; inverse-centimeter unit follows alpha=h_b^-1 and h_b in centimeters.
+    - name: van_genuchten_n
+      quantity: van_genuchten_n
+      symbol: n
+      unit: dimensionless
+      reported_unit: dimensionless
+      domain: null
+      description: Van Genuchten shape parameter n.
+    - name: van_genuchten_m
+      quantity: van_genuchten_m
+      symbol: m
+      unit: dimensionless
+      reported_unit: dimensionless
+      domain: null
+      description: Van Genuchten shape parameter m.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table I, p. 278. These are the chapter-specified parameter mappings between models, not a claim that the resulting retention curves are identical. Units for alpha are deduced from the explicitly printed inverse bubbling-pressure relation; no unit conversion is performed.
+    warnings: []
+  implementation:
+    variables:
+    - name: campbell_b
+      expr: 1 / pore_size_index
+    - name: van_genuchten_alpha
+      expr: 1 / bubbling_pressure
+    - name: van_genuchten_n
+      expr: pore_size_index + 1
+    - name: van_genuchten_m
+      expr: pore_size_index / van_genuchten_n
+- name: calc_ptf_rawls1989_bubbling_pressure
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_bubbling_pressure
+    result_class: null
+    summary: Brooks-Corey bubbling pressure.
+  scope:
+    prediction_target: Brooks-Corey bubbling pressure.
+    models:
+      h_theta: Brooks-Corey (1964)
+      k_h: null
+  inputs:
+  - $ref: '#/$defs/sand'
+  - $ref: '#/$defs/clay'
+  - $ref: '#/$defs/porosity'
+  outputs:
+    type: scalar
+    name: bubbling_pressure
+    quantity: matric_potential
+    symbol: h_b
+    unit: centimeter_water_head
+    reported_unit: cm
+    domain: null
+    description: Brooks-Corey bubbling pressure.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table II, p. 279; applicability stated in Section 2.2, p. 276.
+    warnings: []
+  implementation:
+    variables:
+    - name: sand_squared
+      expr: sand * sand
+    - name: clay_squared
+      expr: clay * clay
+    - name: porosity_squared
+      expr: porosity * porosity
+    - name: bubbling_pressure
+      expr: exp(5.3396738 + 0.1845038 * clay - 2.48394546 * porosity - 0.00213853 * clay_squared - 0.04356349 * sand * porosity - 0.61745089 * clay * porosity + 0.00143598 * sand_squared * porosity_squared - 0.00855375 * clay_squared * porosity_squared - 0.00001282 * sand_squared * clay + 0.00895359 * clay_squared * porosity - 0.00072472 * sand_squared * porosity + 0.0000054 * clay_squared * sand + 0.50028060 * porosity_squared * clay)
+- name: calc_ptf_rawls1989_pore_size_index
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_pore_size_index
+    result_class: null
+    summary: Brooks-Corey pore-size distribution index.
+  scope:
+    prediction_target: Brooks-Corey pore-size distribution index.
+    models:
+      h_theta: Brooks-Corey (1964)
+      k_h: null
+  inputs:
+  - $ref: '#/$defs/sand'
+  - $ref: '#/$defs/clay'
+  - $ref: '#/$defs/porosity'
+  outputs:
+    type: scalar
+    name: pore_size_index
+    quantity: brooks_corey_lambda
+    symbol: λ
+    unit: dimensionless
+    reported_unit: dimensionless
+    domain: null
+    description: Brooks-Corey pore-size distribution index.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table II, p. 279; applicability stated in Section 2.2, p. 276.
+    warnings: []
+  implementation:
+    variables:
+    - name: sand_squared
+      expr: sand * sand
+    - name: clay_squared
+      expr: clay * clay
+    - name: porosity_squared
+      expr: porosity * porosity
+    - name: pore_size_index
+      expr: exp(-0.7842831 + 0.0177544 * sand - 1.062498 * porosity - 0.00005304 * sand_squared - 0.00273493 * clay_squared + 1.11134946 * porosity_squared - 0.03088295 * sand * porosity + 0.00026587 * sand_squared * porosity_squared - 0.00610522 * clay_squared * porosity_squared - 0.00000235 * sand_squared * clay + 0.00798746 * clay_squared * porosity - 0.00674491 * porosity_squared * clay)
+- name: calc_ptf_rawls1989_residual_water_content
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_residual_water_content
+    result_class: null
+    summary: Brooks-Corey residual volumetric water content.
+  scope:
+    prediction_target: Brooks-Corey residual volumetric water content.
+    models:
+      h_theta: Brooks-Corey (1964)
+      k_h: null
+  inputs:
+  - $ref: '#/$defs/sand'
+  - $ref: '#/$defs/clay'
+  - $ref: '#/$defs/porosity'
+  outputs:
+    type: scalar
+    name: residual_water_content
+    quantity: volumetric_water_content
+    symbol: θ_r
+    unit: volume_fraction
+    reported_unit: vol. fraction
+    domain: null
+    description: Brooks-Corey residual volumetric water content.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table II, p. 279; applicability stated in Section 2.2, p. 276.
+    warnings: []
+  implementation:
+    variables:
+    - name: clay_squared
+      expr: clay * clay
+    - name: porosity_squared
+      expr: porosity * porosity
+    - name: residual_water_content
+      expr: -0.0182482 + 0.00087269 * sand + 0.00513488 * clay + 0.02939286 * porosity - 0.00015395 * clay_squared - 0.0010827 * sand * porosity - 0.00018233 * clay_squared * porosity_squared + 0.00030703 * clay_squared * porosity - 0.0023584 * porosity_squared * clay
+- name: calc_ptf_rawls1989_saturated_conductivity
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_saturated_conductivity
+    result_class: null
+    summary: Saturated hydraulic conductivity from texture and porosity.
+  scope:
+    prediction_target: Saturated hydraulic conductivity from texture and porosity.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - $ref: '#/$defs/sand'
+  - $ref: '#/$defs/clay'
+  - $ref: '#/$defs/porosity'
+  outputs:
+    type: scalar
+    name: saturated_conductivity
+    quantity: saturated_hydraulic_conductivity
+    symbol: K_s
+    unit: centimeter_per_hour
+    reported_unit: cm/hr
+    domain: null
+    description: Saturated hydraulic conductivity from texture and porosity.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table II, p. 279; applicability stated in Section 2.2, p. 276.
+    - 'Review decision: the unmatched parenthesis after 0.02733 in Table II is typographical. Timlin, Pachepsky, Acock and Whisler (1996), Agricultural Systems 52, Table 4, p. 341, explicitly reproduce +0.02733 C²φ in the same exponent. Their cm/day scaling and porosity preprocessing are not adopted here. https://www.ars.usda.gov/ARSUserFiles/80420520/FullTextPublicationspdf/Publications/timlin/14indirect.pdf'
+    warnings: []
+  implementation:
+    variables:
+    - name: sand_squared
+      expr: sand * sand
+    - name: clay_squared
+      expr: clay * clay
+    - name: porosity_squared
+      expr: porosity * porosity
+    - name: saturated_conductivity
+      expr: exp(19.52348 * porosity - 8.96847 - 0.028212 * clay + 0.00018107 * sand_squared - 0.0094125 * clay_squared - 8.395215 * porosity_squared + 0.077718 * sand * porosity - 0.00298 * sand_squared * porosity_squared - 0.019492 * clay_squared * porosity_squared + 0.0000173 * sand_squared * clay + 0.02733 * clay_squared * porosity + 0.001434 * sand_squared * porosity - 0.0000035 * clay_squared * sand)
+- name: calc_ptf_rawls1989_texture
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_texture
+    result_class: Rawls1989TextureResult
+    summary: Return the published soil-texture hydraulic properties.
+  scope:
+    prediction_target: Return the published soil-texture hydraulic properties.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: texture
+    $ref: '#/$defs/UsdaTextureClass'
+  outputs:
+    $ref: '#/$defs/Rawls1989TextureResult'
+  edge_cases: []
+  documentation:
+    notes:
+    - Table III, p. 283. Arithmetic and geometric central estimates are separate fields; geometric values are antilogs of mean logs. Parenthesized one-standard-deviation ranges are descriptive distribution summaries retained literally in scientific_notes, including negative endpoints; they are not predicted central parameters or implementation tolerances.
+    - 'Published sample sizes in row order: Sand 762; Loamy sand 338; Sandy loam 666; Loam 383; Silt loam 1206; Sandy clay loam 498; Clay loam 366; Silty clay loam 689; Sandy clay 45; Silty clay 127; Clay 291.'
+    warnings: []
+  implementation:
+    variables:
+    - name: parameters
+      lookup:
+        table:
+          $ref: '#/$defs/hydraulic_parameters_by_texture'
+        key: texture
+- name: calc_ptf_rawls1989_water_content_004_bar_row_1
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_004_bar_row_1
+    result_class: null
+    summary: Volumetric water content at .04 bar suction, Table IV regression row 1.
+  scope:
+    prediction_target: Volumetric water content at .04 bar suction, Table IV regression row 1.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: Sand
+    unit: '%'
+    domain: 0 <= value <= 100; sand + silt + clay = 100 for the complete texture composition
+    description: Sand percentage, particle diameters 0.05-2.0 mm; the 0.5 mm lower bound in the chapter footnote is treated as a typographical error against the USDA texture definition.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  - name: bulk_density
+    symbol: Bulk density
+    unit: g/cm³
+    domain: value > 0
+    description: Soil bulk density; Table IV.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at .04 bar suction, Table IV regression row 1.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: use the USDA 0.05-2.0 mm sand fraction. The chapter footnote has 2.0-0.5 mm; USDA defines the sand predictor as 0.05-2.0 mm by weight. Evidence: https://infosys.ars.usda.gov/svn/code/weps1/trunk/weps.install/help/weps1/science/databases/dbSoil.html'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.7899 - 0.0037 * sand + 0.0100 * organic_matter - 0.1315 * bulk_density
+- name: calc_ptf_rawls1989_water_content_004_bar_row_2
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_004_bar_row_2
+    result_class: null
+    summary: Volumetric water content at .04 bar suction, Table IV regression row 2.
+  scope:
+    prediction_target: Volumetric water content at .04 bar suction, Table IV regression row 2.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: Sand
+    unit: '%'
+    domain: 0 <= value <= 100; sand + silt + clay = 100 for the complete texture composition
+    description: Sand percentage, particle diameters 0.05-2.0 mm; the 0.5 mm lower bound in the chapter footnote is treated as a typographical error against the USDA texture definition.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  - name: theta_15
+    symbol: 15 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1
+    description: Measured volumetric water content at 15 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at .04 bar suction, Table IV regression row 2.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: use the USDA 0.05-2.0 mm sand fraction. The chapter footnote has 2.0-0.5 mm; USDA defines the sand predictor as 0.05-2.0 mm by weight. Evidence: https://infosys.ars.usda.gov/svn/code/weps1/trunk/weps.install/help/weps1/science/databases/dbSoil.html'
+    - 'Review decision: retention predictors are at 0.33 and 15 bar, as stated in the chapter footnote, Rawls and Brakensiek (1982) abstract, and Rawls et al. (1982), Table 3, p. 1319. The chapter header kPa is a typographical error. Evidence: https://ascelibrary.com/doi/10.1061/JRCEA4.0001383 ; https://doi.org/10.13031/2013.33720'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.6275 - 0.0041 * sand + 0.0239 * organic_matter - 0.08 * theta_15
+- name: calc_ptf_rawls1989_water_content_004_bar_row_3
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_004_bar_row_3
+    result_class: null
+    summary: Volumetric water content at .04 bar suction, Table IV regression row 3.
+  scope:
+    prediction_target: Volumetric water content at .04 bar suction, Table IV regression row 3.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  - name: bulk_density
+    symbol: Bulk density
+    unit: g/cm³
+    domain: value > 0
+    description: Soil bulk density; Table IV.
+  - name: theta_033
+    symbol: 0.33 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1; theta_15 <= value
+    description: Measured volumetric water content at 0.33 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  - name: theta_15
+    symbol: 15 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1
+    description: Measured volumetric water content at 15 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at .04 bar suction, Table IV regression row 3.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: retention predictors are at 0.33 and 15 bar, as stated in the chapter footnote, Rawls and Brakensiek (1982) abstract, and Rawls et al. (1982), Table 3, p. 1319. The chapter header kPa is a typographical error. Evidence: https://ascelibrary.com/doi/10.1061/JRCEA4.0001383 ; https://doi.org/10.13031/2013.33720'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.1829 - 0.0246 * organic_matter - 0.0376 * bulk_density + 1.89 * theta_033 - 1.38 * theta_15
+- name: calc_ptf_rawls1989_water_content_007_bar_row_1
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_007_bar_row_1
+    result_class: null
+    summary: Volumetric water content at .07 bar suction, Table IV regression row 1.
+  scope:
+    prediction_target: Volumetric water content at .07 bar suction, Table IV regression row 1.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: Sand
+    unit: '%'
+    domain: 0 <= value <= 100; sand + silt + clay = 100 for the complete texture composition
+    description: Sand percentage, particle diameters 0.05-2.0 mm; the 0.5 mm lower bound in the chapter footnote is treated as a typographical error against the USDA texture definition.
+  - name: clay
+    symbol: Clay
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Clay percentage, particle diameters below 0.002 mm; Table IV.
+  - name: bulk_density
+    symbol: Bulk density
+    unit: g/cm³
+    domain: value > 0
+    description: Soil bulk density; Table IV.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at .07 bar suction, Table IV regression row 1.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: use the USDA 0.05-2.0 mm sand fraction. The chapter footnote has 2.0-0.5 mm; USDA defines the sand predictor as 0.05-2.0 mm by weight. Evidence: https://infosys.ars.usda.gov/svn/code/weps1/trunk/weps.install/help/weps1/science/databases/dbSoil.html'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.7135 - 0.0030 * sand + 0.0017 * clay - 0.1693 * bulk_density
+- name: calc_ptf_rawls1989_water_content_007_bar_row_2
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_007_bar_row_2
+    result_class: null
+    summary: Volumetric water content at .07 bar suction, Table IV regression row 2.
+  scope:
+    prediction_target: Volumetric water content at .07 bar suction, Table IV regression row 2.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: Sand
+    unit: '%'
+    domain: 0 <= value <= 100; sand + silt + clay = 100 for the complete texture composition
+    description: Sand percentage, particle diameters 0.05-2.0 mm; the 0.5 mm lower bound in the chapter footnote is treated as a typographical error against the USDA texture definition.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  - name: theta_15
+    symbol: 15 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1
+    description: Measured volumetric water content at 15 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at .07 bar suction, Table IV regression row 2.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: use the USDA 0.05-2.0 mm sand fraction. The chapter footnote has 2.0-0.5 mm; USDA defines the sand predictor as 0.05-2.0 mm by weight. Evidence: https://infosys.ars.usda.gov/svn/code/weps1/trunk/weps.install/help/weps1/science/databases/dbSoil.html'
+    - 'Review decision: retention predictors are at 0.33 and 15 bar, as stated in the chapter footnote, Rawls and Brakensiek (1982) abstract, and Rawls et al. (1982), Table 3, p. 1319. The chapter header kPa is a typographical error. Evidence: https://ascelibrary.com/doi/10.1061/JRCEA4.0001383 ; https://doi.org/10.13031/2013.33720'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.4829 - 0.0035 * sand + 0.0263 * organic_matter + 0.25 * theta_15
+- name: calc_ptf_rawls1989_water_content_007_bar_row_3
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_007_bar_row_3
+    result_class: null
+    summary: Volumetric water content at .07 bar suction, Table IV regression row 3.
+  scope:
+    prediction_target: Volumetric water content at .07 bar suction, Table IV regression row 3.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: Sand
+    unit: '%'
+    domain: 0 <= value <= 100; sand + silt + clay = 100 for the complete texture composition
+    description: Sand percentage, particle diameters 0.05-2.0 mm; the 0.5 mm lower bound in the chapter footnote is treated as a typographical error against the USDA texture definition.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  - name: theta_033
+    symbol: 0.33 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1; theta_15 <= value
+    description: Measured volumetric water content at 0.33 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  - name: theta_15
+    symbol: 15 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1
+    description: Measured volumetric water content at 15 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at .07 bar suction, Table IV regression row 3.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: use the USDA 0.05-2.0 mm sand fraction. The chapter footnote has 2.0-0.5 mm; USDA defines the sand predictor as 0.05-2.0 mm by weight. Evidence: https://infosys.ars.usda.gov/svn/code/weps1/trunk/weps.install/help/weps1/science/databases/dbSoil.html'
+    - 'Review decision: retention predictors are at 0.33 and 15 bar, as stated in the chapter footnote, Rawls and Brakensiek (1982) abstract, and Rawls et al. (1982), Table 3, p. 1319. The chapter header kPa is a typographical error. Evidence: https://ascelibrary.com/doi/10.1061/JRCEA4.0001383 ; https://doi.org/10.13031/2013.33720'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.0888 - 0.0003 * sand - 0.0107 * organic_matter + 1.53 * theta_033 - 0.81 * theta_15
+- name: calc_ptf_rawls1989_water_content_010_bar_row_1
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_010_bar_row_1
+    result_class: null
+    summary: Volumetric water content at .10 bar suction, Table IV regression row 1.
+  scope:
+    prediction_target: Volumetric water content at .10 bar suction, Table IV regression row 1.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: Sand
+    unit: '%'
+    domain: 0 <= value <= 100; sand + silt + clay = 100 for the complete texture composition
+    description: Sand percentage, particle diameters 0.05-2.0 mm; the 0.5 mm lower bound in the chapter footnote is treated as a typographical error against the USDA texture definition.
+  - name: clay
+    symbol: Clay
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Clay percentage, particle diameters below 0.002 mm; Table IV.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at .10 bar suction, Table IV regression row 1.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: use the USDA 0.05-2.0 mm sand fraction. The chapter footnote has 2.0-0.5 mm; USDA defines the sand predictor as 0.05-2.0 mm by weight. Evidence: https://infosys.ars.usda.gov/svn/code/weps1/trunk/weps.install/help/weps1/science/databases/dbSoil.html'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.4118 - 0.0030 * sand + 0.0023 * clay + 0.0317 * organic_matter
+- name: calc_ptf_rawls1989_water_content_010_bar_row_2
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_010_bar_row_2
+    result_class: null
+    summary: Volumetric water content at .10 bar suction, Table IV regression row 2.
+  scope:
+    prediction_target: Volumetric water content at .10 bar suction, Table IV regression row 2.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: Sand
+    unit: '%'
+    domain: 0 <= value <= 100; sand + silt + clay = 100 for the complete texture composition
+    description: Sand percentage, particle diameters 0.05-2.0 mm; the 0.5 mm lower bound in the chapter footnote is treated as a typographical error against the USDA texture definition.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  - name: theta_15
+    symbol: 15 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1
+    description: Measured volumetric water content at 15 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at .10 bar suction, Table IV regression row 2.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: use the USDA 0.05-2.0 mm sand fraction. The chapter footnote has 2.0-0.5 mm; USDA defines the sand predictor as 0.05-2.0 mm by weight. Evidence: https://infosys.ars.usda.gov/svn/code/weps1/trunk/weps.install/help/weps1/science/databases/dbSoil.html'
+    - 'Review decision: retention predictors are at 0.33 and 15 bar, as stated in the chapter footnote, Rawls and Brakensiek (1982) abstract, and Rawls et al. (1982), Table 3, p. 1319. The chapter header kPa is a typographical error. Evidence: https://ascelibrary.com/doi/10.1061/JRCEA4.0001383 ; https://doi.org/10.13031/2013.33720'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.4103 - 0.0031 * sand + 0.0260 * organic_matter + 0.41 * theta_15
+- name: calc_ptf_rawls1989_water_content_010_bar_row_3
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_010_bar_row_3
+    result_class: null
+    summary: Volumetric water content at .10 bar suction, Table IV regression row 3.
+  scope:
+    prediction_target: Volumetric water content at .10 bar suction, Table IV regression row 3.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: Sand
+    unit: '%'
+    domain: 0 <= value <= 100; sand + silt + clay = 100 for the complete texture composition
+    description: Sand percentage, particle diameters 0.05-2.0 mm; the 0.5 mm lower bound in the chapter footnote is treated as a typographical error against the USDA texture definition.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  - name: theta_033
+    symbol: 0.33 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1; theta_15 <= value
+    description: Measured volumetric water content at 0.33 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  - name: theta_15
+    symbol: 15 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1
+    description: Measured volumetric water content at 15 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at .10 bar suction, Table IV regression row 3.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: use the USDA 0.05-2.0 mm sand fraction. The chapter footnote has 2.0-0.5 mm; USDA defines the sand predictor as 0.05-2.0 mm by weight. Evidence: https://infosys.ars.usda.gov/svn/code/weps1/trunk/weps.install/help/weps1/science/databases/dbSoil.html'
+    - 'Review decision: retention predictors are at 0.33 and 15 bar, as stated in the chapter footnote, Rawls and Brakensiek (1982) abstract, and Rawls et al. (1982), Table 3, p. 1319. The chapter header kPa is a typographical error. Evidence: https://ascelibrary.com/doi/10.1061/JRCEA4.0001383 ; https://doi.org/10.13031/2013.33720'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.0619 - 0.0002 * sand - 0.0067 * organic_matter + 1.34 * theta_033 - 0.51 * theta_15
+- name: calc_ptf_rawls1989_water_content_020_bar_row_1
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_020_bar_row_1
+    result_class: null
+    summary: Volumetric water content at .20 bar suction, Table IV regression row 1.
+  scope:
+    prediction_target: Volumetric water content at .20 bar suction, Table IV regression row 1.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: Sand
+    unit: '%'
+    domain: 0 <= value <= 100; sand + silt + clay = 100 for the complete texture composition
+    description: Sand percentage, particle diameters 0.05-2.0 mm; the 0.5 mm lower bound in the chapter footnote is treated as a typographical error against the USDA texture definition.
+  - name: clay
+    symbol: Clay
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Clay percentage, particle diameters below 0.002 mm; Table IV.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at .20 bar suction, Table IV regression row 1.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: use the USDA 0.05-2.0 mm sand fraction. The chapter footnote has 2.0-0.5 mm; USDA defines the sand predictor as 0.05-2.0 mm by weight. Evidence: https://infosys.ars.usda.gov/svn/code/weps1/trunk/weps.install/help/weps1/science/databases/dbSoil.html'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.3121 - 0.0024 * sand + 0.0032 * clay + 0.0314 * organic_matter
+- name: calc_ptf_rawls1989_water_content_020_bar_row_2
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_020_bar_row_2
+    result_class: null
+    summary: Volumetric water content at .20 bar suction, Table IV regression row 2.
+  scope:
+    prediction_target: Volumetric water content at .20 bar suction, Table IV regression row 2.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: Sand
+    unit: '%'
+    domain: 0 <= value <= 100; sand + silt + clay = 100 for the complete texture composition
+    description: Sand percentage, particle diameters 0.05-2.0 mm; the 0.5 mm lower bound in the chapter footnote is treated as a typographical error against the USDA texture definition.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  - name: theta_15
+    symbol: 15 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1
+    description: Measured volumetric water content at 15 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at .20 bar suction, Table IV regression row 2.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: use the USDA 0.05-2.0 mm sand fraction. The chapter footnote has 2.0-0.5 mm; USDA defines the sand predictor as 0.05-2.0 mm by weight. Evidence: https://infosys.ars.usda.gov/svn/code/weps1/trunk/weps.install/help/weps1/science/databases/dbSoil.html'
+    - 'Review decision: retention predictors are at 0.33 and 15 bar, as stated in the chapter footnote, Rawls and Brakensiek (1982) abstract, and Rawls et al. (1982), Table 3, p. 1319. The chapter header kPa is a typographical error. Evidence: https://ascelibrary.com/doi/10.1061/JRCEA4.0001383 ; https://doi.org/10.13031/2013.33720'
+    - 'Review decision: replace the chapter positive sand coefficient +0.0024 with -0.0024 from Rawls, Brakensiek and Saxton (1982), Table 3, p. 1319, -0.20 bar second regression. The earlier table is direct evidence for this specific sign; other differences between the 1982 and 1989 tables are not imported wholesale. https://doi.org/10.13031/2013.33720'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.3000 - 0.0024 * sand + 0.0235 * organic_matter + 0.61 * theta_15
+- name: calc_ptf_rawls1989_water_content_020_bar_row_3
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_020_bar_row_3
+    result_class: null
+    summary: Volumetric water content at .20 bar suction, Table IV regression row 3.
+  scope:
+    prediction_target: Volumetric water content at .20 bar suction, Table IV regression row 3.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: Sand
+    unit: '%'
+    domain: 0 <= value <= 100; sand + silt + clay = 100 for the complete texture composition
+    description: Sand percentage, particle diameters 0.05-2.0 mm; the 0.5 mm lower bound in the chapter footnote is treated as a typographical error against the USDA texture definition.
+  - name: theta_033
+    symbol: 0.33 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1; theta_15 <= value
+    description: Measured volumetric water content at 0.33 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  - name: theta_15
+    symbol: 15 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1
+    description: Measured volumetric water content at 15 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at .20 bar suction, Table IV regression row 3.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: use the USDA 0.05-2.0 mm sand fraction. The chapter footnote has 2.0-0.5 mm; USDA defines the sand predictor as 0.05-2.0 mm by weight. Evidence: https://infosys.ars.usda.gov/svn/code/weps1/trunk/weps.install/help/weps1/science/databases/dbSoil.html'
+    - 'Review decision: retention predictors are at 0.33 and 15 bar, as stated in the chapter footnote, Rawls and Brakensiek (1982) abstract, and Rawls et al. (1982), Table 3, p. 1319. The chapter header kPa is a typographical error. Evidence: https://ascelibrary.com/doi/10.1061/JRCEA4.0001383 ; https://doi.org/10.13031/2013.33720'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.0319 - 0.0002 * sand + 1.01 * theta_033 - 0.06 * theta_15
+- name: calc_ptf_rawls1989_water_content_033_bar_row_1
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_033_bar_row_1
+    result_class: null
+    summary: Volumetric water content at .33 bar suction, Table IV regression row 1.
+  scope:
+    prediction_target: Volumetric water content at .33 bar suction, Table IV regression row 1.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: Sand
+    unit: '%'
+    domain: 0 <= value <= 100; sand + silt + clay = 100 for the complete texture composition
+    description: Sand percentage, particle diameters 0.05-2.0 mm; the 0.5 mm lower bound in the chapter footnote is treated as a typographical error against the USDA texture definition.
+  - name: clay
+    symbol: Clay
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Clay percentage, particle diameters below 0.002 mm; Table IV.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at .33 bar suction, Table IV regression row 1.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: use the USDA 0.05-2.0 mm sand fraction. The chapter footnote has 2.0-0.5 mm; USDA defines the sand predictor as 0.05-2.0 mm by weight. Evidence: https://infosys.ars.usda.gov/svn/code/weps1/trunk/weps.install/help/weps1/science/databases/dbSoil.html'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.2576 - 0.0020 * sand + 0.0036 * clay + 0.0299 * organic_matter
+- name: calc_ptf_rawls1989_water_content_033_bar_row_2
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_033_bar_row_2
+    result_class: null
+    summary: Volumetric water content at .33 bar suction, Table IV regression row 2.
+  scope:
+    prediction_target: Volumetric water content at .33 bar suction, Table IV regression row 2.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: Sand
+    unit: '%'
+    domain: 0 <= value <= 100; sand + silt + clay = 100 for the complete texture composition
+    description: Sand percentage, particle diameters 0.05-2.0 mm; the 0.5 mm lower bound in the chapter footnote is treated as a typographical error against the USDA texture definition.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  - name: theta_15
+    symbol: 15 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1
+    description: Measured volumetric water content at 15 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at .33 bar suction, Table IV regression row 2.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: use the USDA 0.05-2.0 mm sand fraction. The chapter footnote has 2.0-0.5 mm; USDA defines the sand predictor as 0.05-2.0 mm by weight. Evidence: https://infosys.ars.usda.gov/svn/code/weps1/trunk/weps.install/help/weps1/science/databases/dbSoil.html'
+    - 'Review decision: retention predictors are at 0.33 and 15 bar, as stated in the chapter footnote, Rawls and Brakensiek (1982) abstract, and Rawls et al. (1982), Table 3, p. 1319. The chapter header kPa is a typographical error. Evidence: https://ascelibrary.com/doi/10.1061/JRCEA4.0001383 ; https://doi.org/10.13031/2013.33720'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.2391 - 0.0019 * sand + 0.0210 * organic_matter + 0.72 * theta_15
+- name: calc_ptf_rawls1989_water_content_060_bar_row_1
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_060_bar_row_1
+    result_class: null
+    summary: Volumetric water content at .60 bar suction, Table IV regression row 1.
+  scope:
+    prediction_target: Volumetric water content at .60 bar suction, Table IV regression row 1.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: Sand
+    unit: '%'
+    domain: 0 <= value <= 100; sand + silt + clay = 100 for the complete texture composition
+    description: Sand percentage, particle diameters 0.05-2.0 mm; the 0.5 mm lower bound in the chapter footnote is treated as a typographical error against the USDA texture definition.
+  - name: clay
+    symbol: Clay
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Clay percentage, particle diameters below 0.002 mm; Table IV.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at .60 bar suction, Table IV regression row 1.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: use the USDA 0.05-2.0 mm sand fraction. The chapter footnote has 2.0-0.5 mm; USDA defines the sand predictor as 0.05-2.0 mm by weight. Evidence: https://infosys.ars.usda.gov/svn/code/weps1/trunk/weps.install/help/weps1/science/databases/dbSoil.html'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.2065 - 0.0016 * sand + 0.0040 * clay + 0.0275 * organic_matter
+- name: calc_ptf_rawls1989_water_content_060_bar_row_2
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_060_bar_row_2
+    result_class: null
+    summary: Volumetric water content at .60 bar suction, Table IV regression row 2.
+  scope:
+    prediction_target: Volumetric water content at .60 bar suction, Table IV regression row 2.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: Sand
+    unit: '%'
+    domain: 0 <= value <= 100; sand + silt + clay = 100 for the complete texture composition
+    description: Sand percentage, particle diameters 0.05-2.0 mm; the 0.5 mm lower bound in the chapter footnote is treated as a typographical error against the USDA texture definition.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  - name: theta_15
+    symbol: 15 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1
+    description: Measured volumetric water content at 15 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at .60 bar suction, Table IV regression row 2.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: use the USDA 0.05-2.0 mm sand fraction. The chapter footnote has 2.0-0.5 mm; USDA defines the sand predictor as 0.05-2.0 mm by weight. Evidence: https://infosys.ars.usda.gov/svn/code/weps1/trunk/weps.install/help/weps1/science/databases/dbSoil.html'
+    - 'Review decision: retention predictors are at 0.33 and 15 bar, as stated in the chapter footnote, Rawls and Brakensiek (1982) abstract, and Rawls et al. (1982), Table 3, p. 1319. The chapter header kPa is a typographical error. Evidence: https://ascelibrary.com/doi/10.1061/JRCEA4.0001383 ; https://doi.org/10.13031/2013.33720'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.1814 - 0.0015 * sand + 0.0178 * organic_matter + 0.80 * theta_15
+- name: calc_ptf_rawls1989_water_content_060_bar_row_3
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_060_bar_row_3
+    result_class: null
+    summary: Volumetric water content at .60 bar suction, Table IV regression row 3.
+  scope:
+    prediction_target: Volumetric water content at .60 bar suction, Table IV regression row 3.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: bulk_density
+    symbol: Bulk density
+    unit: g/cm³
+    domain: value > 0
+    description: Soil bulk density; Table IV.
+  - name: theta_033
+    symbol: 0.33 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1; theta_15 <= value
+    description: Measured volumetric water content at 0.33 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  - name: theta_15
+    symbol: 15 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1
+    description: Measured volumetric water content at 15 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at .60 bar suction, Table IV regression row 3.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: retention predictors are at 0.33 and 15 bar, as stated in the chapter footnote, Rawls and Brakensiek (1982) abstract, and Rawls et al. (1982), Table 3, p. 1319. The chapter header kPa is a typographical error. Evidence: https://ascelibrary.com/doi/10.1061/JRCEA4.0001383 ; https://doi.org/10.13031/2013.33720'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.0136 - 0.0091 * bulk_density + 0.66 * theta_033 + 0.39 * theta_15
+- name: calc_ptf_rawls1989_water_content_100_bar_row_1
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_100_bar_row_1
+    result_class: null
+    summary: Volumetric water content at 1.0 bar suction, Table IV regression row 1.
+  scope:
+    prediction_target: Volumetric water content at 1.0 bar suction, Table IV regression row 1.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: silt
+    symbol: Silt
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Silt percentage, particle diameters 0.05-0.002 mm; Table IV.
+  - name: clay
+    symbol: Clay
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Clay percentage, particle diameters below 0.002 mm; Table IV.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at 1.0 bar suction, Table IV regression row 1.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.0349 + 0.0014 * silt + 0.0055 * clay + 0.0251 * organic_matter
+- name: calc_ptf_rawls1989_water_content_100_bar_row_2
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_100_bar_row_2
+    result_class: null
+    summary: Volumetric water content at 1.0 bar suction, Table IV regression row 2.
+  scope:
+    prediction_target: Volumetric water content at 1.0 bar suction, Table IV regression row 2.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: Sand
+    unit: '%'
+    domain: 0 <= value <= 100; sand + silt + clay = 100 for the complete texture composition
+    description: Sand percentage, particle diameters 0.05-2.0 mm; the 0.5 mm lower bound in the chapter footnote is treated as a typographical error against the USDA texture definition.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  - name: theta_15
+    symbol: 15 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1
+    description: Measured volumetric water content at 15 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at 1.0 bar suction, Table IV regression row 2.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: use the USDA 0.05-2.0 mm sand fraction. The chapter footnote has 2.0-0.5 mm; USDA defines the sand predictor as 0.05-2.0 mm by weight. Evidence: https://infosys.ars.usda.gov/svn/code/weps1/trunk/weps.install/help/weps1/science/databases/dbSoil.html'
+    - 'Review decision: retention predictors are at 0.33 and 15 bar, as stated in the chapter footnote, Rawls and Brakensiek (1982) abstract, and Rawls et al. (1982), Table 3, p. 1319. The chapter header kPa is a typographical error. Evidence: https://ascelibrary.com/doi/10.1061/JRCEA4.0001383 ; https://doi.org/10.13031/2013.33720'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.1417 - 0.0012 * sand + 0.0151 * organic_matter + 0.85 * theta_15
+- name: calc_ptf_rawls1989_water_content_100_bar_row_3
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_100_bar_row_3
+    result_class: null
+    summary: Volumetric water content at 1.0 bar suction, Table IV regression row 3.
+  scope:
+    prediction_target: Volumetric water content at 1.0 bar suction, Table IV regression row 3.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  - name: theta_033
+    symbol: 0.33 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1; theta_15 <= value
+    description: Measured volumetric water content at 0.33 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  - name: theta_15
+    symbol: 15 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1
+    description: Measured volumetric water content at 15 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at 1.0 bar suction, Table IV regression row 3.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: retention predictors are at 0.33 and 15 bar, as stated in the chapter footnote, Rawls and Brakensiek (1982) abstract, and Rawls et al. (1982), Table 3, p. 1319. The chapter header kPa is a typographical error. Evidence: https://ascelibrary.com/doi/10.1061/JRCEA4.0001383 ; https://doi.org/10.13031/2013.33720'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: -0.0034 + 0.0022 * organic_matter + 0.52 * theta_033 + 0.54 * theta_15
+- name: calc_ptf_rawls1989_water_content_200_bar_row_1
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_200_bar_row_1
+    result_class: null
+    summary: Volumetric water content at 2.0 bar suction, Table IV regression row 1.
+  scope:
+    prediction_target: Volumetric water content at 2.0 bar suction, Table IV regression row 1.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: silt
+    symbol: Silt
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Silt percentage, particle diameters 0.05-0.002 mm; Table IV.
+  - name: clay
+    symbol: Clay
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Clay percentage, particle diameters below 0.002 mm; Table IV.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at 2.0 bar suction, Table IV regression row 1.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.0281 + 0.0011 * silt + 0.0054 * clay + 0.0200 * organic_matter
+- name: calc_ptf_rawls1989_water_content_200_bar_row_2
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_200_bar_row_2
+    result_class: null
+    summary: Volumetric water content at 2.0 bar suction, Table IV regression row 2.
+  scope:
+    prediction_target: Volumetric water content at 2.0 bar suction, Table IV regression row 2.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: Sand
+    unit: '%'
+    domain: 0 <= value <= 100; sand + silt + clay = 100 for the complete texture composition
+    description: Sand percentage, particle diameters 0.05-2.0 mm; the 0.5 mm lower bound in the chapter footnote is treated as a typographical error against the USDA texture definition.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  - name: theta_15
+    symbol: 15 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1
+    description: Measured volumetric water content at 15 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at 2.0 bar suction, Table IV regression row 2.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: use the USDA 0.05-2.0 mm sand fraction. The chapter footnote has 2.0-0.5 mm; USDA defines the sand predictor as 0.05-2.0 mm by weight. Evidence: https://infosys.ars.usda.gov/svn/code/weps1/trunk/weps.install/help/weps1/science/databases/dbSoil.html'
+    - 'Review decision: retention predictors are at 0.33 and 15 bar, as stated in the chapter footnote, Rawls and Brakensiek (1982) abstract, and Rawls et al. (1982), Table 3, p. 1319. The chapter header kPa is a typographical error. Evidence: https://ascelibrary.com/doi/10.1061/JRCEA4.0001383 ; https://doi.org/10.13031/2013.33720'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.0986 - 0.0009 * sand + 0.0116 * organic_matter + 0.90 * theta_15
+- name: calc_ptf_rawls1989_water_content_200_bar_row_3
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_200_bar_row_3
+    result_class: null
+    summary: Volumetric water content at 2.0 bar suction, Table IV regression row 3.
+  scope:
+    prediction_target: Volumetric water content at 2.0 bar suction, Table IV regression row 3.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  - name: theta_033
+    symbol: 0.33 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1; theta_15 <= value
+    description: Measured volumetric water content at 0.33 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  - name: theta_15
+    symbol: 15 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1
+    description: Measured volumetric water content at 15 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at 2.0 bar suction, Table IV regression row 3.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: retention predictors are at 0.33 and 15 bar, as stated in the chapter footnote, Rawls and Brakensiek (1982) abstract, and Rawls et al. (1982), Table 3, p. 1319. The chapter header kPa is a typographical error. Evidence: https://ascelibrary.com/doi/10.1061/JRCEA4.0001383 ; https://doi.org/10.13031/2013.33720'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: -0.0043 + 0.0026 * organic_matter + 0.36 * theta_033 + 0.69 * theta_15
+- name: calc_ptf_rawls1989_water_content_400_bar_row_1
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_400_bar_row_1
+    result_class: null
+    summary: Volumetric water content at 4.0 bar suction, Table IV regression row 1.
+  scope:
+    prediction_target: Volumetric water content at 4.0 bar suction, Table IV regression row 1.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: silt
+    symbol: Silt
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Silt percentage, particle diameters 0.05-0.002 mm; Table IV.
+  - name: clay
+    symbol: Clay
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Clay percentage, particle diameters below 0.002 mm; Table IV.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at 4.0 bar suction, Table IV regression row 1.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.0238 + 0.0008 * silt + 0.0052 * clay + 0.0190 * organic_matter
+- name: calc_ptf_rawls1989_water_content_400_bar_row_2
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_400_bar_row_2
+    result_class: null
+    summary: Volumetric water content at 4.0 bar suction, Table IV regression row 2.
+  scope:
+    prediction_target: Volumetric water content at 4.0 bar suction, Table IV regression row 2.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: Sand
+    unit: '%'
+    domain: 0 <= value <= 100; sand + silt + clay = 100 for the complete texture composition
+    description: Sand percentage, particle diameters 0.05-2.0 mm; the 0.5 mm lower bound in the chapter footnote is treated as a typographical error against the USDA texture definition.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  - name: theta_15
+    symbol: 15 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1
+    description: Measured volumetric water content at 15 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at 4.0 bar suction, Table IV regression row 2.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: use the USDA 0.05-2.0 mm sand fraction. The chapter footnote has 2.0-0.5 mm; USDA defines the sand predictor as 0.05-2.0 mm by weight. Evidence: https://infosys.ars.usda.gov/svn/code/weps1/trunk/weps.install/help/weps1/science/databases/dbSoil.html'
+    - 'Review decision: retention predictors are at 0.33 and 15 bar, as stated in the chapter footnote, Rawls and Brakensiek (1982) abstract, and Rawls et al. (1982), Table 3, p. 1319. The chapter header kPa is a typographical error. Evidence: https://ascelibrary.com/doi/10.1061/JRCEA4.0001383 ; https://doi.org/10.13031/2013.33720'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.0649 - 0.0006 * sand + 0.0085 * organic_matter + 0.93 * theta_15
+- name: calc_ptf_rawls1989_water_content_400_bar_row_3
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_400_bar_row_3
+    result_class: null
+    summary: Volumetric water content at 4.0 bar suction, Table IV regression row 3.
+  scope:
+    prediction_target: Volumetric water content at 4.0 bar suction, Table IV regression row 3.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  - name: theta_033
+    symbol: 0.33 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1; theta_15 <= value
+    description: Measured volumetric water content at 0.33 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  - name: theta_15
+    symbol: 15 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1
+    description: Measured volumetric water content at 15 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at 4.0 bar suction, Table IV regression row 3.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: retention predictors are at 0.33 and 15 bar, as stated in the chapter footnote, Rawls and Brakensiek (1982) abstract, and Rawls et al. (1982), Table 3, p. 1319. The chapter header kPa is a typographical error. Evidence: https://ascelibrary.com/doi/10.1061/JRCEA4.0001383 ; https://doi.org/10.13031/2013.33720'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: -0.0038 + 0.0026 * organic_matter + 0.24 * theta_033 + 0.79 * theta_15
+- name: calc_ptf_rawls1989_water_content_700_bar_row_1
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_700_bar_row_1
+    result_class: null
+    summary: Volumetric water content at 7.0 bar suction, Table IV regression row 1.
+  scope:
+    prediction_target: Volumetric water content at 7.0 bar suction, Table IV regression row 1.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: silt
+    symbol: Silt
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Silt percentage, particle diameters 0.05-0.002 mm; Table IV.
+  - name: clay
+    symbol: Clay
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Clay percentage, particle diameters below 0.002 mm; Table IV.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at 7.0 bar suction, Table IV regression row 1.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.0216 + 0.0006 * silt + 0.0050 * clay + 0.0167 * organic_matter
+- name: calc_ptf_rawls1989_water_content_700_bar_row_2
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_700_bar_row_2
+    result_class: null
+    summary: Volumetric water content at 7.0 bar suction, Table IV regression row 2.
+  scope:
+    prediction_target: Volumetric water content at 7.0 bar suction, Table IV regression row 2.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: Sand
+    unit: '%'
+    domain: 0 <= value <= 100; sand + silt + clay = 100 for the complete texture composition
+    description: Sand percentage, particle diameters 0.05-2.0 mm; the 0.5 mm lower bound in the chapter footnote is treated as a typographical error against the USDA texture definition.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  - name: theta_15
+    symbol: 15 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1
+    description: Measured volumetric water content at 15 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at 7.0 bar suction, Table IV regression row 2.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: use the USDA 0.05-2.0 mm sand fraction. The chapter footnote has 2.0-0.5 mm; USDA defines the sand predictor as 0.05-2.0 mm by weight. Evidence: https://infosys.ars.usda.gov/svn/code/weps1/trunk/weps.install/help/weps1/science/databases/dbSoil.html'
+    - 'Review decision: retention predictors are at 0.33 and 15 bar, as stated in the chapter footnote, Rawls and Brakensiek (1982) abstract, and Rawls et al. (1982), Table 3, p. 1319. The chapter header kPa is a typographical error. Evidence: https://ascelibrary.com/doi/10.1061/JRCEA4.0001383 ; https://doi.org/10.13031/2013.33720'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.0429 - 0.0004 * sand + 0.0062 * organic_matter + 0.94 * theta_15
+- name: calc_ptf_rawls1989_water_content_700_bar_row_3
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_700_bar_row_3
+    result_class: null
+    summary: Volumetric water content at 7.0 bar suction, Table IV regression row 3.
+  scope:
+    prediction_target: Volumetric water content at 7.0 bar suction, Table IV regression row 3.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  - name: theta_033
+    symbol: 0.33 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1; theta_15 <= value
+    description: Measured volumetric water content at 0.33 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  - name: theta_15
+    symbol: 15 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1
+    description: Measured volumetric water content at 15 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at 7.0 bar suction, Table IV regression row 3.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: retention predictors are at 0.33 and 15 bar, as stated in the chapter footnote, Rawls and Brakensiek (1982) abstract, and Rawls et al. (1982), Table 3, p. 1319. The chapter header kPa is a typographical error. Evidence: https://ascelibrary.com/doi/10.1061/JRCEA4.0001383 ; https://doi.org/10.13031/2013.33720'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: -0.0027 + 0.0024 * organic_matter + 0.16 * theta_033 + 0.86 * theta_15
+- name: calc_ptf_rawls1989_water_content_1000_bar_row_1
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_1000_bar_row_1
+    result_class: null
+    summary: Volumetric water content at 10.0 bar suction, Table IV regression row 1.
+  scope:
+    prediction_target: Volumetric water content at 10.0 bar suction, Table IV regression row 1.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: silt
+    symbol: Silt
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Silt percentage, particle diameters 0.05-0.002 mm; Table IV.
+  - name: clay
+    symbol: Clay
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Clay percentage, particle diameters below 0.002 mm; Table IV.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at 10.0 bar suction, Table IV regression row 1.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.0205 + 0.0005 * silt + 0.0049 * clay + 0.0154 * organic_matter
+- name: calc_ptf_rawls1989_water_content_1000_bar_row_2
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_1000_bar_row_2
+    result_class: null
+    summary: Volumetric water content at 10.0 bar suction, Table IV regression row 2.
+  scope:
+    prediction_target: Volumetric water content at 10.0 bar suction, Table IV regression row 2.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: Sand
+    unit: '%'
+    domain: 0 <= value <= 100; sand + silt + clay = 100 for the complete texture composition
+    description: Sand percentage, particle diameters 0.05-2.0 mm; the 0.5 mm lower bound in the chapter footnote is treated as a typographical error against the USDA texture definition.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  - name: theta_15
+    symbol: 15 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1
+    description: Measured volumetric water content at 15 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at 10.0 bar suction, Table IV regression row 2.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: use the USDA 0.05-2.0 mm sand fraction. The chapter footnote has 2.0-0.5 mm; USDA defines the sand predictor as 0.05-2.0 mm by weight. Evidence: https://infosys.ars.usda.gov/svn/code/weps1/trunk/weps.install/help/weps1/science/databases/dbSoil.html'
+    - 'Review decision: retention predictors are at 0.33 and 15 bar, as stated in the chapter footnote, Rawls and Brakensiek (1982) abstract, and Rawls et al. (1982), Table 3, p. 1319. The chapter header kPa is a typographical error. Evidence: https://ascelibrary.com/doi/10.1061/JRCEA4.0001383 ; https://doi.org/10.13031/2013.33720'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.0309 - 0.0003 * sand + 0.0049 * organic_matter + 0.95 * theta_15
+- name: calc_ptf_rawls1989_water_content_1000_bar_row_3
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_1000_bar_row_3
+    result_class: null
+    summary: Volumetric water content at 10.0 bar suction, Table IV regression row 3.
+  scope:
+    prediction_target: Volumetric water content at 10.0 bar suction, Table IV regression row 3.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  - name: theta_033
+    symbol: 0.33 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1; theta_15 <= value
+    description: Measured volumetric water content at 0.33 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  - name: theta_15
+    symbol: 15 bar moisture
+    unit: cm³/cm³
+    domain: 0 <= value <= 1
+    description: Measured volumetric water content at 15 bar suction; the Table IV header kPa is corrected using its footnote and the original 1982 publication.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at 10.0 bar suction, Table IV regression row 3.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    - 'Review decision: retention predictors are at 0.33 and 15 bar, as stated in the chapter footnote, Rawls and Brakensiek (1982) abstract, and Rawls et al. (1982), Table 3, p. 1319. The chapter header kPa is a typographical error. Evidence: https://ascelibrary.com/doi/10.1061/JRCEA4.0001383 ; https://doi.org/10.13031/2013.33720'
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: -0.0019 + 0.0022 * organic_matter + 0.11 * theta_033 + 0.89 * theta_15
+- name: calc_ptf_rawls1989_water_content_1500_bar_row_1
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_water_content_1500_bar_row_1
+    result_class: null
+    summary: Volumetric water content at 15.0 bar suction, Table IV regression row 1.
+  scope:
+    prediction_target: Volumetric water content at 15.0 bar suction, Table IV regression row 1.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: clay
+    symbol: Clay
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Clay percentage, particle diameters below 0.002 mm; Table IV.
+  - name: organic_matter
+    symbol: Organic matter
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage; Table IV.
+  outputs:
+    type: scalar
+    name: water_content
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: cm³/cm³
+    domain: null
+    description: Volumetric water content at 15.0 bar suction, Table IV regression row 1.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table IV, p. 284. Row numbers distinguish the successive published regressions at this suction, without implying a new model ranking.
+    warnings: []
+  implementation:
+    variables:
+    - name: water_content
+      expr: 0.0260 + 0.0050 * clay + 0.0158 * organic_matter
+- name: calc_ptf_rawls1989_coarse_fragment_volume
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_coarse_fragment_volume
+    result_class: null
+    summary: Volume percentage of coarse fragments larger than 2 mm.
+  scope:
+    prediction_target: Volume percentage of coarse fragments larger than 2 mm.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: coarse_fragment_weight
+    symbol: WCF
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Weight percentage of coarse fragments larger than 2 mm.
+  - name: bulk_density
+    symbol: BD
+    unit: g/cm³
+    domain: value > 0
+    description: Bulk density of the <2 mm material.
+  outputs:
+    type: scalar
+    name: coarse_fragment_volume
+    quantity: gravel_volume_fraction
+    symbol: null
+    unit: volume_percent
+    reported_unit: '%'
+    domain: null
+    description: Volume percentage of coarse fragments larger than 2 mm.
+  edge_cases: []
+  documentation:
+    notes:
+    - Definition of VCF below Eq. (6), p. 285.
+    - 'Review decision: the denominator uses (100-WCF)/BD, not multiplication by BD. Brakensiek, Rawls and Stephenson (1986), A note on determining soil properties for soils containing rock fragments, Table 1, p. 408, gives the coarse volume/mass ratio relation. Solving that relation with the chapter rock density 2.65 gives the implemented mass-to-volume identity. https://journals.uair.arizona.edu/index.php/jrm/article/viewFile/8028/7640'
+    warnings: []
+  implementation:
+    variables:
+    - name: coarse_fragment_term
+      expr: coarse_fragment_weight / 2.65
+    - name: coarse_fragment_volume
+      expr: coarse_fragment_term * 100 / ((100 - coarse_fragment_weight) / bulk_density + coarse_fragment_term)
+- name: calc_ptf_rawls1989_coarse_fragment_porosity_factor
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_coarse_fragment_porosity_factor
+    result_class: null
+    summary: Fraction of soil volume without coarse fragments.
+  scope:
+    prediction_target: Fraction of soil volume without coarse fragments.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: coarse_fragment_volume
+    symbol: VCF
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Volume percentage of coarse fragments larger than 2 mm.
+  outputs:
+    type: scalar
+    name: fine_soil_volume_fraction
+    quantity: volumetric_water_content
+    symbol: null
+    unit: volume_fraction
+    reported_unit: dimensionless
+    domain: null
+    description: Fraction of soil volume without coarse fragments.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (6), p. 285.
+    warnings: []
+  implementation:
+    variables:
+    - name: fine_soil_volume_fraction
+      expr: 1 - coarse_fragment_volume / 100
+- name: calc_ptf_rawls1989_bulk_density_mixture
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_bulk_density_mixture
+    result_class: null
+    summary: Soil bulk density from organic matter and mineral bulk density.
+  scope:
+    prediction_target: Soil bulk density from organic matter and mineral bulk density.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: organic_matter
+    symbol: OM
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Organic matter percentage, supplied directly.
+  - name: mineral_bulk_density
+    symbol: null
+    unit: gm/cm³
+    domain: value > 0
+    description: Mineral bulk density supplied as an input; Figure 3 provides contours but no numerical interpolation rule.
+  outputs:
+    type: scalar
+    name: bulk_density
+    quantity: dry_bulk_density
+    symbol: null
+    unit: gram_per_cubic_centimeter
+    reported_unit: gm/cm³
+    domain: null
+    description: Soil bulk density from organic matter and mineral bulk density.
+  edge_cases: []
+  documentation:
+    notes:
+    - Figure 3, p. 285, algebraic soil-bulk-density mixing rule.
+    - This function accepts mineral bulk density directly; it does not digitize or interpolate the texture contours.
+    warnings: []
+  implementation:
+    variables:
+    - name: bulk_density
+      expr: 100 / (organic_matter / 0.224 + (100 - organic_matter) / mineral_bulk_density)
+- name: calc_ptf_rawls1989_coarse_fragment_conductivity_factor
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_coarse_fragment_conductivity_factor
+    result_class: null
+    summary: Coarse-fragment correction factor for saturated hydraulic conductivity.
+  scope:
+    prediction_target: Coarse-fragment correction factor for saturated hydraulic conductivity.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: coarse_fragment_weight
+    symbol: WCF
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Weight percentage of coarse fragments larger than 2 mm.
+  outputs:
+    type: scalar
+    name: conductivity_factor
+    quantity: hydraulic_conductivity_correction_factor
+    symbol: null
+    unit: dimensionless
+    reported_unit: dimensionless
+    domain: null
+    description: Coarse-fragment correction factor for saturated hydraulic conductivity.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (7), p. 286.
+    warnings: []
+  implementation:
+    variables:
+    - name: conductivity_factor
+      expr: 1 - coarse_fragment_weight / 100
+- name: calc_ptf_rawls1989_frozen_ground_factor
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_frozen_ground_factor
+    result_class: null
+    summary: Frozen-ground hydraulic-conductivity correction factor.
+  scope:
+    prediction_target: Frozen-ground hydraulic-conductivity correction factor.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: freezing_water_ratio
+    symbol: PFC
+    unit: dimensionless
+    domain: value >= 0
+    description: Water content at freezing divided by water content at the source-stated 1/3 kPa, both expressed in volume percent.
+  outputs:
+    type: scalar
+    name: conductivity_factor
+    quantity: hydraulic_conductivity_correction_factor
+    symbol: null
+    unit: dimensionless
+    reported_unit: dimensionless
+    domain: null
+    description: Frozen-ground hydraulic-conductivity correction factor.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (8), p. 286.
+    - The source uses CFG in the equation and CFC in its definition; one portable output name is used. The max expression is algebraically equivalent to the published PFC>1 rule on the nonnegative ratio domain.
+    warnings: []
+  implementation:
+    variables:
+    - name: conductivity_factor
+      expr: max(2 - 1.9 * freezing_water_ratio, 0.1)
+- name: calc_ptf_rawls1989_crust_conductivity
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_crust_conductivity
+    result_class: null
+    summary: Estimate final crust saturated hydraulic conductivity.
+  scope:
+    prediction_target: Final crust saturated hydraulic conductivity.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: crust_thickness
+    symbol: Z_c
+    unit: cm
+    domain: value >= 0
+    description: Soil crust thickness; 0.5 cm is recommended on pp. 290 and 293.
+  - name: interface_suction
+    symbol: h_I
+    unit: cm
+    domain: value > 0
+    description: Steady-state suction increase at the crust/subcrust interface.
+  - name: subcrust_factor
+    symbol: SC
+    unit: dimensionless
+    domain: value > 0
+    description: Partial-saturation correction to subcrust conductivity.
+  - name: subcrust_conductivity
+    symbol: K_su
+    unit: cm/hr
+    domain: value > 0
+    description: Saturated hydraulic conductivity of subcrust soil.
+  outputs:
+    type: scalar
+    name: crust_conductivity
+    quantity: saturated_hydraulic_conductivity
+    symbol: null
+    unit: centimeter_per_hour
+    reported_unit: cm/hr
+    domain: null
+    description: Final crust saturated hydraulic conductivity.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (9), p. 286; conductivity units follow K_su and the surrounding text.
+    warnings: []
+  implementation:
+    variables:
+    - name: crust_conductivity
+      expr: crust_thickness / (interface_suction + crust_thickness) * subcrust_factor * subcrust_conductivity
+- name: calc_ptf_rawls1989_subcrust_factor
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_subcrust_factor
+    result_class: null
+    summary: Correction for partial saturation of subcrust soil.
+  scope:
+    prediction_target: Correction for partial saturation of subcrust soil.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: S
+    unit: '%'
+    domain: 0 <= value <= 100; sand + clay <= 100
+    description: Sand percentage of the <2 mm material.
+  outputs:
+    type: scalar
+    name: subcrust_factor
+    quantity: hydraulic_conductivity_correction_factor
+    symbol: null
+    unit: dimensionless
+    reported_unit: dimensionless
+    domain: null
+    description: Correction for partial saturation of subcrust soil.
+  edge_cases: []
+  documentation:
+    notes:
+    - Definition of SC below Eq. (9), p. 286.
+    warnings: []
+  implementation:
+    variables:
+    - name: subcrust_factor
+      expr: 0.736 + 0.0019 * sand
+- name: calc_ptf_rawls1989_crust_conductivity_factor
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_crust_conductivity_factor
+    result_class: null
+    summary: Crust conductivity multiplier b in the generalized relation K_f=b K_su.
+  scope:
+    prediction_target: Crust conductivity multiplier b in the generalized relation K_f=b K_su.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: S
+    unit: '%'
+    domain: 0 <= value <= 100; sand + clay <= 100
+    description: Sand percentage of the <2 mm material.
+  - name: crust_thickness
+    symbol: Z_c
+    unit: cm
+    domain: value >= 0
+    description: Soil crust thickness; 0.5 cm is recommended on pp. 290 and 293.
+  outputs:
+    type: scalar
+    name: crust_conductivity_factor
+    quantity: hydraulic_conductivity_correction_factor
+    symbol: null
+    unit: dimensionless
+    reported_unit: dimensionless
+    domain: null
+    description: Crust conductivity multiplier b in the generalized relation K_f=b K_su.
+  edge_cases: []
+  documentation:
+    notes:
+    - Definition of b below Eq. (10), p. 286.
+    warnings: []
+  implementation:
+    variables:
+    - name: sand_squared
+      expr: sand * sand
+    - name: crust_conductivity_factor
+      expr: 0.0099 + 0.0721 * crust_thickness + 0.0000068 * sand_squared + 0.000021 * sand_squared * crust_thickness - 0.000315 * sand * crust_thickness ^ 2
+- name: calc_ptf_rawls1989_crust_conductivity_generalized
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_crust_conductivity_generalized
+    result_class: null
+    summary: Crust saturated hydraulic conductivity from the generalized multiplier.
+  scope:
+    prediction_target: Crust saturated hydraulic conductivity from the generalized multiplier.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: crust_conductivity_factor
+    symbol: b
+    unit: dimensionless
+    domain: value > 0
+    description: Crust conductivity factor b from Eq. (10).
+  - name: subcrust_conductivity
+    symbol: K_su
+    unit: cm/hr
+    domain: value > 0
+    description: Saturated subcrust hydraulic conductivity.
+  outputs:
+    type: scalar
+    name: crust_conductivity
+    quantity: saturated_hydraulic_conductivity
+    symbol: null
+    unit: centimeter_per_hour
+    reported_unit: cm/hr
+    domain: null
+    description: Crust saturated hydraulic conductivity from the generalized multiplier.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (10), p. 286.
+    warnings: []
+  implementation:
+    variables:
+    - name: crust_conductivity
+      expr: crust_conductivity_factor * subcrust_conductivity
+- name: calc_ptf_rawls1989_crust_texture
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_crust_texture
+    result_class: Rawls1989CrustResult
+    summary: Return the published soil-texture hydraulic properties.
+  scope:
+    prediction_target: Return the published soil-texture hydraulic properties.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: texture
+    $ref: '#/$defs/UsdaTextureClass'
+  outputs:
+    $ref: '#/$defs/Rawls1989CrustResult'
+  edge_cases: []
+  documentation:
+    notes:
+    - Table V, p. 287; these are tabulated estimates rather than the continuous sand regression for SC.
+    warnings: []
+  implementation:
+    variables:
+    - name: parameters
+      lookup:
+        table:
+          $ref: '#/$defs/crust_parameters_by_texture'
+        key: texture
+- name: calc_ptf_rawls1989_wetting_front_suction
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_wetting_front_suction
+    result_class: null
+    summary: Green-Ampt wetting-front suction from Brooks-Corey parameters.
+  scope:
+    prediction_target: Green-Ampt wetting-front suction from Brooks-Corey parameters.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: pore_size_index
+    symbol: λ
+    unit: dimensionless
+    domain: value > 0
+    description: Brooks-Corey pore-size distribution index.
+  - name: bubbling_pressure
+    symbol: h_b
+    unit: cm
+    domain: value > 0
+    description: Brooks-Corey bubbling pressure.
+  outputs:
+    type: scalar
+    name: wetting_front_suction
+    quantity: matric_potential
+    symbol: null
+    unit: centimeter_water_head
+    reported_unit: cm
+    domain: null
+    description: Green-Ampt wetting-front suction from Brooks-Corey parameters.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (11), p. 287; also Table VI, p. 288.
+    - 'Review decision: use the first equality in Eq. (11), also printed in Table VI. Rawls, Stone and Brakensiek (1989), WEPP documentation Chapter 4, Eq. [4.3.1], p. 4.4, independently specifies (2+3λ)/(1+3λ) times h_b/2. The contradictory n/(n-2) equality is not used. https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/866.pdf'
+    warnings: []
+  implementation:
+    variables:
+    - name: wetting_front_suction
+      expr: (2 + 3 * pore_size_index) / (1 + 3 * pore_size_index) * (bubbling_pressure / 2)
+- name: calc_ptf_rawls1989_wetting_front_suction_texture
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_wetting_front_suction_texture
+    result_class: null
+    summary: Green-Ampt wetting-front suction from texture and corrected porosity.
+  scope:
+    prediction_target: Green-Ampt wetting-front suction from texture and corrected porosity.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: S
+    unit: '%'
+    domain: 0 <= value <= 100; sand + clay <= 100
+    description: Sand percentage of the <2 mm material.
+  - name: clay
+    symbol: C
+    unit: '%'
+    domain: 0 <= value <= 100; sand + clay <= 100
+    description: Clay percentage of the <2 mm material.
+  - name: corrected_porosity
+    symbol: φ
+    unit: vol fraction
+    domain: 0 < value < 1
+    description: Soil porosity corrected for entrapped air.
+  outputs:
+    type: scalar
+    name: wetting_front_suction
+    quantity: matric_potential
+    symbol: null
+    unit: centimeter_water_head
+    reported_unit: cm
+    domain: null
+    description: Green-Ampt wetting-front suction from texture and corrected porosity.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (12), p. 289.
+    warnings: []
+  implementation:
+    variables:
+    - name: sand_squared
+      expr: sand * sand
+    - name: clay_squared
+      expr: clay * clay
+    - name: porosity_squared
+      expr: corrected_porosity * corrected_porosity
+    - name: wetting_front_suction
+      expr: exp(6.5309 - 7.32561 * corrected_porosity + 0.001583 * clay_squared + 3.809479 * porosity_squared + 0.000344 * sand * clay - 0.049837 * sand * corrected_porosity + 0.001608 * sand_squared * porosity_squared + 0.001602 * clay_squared * porosity_squared - 0.0000136 * sand_squared * clay - 0.003479 * clay_squared * corrected_porosity - 0.000799 * sand_squared * corrected_porosity)
+- name: calc_ptf_rawls1989_conductivity_under_canopy
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_conductivity_under_canopy
+    result_class: null
+    summary: Effective hydraulic conductivity under canopy.
+  scope:
+    prediction_target: Effective hydraulic conductivity under canopy.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: canopy_factor
+    symbol: CF
+    unit: dimensionless
+    domain: value > 0
+    description: Canopy correction factor.
+  - name: bare_under_canopy
+    symbol: BC
+    unit: '%'
+    domain: 0 <= value <= canopy_area
+    description: Bare-soil percentage of the total unit area under canopy.
+  - name: canopy_area
+    symbol: CAN
+    unit: '%'
+    domain: 0 < value <= 100
+    description: Canopy-covered percentage of the total unit area.
+  - name: crust_factor
+    symbol: CRC
+    unit: dimensionless
+    domain: value > 0
+    description: Crust correction factor from Eq. (15).
+  - name: macroporosity_factor
+    symbol: A
+    unit: dimensionless
+    domain: value > 0
+    description: Macroporosity correction factor appropriate to the land use.
+  - name: saturated_conductivity
+    symbol: K_s
+    unit: cm/hr
+    domain: value > 0
+    description: Saturated hydraulic conductivity.
+  outputs:
+    type: scalar
+    name: effective_conductivity
+    quantity: saturated_hydraulic_conductivity
+    symbol: null
+    unit: centimeter_per_hour
+    reported_unit: cm/hr
+    domain: null
+    description: Effective hydraulic conductivity under canopy.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (13), p. 289.
+    warnings: []
+  implementation:
+    variables:
+    - name: bare_fraction
+      expr: bare_under_canopy / canopy_area
+    - name: effective_conductivity
+      expr: canopy_factor * (bare_fraction * crust_factor + macroporosity_factor * (1 - bare_fraction)) * saturated_conductivity
+- name: calc_ptf_rawls1989_conductivity_open
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_conductivity_open
+    result_class: null
+    summary: Effective hydraulic conductivity outside canopy.
+  scope:
+    prediction_target: Effective hydraulic conductivity outside canopy.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: bare_in_open
+    symbol: BO
+    unit: '%'
+    domain: 0 <= value <= open_area
+    description: Bare-soil percentage of the total unit area in open space.
+  - name: open_area
+    symbol: OP
+    unit: '%'
+    domain: 0 < value <= 100
+    description: Open percentage of the total unit area outside canopy.
+  - name: crust_factor
+    symbol: CRC
+    unit: dimensionless
+    domain: value > 0
+    description: Crust correction factor from Eq. (15).
+  - name: macroporosity_factor
+    symbol: A
+    unit: dimensionless
+    domain: value > 0
+    description: Macroporosity correction factor appropriate to the land use.
+  - name: saturated_conductivity
+    symbol: K_s
+    unit: cm/hr
+    domain: value > 0
+    description: Saturated hydraulic conductivity.
+  outputs:
+    type: scalar
+    name: effective_conductivity
+    quantity: saturated_hydraulic_conductivity
+    symbol: null
+    unit: centimeter_per_hour
+    reported_unit: cm/hr
+    domain: null
+    description: Effective hydraulic conductivity outside canopy.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (14), p. 289.
+    warnings: []
+  implementation:
+    variables:
+    - name: bare_fraction
+      expr: bare_in_open / open_area
+    - name: effective_conductivity
+      expr: (bare_fraction * crust_factor + macroporosity_factor * (1 - bare_fraction)) * saturated_conductivity
+- name: calc_ptf_rawls1989_crust_factor
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_crust_factor
+    result_class: null
+    summary: Crust correction factor for an established soil crust with positive thickness.
+  scope:
+    prediction_target: Crust correction factor for the one-layer infiltration model.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: wetting_depth
+    symbol: L
+    unit: cm
+    domain: value >= crust_thickness
+    description: Wetting-front depth.
+  - name: crust_thickness
+    symbol: Z_c
+    unit: cm
+    domain: value > 0
+    description: Positive thickness of an established soil crust; 0.5 cm is recommended on pp. 290 and 293.
+  - name: subcrust_factor
+    symbol: SC
+    unit: dimensionless
+    domain: value > 0
+    description: Partial-saturation correction to subcrust conductivity.
+  - name: crust_conductivity_factor
+    symbol: b
+    unit: dimensionless
+    domain: value > 0
+    description: Crust conductivity factor b from Eq. (10).
+  outputs:
+    type: scalar
+    name: crust_factor
+    quantity: hydraulic_conductivity_correction_factor
+    symbol: null
+    unit: dimensionless
+    reported_unit: dimensionless
+    domain: null
+    description: Crust correction factor for an established soil crust with positive thickness.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (15), pp. 289-290.
+    - 'Review decision: restrict the callable contract to an established, positive-thickness crust, for which Eq. (15) is complete. Section 2.3.3, p. 286 describes an established crust, and pp. 290 and 293 give the positive 0.5 cm thickness. No unreported zero/no-crust branch is introduced.'
+    warnings:
+    - This function represents the published positive-thickness branch of Eq. (15) only. Zero thickness and the negative-thickness CRC=1 convention printed in the chapter are outside its domain; this API does not assign physical meaning to a negative thickness.
+  implementation:
+    variables:
+    - name: crust_factor
+      expr: wetting_depth / ((wetting_depth - crust_thickness) / subcrust_factor + crust_thickness / crust_conductivity_factor)
+- name: calc_ptf_rawls1989_conductivity_total_weighted
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_conductivity_total_weighted
+    result_class: null
+    summary: Total unit-area effective hydraulic conductivity.
+  scope:
+    prediction_target: Total unit-area effective hydraulic conductivity.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: canopy_area
+    symbol: CAN
+    unit: '%'
+    domain: 0 <= value <= 100; canopy_area + open_area = 100
+    description: Canopy-covered percentage of the total unit area.
+  - name: canopy_conductivity
+    symbol: KE_c
+    unit: cm/hr
+    domain: value > 0
+    description: Effective conductivity under canopy.
+  - name: open_area
+    symbol: OP
+    unit: '%'
+    domain: 0 <= value <= 100; canopy_area + open_area = 100
+    description: Open percentage of the total unit area outside canopy.
+  - name: open_conductivity
+    symbol: KE_O
+    unit: cm/hr
+    domain: value > 0
+    description: Effective conductivity outside canopy.
+  outputs:
+    type: scalar
+    name: effective_conductivity
+    quantity: saturated_hydraulic_conductivity
+    symbol: null
+    unit: centimeter_per_hour
+    reported_unit: cm/hr
+    domain: null
+    description: Total unit-area effective hydraulic conductivity.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (16), p. 290; area definitions on p. 289.
+    - 'Review decision: percentages are divided by 100 for unit-area weighting. WEPP documentation Chapter 4, Eq. [4.3.5] and Section 4.6, pp. 4.5 and 4.11, use the same sum and explicitly define canopy and open areas as decimal fractions. This is an explicit computational normalization, not a unit alias. https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/866.pdf'
+    warnings: []
+  implementation:
+    variables:
+    - name: effective_conductivity
+      expr: (canopy_area * canopy_conductivity + open_area * open_conductivity) / 100
+- name: calc_ptf_rawls1989_conductivity_total_expanded
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_conductivity_total_expanded
+    result_class: null
+    summary: Total unit-area effective hydraulic conductivity in expanded form.
+  scope:
+    prediction_target: Total unit-area effective hydraulic conductivity in expanded form.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: canopy_factor
+    symbol: CF
+    unit: dimensionless
+    domain: value > 0
+    description: Canopy correction factor.
+  - name: macroporosity_factor
+    symbol: A
+    unit: dimensionless
+    domain: value > 0
+    description: Macroporosity correction factor appropriate to the land use.
+  - name: canopy_area
+    symbol: CAN
+    unit: '%'
+    domain: 0 <= value <= 100; canopy_area + open_area = 100
+    description: Canopy-covered percentage of the total unit area.
+  - name: bare_under_canopy
+    symbol: BC
+    unit: '%'
+    domain: 0 <= value <= canopy_area
+    description: Bare-soil percentage of the total unit area under canopy.
+  - name: crust_factor
+    symbol: CRC
+    unit: dimensionless
+    domain: value > 0
+    description: Crust correction factor from Eq. (15).
+  - name: saturated_conductivity
+    symbol: K_s
+    unit: cm/hr
+    domain: value > 0
+    description: Saturated hydraulic conductivity.
+  - name: open_area
+    symbol: OP
+    unit: '%'
+    domain: 0 <= value <= 100; canopy_area + open_area = 100
+    description: Open percentage of the total unit area outside canopy.
+  - name: bare_in_open
+    symbol: BO
+    unit: '%'
+    domain: 0 <= value <= open_area
+    description: Bare-soil percentage of the total unit area in open space.
+  outputs:
+    type: scalar
+    name: effective_conductivity
+    quantity: saturated_hydraulic_conductivity
+    symbol: null
+    unit: centimeter_per_hour
+    reported_unit: cm/hr
+    domain: null
+    description: Total unit-area effective hydraulic conductivity in expanded form.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (17), p. 290; area definitions on p. 289.
+    - 'Review decision: normalize the chapter percentage areas by 100. This is the algebraic expansion of the normalized Eq. (16), supported by the explicit decimal-area definitions in WEPP Chapter 4, Section 4.6. WEPP Eq. [4.3.6] is not substituted for the chapter expansion. https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/866.pdf'
+    warnings: []
+  implementation:
+    variables:
+    - name: effective_conductivity
+      expr: (canopy_factor * (macroporosity_factor * (canopy_area - bare_under_canopy) + crust_factor * bare_under_canopy) * saturated_conductivity + (macroporosity_factor * (open_area - bare_in_open) + crust_factor * bare_in_open) * saturated_conductivity) / 100
+- name: calc_ptf_rawls1989_tillage_porosity_ratio
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_tillage_porosity_ratio
+    result_class: null
+    summary: Ratio of tillage-induced porosity change to that caused by plowing.
+  scope:
+    prediction_target: Ratio of tillage-induced porosity change to that caused by plowing.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: tillage
+    $ref: '#/$defs/TillageSystem'
+  outputs:
+    type: scalar
+    name: porosity_ratio
+    quantity: tillage_porosity_ratio
+    symbol: null
+    unit: dimensionless
+    reported_unit: dimensionless
+    domain: null
+    description: Ratio of tillage-induced porosity change to that caused by plowing.
+  edge_cases: []
+  documentation:
+    notes:
+    - Table VII, p. 292. Section 4.1.1 uses this ratio to scale the percent porosity change caused by moldboard plowing in Figure 5. No numerical interpolation contract for Figure 5 is inferred.
+    warnings: []
+  implementation:
+    variables:
+    - name: parameters
+      lookup:
+        table:
+          $ref: '#/$defs/porosity_ratios_by_tillage'
+        key: tillage
+    - name: porosity_ratio
+      expr: parameters.porosity_ratio
+- name: calc_ptf_rawls1989_agricultural_wetting_depth
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_agricultural_wetting_depth
+    result_class: null
+    summary: Average wetted depth for agricultural soil, bounded below by crust thickness.
+  scope:
+    prediction_target: Average wetted depth for agricultural soil, bounded below by crust thickness.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: S
+    unit: '%'
+    domain: 0 <= value <= 100; sand + clay <= 100
+    description: Sand percentage of the <2 mm material.
+  - name: clay
+    symbol: C
+    unit: '%'
+    domain: 0 <= value <= 100; sand + clay <= 100
+    description: Clay percentage of the <2 mm material.
+  - name: bulk_density
+    symbol: BD
+    unit: g/cm³
+    domain: value > 0
+    description: Bulk density of the <2 mm material.
+  - name: crust_thickness
+    symbol: Z_c
+    unit: cm
+    domain: value >= 0
+    description: Soil crust thickness; 0.5 cm is recommended on pp. 290 and 293.
+  outputs:
+    type: scalar
+    name: wetting_depth
+    quantity: wetting_front_depth
+    symbol: null
+    unit: centimeter
+    reported_unit: cm
+    domain: null
+    description: Average wetted depth for agricultural soil, bounded below by crust thickness.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (18) and the minimum-depth condition, p. 293.
+    - The chapter reports sample size 50 and r²=0.82; these are model-performance information, not verification tolerances.
+    warnings: []
+  implementation:
+    variables:
+    - name: wetting_depth
+      expr: max(14.7 - 0.0015 * sand * sand - 0.3 * clay * bulk_density, crust_thickness)
+- name: calc_ptf_rawls1989_agricultural_canopy_factor
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_agricultural_canopy_factor
+    result_class: null
+    summary: Hydraulic-conductivity correction factor for agricultural canopy.
+  scope:
+    prediction_target: Hydraulic-conductivity correction factor for agricultural canopy.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: canopy_cover
+    symbol: '% cover'
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Surface canopy cover excluding grass canopy and residue cover.
+  outputs:
+    type: scalar
+    name: canopy_factor
+    quantity: hydraulic_conductivity_correction_factor
+    symbol: null
+    unit: dimensionless
+    reported_unit: dimensionless
+    domain: null
+    description: Hydraulic-conductivity correction factor for agricultural canopy.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (19), p. 293.
+    - Section 4.1.3 says canopy over residue has no significant effect, and grass canopy is excluded because the underlying area has litter.
+    warnings: []
+  implementation:
+    variables:
+    - name: canopy_factor
+      expr: 1 + canopy_cover / 100
+- name: calc_ptf_rawls1989_agricultural_macroporosity_factor
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_agricultural_macroporosity_factor
+    result_class: null
+    summary: Agricultural hydraulic-conductivity macroporosity correction factor.
+  scope:
+    prediction_target: Agricultural hydraulic-conductivity macroporosity correction factor.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: S
+    unit: '%'
+    domain: 0 <= value <= 100; sand + clay <= 100
+    description: Sand percentage of the <2 mm material.
+  - name: clay
+    symbol: C
+    unit: '%'
+    domain: 0 <= value <= 100; sand + clay <= 100
+    description: Clay percentage of the <2 mm material.
+  - name: bulk_density
+    symbol: BD
+    unit: g/cm³
+    domain: value > 0
+    description: Bulk density of the <2 mm material.
+  outputs:
+    type: scalar
+    name: macroporosity_factor
+    quantity: hydraulic_conductivity_correction_factor
+    symbol: null
+    unit: dimensionless
+    reported_unit: dimensionless
+    domain: null
+    description: Agricultural hydraulic-conductivity macroporosity correction factor.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (20), p. 293, and lower limit A>=0.2, p. 294.
+    - The printed definition gives A>=0.2; the following prose says greater than 0.2. The draft uses the stated inclusive lower limit. Sample size 54 and r²=0.66 are not implementation tolerances.
+    warnings: []
+  implementation:
+    variables:
+    - name: macroporosity_factor
+      expr: max(exp(0.96 - 0.032 * sand + 0.04 * clay - 0.032 * bulk_density), 0.2)
+- name: calc_ptf_rawls1989_rangeland_wetting_depth
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_rangeland_wetting_depth
+    result_class: null
+    summary: Rangeland wetted depth under the assumed 0.5 cm crust condition.
+  scope:
+    prediction_target: Rangeland wetted depth under the assumed 0.5 cm crust condition.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: S
+    unit: '%'
+    domain: 0 <= value <= 100; sand + clay <= 100
+    description: Sand percentage of the <2 mm material.
+  outputs:
+    type: scalar
+    name: wetting_depth
+    quantity: wetting_front_depth
+    symbol: null
+    unit: centimeter
+    reported_unit: cm
+    domain: null
+    description: Rangeland wetted depth under the assumed 0.5 cm crust condition.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (21), p. 294.
+    - Section 4.2.2 assumes a stable 0.5 cm rangeland crust. The stated depth floor is retained; the raw depth exceeds 0.5 cm throughout 0<=sand<=100.
+    warnings: []
+  implementation:
+    variables:
+    - name: wetting_depth
+      expr: max(1 / (0.1 + 0.018 * sand), 0.5)
+- name: calc_ptf_rawls1989_rangeland_canopy_factor
+  status: implemented
+  public_api:
+    name: calc_ptf_rawls1989_rangeland_canopy_factor
+    result_class: null
+    summary: Hydraulic-conductivity correction factor for rangeland canopy.
+  scope:
+    prediction_target: Hydraulic-conductivity correction factor for rangeland canopy.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: canopy_cover
+    symbol: '% cover'
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Rangeland canopy cover excluding grass canopy.
+  outputs:
+    type: scalar
+    name: canopy_factor
+    quantity: hydraulic_conductivity_correction_factor
+    symbol: null
+    unit: dimensionless
+    reported_unit: dimensionless
+    domain: null
+    description: Hydraulic-conductivity correction factor for rangeland canopy.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (22), p. 295.
+    warnings: []
+  implementation:
+    variables:
+    - name: canopy_factor
+      expr: 1 + 0.96 * (canopy_cover / 100)
+- name: calc_ptf_rawls1989_rangeland_macroporosity_factor
+  status: blocked
+  public_api:
+    name: calc_ptf_rawls1989_rangeland_macroporosity_factor
+    result_class: null
+    summary: Rangeland hydraulic-conductivity macroporosity correction factor.
+  scope:
+    prediction_target: Rangeland hydraulic-conductivity macroporosity correction factor.
+    models:
+      h_theta: null
+      k_h: null
+  inputs:
+  - name: sand
+    symbol: S
+    unit: '%'
+    domain: 0 <= value <= 100; sand + clay <= 100
+    description: Sand percentage of the <2 mm material.
+  - name: clay
+    symbol: C
+    unit: '%'
+    domain: 0 <= value <= 100; sand + clay <= 100
+    description: Clay percentage of the <2 mm material.
+  outputs:
+    type: scalar
+    name: macroporosity_factor
+    quantity: hydraulic_conductivity_correction_factor
+    symbol: null
+    unit: dimensionless
+    reported_unit: dimensionless
+    domain: null
+    description: Rangeland hydraulic-conductivity macroporosity correction factor.
+  edge_cases: []
+  documentation:
+    notes:
+    - Eq. (23) and lower-bound statement, p. 295.
+    - The prose arbitrarily limits A to greater than 0.3; max uses 0.3 as the numeric lower bound, paralleling the inclusive limit explicitly printed for agricultural A.
+    warnings:
+    - 'Blocker: the rangeland text says A is greater than 0.3 but supplies no rule for equality or replacement of values below 0.3. Confirm whether an inclusive clamp to 0.3, as drafted, is intended.'
+  implementation:
+    variables:
+    - name: macroporosity_factor
+      expr: max(exp(6.10 - 0.103 * sand - 0.037 * clay), 0.3)
+scientific_notes: |
+  ## Supported models
+
+  Table II (p. 279) provides Brooks-Corey parameter regressions from sand, clay,
+  and porosity. Section 2.2 (p. 276) restricts sand to 5 < S < 70 percent and clay
+  to 5 < C < 60 percent of the <2 mm material. These limits are not extended to
+  the categorical values in Table III or the regressions in Table IV.
+  Tables III and IV were based on 1323 soils in the USA (p. 277).
+
+  Table III (p. 283) gives central estimates and parenthesized one-standard-
+  deviation ranges, rather than complete observations of continuous predictors.
+  Its 11 categorical rows are published verification cases for the lookup only.
+  They are not verification observations for the Table II regressions.
+
+  ## Review decisions
+
+  The chapter citation is taken from the title and copyright text on p. 275.
+  The DOI was subsequently verified against the publisher chapter record: https://link.springer.com/chapter/10.1007/978-94-009-2352-2_10.
+  The user approved quantity brooks_corey_lambda, portable name pore_size_index
+  for source symbol λ, and unit aliases cm/hr and vol. fraction.
+  Dimensionless pore-size indices have no unit notation printed in Tables II-III;
+  reported_unit dimensionless records their nondimensional status.
+  The calculated cases are arithmetic checks of the transcribed contract, not
+  evidence of predictive accuracy. No model-fit correlation or standard deviation
+  is used as an implementation tolerance.
+
+  ## User-supplied workbook cross-check
+
+  The additional local file 1989_Rawls and Brakensiek.xlsx was inspected after
+  the initial extraction. Its single worksheet contains a transcription of
+  Table IV in rows 2-34 and an embedded image of the table's formula footnote.
+  Workbook metadata identifies Dima Fomin as creator and records creation and
+  modification on January 30, 2026. No evidence in the workbook establishes it
+  as an author-supplied supplement or an authoritative correction to the chapter.
+
+  All 264 coefficient positions B2:I34, treating blank cells as zero
+  coefficients, were compared with the 33 transcribed Table IV regressions.
+  There is one numerical discrepancy beyond floating-point storage noise:
+  cell H4 contains 189, whereas the printed table gives 1.89 for the coefficient
+  of 0.33 bar moisture in the third regression at 0.04 bar suction.
+  The implementation retains the paper's 1.89. The workbook value is not a
+  replacement coefficient or a verification expectation.
+
+  Cell C12 agrees with the printed positive sand coefficient +0.0024 in the
+  second regression at 0.20 bar. This confirms the workbook transcription, not
+  the scientific correctness of the sign. Headers H1 and I1 repeat kPa, while
+  the embedded footnote image uses 0.33 bar and 15 bar and repeats the printed
+  sand interval 2.0-0.5 mm. These source discrepancies remain unresolved.
+
+  The only formula cells are K2:K34, which square the correlation coefficients
+  in column J. The workbook supplies no complete soil predictor/output example
+  and no water-retention calculations. No published verification case is added
+  from it, and no function status changes on its authority. Tables I-III,
+  Tables V-VII and the numbered equations outside Table IV are not covered by
+  the workbook.
+
+  ## Review against additional primary sources
+
+  The user explicitly requested internet research and correction of the blocked
+  draft. Additional sources supplement the supplied chapter; the review decisions
+  below distinguish corrections from verbatim transcription.
+
+  1. Retention predictor suctions: use 0.33 and 15 bar. The chapter footnote,
+     Rawls and Brakensiek (1982) abstract, and Rawls et al. (1982), Table 3,
+     p. 1319 agree. The kPa predictor headers in Table IV are typographical.
+  2. Sand fraction: use the USDA 0.05-2.0 mm definition. The 2.0-0.5 mm chapter
+     footnote leaves a gap against its stated silt interval and is corrected
+     against the USDA source definition, not broadened with extra texture classes.
+  3. At 0.20 bar, regression row 2: restore -0.0024 from Rawls et al. (1982),
+     Table 3, p. 1319, instead of the chapter +0.0024. The calculated example is
+     recomputed by decimal arithmetic as 0.31245 cm³/cm³. The local 1982 PDF was
+     visually checked; its filename labelled 1982 is used, not the misleading
+     1986 filename of another local copy of that paper. Other earlier-table
+     differences (including the 0.07 bar intercept and sand signs at 0.10 and
+     2.0 bar) are not assumed to be corrections of the later chapter.
+  4. Table II conductivity: accept the term +0.02733 C²φ. Timlin et al. (1996),
+     Table 4, p. 341 reproduces the term in a complete exponent. The unmatched
+     parenthesis is removed without importing that paper's scaling or preprocessing.
+  5. Eq. (11): use its first equality. WEPP (1989), Chapter 4, Eq. [4.3.1]
+     repeats the λ expression. The inconsistent equality involving n is excluded.
+  6. Eqs. (16)-(17): retain percentage arguments and explicitly divide the
+     weighted sum by 100. WEPP (1989), Eq. [4.3.5] and Section 4.6 define the
+     area weights as decimal fractions. The chapter expansion is retained.
+
+  Evidence locations:
+  - Rawls and Brakensiek (1982), Estimating soil water retention from soil
+    properties, abstract: https://ascelibrary.com/doi/10.1061/JRCEA4.0001383
+  - Rawls, Brakensiek and Saxton (1982), Estimation of soil water properties,
+    Table 3, p. 1319; supplied local paper: https://doi.org/10.13031/2013.33720
+  - USDA WEPS soil database, Sand (%) definition: https://infosys.ars.usda.gov/svn/code/weps1/trunk/weps.install/help/weps1/science/databases/dbSoil.html
+  - Rawls, Stone and Brakensiek (1989), Infiltration, Chapter 4 of USDA WEPP
+    Hillslope Profile Model Documentation, NSERL Report No. 2: https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/866.pdf
+  - Timlin, Pachepsky, Acock and Whisler (1996), Indirect estimation of soil
+    hydraulic properties to predict soybean yield using GLYCIM, Agricultural
+    Systems 52, 331-353, Table 4, p. 341: https://www.ars.usda.gov/ARSUserFiles/80420520/FullTextPublicationspdf/Publications/timlin/14indirect.pdf
+
+  ## Mass-to-volume and established-crust review
+
+  Brakensiek, Rawls and Stephenson (1986), A note on determining soil properties
+  for soils containing rock fragments, Table 1, p. 408, relates the coarse volume
+  and mass fractions by their odds and the fine/coarse density ratio. Solving
+  the relation gives VCF = 100 (WCF/2.65)/[(100-WCF)/BD + WCF/2.65]. Thus BD
+  divides the fine-earth mass term. This is the mass-to-volume identity implied
+  by the source definitions, not a new fitted regression. The calculated example
+  uses the two component volumes on a 100 g mass basis.
+  Evidence: https://journals.uair.arizona.edu/index.php/jrm/article/viewFile/8028/7640
+
+  The Eq. (15) API now explicitly covers only an established crust of positive
+  thickness, as described in Section 2.3.3 and the 0.5 cm recommendations on
+  pp. 290 and 293. Its complete positive-thickness formula is retained. The
+  chapter's negative-thickness CRC=1 convention remains documented outside the
+  API domain, and no zero-thickness behavior is invented. This is a deliberate
+  restriction of the computational contract, not a correction of the source's
+  unresolved zero/no-crust convention.
+
+  ## Blockers
+
+  The chapter gives CEC a numeric range of 0.1-0.9 but omits the physical unit of
+  the underlying exchange capacity. Eq. (1), Eq. (3), and Eq. (4) remain blocked.
+  WEPP Chapter 6 specifies a CEC/clay-fraction convention that cannot be directly
+  identified with the chapter's CEC/clay-percentage scale.
+  Eq. (3) calls EAC the pore fraction fillable with air, while its context and
+  Eq. (5) suggest a correction for entrapped air. WEPP does not uniquely settle
+  this reading and differs in its converted sand coefficient. EAC is not silently
+  inverted or clamped; Eq. (5) remains blocked on the same interpretation.
+  Eq. (23) says A is greater than 0.3 without specifying the treatment of equality
+  or replacement of lower predictions. Confirm whether the drafted inclusive
+  clamp is intended.
+
+  ## Extraction coverage and exclusions
+
+  The draft represents empirical parameter equations (1)-(23), the numeric
+  parameter-estimation mappings in Table I, the lookups in Tables III, V and VII,
+  and the full set of Table IV regression rows. The Table II regressions are
+  separate functions from both the categorical lookups and the CEC alternatives.
+  Eq. (10)'s b regression and its conductivity product are exposed separately.
+  The algebraic bulk-density mixing rule in Figure 3 accepts mineral bulk
+  density directly. Figures 1, 3, 4 and 5 also contain graphical information;
+  no unreported numerical contour-interpolation contract is inferred.
+  In particular, the Figure 5 moldboard-plowing porosity change cannot be computed
+  from an exact supplied numeric table, so Table VII returns its ratio only.
+  Section 4.2.1 refers to external procedures for trampling and consolidation
+  without publishing their formulas; no such regression is reconstructed here.
+
+  Table I's water-retention and unsaturated-conductivity equations describe how
+  the estimated parameters enter the Brooks-Corey, Campbell and van Genuchten
+  constitutive models. Table VI gives Green-Ampt, Philip, Morel-Seytoux-Khanji and
+  Smith-Parlange infiltration equations assuming immediate ponding. These
+  constitutive/flow evaluators are scientific context rather than additional
+  pedotransfer regressions in this specification; no general-purpose flow solver
+  or transient integration API is inferred. The wetting-front parameter mapping
+  repeated in Table VI is represented by the Eq. (11) function.
+  Tables VIII-X report application comparisons without the complete model inputs
+  and are not executable published input-output examples for the parameter
+  estimators. Their measured scatter is not an implementation tolerance.
+
+  ## Approved registry policy
+
+  The user approved hydraulic_conductivity_correction_factor and
+  tillage_porosity_ratio in dimensionless units with absolute tolerance 0.001;
+  wetting_front_depth in centimeters with absolute tolerance 0.01; and
+  gravel_volume_fraction in volume_percent with absolute tolerance 0.1.
+  The aliases vol fraction and gm/cm³ were approved without numerical conversion
+  or tolerance changes. These are project comparison policies, not publication-
+  reported output accuracies. No function-level tolerance override is claimed.
+
+  ## Published variability ranges
+
+  Table III, p. 283: the following parenthesized one-standard-deviation ranges
+  describe the distributions around the tabulated central parameters; no callable
+  variability estimator is defined here. Columns are total porosity, residual
+  water content, effective porosity (cm³/cm³), arithmetic and geometric bubbling
+  pressure (cm), arithmetic and geometric pore-size index (dimensionless), water
+  content at 0.33 bar and at 15 bar (cm³/cm³). Each pair is lower, upper. Values
+  are preserved literally; negative lower bounds are not clamped to zero.
+
+  - Sand: (.374, .500); (.001, .039); (.354, .480); (.24, 31.72); (1.36, 38.74); (.298, 1.090); (.334, 1.051); (.018, .164); (.007, .059).
+  - Loamy sand: (.368, .506); (.003, .067); (.329, .473); (-4.04, 45.20); (1.80, 41.85); (.234, .872); (.271, .827); (.060, .190); (.019, .091).
+  - Sandy loam: (.351, .555); (-.024, .106); (.283, .541); (-3.61, 64.01); (3.45, 62.24); (.140, .616); (.186, .558); (.126, .288); (.031, .159).
+  - Loam: (.375, .551); (-.020, .074); (.334, .534); (-20.07, 100.3); (1.63, 76.40); (.086, .418); (.137, .355); (.195, .345); (.069, .165).
+  - Silt loam: (.420, .582); (-.028, .058); (.394, .578); (-7.68, 109.4); (3.58, 120.4); (.105, .363); (.136, .326); (.258, .402); (.078, .188).
+  - Sandy clay loam: (.332, .464); (-.001, .137); (.235, .425); (-4.62, 123.4); (5.57, 141.5); (.079, .559); (.125, .502); (.186, .324); (.085, .211).
+  - Clay loam: (.409, .519); (-.024, .174); (.279, .501); (-11.44, 124.3); (5.80, 115.7); (.070, .414); (.100, .377); (.250, .386); (.115, .279).
+  - Silty clay loam: (.418, .524); (-.038, .118); (.347, .517); (-3.26, 143.9); (6.68, 158.7); (.039, .315); (.090, .253); (.304, .428); (.138, .278).
+  - Sandy clay: (.370, .490); (.013, .205); (.207, .435); (-20.15, 179.1); (4.96, 171.6); (.048, .398); (.078, .364); (.245, .433); (.162, .316).
+  - Silty clay: (.425, .533); (-.024, .136); (.334, .512); (-6.47, 159.6); (7.04, 166.2); (.040, .260); (.074, .219); (.332, .442); (.193, .307).
+  - Clay: (.427, .523); (-.015, .195); (.269, .501); (-4.92, 176.1); (7.43, 187.2); (.037, .293); (.068, .253); (.326, .466); (.208, .336).

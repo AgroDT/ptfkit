@@ -50,6 +50,6 @@ impl From<Texture> for Parameters {
 #[cfg_attr(feature = "inline", inline)]
 #[must_use]
 pub fn calc_ptf_record_lookup_expression(texture: Texture, x: f64) -> f64 {
-let parameters = texture.into();
+let parameters: Parameters = texture.into();
 parameters.factor * x
 }
