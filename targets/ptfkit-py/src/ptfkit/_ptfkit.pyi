@@ -293,6 +293,13 @@ calc_ptf_varallyai1982_chernozem_c: ufunc
 calc_ptf_varallyai1982_meadow: ufunc
 calc_ptf_vereecken1989: ufunc
 calc_ptf_vereecken1989_detailed: ufunc
+calc_ptf_vereecken1990_level1_log_b: ufunc
+calc_ptf_vereecken1990_level1_n: ufunc
+calc_ptf_vereecken1990_level1_n_cross_validation_a: ufunc
+calc_ptf_vereecken1990_level1_n_cross_validation_b: ufunc
+calc_ptf_vereecken1990_level3_log_b: ufunc
+calc_ptf_vereecken1990_level3_log_b_cross_validation_a: ufunc
+calc_ptf_vereecken1990_level3_log_b_cross_validation_b: ufunc
 calc_ptf_wang2012: ufunc
 calc_ptf_wang2022_h2: ufunc
 calc_ptf_wang2022_h3: ufunc

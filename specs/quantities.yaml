@@ -258,6 +258,16 @@ log_saturation_potential:
       absolute: 0.001
       rationale: Project-default meaningful resolution for a reported logarithmic value.
 
+log_gardner_b:
+  description: Reported logarithm of the b parameter in the Gardner conductivity model.
+  units:
+    reported_log_value:
+      absolute: 0.001
+      rationale: >-
+        User-reviewed project-default resolution for a reported logarithmic
+        parameter, analogous to log_saturated_hydraulic_conductivity and
+        log_saturation_potential. This does not assign a physical unit to b.
+
 gravel_volume_fraction:
   description: Volumetric fraction of gravel in bulk soil.
   units:

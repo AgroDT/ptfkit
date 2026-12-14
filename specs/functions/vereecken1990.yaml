@@ -1,0 +1,805 @@
+source:
+  summary: Gardner conductivity-parameter regressions for Belgian soil horizons.
+  citation_apa: Vereecken, H., Maes, J., & Feyen, J. (1990). Estimating unsaturated hydraulic
+    conductivity from easily measured soil properties. Soil Science, 149(1), 1-12.
+  doi: null
+scope:
+  territory: Belgium
+  dataset: 182 soil horizons; 127 physically acceptable conductivity curves; 45 observations
+    in the model-comparison identification set.
+$defs:
+  sand:
+    name: sand
+    symbol: Sa
+    unit: '%'
+    domain: 0 <= value <= 100; sand + clay <= 100
+    description: Sand content, particles larger than 50 micrometres; Table 4.
+  silt:
+    name: silt
+    symbol: Si
+    unit: '%'
+    domain: 0 < value <= 100
+    description: Silt content, particles from 2 to 50 micrometres; Table 4. Sand, silt, and
+      clay sum to 100 percent.
+  clay:
+    name: clay
+    symbol: Cl
+    unit: '%'
+    domain: 0 < value <= 100
+    description: Clay content, particles smaller than 2 micrometres; Table 4. Positive values
+      are required where logarithms are used.
+  carbon:
+    name: carbon
+    symbol: C
+    unit: '%'
+    domain: value > 0
+    description: 'Unresolved carbon predictor: methods and figures say organic carbon, but
+      Table 4 level 1 says organic matter. No conversion is supplied.'
+  bulk_density:
+    name: bulk_density
+    symbol: bd
+    unit: g/cm^3
+    domain: value > 0
+    description: Dry bulk density; Table 4.
+  ksat:
+    name: ksat
+    symbol: K_sat,m
+    unit: cm/day
+    domain: value > 0
+    description: Measured saturated hydraulic conductivity, not the fitted Gardner matching
+      parameter; Table 4 and Eq. (16).
+  f1:
+    name: f1
+    symbol: f1
+    unit: dimensionless
+    domain: null
+    description: Principal factor 1 of the detailed textural variables; Table 5. Calculation
+      from raw soil inputs requires resolution of the factor-score preprocessing blocker.
+  f2:
+    name: f2
+    symbol: f2
+    unit: dimensionless
+    domain: null
+    description: Principal factor 2 of the detailed textural variables; Table 5. Calculation
+      from raw soil inputs requires resolution of the factor-score preprocessing blocker.
+  f3:
+    name: f3
+    symbol: f3
+    unit: dimensionless
+    domain: null
+    description: Principal factor 3 of the detailed textural variables; Table 5. Calculation
+      from raw soil inputs requires resolution of the factor-score preprocessing blocker.
+  f5:
+    name: f5
+    symbol: f5
+    unit: dimensionless
+    domain: null
+    description: Principal factor 5 of the detailed textural variables; Table 5. Calculation
+      from raw soil inputs requires resolution of the factor-score preprocessing blocker.
+  f6:
+    name: f6
+    symbol: f6
+    unit: dimensionless
+    domain: null
+    description: Principal factor 6 of the detailed textural variables; Table 5. Calculation
+      from raw soil inputs requires resolution of the factor-score preprocessing blocker.
+  f7:
+    name: f7
+    symbol: f7
+    unit: dimensionless
+    domain: null
+    description: Principal factor 7 of the detailed textural variables; Table 5. Calculation
+      from raw soil inputs requires resolution of the factor-score preprocessing blocker.
+  f9:
+    name: f9
+    symbol: f9
+    unit: dimensionless
+    domain: null
+    description: Principal factor 9 of the detailed textural variables; Table 5. Calculation
+      from raw soil inputs requires resolution of the factor-score preprocessing blocker.
+  f10:
+    name: f10
+    symbol: f10
+    unit: dimensionless
+    domain: null
+    description: Principal factor 10 of the detailed textural variables; Table 5. Calculation
+      from raw soil inputs requires resolution of the factor-score preprocessing blocker.
+  t1:
+    name: t1
+    symbol: T1
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Particle-size fraction 2000-1000 micrometres; Table 5 footnote. These eight
+      fractions plus clay sum to 100 percent.
+  t2:
+    name: t2
+    symbol: T2
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Particle-size fraction 1000-500 micrometres; Table 5 footnote. These eight
+      fractions plus clay sum to 100 percent.
+  t3:
+    name: t3
+    symbol: T3
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Particle-size fraction 500-200 micrometres; Table 5 footnote. These eight
+      fractions plus clay sum to 100 percent.
+  t4:
+    name: t4
+    symbol: T4
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Particle-size fraction 200-100 micrometres; Table 5 footnote. These eight
+      fractions plus clay sum to 100 percent.
+  t5:
+    name: t5
+    symbol: T5
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Particle-size fraction 100-50 micrometres; Table 5 footnote. These eight
+      fractions plus clay sum to 100 percent.
+  t6:
+    name: t6
+    symbol: T6
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Particle-size fraction 50-20 micrometres; Table 5 footnote. These eight fractions
+      plus clay sum to 100 percent.
+  t7:
+    name: t7
+    symbol: T7
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Particle-size fraction 20-10 micrometres; Table 5 footnote. These eight fractions
+      plus clay sum to 100 percent.
+  t8:
+    name: t8
+    symbol: T8
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Particle-size fraction 10-2 micrometres; Table 5 footnote. These eight fractions
+      plus clay sum to 100 percent.
+  gmps:
+    name: gmps
+    symbol: GMPS
+    unit: not specified in supplied paper
+    domain: value > 0
+    description: Geometric mean particle size used in Table 5 and Eq. (16); its calculation
+      and length unit are not defined in the supplied paper.
+  gsd:
+    name: gsd
+    symbol: GSD
+    unit: dimensionless
+    domain: value > 0
+    description: Geometric standard deviation of particle size used in Table 5 and Eq. (16);
+      its calculation is not defined in the supplied paper.
+functions:
+- name: calc_ptf_vereecken1990_level1_log_ksat
+  status: blocked
+  public_api:
+    name: calc_ptf_vereecken1990_level1_log_ksat
+    result_class: null
+    summary: Natural logarithm of estimated saturated hydraulic conductivity, using numerical
+      conductivity in cm/day. Table 4, p. 9, level 1.
+  scope:
+    prediction_target: Natural logarithm of estimated saturated hydraulic conductivity, using
+      numerical conductivity in cm/day.
+    models:
+      h_theta: null
+      k_h: 'Gardner (1958): K(h) = K_sat / (1 + h^n / b)'
+  inputs:
+  - $ref: '#/$defs/clay'
+  - $ref: '#/$defs/sand'
+  - $ref: '#/$defs/carbon'
+  - $ref: '#/$defs/bulk_density'
+  outputs:
+    type: scalar
+    name: log_ksat
+    quantity: log_saturated_hydraulic_conductivity
+    symbol: log(K_sat,e)
+    unit: reported_log_value
+    reported_unit: reported log value
+    domain: null
+    description: Natural logarithm of estimated saturated hydraulic conductivity, using numerical
+      conductivity in cm/day.
+  edge_cases: []
+  documentation:
+    notes:
+    - 'Formula evidence: Table 4, p. 9, level 1.'
+    - The natural-logarithm convention follows the definition of log in Eq. (14), p. 4.
+    warnings:
+    - 'Blocker: Table 4 labels C as organic matter at level 1 and organic carbon at level
+      2; methods and Figures 4-6 report organic carbon. Resolve the intended predictor without
+      assuming a conversion.'
+  implementation:
+    variables:
+    - name: log_ksat
+      expr: |-
+        20.62 - 0.96 * ln(clay) - 0.66 * ln(sand) - 0.46 * ln(carbon) - 8.43 * bulk_density
+- name: calc_ptf_vereecken1990_level1_log_b
+  status: implemented
+  public_api:
+    name: calc_ptf_vereecken1990_level1_log_b
+    result_class: null
+    summary: Calculate the natural logarithm of the Gardner b parameter. Table 4, p. 9, level 1.
+  scope:
+    prediction_target: Reported natural logarithm of the Gardner b parameter.
+    models:
+      h_theta: null
+      k_h: 'Gardner (1958): K(h) = K_sat / (1 + h^n / b)'
+  inputs:
+  - $ref: '#/$defs/sand'
+  - $ref: '#/$defs/clay'
+  outputs:
+    type: scalar
+    name: log_b
+    quantity: log_gardner_b
+    symbol: log(b)
+    unit: reported_log_value
+    reported_unit: reported log value
+    domain: null
+    description: Reported natural logarithm of the Gardner b parameter.
+  edge_cases: []
+  documentation:
+    notes:
+    - 'Formula evidence: Table 4, p. 9, level 1.'
+    - The natural-logarithm convention follows the definition of log in Eq. (14), p. 4.
+    warnings: []
+  implementation:
+    variables:
+    - name: log_b
+      expr: |-
+        -0.73 - 0.01877 * sand + 0.058 * clay
+- name: calc_ptf_vereecken1990_level1_n
+  status: implemented
+  public_api:
+    name: calc_ptf_vereecken1990_level1_n
+    result_class: null
+    summary: Gardner hydraulic-conductivity exponent, back-transformed from the regression
+      for log(n). Table 4, p. 9, level 1.
+  scope:
+    prediction_target: Gardner hydraulic-conductivity exponent, back-transformed from the
+      regression for log(n).
+    models:
+      h_theta: null
+      k_h: 'Gardner (1958): K(h) = K_sat / (1 + h^n / b)'
+  inputs:
+  - $ref: '#/$defs/clay'
+  - $ref: '#/$defs/silt'
+  outputs:
+    type: scalar
+    name: n
+    quantity: conductivity_shape_parameter
+    symbol: n
+    unit: dimensionless
+    reported_unit: dimensionless
+    domain: value > 0
+    description: Gardner hydraulic-conductivity exponent, back-transformed from the regression
+      for log(n).
+  edge_cases: []
+  documentation:
+    notes:
+    - 'Formula evidence: Table 4, p. 9, level 1.'
+    - The natural-logarithm convention follows the definition of log in Eq. (14), p. 4.
+    warnings: []
+  implementation:
+    variables:
+    - name: n
+      expr: |-
+        exp(1.186 - 0.194 * ln(clay) - 0.0489 * ln(silt))
+- name: calc_ptf_vereecken1990_level1_n_cross_validation_a
+  status: implemented
+  public_api:
+    name: calc_ptf_vereecken1990_level1_n_cross_validation_a
+    result_class: null
+    summary: Gardner hydraulic-conductivity exponent, back-transformed from the regression
+      for log(n). Table 4, p. 9, level 1; double cross-validation equation.
+  scope:
+    prediction_target: Gardner hydraulic-conductivity exponent, back-transformed from the
+      regression for log(n).
+    models:
+      h_theta: null
+      k_h: 'Gardner (1958): K(h) = K_sat / (1 + h^n / b)'
+  inputs:
+  - $ref: '#/$defs/clay'
+  - $ref: '#/$defs/silt'
+  outputs:
+    type: scalar
+    name: n
+    quantity: conductivity_shape_parameter
+    symbol: n
+    unit: dimensionless
+    reported_unit: dimensionless
+    domain: value > 0
+    description: Gardner hydraulic-conductivity exponent, back-transformed from the regression
+      for log(n).
+  edge_cases: []
+  documentation:
+    notes:
+    - 'Formula evidence: Table 4, p. 9, level 1; double cross-validation equation.'
+    - The natural-logarithm convention follows the definition of log in Eq. (14), p. 4.
+    warnings: []
+  implementation:
+    variables:
+    - name: n
+      expr: |-
+        exp(1.183 - 0.192 * ln(clay) - 0.0437 * ln(silt))
+- name: calc_ptf_vereecken1990_level1_n_cross_validation_b
+  status: implemented
+  public_api:
+    name: calc_ptf_vereecken1990_level1_n_cross_validation_b
+    result_class: null
+    summary: Gardner hydraulic-conductivity exponent, back-transformed from the regression
+      for log(n). Table 4, p. 9, level 1; double cross-validation equation.
+  scope:
+    prediction_target: Gardner hydraulic-conductivity exponent, back-transformed from the
+      regression for log(n).
+    models:
+      h_theta: null
+      k_h: 'Gardner (1958): K(h) = K_sat / (1 + h^n / b)'
+  inputs:
+  - $ref: '#/$defs/clay'
+  - $ref: '#/$defs/silt'
+  outputs:
+    type: scalar
+    name: n
+    quantity: conductivity_shape_parameter
+    symbol: n
+    unit: dimensionless
+    reported_unit: dimensionless
+    domain: value > 0
+    description: Gardner hydraulic-conductivity exponent, back-transformed from the regression
+      for log(n).
+  edge_cases: []
+  documentation:
+    notes:
+    - 'Formula evidence: Table 4, p. 9, level 1; double cross-validation equation.'
+    - The natural-logarithm convention follows the definition of log in Eq. (14), p. 4.
+    warnings: []
+  implementation:
+    variables:
+    - name: n
+      expr: |-
+        exp(1.195 - 0.196 * ln(clay) - 0.056 * ln(silt))
+- name: calc_ptf_vereecken1990_level2_log_ksat
+  status: blocked
+  public_api:
+    name: calc_ptf_vereecken1990_level2_log_ksat
+    result_class: null
+    summary: Natural logarithm of estimated saturated hydraulic conductivity, using numerical
+      conductivity in cm/day. Table 4, p. 9, level 2.
+  scope:
+    prediction_target: Natural logarithm of estimated saturated hydraulic conductivity, using
+      numerical conductivity in cm/day.
+    models:
+      h_theta: null
+      k_h: 'Gardner (1958): K(h) = K_sat / (1 + h^n / b)'
+  inputs:
+  - $ref: '#/$defs/f1'
+  - $ref: '#/$defs/f2'
+  - $ref: '#/$defs/f3'
+  - $ref: '#/$defs/f5'
+  - $ref: '#/$defs/f6'
+  - $ref: '#/$defs/carbon'
+  - $ref: '#/$defs/bulk_density'
+  outputs:
+    type: scalar
+    name: log_ksat
+    quantity: log_saturated_hydraulic_conductivity
+    symbol: log(K_sat,e)
+    unit: reported_log_value
+    reported_unit: reported log value
+    domain: null
+    description: Natural logarithm of estimated saturated hydraulic conductivity, using numerical
+      conductivity in cm/day.
+  edge_cases: []
+  documentation:
+    notes:
+    - 'Formula evidence: Table 4, p. 9, level 2.'
+    - The natural-logarithm convention follows the definition of log in Eq. (14), p. 4.
+    warnings:
+    - 'Blocker: the supplied paper does not define GMPS/GSD calculation and GMPS units or
+      give an unambiguous transformation from raw textural fractions to the principal-factor
+      scores. Table 5 standardized scores must not silently be treated as factor-score coefficients.'
+    - 'Blocker: Table 4 labels C as organic matter at level 1 and organic carbon at level
+      2; methods and Figures 4-6 report organic carbon. Resolve the intended predictor without
+      assuming a conversion.'
+  implementation:
+    variables:
+    - name: log_ksat
+      expr: |-
+        18.096 - 0.324 * f1 + 0.312 * f2 - 0.305 * f3 + 0.363 * f5 + 0.370 * f6 - 0.774 * carbon - 9.056 * bulk_density
+- name: calc_ptf_vereecken1990_level2_log_b
+  status: blocked
+  public_api:
+    name: calc_ptf_vereecken1990_level2_log_b
+    result_class: null
+    summary: Reported natural logarithm of the Gardner b parameter. Table 4, p. 9, level 2.
+  scope:
+    prediction_target: Reported natural logarithm of the Gardner b parameter.
+    models:
+      h_theta: null
+      k_h: 'Gardner (1958): K(h) = K_sat / (1 + h^n / b)'
+  inputs:
+  - $ref: '#/$defs/f1'
+  - $ref: '#/$defs/f5'
+  - $ref: '#/$defs/f10'
+  outputs:
+    type: scalar
+    name: log_b
+    quantity: log_gardner_b
+    symbol: log(b)
+    unit: reported_log_value
+    reported_unit: reported log value
+    domain: null
+    description: Reported natural logarithm of the Gardner b parameter.
+  edge_cases: []
+  documentation:
+    notes:
+    - 'Formula evidence: Table 4, p. 9, level 2.'
+    - The natural-logarithm convention follows the definition of log in Eq. (14), p. 4.
+    warnings:
+    - 'Blocker: the supplied paper does not define GMPS/GSD calculation and GMPS units or
+      give an unambiguous transformation from raw textural fractions to the principal-factor
+      scores. Table 5 standardized scores must not silently be treated as factor-score coefficients.'
+  implementation:
+    variables:
+    - name: log_b
+      expr: |-
+        -0.960 - 0.974 * f1 + 0.474 * f5 - 0.259 * f10
+- name: calc_ptf_vereecken1990_level3_log_b
+  status: implemented
+  public_api:
+    name: calc_ptf_vereecken1990_level3_log_b
+    result_class: null
+    summary: Calculate the natural logarithm of the Gardner b parameter. Table 4, p. 9, level 3.
+  scope:
+    prediction_target: Reported natural logarithm of the Gardner b parameter.
+    models:
+      h_theta: null
+      k_h: 'Gardner (1958): K(h) = K_sat / (1 + h^n / b)'
+  inputs:
+  - $ref: '#/$defs/sand'
+  - $ref: '#/$defs/clay'
+  - $ref: '#/$defs/ksat'
+  outputs:
+    type: scalar
+    name: log_b
+    quantity: log_gardner_b
+    symbol: log(b)
+    unit: reported_log_value
+    reported_unit: reported log value
+    domain: null
+    description: Reported natural logarithm of the Gardner b parameter.
+  edge_cases: []
+  documentation:
+    notes:
+    - 'Formula evidence: Table 4, p. 9, level 3.'
+    - The natural-logarithm convention follows the definition of log in Eq. (14), p. 4.
+    warnings: []
+  implementation:
+    variables:
+    - name: log_b
+      expr: |-
+        -2.640 - 0.019 * sand + 0.05 * clay + 0.506 * ln(ksat)
+- name: calc_ptf_vereecken1990_level3_log_b_cross_validation_a
+  status: implemented
+  public_api:
+    name: calc_ptf_vereecken1990_level3_log_b_cross_validation_a
+    result_class: null
+    summary: Calculate the natural logarithm of the Gardner b parameter. Table 4, p. 9, level 3;
+      double cross-validation equation.
+  scope:
+    prediction_target: Reported natural logarithm of the Gardner b parameter.
+    models:
+      h_theta: null
+      k_h: 'Gardner (1958): K(h) = K_sat / (1 + h^n / b)'
+  inputs:
+  - $ref: '#/$defs/sand'
+  - $ref: '#/$defs/clay'
+  - $ref: '#/$defs/ksat'
+  outputs:
+    type: scalar
+    name: log_b
+    quantity: log_gardner_b
+    symbol: log(b)
+    unit: reported_log_value
+    reported_unit: reported log value
+    domain: null
+    description: Reported natural logarithm of the Gardner b parameter.
+  edge_cases: []
+  documentation:
+    notes:
+    - 'Formula evidence: Table 4, p. 9, level 3; double cross-validation equation.'
+    - The natural-logarithm convention follows the definition of log in Eq. (14), p. 4.
+    warnings: []
+  implementation:
+    variables:
+    - name: log_b
+      expr: |-
+        -2.267 - 0.018 * sand + 0.049 * clay + 0.414 * ln(ksat)
+- name: calc_ptf_vereecken1990_level3_log_b_cross_validation_b
+  status: implemented
+  public_api:
+    name: calc_ptf_vereecken1990_level3_log_b_cross_validation_b
+    result_class: null
+    summary: Calculate the natural logarithm of the Gardner b parameter. Table 4, p. 9, level 3;
+      double cross-validation equation.
+  scope:
+    prediction_target: Reported natural logarithm of the Gardner b parameter.
+    models:
+      h_theta: null
+      k_h: 'Gardner (1958): K(h) = K_sat / (1 + h^n / b)'
+  inputs:
+  - $ref: '#/$defs/sand'
+  - $ref: '#/$defs/clay'
+  - $ref: '#/$defs/ksat'
+  outputs:
+    type: scalar
+    name: log_b
+    quantity: log_gardner_b
+    symbol: log(b)
+    unit: reported_log_value
+    reported_unit: reported log value
+    domain: null
+    description: Reported natural logarithm of the Gardner b parameter.
+  edge_cases: []
+  documentation:
+    notes:
+    - 'Formula evidence: Table 4, p. 9, level 3; double cross-validation equation.'
+    - The natural-logarithm convention follows the definition of log in Eq. (14), p. 4.
+    warnings: []
+  implementation:
+    variables:
+    - name: log_b
+      expr: |-
+        -3.010 - 0.019 * sand + 0.056 * clay + 0.579 * ln(ksat)
+- name: calc_ptf_vereecken1990_level4_log_b
+  status: blocked
+  public_api:
+    name: calc_ptf_vereecken1990_level4_log_b
+    result_class: null
+    summary: Reported natural logarithm of the Gardner b parameter. Table 4, p. 9, level 4.
+  scope:
+    prediction_target: Reported natural logarithm of the Gardner b parameter.
+    models:
+      h_theta: null
+      k_h: 'Gardner (1958): K(h) = K_sat / (1 + h^n / b)'
+  inputs:
+  - $ref: '#/$defs/f1'
+  - $ref: '#/$defs/f3'
+  - $ref: '#/$defs/f7'
+  - $ref: '#/$defs/f9'
+  - $ref: '#/$defs/ksat'
+  outputs:
+    type: scalar
+    name: log_b
+    quantity: log_gardner_b
+    symbol: log(b)
+    unit: reported_log_value
+    reported_unit: reported log value
+    domain: null
+    description: Reported natural logarithm of the Gardner b parameter.
+  edge_cases: []
+  documentation:
+    notes:
+    - 'Formula evidence: Table 4, p. 9, level 4.'
+    - The natural-logarithm convention follows the definition of log in Eq. (14), p. 4.
+    warnings:
+    - 'Blocker: the supplied paper does not define GMPS/GSD calculation and GMPS units or
+      give an unambiguous transformation from raw textural fractions to the principal-factor
+      scores. Table 5 standardized scores must not silently be treated as factor-score coefficients.'
+  implementation:
+    variables:
+    - name: log_b
+      expr: |-
+        -3.245 + 0.998 * f1 + 0.188 * f3 + 0.175 * f7 - 0.207 * f9 + 0.572 * ln(ksat)
+- name: calc_ptf_vereecken1990_level4_log_b_cross_validation_a
+  status: blocked
+  public_api:
+    name: calc_ptf_vereecken1990_level4_log_b_cross_validation_a
+    result_class: null
+    summary: Reported natural logarithm of the Gardner b parameter. Table 4, p. 9, level 4;
+      double cross-validation equation.
+  scope:
+    prediction_target: Reported natural logarithm of the Gardner b parameter.
+    models:
+      h_theta: null
+      k_h: 'Gardner (1958): K(h) = K_sat / (1 + h^n / b)'
+  inputs:
+  - $ref: '#/$defs/f1'
+  - $ref: '#/$defs/f3'
+  - $ref: '#/$defs/f7'
+  - $ref: '#/$defs/f9'
+  - $ref: '#/$defs/ksat'
+  outputs:
+    type: scalar
+    name: log_b
+    quantity: log_gardner_b
+    symbol: log(b)
+    unit: reported_log_value
+    reported_unit: reported log value
+    domain: null
+    description: Reported natural logarithm of the Gardner b parameter.
+  edge_cases: []
+  documentation:
+    notes:
+    - 'Formula evidence: Table 4, p. 9, level 4; double cross-validation equation.'
+    - The natural-logarithm convention follows the definition of log in Eq. (14), p. 4.
+    warnings:
+    - 'Blocker: the supplied paper does not define GMPS/GSD calculation and GMPS units or
+      give an unambiguous transformation from raw textural fractions to the principal-factor
+      scores. Table 5 standardized scores must not silently be treated as factor-score coefficients.'
+  implementation:
+    variables:
+    - name: log_b
+      expr: |-
+        -2.885 + 1.01 * f1 + 0.235 * f3 + 0.101 * f7 - 0.230 * f9 + 0.498 * ln(ksat)
+- name: calc_ptf_vereecken1990_level4_log_b_cross_validation_b
+  status: blocked
+  public_api:
+    name: calc_ptf_vereecken1990_level4_log_b_cross_validation_b
+    result_class: null
+    summary: Reported natural logarithm of the Gardner b parameter. Table 4, p. 9, level 4;
+      double cross-validation equation.
+  scope:
+    prediction_target: Reported natural logarithm of the Gardner b parameter.
+    models:
+      h_theta: null
+      k_h: 'Gardner (1958): K(h) = K_sat / (1 + h^n / b)'
+  inputs:
+  - $ref: '#/$defs/f1'
+  - $ref: '#/$defs/f3'
+  - $ref: '#/$defs/f7'
+  - $ref: '#/$defs/f9'
+  - $ref: '#/$defs/ksat'
+  outputs:
+    type: scalar
+    name: log_b
+    quantity: log_gardner_b
+    symbol: log(b)
+    unit: reported_log_value
+    reported_unit: reported log value
+    domain: null
+    description: Reported natural logarithm of the Gardner b parameter.
+  edge_cases: []
+  documentation:
+    notes:
+    - 'Formula evidence: Table 4, p. 9, level 4; double cross-validation equation.'
+    - The natural-logarithm convention follows the definition of log in Eq. (14), p. 4.
+    warnings:
+    - 'Blocker: the supplied paper does not define GMPS/GSD calculation and GMPS units or
+      give an unambiguous transformation from raw textural fractions to the principal-factor
+      scores. Table 5 standardized scores must not silently be treated as factor-score coefficients.'
+  implementation:
+    variables:
+    - name: log_b
+      expr: |-
+        -3.541 + 0.969 * f1 + 0.142 * f3 + 0.229 * f7 - 0.265 * f9 + 0.633 * ln(ksat)
+- name: calc_ptf_vereecken1990_detailed_log_b
+  status: blocked
+  public_api:
+    name: calc_ptf_vereecken1990_detailed_log_b
+    result_class: null
+    summary: Reported natural logarithm of the Gardner b parameter. Eq. (16), p. 11.
+  scope:
+    prediction_target: Reported natural logarithm of the Gardner b parameter.
+    models:
+      h_theta: null
+      k_h: 'Gardner (1958): K(h) = K_sat / (1 + h^n / b)'
+  inputs:
+  - $ref: '#/$defs/t1'
+  - $ref: '#/$defs/t2'
+  - $ref: '#/$defs/t3'
+  - $ref: '#/$defs/t4'
+  - $ref: '#/$defs/t5'
+  - $ref: '#/$defs/t6'
+  - $ref: '#/$defs/t7'
+  - $ref: '#/$defs/t8'
+  - $ref: '#/$defs/clay'
+  - $ref: '#/$defs/gmps'
+  - $ref: '#/$defs/gsd'
+  - $ref: '#/$defs/ksat'
+  outputs:
+    type: scalar
+    name: log_b
+    quantity: log_gardner_b
+    symbol: log(b)
+    unit: reported_log_value
+    reported_unit: reported log value
+    domain: null
+    description: Reported natural logarithm of the Gardner b parameter.
+  edge_cases: []
+  documentation:
+    notes:
+    - 'Formula evidence: Eq. (16), p. 11.'
+    - The natural-logarithm convention follows the definition of log in Eq. (14), p. 4.
+    warnings:
+    - 'Blocker: GMPS and GSD computation and the GMPS length unit are not defined in the supplied
+      paper. Table 5 means do not establish an unambiguous unit or computational contract.'
+  implementation:
+    variables:
+    - name: log_b
+      expr: |-
+        -2.726 - 0.490 * t1 + 0.293 * t2 + 0.028 * t3 - 0.0008 * t4 - 0.018 * t5 + 0.018 * t6 - 0.102 * t7 + 0.128 * t8 - 0.007 * clay - 4.292 * gmps + 0.205 * gsd + 0.527 * ln(ksat)
+scientific_notes: |
+  ## Supported models
+
+  The paper compares four empirical conductivity relations and selects the
+  three-parameter Gardner relation (Eq. (9), p. 2; model 4 in Table 1, p. 4).
+  Table 4 supplies regressions for log(K_sat,e), log(b), and log(n), with
+  four levels of predictor information. Its footnote marks two additional
+  double cross-validation equations for each regression whose adjusted R-squared
+  exceeds 50%. All primary regressions and six cross-validation
+  variants are retained separately; together with Eq. (16) there are 14 functions.
+  The statements "no better equation found" do not define additional regressions.
+  The theory-section alternatives (Eqs. (1)-(13)) are context rather than new
+  soil-property regressions and are deliberately not exposed as PTFs here.
+
+  ## Review decisions
+
+  The supplied PDF is a scan, visually inspected on all twelve pages. The citation
+  comes from the title page and pagination. No DOI is printed; doi is null rather
+  than an inferred identifier. The source does not specify a narrower territorial
+  boundary than Belgium in this paper.
+
+  The source explicitly defines log as natural logarithm in Eq. (14), p. 4.
+  This convention is retained for Table 4 and Eq. (16); figures explicitly use
+  Log10 for their plotting axes. The n regressions are back-transformed with exp.
+  The Gardner exponent n is mapped to conductivity_shape_parameter, not to the
+  van Genuchten n quantity. The b regressions retain the reported logarithm and
+  the user-approved log_gardner_b quantity, without asserting a physical unit for b.
+  The reported_log_value registry notation describes the source's logarithmic
+  output scale; the literal source labels are log(b) and log(K_sat,e), with
+  conductivity numerical values expressed in cm/day (Eq. (1), Figures 4-6).
+
+  There are no complete published regression input-output examples. Figures 4-6
+  give soil predictors and parameters fitted directly to measured conductivity
+  curves; the figure captions distinguish those fitted curves from level 3 and 4
+  regression estimates. Treating the fitted parameters as regression outputs would
+  be incorrect. Calculated cases therefore use the complete Figure 4 predictor row
+  and direct Python math arithmetic; expected values are fixed in this file.
+  No calculated values are asserted for unresolved predictor contracts.
+
+  ## Additional supplied workbook
+
+  The user-supplied 1989_vereeken.xlsx was inspected as supplementary evidence.
+  Its single Sheet1 contains texture-group summary statistics for retention
+  parameters theta_r, theta_s, alpha, log(alpha), n, and log(n) in A1:G43,
+  with a second summary layout in J3:P10. Cell A46 states that alpha values
+  must be multiplied by 10^-3 and N denotes observation counts. The workbook
+  contains no cell formulas, Gardner b or conductivity regressions, GMPS/GSD
+  definitions, principal-factor scoring, or carbon/organic-matter clarification.
+  Its retention-parameter n summaries are not verification outputs for the
+  Gardner conductivity exponent. Consequently, it resolves none of the
+  computational-contract blockers listed below.
+
+  ## Documented limitations
+
+  Hydraulic properties were measured on 182 Belgian soil horizons; only 127 curves
+  were accepted as physically sound, and 45 observations were used for model
+  comparison (pp. 3-4). The paper gives no numeric joint predictor applicability
+  domain. Percentage bounds and positive logarithm arguments in the input
+  definitions are physical or mathematical constraints, not calibration ranges.
+  K_sat,m is measured conductivity and K_sat,e is the regression estimate.
+  Saturated-conductivity regressions explain only 20.0% and 26.2% of variability;
+  the authors consider their predictive performance insufficient for practical use
+  (Table 4, pp. 9 and 11). The b parameter is affected by macropores and gaps
+  between the crust and hot-air measurement ranges (pp. 6-7). These model-performance
+  statistics do not define numerical verification tolerances.
+
+  ## Blockers
+
+  1. Both log(K_sat,e) functions: methods (p. 3) and Figures 4-6 report organic
+     carbon, whereas Table 4 level 1 labels C organic matter and level 2 labels it
+     organic carbon. No conversion is stated. Resolve the level 1 contradiction
+     and confirm the common predictor meaning before implementation.
+  2. Both level 2 functions and all three level 4 functions: Table 5 gives means,
+     standard deviations, and standardized scores of variables on principal
+     factors; the text says original scoring coefficients can be calculated but
+     does not state the transformation. GMPS/GSD construction and GMPS units are
+     also absent. Obtain explicit factor scoring and size-summary definitions;
+     do not silently substitute loadings for score coefficients.
+  3. Eq. (16): obtain the definitions of GMPS and GSD and the GMPS length unit.
+     The means 0.057 and 4.134 alone do not resolve this computational contract.

@@ -274,6 +274,14 @@ pub(crate) const INFILTRATION_RATE_MILLIMETER_PER_HOUR: Tolerance = Tolerance {
     source: "registry",
 };
 
+pub(crate) const LOG_GARDNER_B_REPORTED_LOG_VALUE: Tolerance = Tolerance {
+    absolute: 0.001,
+    relative: 0.0,
+    quantity: "log_gardner_b",
+    unit: "reported_log_value",
+    source: "registry",
+};
+
 pub(crate) const LOG_SATURATED_HYDRAULIC_CONDUCTIVITY_REPORTED_LOG_VALUE: Tolerance = Tolerance {
     absolute: 0.001,
     relative: 0.0,

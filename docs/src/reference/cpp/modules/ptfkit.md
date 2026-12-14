@@ -51,6 +51,7 @@ This umbrella module re-exports every public ptfkit module. Import an individual
 - [`ptfkit.tomasella1998`](tomasella1998.md) — Tomasella and Hodnett (1998), point-retention regressions for Amazonian soils.
 - [`ptfkit.varallyai1982`](varallyai1982.md) — Varallyai et al. (1982), water-retention parameter regressions for Hungarian soils.
 - [`ptfkit.vereecken1989`](vereecken1989.md) — Vereecken et al. soil-moisture retention regressions for Belgian soils.
+- [`ptfkit.vereecken1990`](vereecken1990.md) — Gardner conductivity-parameter regressions for Belgian soil horizons.
 - [`ptfkit.wang2012`](wang2012.md) — Wang et al. (2012), surface loess across China's Loess Plateau.
 - [`ptfkit.wang2022`](wang2022.md) — Wang et al. (2022), random-forest PTFs for soil hydraulic-model parameters.
 - [`ptfkit.weber2020`](weber2020.md) — Weber et al. (2020), compiled international soil hydraulic data.

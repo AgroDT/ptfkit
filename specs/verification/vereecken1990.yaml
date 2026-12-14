@@ -1,0 +1,108 @@
+calc_ptf_vereecken1990_level1_log_b:
+  cases:
+  - id: figure_four_predictors
+    kind: calculated
+    inputs:
+      sand: 41.4
+      clay: 13.2
+    expected:
+      log_b: -0.741478
+    source_location: Table 4, p. 9, level 1; predictor row in Figure 4, p. 8.
+    rationale: 'Use the complete sandy-loam soil row in Figure 4: sand 41.4%, silt 45.4%, clay 13.2%, carbon 1.01%,
+      bulk density 1.48 g/cm^3, and measured Ksat 30.5 cm/day. Texture sums to 100%, all logarithm arguments are
+      positive, and the inputs describe an observed soil. Calculate the expected value with direct Python math arithmetic
+      from the printed regression. The figure reports fitted curve parameters, not input-output examples of these
+      regressions.'
+calc_ptf_vereecken1990_level1_n:
+  cases:
+  - id: figure_four_predictors
+    kind: calculated
+    inputs:
+      clay: 13.2
+      silt: 45.4
+    expected:
+      n: 1.646841799951712
+    source_location: Table 4, p. 9, level 1; predictor row in Figure 4, p. 8.
+    rationale: 'Use the complete sandy-loam soil row in Figure 4: sand 41.4%, silt 45.4%, clay 13.2%, carbon 1.01%,
+      bulk density 1.48 g/cm^3, and measured Ksat 30.5 cm/day. Texture sums to 100%, all logarithm arguments are
+      positive, and the inputs describe an observed soil. Calculate the expected value with direct Python math arithmetic
+      from the printed regression. The figure reports fitted curve parameters, not input-output examples of these
+      regressions.'
+calc_ptf_vereecken1990_level1_n_cross_validation_a:
+  cases:
+  - id: figure_four_predictors
+    kind: calculated
+    inputs:
+      clay: 13.2
+      silt: 45.4
+    expected:
+      n: 1.6834756401142634
+    source_location: Table 4, p. 9, level 1; double cross-validation equation; predictor row in Figure 4, p. 8.
+    rationale: 'Use the complete sandy-loam soil row in Figure 4: sand 41.4%, silt 45.4%, clay 13.2%, carbon 1.01%,
+      bulk density 1.48 g/cm^3, and measured Ksat 30.5 cm/day. Texture sums to 100%, all logarithm arguments are
+      positive, and the inputs describe an observed soil. Calculate the expected value with direct Python math arithmetic
+      from the printed regression. The figure reports fitted curve parameters, not input-output examples of these
+      regressions.'
+calc_ptf_vereecken1990_level1_n_cross_validation_b:
+  cases:
+  - id: figure_four_predictors
+    kind: calculated
+    inputs:
+      clay: 13.2
+      silt: 45.4
+    expected:
+      n: 1.6089934924239377
+    source_location: Table 4, p. 9, level 1; double cross-validation equation; predictor row in Figure 4, p. 8.
+    rationale: 'Use the complete sandy-loam soil row in Figure 4: sand 41.4%, silt 45.4%, clay 13.2%, carbon 1.01%,
+      bulk density 1.48 g/cm^3, and measured Ksat 30.5 cm/day. Texture sums to 100%, all logarithm arguments are
+      positive, and the inputs describe an observed soil. Calculate the expected value with direct Python math arithmetic
+      from the printed regression. The figure reports fitted curve parameters, not input-output examples of these
+      regressions.'
+calc_ptf_vereecken1990_level3_log_b:
+  cases:
+  - id: figure_four_predictors
+    kind: calculated
+    inputs:
+      sand: 41.4
+      clay: 13.2
+      ksat: 30.5
+    expected:
+      log_b: -1.0372302980916368
+    source_location: Table 4, p. 9, level 3; predictor row in Figure 4, p. 8.
+    rationale: 'Use the complete sandy-loam soil row in Figure 4: sand 41.4%, silt 45.4%, clay 13.2%, carbon 1.01%,
+      bulk density 1.48 g/cm^3, and measured Ksat 30.5 cm/day. Texture sums to 100%, all logarithm arguments are
+      positive, and the inputs describe an observed soil. Calculate the expected value with direct Python math arithmetic
+      from the printed regression. The figure reports fitted curve parameters, not input-output examples of these
+      regressions.'
+calc_ptf_vereecken1990_level3_log_b_cross_validation_a:
+  cases:
+  - id: figure_four_predictors
+    kind: calculated
+    inputs:
+      sand: 41.4
+      clay: 13.2
+      ksat: 30.5
+    expected:
+      log_b: -0.9504611529840667
+    source_location: Table 4, p. 9, level 3; double cross-validation equation; predictor row in Figure 4, p. 8.
+    rationale: 'Use the complete sandy-loam soil row in Figure 4: sand 41.4%, silt 45.4%, clay 13.2%, carbon 1.01%,
+      bulk density 1.48 g/cm^3, and measured Ksat 30.5 cm/day. Texture sums to 100%, all logarithm arguments are
+      positive, and the inputs describe an observed soil. Calculate the expected value with direct Python math arithmetic
+      from the printed regression. The figure reports fitted curve parameters, not input-output examples of these
+      regressions.'
+calc_ptf_vereecken1990_level3_log_b_cross_validation_b:
+  cases:
+  - id: figure_four_predictors
+    kind: calculated
+    inputs:
+      sand: 41.4
+      clay: 13.2
+      ksat: 30.5
+    expected:
+      log_b: -1.0785362501878613
+    source_location: Table 4, p. 9, level 3; double cross-validation equation; predictor row in Figure 4, p. 8.
+    rationale: 'Use the complete sandy-loam soil row in Figure 4: sand 41.4%, silt 45.4%, clay 13.2%, carbon 1.01%,
+      bulk density 1.48 g/cm^3, and measured Ksat 30.5 cm/day. Texture sums to 100%, all logarithm arguments are
+      positive, and the inputs describe an observed soil. Calculate the expected value with direct Python math arithmetic
+      from the printed regression. The figure reports fitted curve parameters, not input-output examples of these
+      regressions.'

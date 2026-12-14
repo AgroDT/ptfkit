@@ -126,6 +126,9 @@ static const ptfkit_test_tolerance HYDRAULIC_CONDUCTIVITY_CORRECTION_FACTOR_DIME
 static const ptfkit_test_tolerance INFILTRATION_RATE_MILLIMETER_PER_HOUR = {
     0.0001, 0.01, "infiltration_rate", "millimeter_per_hour", "registry"};
 
+static const ptfkit_test_tolerance LOG_GARDNER_B_REPORTED_LOG_VALUE = {
+    0.001, 0.0, "log_gardner_b", "reported_log_value", "registry"};
+
 static const ptfkit_test_tolerance LOG_SATURATED_HYDRAULIC_CONDUCTIVITY_REPORTED_LOG_VALUE = {
     0.001, 0.0, "log_saturated_hydraulic_conductivity", "reported_log_value", "registry"};
 
