@@ -35,6 +35,7 @@ mod saxton1986;
 mod saxton2006;
 mod szabo2021;
 mod tiwary2014;
+mod tomasella1997;
 mod tomasella1998;
 mod varallyai1982;
 mod vereecken1989;
@@ -585,6 +586,13 @@ pub(super) const SUITES: &[Suite] = &[
         functions: &[
             function!(tiwary2014::calc_ptf_tiwary2014_igp),
             function!(tiwary2014::calc_ptf_tiwary2014_bsr),
+        ],
+    },
+    Suite {
+        file: "tomasella1997.yaml",
+        functions: &[
+            function!(tomasella1997::calc_ptf_tomasella1997),
+            function!(tomasella1997::calc_ptf_tomasella1997_la_am),
         ],
     },
     Suite {

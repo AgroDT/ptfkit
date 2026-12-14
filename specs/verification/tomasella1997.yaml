@@ -1,0 +1,41 @@
+calc_ptf_tomasella1997:
+  cases:
+  - id: interior_retention_state
+    kind: calculated
+    inputs:
+      total_porosity: 0.5
+      theta_33: 0.3
+      theta: 0.35
+      theta_s: 0.45
+      theta_r: 0.05
+      b: 4.0
+    expected:
+      k_sat: 38.185436682239086
+      eta: 11.073
+      k: 1.5792508925647175
+    source_location: PDF pages 3, 5 and 6; equations (2)-(4), Figures 1 and 2.
+    rationale: The fitted saturated water content of 0.45 is below the total porosity of 0.50. This gives
+      effective saturation 0.75 and effective porosity 0.20, with b = 4 within Figure 2's plotted range. No complete published
+      predictor row or predictor means are supplied. Expected values were calculated using Python math.pow directly
+      from the published relations and fixed here; this is formula verification, not evidence of model accuracy.
+calc_ptf_tomasella1997_la_am:
+  cases:
+  - id: interior_la_am_retention_state
+    kind: calculated
+    inputs:
+      total_porosity: 0.5
+      theta_33: 0.3
+      theta: 0.35
+      theta_s: 0.45
+      theta_r: 0.05
+      b: 4.0
+    expected:
+      k_sat: 544.4090334527425
+      eta: 11.073
+      k: 22.515349481401426
+    source_location: PDF pages 3, 5 and 6; equations (2)-(4), Figures 1 and 2.
+    rationale: Expert-selected physically valid retention state with effective porosity 0.2 within the LA(AM) points
+      in Figure 1, and b = 4 within the plotted LA(AM) range in Figure 2. The fitted saturated water content
+      of 0.45 gives effective saturation 0.75. No complete published predictor row or predictor means are supplied. Expected
+      values were calculated using Python math.pow directly from the published relations and fixed here; they verify
+      the calculation and do not establish predictive accuracy for LA(AM).

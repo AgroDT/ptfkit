@@ -35,6 +35,7 @@ export import ptfkit.rudiyanto2021;
 export import ptfkit.saxton1986;
 export import ptfkit.saxton2006;
 export import ptfkit.tiwary2014;
+export import ptfkit.tomasella1997;
 export import ptfkit.tomasella1998;
 export import ptfkit.varallyai1982;
 export import ptfkit.vereecken1989;
