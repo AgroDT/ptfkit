@@ -47,6 +47,7 @@
 #include "weber2020.c"
 #include "weynants2009.c"
 #include "williams1992.c"
+#include "wosten1995.c"
 #include "wosten2001.c"
 #include "zhao2016.c"
 
@@ -219,6 +220,10 @@ PyMODINIT_FUNC PyInit__ptfkit(void) {
         return NULL;
     }
     if (ptfkit_register_williams1992(module) < 0) {
+        Py_DECREF(module);
+        return NULL;
+    }
+    if (ptfkit_register_wosten1995(module) < 0) {
         Py_DECREF(module);
         return NULL;
     }

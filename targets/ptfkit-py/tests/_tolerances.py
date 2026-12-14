@@ -393,6 +393,14 @@ TILLAGE_POROSITY_RATIO_DIMENSIONLESS = Tolerance(
     source='registry',
 )
 
+UNSATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY = Tolerance(
+    absolute=0.0001,
+    relative=0.01,
+    quantity='unsaturated_hydraulic_conductivity',
+    unit='centimeter_per_day',
+    source='registry',
+)
+
 UNSATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR = Tolerance(
     absolute=0.0001,
     relative=0.01,

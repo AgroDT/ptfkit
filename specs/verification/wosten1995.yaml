@@ -1,0 +1,460 @@
+calc_ptf_wosten1995_class:
+  cases:
+  - id: table_2_b1
+    kind: published
+    inputs:
+      soil_class: b1
+    expected:
+      theta_r: 0.01
+      theta_s: 0.43
+      ks: 17.46
+      alpha: 0.0249
+      conductivity_shape_parameter: -0.14
+      n: 1.507
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B1 row; https://edepot.wur.nl/359376
+  - id: table_2_b2
+    kind: published
+    inputs:
+      soil_class: b2
+    expected:
+      theta_r: 0.02
+      theta_s: 0.43
+      ks: 9.65
+      alpha: 0.0227
+      conductivity_shape_parameter: -0.983
+      n: 1.548
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B2 row; https://edepot.wur.nl/359376
+  - id: table_2_b3
+    kind: published
+    inputs:
+      soil_class: b3
+    expected:
+      theta_r: 0.01
+      theta_s: 0.45
+      ks: 17.81
+      alpha: 0.0152
+      conductivity_shape_parameter: -0.213
+      n: 1.412
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B3 row; https://edepot.wur.nl/359376
+  - id: table_2_b4
+    kind: published
+    inputs:
+      soil_class: b4
+    expected:
+      theta_r: 0.01
+      theta_s: 0.42
+      ks: 54.8
+      alpha: 0.0163
+      conductivity_shape_parameter: 0.177
+      n: 1.559
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B4 row; https://edepot.wur.nl/359376
+  - id: table_2_b7
+    kind: published
+    inputs:
+      soil_class: b7
+    expected:
+      theta_r: 0.0
+      theta_s: 0.4
+      ks: 14.07
+      alpha: 0.0194
+      conductivity_shape_parameter: -0.802
+      n: 1.25
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B7 row; https://edepot.wur.nl/359376
+  - id: table_2_b8
+    kind: published
+    inputs:
+      soil_class: b8
+    expected:
+      theta_r: 0.0
+      theta_s: 0.43
+      ks: 2.25
+      alpha: 0.0096
+      conductivity_shape_parameter: -2.733
+      n: 1.284
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B8 row; https://edepot.wur.nl/359376
+  - id: table_2_b9
+    kind: published
+    inputs:
+      soil_class: b9
+    expected:
+      theta_r: 0.0
+      theta_s: 0.43
+      ks: 1.54
+      alpha: 0.0065
+      conductivity_shape_parameter: -2.161
+      n: 1.325
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B9 row; https://edepot.wur.nl/359376
+  - id: table_2_b10
+    kind: published
+    inputs:
+      soil_class: b10
+    expected:
+      theta_r: 0.01
+      theta_s: 0.42
+      ks: 1.17
+      alpha: 0.0118
+      conductivity_shape_parameter: -4.795
+      n: 1.224
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B10 row; https://edepot.wur.nl/359376
+  - id: table_2_b11
+    kind: published
+    inputs:
+      soil_class: b11
+    expected:
+      theta_r: 0.0
+      theta_s: 0.6
+      ks: 5.26
+      alpha: 0.0243
+      conductivity_shape_parameter: -5.395
+      n: 1.111
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B11 row; https://edepot.wur.nl/359376
+  - id: table_2_b12
+    kind: published
+    inputs:
+      soil_class: b12
+    expected:
+      theta_r: 0.0
+      theta_s: 0.55
+      ks: 15.46
+      alpha: 0.0532
+      conductivity_shape_parameter: -8.823
+      n: 1.081
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B12 row; https://edepot.wur.nl/359376
+  - id: table_2_b14
+    kind: published
+    inputs:
+      soil_class: b14
+    expected:
+      theta_r: 0.01
+      theta_s: 0.42
+      ks: 0.8
+      alpha: 0.0051
+      conductivity_shape_parameter: 0.0
+      n: 1.305
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B14 row; https://edepot.wur.nl/359376
+  - id: table_2_b16
+    kind: published
+    inputs:
+      soil_class: b16
+    expected:
+      theta_r: 0.0
+      theta_s: 0.73
+      ks: 13.44
+      alpha: 0.0134
+      conductivity_shape_parameter: 0.534
+      n: 1.32
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B16 row; https://edepot.wur.nl/359376
+  - id: table_2_b17
+    kind: published
+    inputs:
+      soil_class: b17
+    expected:
+      theta_r: 0.0
+      theta_s: 0.72
+      ks: 4.46
+      alpha: 0.018
+      conductivity_shape_parameter: -0.35
+      n: 1.14
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B17 row; https://edepot.wur.nl/359376
+  - id: table_2_b18
+    kind: published
+    inputs:
+      soil_class: b18
+    expected:
+      theta_r: 0.0
+      theta_s: 0.77
+      ks: 6.67
+      alpha: 0.0197
+      conductivity_shape_parameter: -1.845
+      n: 1.154
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B18 row; https://edepot.wur.nl/359376
+  - id: table_2_o1
+    kind: published
+    inputs:
+      soil_class: o1
+    expected:
+      theta_r: 0.01
+      theta_s: 0.36
+      ks: 13.21
+      alpha: 0.0224
+      conductivity_shape_parameter: 0.0
+      n: 2.167
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O1 row; https://edepot.wur.nl/359376
+  - id: table_2_o2
+    kind: published
+    inputs:
+      soil_class: o2
+    expected:
+      theta_r: 0.02
+      theta_s: 0.38
+      ks: 15.56
+      alpha: 0.0214
+      conductivity_shape_parameter: 0.039
+      n: 2.075
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O2 row; https://edepot.wur.nl/359376
+  - id: table_2_o3
+    kind: published
+    inputs:
+      soil_class: o3
+    expected:
+      theta_r: 0.01
+      theta_s: 0.34
+      ks: 18.3
+      alpha: 0.0211
+      conductivity_shape_parameter: -0.522
+      n: 1.564
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O3 row; https://edepot.wur.nl/359376
+  - id: table_2_o4
+    kind: published
+    inputs:
+      soil_class: o4
+    expected:
+      theta_r: 0.0
+      theta_s: 0.36
+      ks: 53.1
+      alpha: 0.0216
+      conductivity_shape_parameter: -0.52
+      n: 1.54
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O4 row; https://edepot.wur.nl/359376
+  - id: table_2_o5
+    kind: published
+    inputs:
+      soil_class: o5
+    expected:
+      theta_r: 0.01
+      theta_s: 0.32
+      ks: 43.55
+      alpha: 0.0597
+      conductivity_shape_parameter: 0.343
+      n: 2.059
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O5 row; https://edepot.wur.nl/359376
+  - id: table_2_o6
+    kind: published
+    inputs:
+      soil_class: o6
+    expected:
+      theta_r: 0.0
+      theta_s: 0.41
+      ks: 5.48
+      alpha: 0.0291
+      conductivity_shape_parameter: -6.864
+      n: 1.152
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O6 row; https://edepot.wur.nl/359376
+  - id: table_2_o8
+    kind: published
+    inputs:
+      soil_class: o8
+    expected:
+      theta_r: 0.0
+      theta_s: 0.47
+      ks: 9.08
+      alpha: 0.0136
+      conductivity_shape_parameter: -0.803
+      n: 1.342
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O8 row; https://edepot.wur.nl/359376
+  - id: table_2_o9
+    kind: published
+    inputs:
+      soil_class: o9
+    expected:
+      theta_r: 0.0
+      theta_s: 0.46
+      ks: 2.23
+      alpha: 0.0094
+      conductivity_shape_parameter: -1.382
+      n: 1.4
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O9 row; https://edepot.wur.nl/359376
+  - id: table_2_o10
+    kind: published
+    inputs:
+      soil_class: o10
+    expected:
+      theta_r: 0.0
+      theta_s: 0.49
+      ks: 2.22
+      alpha: 0.0107
+      conductivity_shape_parameter: -2.123
+      n: 1.28
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O10 row; https://edepot.wur.nl/359376
+  - id: table_2_o11
+    kind: published
+    inputs:
+      soil_class: o11
+    expected:
+      theta_r: 0.0
+      theta_s: 0.42
+      ks: 13.79
+      alpha: 0.0191
+      conductivity_shape_parameter: -1.384
+      n: 1.152
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O11 row; https://edepot.wur.nl/359376
+  - id: table_2_o12
+    kind: published
+    inputs:
+      soil_class: o12
+    expected:
+      theta_r: 0.0
+      theta_s: 0.56
+      ks: 1.14
+      alpha: 0.0095
+      conductivity_shape_parameter: -4.171
+      n: 1.159
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O12 row; https://edepot.wur.nl/359376
+  - id: table_2_o13
+    kind: published
+    inputs:
+      soil_class: o13
+    expected:
+      theta_r: 0.0
+      theta_s: 0.57
+      ks: 3.32
+      alpha: 0.0171
+      conductivity_shape_parameter: -4.645
+      n: 1.11
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O13 row; https://edepot.wur.nl/359376
+  - id: table_2_o14
+    kind: published
+    inputs:
+      soil_class: o14
+    expected:
+      theta_r: 0.0
+      theta_s: 0.38
+      ks: 0.36
+      alpha: 0.0025
+      conductivity_shape_parameter: 0.057
+      n: 1.686
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O14 row; https://edepot.wur.nl/359376
+  - id: table_2_o15
+    kind: published
+    inputs:
+      soil_class: o15
+    expected:
+      theta_r: 0.01
+      theta_s: 0.41
+      ks: 3.7
+      alpha: 0.0071
+      conductivity_shape_parameter: 0.912
+      n: 1.298
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O15 row; https://edepot.wur.nl/359376
+  - id: table_2_o16
+    kind: published
+    inputs:
+      soil_class: o16
+    expected:
+      theta_r: 0.0
+      theta_s: 0.89
+      ks: 1.07
+      alpha: 0.0103
+      conductivity_shape_parameter: -1.411
+      n: 1.376
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O16 row; https://edepot.wur.nl/359376
+  - id: table_2_o17
+    kind: published
+    inputs:
+      soil_class: o17
+    expected:
+      theta_r: 0.0
+      theta_s: 0.86
+      ks: 2.75
+      alpha: 0.0127
+      conductivity_shape_parameter: -1.832
+      n: 1.274
+    source_location: Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O17 row; https://edepot.wur.nl/359376
+calc_ptf_wosten1995_continuous:
+  cases:
+  - id: typical_sandy_topsoil
+    kind: calculated
+    inputs:
+      cs: 10
+      om: 2
+      d: 1.5
+      m50: 160
+      horizon: topsoil
+    expected:
+      theta_r: 0.01
+      theta_s: 0.39469675341465477
+      ks: 66.51262299526074
+      alpha: 0.016607300905538785
+      n: 1.5477000342222147
+      conductivity_shape_parameter: -0.1140760487096344
+    rationale: Expert-selected mineral sandy soil with 90% particles at or above 50 µm, 2% organic matter, bulk
+      density 1.5 g/cm³, and median sand size 160 µm. All logarithm and reciprocal arguments are positive. The topsoil
+      case uses topsoil = 1 and subsoil = 0. Expected values were calculated in Python with math.log and math.exp
+      by direct substitution into the five regressions on p. 232 and algebraic inversion of the p. 231 transforms.
+      These values do not quantify predictive accuracy.
+    source_location: Wösten et al. (1995), Section 2.4, pp. 231-232; Wösten (1997), Report 563, Table 1, p. 18,
+      https://edepot.wur.nl/299664, for units and indicator semantics.
+  - id: typical_sandy_subsoil
+    kind: calculated
+    inputs:
+      cs: 10
+      om: 2
+      d: 1.5
+      m50: 160
+      horizon: subsoil
+    expected:
+      theta_r: 0.01
+      theta_s: 0.39469675341465477
+      ks: 66.51262299526074
+      alpha: 0.024651614918048608
+      n: 1.5477000342222147
+      conductivity_shape_parameter: 0.45091785682611846
+    rationale: The same physically valid selected sandy-soil composition and density, evaluated as a B or C horizon
+      with topsoil = 0 and subsoil = 1. Direct Python calculation follows the original 1995 subsoil term in l*,
+      not the different topsoil term in later restatements. Together with the topsoil case this covers both categorical
+      selections.
+    source_location: Wösten et al. (1995), Section 2.4, pp. 231-232; Wösten (1997), Report 563, Table 1, p. 18,
+      https://edepot.wur.nl/299664, for units and indicator semantics.
+calc_ptf_wosten1995_hydraulic:
+  cases:
+  - id: typical_sandy_soil_hundred_cm
+    kind: calculated
+    inputs:
+      theta_r: 0.01
+      theta_s: 0.4
+      ks: 10
+      alpha: 0.02
+      n: 1.5
+      conductivity_shape_parameter: 0.5
+      h: -100
+    expected:
+      water_content: 0.25930126306744067
+      conductivity: 0.07366329169977394
+    rationale: Expert-selected physically valid hydraulic parameters for a typical sandy soil, with the source-fixed
+      residual water content and interior pressure head. Calculated in Python from the published equations using
+      effective saturation S = (1 + abs(alpha*h)^n)^(-(1-1/n)), then theta = theta_r + (theta_s-theta_r)*S and K
+      = ks*S^l*(1-(1-S^(1/(1-1/n)))^(1-1/n))^2.
+    source_location: Section 2.3, p. 231; Figure 1, p. 230, for units.
+  - id: typical_sandy_soil_three_hundred_cm
+    kind: calculated
+    inputs:
+      theta_r: 0.01
+      theta_s: 0.4
+      ks: 10
+      alpha: 0.02
+      n: 1.5
+      conductivity_shape_parameter: 0.5
+      h: -300
+    expected:
+      water_content: 0.16576132103723673
+      conductivity: 0.002976764076327871
+    rationale: The same physically valid selected parameters at a drier pressure head, checking the decline in water
+      content and conductivity while keeping conductivity above the registry absolute tolerance. Expected values
+      were calculated in Python using the effective-saturation evaluation described in typical_sandy_soil_hundred_cm.
+    source_location: Section 2.3, p. 231.
+  - id: saturation_limit
+    kind: calculated
+    inputs:
+      theta_r: 0.01
+      theta_s: 0.4
+      ks: 10
+      alpha: 0.02
+      n: 1.5
+      conductivity_shape_parameter: 0.5
+      h: 0
+    expected:
+      water_content: 0.4
+      conductivity: 10
+    rationale: The same selected parameters at zero pressure head. Direct substitution in the published equations
+      yields theta_s and K_s, checking the saturation endpoint without any extrapolated saturated-soil branch.
+    source_location: Section 2.3, p. 231.

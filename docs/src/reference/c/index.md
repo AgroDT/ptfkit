@@ -59,6 +59,7 @@ ptfkit's C API is organized around installed headers.
 - [`<ptfkit/weber2020.h>`](headers/weber2020.md) — Weber et al. (2020), compiled international soil hydraulic data.
 - [`<ptfkit/weynants2009.h>`](headers/weynants2009.md) — Corrected Weynants et al. hydraulic-parameter pedotransfer function.
 - [`<ptfkit/williams1992.h>`](headers/williams1992.md) — Williams et al. (1992) Campbell water-retention regressions and parameter table.
+- [`<ptfkit/wosten1995.h>`](headers/wosten1995.md) — Class and continuous hydraulic pedotransfer functions for Dutch sandy soils.
 - [`<ptfkit/wosten2001.h>`](headers/wosten2001.md) — Wösten et al. (2001), Staring Series hydraulic parameters for Dutch soils.
 - [`<ptfkit/zhao2016.h>`](headers/zhao2016.md) — Saturated hydraulic conductivity PTFs for the Loess Plateau of China.
 

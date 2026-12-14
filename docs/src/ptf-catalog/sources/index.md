@@ -52,6 +52,7 @@ Each page describes the source, scope, inputs, outputs, status, and limitations 
 | [Weber et al. (2020), compiled international soil hydraulic data.](./weber2020.md) | Portuguese, German, UNSODA, and Vereecken soil data collections | 1 |
 | [Corrected Weynants et al. hydraulic-parameter pedotransfer function.](./weynants2009.md) | — | 1 |
 | [Williams et al. (1992) Campbell water-retention regressions and parameter table.](./williams1992.md) | Australia, England and Wales, and the United States | 9 |
+| [Class and continuous hydraulic pedotransfer functions for Dutch sandy soils.](./wosten1995.md) | Netherlands; continuous regressions restricted to sandy soils in the northeastern Netherlands. | 3 |
 | [Wösten et al. (2001), Staring Series hydraulic parameters for Dutch soils.](./wosten2001.md) | Netherlands | 5 |
 | [Rosetta3 hydraulic parameters and uncertainty from bundled CC0 neural ensembles.](./zhang2017.md) | Not independently established. | 4 |
 | [Saturated hydraulic conductivity PTFs for the Loess Plateau of China.](./zhao2016.md) | Typical Loess Plateau of China, covering approximately 430,000 square kilometers. | 6 |

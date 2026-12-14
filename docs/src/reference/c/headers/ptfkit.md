@@ -56,5 +56,6 @@ This umbrella header aggregates every public ptfkit header. Include an individua
 - [`<ptfkit/weber2020.h>`](weber2020.md) — Weber et al. (2020), compiled international soil hydraulic data.
 - [`<ptfkit/weynants2009.h>`](weynants2009.md) — Corrected Weynants et al. hydraulic-parameter pedotransfer function.
 - [`<ptfkit/williams1992.h>`](williams1992.md) — Williams et al. (1992) Campbell water-retention regressions and parameter table.
+- [`<ptfkit/wosten1995.h>`](wosten1995.md) — Class and continuous hydraulic pedotransfer functions for Dutch sandy soils.
 - [`<ptfkit/wosten2001.h>`](wosten2001.md) — Wösten et al. (2001), Staring Series hydraulic parameters for Dutch soils.
 - [`<ptfkit/zhao2016.h>`](zhao2016.md) — Saturated hydraulic conductivity PTFs for the Loess Plateau of China.
