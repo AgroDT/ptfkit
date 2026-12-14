@@ -43,106 +43,116 @@ pub enum Petersen1968FamilyTextureClass {
     FineClayey,
     VeryFineClayey,
 }
+fn lookup_mean_water_contents_by_usda_texture(
+    value: Petersen1968UsdaTextureClass,
+) -> Petersen1968WaterContents {
+    match value {
+        Petersen1968UsdaTextureClass::Sand => Petersen1968WaterContents {
+            water_content_third_atm: 6.8f64,
+            water_content_15_atm: 2.8f64,
+            available_water_capacity: 4.0f64,
+        },
+        Petersen1968UsdaTextureClass::LoamySand => Petersen1968WaterContents {
+            water_content_third_atm: 11.3f64,
+            water_content_15_atm: 3.8f64,
+            available_water_capacity: 7.5f64,
+        },
+        Petersen1968UsdaTextureClass::SandyLoam => Petersen1968WaterContents {
+            water_content_third_atm: 22.0f64,
+            water_content_15_atm: 8.9f64,
+            available_water_capacity: 13.1f64,
+        },
+        Petersen1968UsdaTextureClass::Loam => Petersen1968WaterContents {
+            water_content_third_atm: 28.0f64,
+            water_content_15_atm: 14.6f64,
+            available_water_capacity: 13.4f64,
+        },
+        Petersen1968UsdaTextureClass::SiltLoam => Petersen1968WaterContents {
+            water_content_third_atm: 32.3f64,
+            water_content_15_atm: 14.4f64,
+            available_water_capacity: 17.9f64,
+        },
+        Petersen1968UsdaTextureClass::Silt => Petersen1968WaterContents {
+            water_content_third_atm: 27.7f64,
+            water_content_15_atm: 10.7f64,
+            available_water_capacity: 17.0f64,
+        },
+        Petersen1968UsdaTextureClass::SandyClayLoam => Petersen1968WaterContents {
+            water_content_third_atm: 27.2f64,
+            water_content_15_atm: 16.8f64,
+            available_water_capacity: 10.4f64,
+        },
+        Petersen1968UsdaTextureClass::ClayLoam => Petersen1968WaterContents {
+            water_content_third_atm: 32.7f64,
+            water_content_15_atm: 21.2f64,
+            available_water_capacity: 11.5f64,
+        },
+        Petersen1968UsdaTextureClass::SiltyClayLoam => Petersen1968WaterContents {
+            water_content_third_atm: 35.2f64,
+            water_content_15_atm: 20.7f64,
+            available_water_capacity: 14.5f64,
+        },
+        Petersen1968UsdaTextureClass::SiltyClay => Petersen1968WaterContents {
+            water_content_third_atm: 38.9f64,
+            water_content_15_atm: 26.8f64,
+            available_water_capacity: 12.1f64,
+        },
+        Petersen1968UsdaTextureClass::Clay => Petersen1968WaterContents {
+            water_content_third_atm: 40.2f64,
+            water_content_15_atm: 29.2f64,
+            available_water_capacity: 11.0f64,
+        },
+    }
+}
 impl From<Petersen1968UsdaTextureClass> for Petersen1968WaterContents {
     fn from(value: Petersen1968UsdaTextureClass) -> Self {
-        match value {
-            Petersen1968UsdaTextureClass::Sand => Self {
-                water_content_third_atm: 6.8f64,
-                water_content_15_atm: 2.8f64,
-                available_water_capacity: 4.0f64,
-            },
-            Petersen1968UsdaTextureClass::LoamySand => Self {
-                water_content_third_atm: 11.3f64,
-                water_content_15_atm: 3.8f64,
-                available_water_capacity: 7.5f64,
-            },
-            Petersen1968UsdaTextureClass::SandyLoam => Self {
-                water_content_third_atm: 22.0f64,
-                water_content_15_atm: 8.9f64,
-                available_water_capacity: 13.1f64,
-            },
-            Petersen1968UsdaTextureClass::Loam => Self {
-                water_content_third_atm: 28.0f64,
-                water_content_15_atm: 14.6f64,
-                available_water_capacity: 13.4f64,
-            },
-            Petersen1968UsdaTextureClass::SiltLoam => Self {
-                water_content_third_atm: 32.3f64,
-                water_content_15_atm: 14.4f64,
-                available_water_capacity: 17.9f64,
-            },
-            Petersen1968UsdaTextureClass::Silt => Self {
-                water_content_third_atm: 27.7f64,
-                water_content_15_atm: 10.7f64,
-                available_water_capacity: 17.0f64,
-            },
-            Petersen1968UsdaTextureClass::SandyClayLoam => Self {
-                water_content_third_atm: 27.2f64,
-                water_content_15_atm: 16.8f64,
-                available_water_capacity: 10.4f64,
-            },
-            Petersen1968UsdaTextureClass::ClayLoam => Self {
-                water_content_third_atm: 32.7f64,
-                water_content_15_atm: 21.2f64,
-                available_water_capacity: 11.5f64,
-            },
-            Petersen1968UsdaTextureClass::SiltyClayLoam => Self {
-                water_content_third_atm: 35.2f64,
-                water_content_15_atm: 20.7f64,
-                available_water_capacity: 14.5f64,
-            },
-            Petersen1968UsdaTextureClass::SiltyClay => Self {
-                water_content_third_atm: 38.9f64,
-                water_content_15_atm: 26.8f64,
-                available_water_capacity: 12.1f64,
-            },
-            Petersen1968UsdaTextureClass::Clay => Self {
-                water_content_third_atm: 40.2f64,
-                water_content_15_atm: 29.2f64,
-                available_water_capacity: 11.0f64,
-            },
-        }
+        lookup_mean_water_contents_by_usda_texture(value)
+    }
+}
+fn lookup_mean_water_contents_by_family_texture(
+    value: Petersen1968FamilyTextureClass,
+) -> Petersen1968WaterContents {
+    match value {
+        Petersen1968FamilyTextureClass::Sandy => Petersen1968WaterContents {
+            water_content_third_atm: 10.6f64,
+            water_content_15_atm: 3.4f64,
+            available_water_capacity: 7.2f64,
+        },
+        Petersen1968FamilyTextureClass::CoarseLoamy => Petersen1968WaterContents {
+            water_content_third_atm: 26.2f64,
+            water_content_15_atm: 10.9f64,
+            available_water_capacity: 15.3f64,
+        },
+        Petersen1968FamilyTextureClass::FineLoamy => Petersen1968WaterContents {
+            water_content_third_atm: 31.1f64,
+            water_content_15_atm: 17.3f64,
+            available_water_capacity: 13.8f64,
+        },
+        Petersen1968FamilyTextureClass::CoarseSilty => Petersen1968WaterContents {
+            water_content_third_atm: 33.9f64,
+            water_content_15_atm: 11.9f64,
+            available_water_capacity: 22.0f64,
+        },
+        Petersen1968FamilyTextureClass::FineSilty => Petersen1968WaterContents {
+            water_content_third_atm: 34.9f64,
+            water_content_15_atm: 17.5f64,
+            available_water_capacity: 17.4f64,
+        },
+        Petersen1968FamilyTextureClass::FineClayey => Petersen1968WaterContents {
+            water_content_third_atm: 37.4f64,
+            water_content_15_atm: 25.2f64,
+            available_water_capacity: 12.2f64,
+        },
+        Petersen1968FamilyTextureClass::VeryFineClayey => Petersen1968WaterContents {
+            water_content_third_atm: 42.3f64,
+            water_content_15_atm: 31.0f64,
+            available_water_capacity: 11.3f64,
+        },
     }
 }
 impl From<Petersen1968FamilyTextureClass> for Petersen1968WaterContents {
     fn from(value: Petersen1968FamilyTextureClass) -> Self {
-        match value {
-            Petersen1968FamilyTextureClass::Sandy => Self {
-                water_content_third_atm: 10.6f64,
-                water_content_15_atm: 3.4f64,
-                available_water_capacity: 7.2f64,
-            },
-            Petersen1968FamilyTextureClass::CoarseLoamy => Self {
-                water_content_third_atm: 26.2f64,
-                water_content_15_atm: 10.9f64,
-                available_water_capacity: 15.3f64,
-            },
-            Petersen1968FamilyTextureClass::FineLoamy => Self {
-                water_content_third_atm: 31.1f64,
-                water_content_15_atm: 17.3f64,
-                available_water_capacity: 13.8f64,
-            },
-            Petersen1968FamilyTextureClass::CoarseSilty => Self {
-                water_content_third_atm: 33.9f64,
-                water_content_15_atm: 11.9f64,
-                available_water_capacity: 22.0f64,
-            },
-            Petersen1968FamilyTextureClass::FineSilty => Self {
-                water_content_third_atm: 34.9f64,
-                water_content_15_atm: 17.5f64,
-                available_water_capacity: 17.4f64,
-            },
-            Petersen1968FamilyTextureClass::FineClayey => Self {
-                water_content_third_atm: 37.4f64,
-                water_content_15_atm: 25.2f64,
-                available_water_capacity: 12.2f64,
-            },
-            Petersen1968FamilyTextureClass::VeryFineClayey => Self {
-                water_content_third_atm: 42.3f64,
-                water_content_15_atm: 31.0f64,
-                available_water_capacity: 11.3f64,
-            },
-        }
+        lookup_mean_water_contents_by_family_texture(value)
     }
 }
 #[doc = r"Results returned by `calc_ptf_petersen1968_clay`."]
@@ -257,7 +267,7 @@ These are class averages and may be in error for an individual soil."]
 pub fn calc_ptf_petersen1968_usda_means(
     texture: Petersen1968UsdaTextureClass,
 ) -> Petersen1968WaterContents {
-    texture.into()
+    lookup_mean_water_contents_by_usda_texture(texture)
 }
 #[cfg(test)]
 mod calc_ptf_petersen1968_usda_means_tests {
@@ -632,7 +642,7 @@ These are class averages and may be in error for an individual soil."]
 pub fn calc_ptf_petersen1968_family_means(
     texture: Petersen1968FamilyTextureClass,
 ) -> Petersen1968WaterContents {
-    texture.into()
+    lookup_mean_water_contents_by_family_texture(texture)
 }
 #[cfg(test)]
 mod calc_ptf_petersen1968_family_means_tests {

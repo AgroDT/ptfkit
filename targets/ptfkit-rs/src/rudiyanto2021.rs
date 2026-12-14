@@ -30,98 +30,101 @@ pub enum NeuroFXTextureClass {
     SiltyClay,
     SiltyClayLoam,
 }
+fn lookup_parameters_by_texture(value: NeuroFXTextureClass) -> Rudiyanto2021Parameters {
+    match value {
+        NeuroFXTextureClass::Clay => Rudiyanto2021Parameters {
+            theta_s: 0.521f64,
+            alpha: 0.027f64,
+            n: 1.1f64,
+            m: 0.128f64,
+            k_sat: 13.703f64,
+            tortuosity: 5.078f64,
+        },
+        NeuroFXTextureClass::ClayLoam => Rudiyanto2021Parameters {
+            theta_s: 0.536f64,
+            alpha: 0.068f64,
+            n: 1.311f64,
+            m: 0.261f64,
+            k_sat: 171.747f64,
+            tortuosity: 1.0f64,
+        },
+        NeuroFXTextureClass::Loam => Rudiyanto2021Parameters {
+            theta_s: 0.491f64,
+            alpha: 0.073f64,
+            n: 1.158f64,
+            m: 0.233f64,
+            k_sat: 40.876f64,
+            tortuosity: 2.76f64,
+        },
+        NeuroFXTextureClass::LoamySand => Rudiyanto2021Parameters {
+            theta_s: 0.376f64,
+            alpha: 0.025f64,
+            n: 3.576f64,
+            m: 0.62f64,
+            k_sat: 82.551f64,
+            tortuosity: 2.994f64,
+        },
+        NeuroFXTextureClass::Sand => Rudiyanto2021Parameters {
+            theta_s: 0.376f64,
+            alpha: 0.036f64,
+            n: 10.0f64,
+            m: 0.836f64,
+            k_sat: 669.753f64,
+            tortuosity: 2.98f64,
+        },
+        NeuroFXTextureClass::SandyClayLoam => Rudiyanto2021Parameters {
+            theta_s: 0.483f64,
+            alpha: 0.043f64,
+            n: 2.46f64,
+            m: 0.225f64,
+            k_sat: 741.395f64,
+            tortuosity: 6.452f64,
+        },
+        NeuroFXTextureClass::SandyLoam => Rudiyanto2021Parameters {
+            theta_s: 0.414f64,
+            alpha: 0.025f64,
+            n: 1.1f64,
+            m: 0.55f64,
+            k_sat: 29.782f64,
+            tortuosity: 3.527f64,
+        },
+        NeuroFXTextureClass::Silt => Rudiyanto2021Parameters {
+            theta_s: 0.406f64,
+            alpha: 0.003f64,
+            n: 1.1f64,
+            m: 0.812f64,
+            k_sat: 36.411f64,
+            tortuosity: 4.073f64,
+        },
+        NeuroFXTextureClass::SiltLoam => Rudiyanto2021Parameters {
+            theta_s: 0.405f64,
+            alpha: 0.01f64,
+            n: 1.1f64,
+            m: 0.458f64,
+            k_sat: 9.194f64,
+            tortuosity: 3.466f64,
+        },
+        NeuroFXTextureClass::SiltyClay => Rudiyanto2021Parameters {
+            theta_s: 0.457f64,
+            alpha: 0.042f64,
+            n: 1.1f64,
+            m: 0.126f64,
+            k_sat: 37.726f64,
+            tortuosity: 2.764f64,
+        },
+        NeuroFXTextureClass::SiltyClayLoam => Rudiyanto2021Parameters {
+            theta_s: 0.569f64,
+            alpha: 0.032f64,
+            n: 1.331f64,
+            m: 0.35f64,
+            k_sat: 2.325f64,
+            tortuosity: 1.0f64,
+        },
+    }
+}
 impl From<NeuroFXTextureClass> for Rudiyanto2021Parameters {
     fn from(value: NeuroFXTextureClass) -> Self {
-        match value {
-            NeuroFXTextureClass::Clay => Self {
-                theta_s: 0.521f64,
-                alpha: 0.027f64,
-                n: 1.1f64,
-                m: 0.128f64,
-                k_sat: 13.703f64,
-                tortuosity: 5.078f64,
-            },
-            NeuroFXTextureClass::ClayLoam => Self {
-                theta_s: 0.536f64,
-                alpha: 0.068f64,
-                n: 1.311f64,
-                m: 0.261f64,
-                k_sat: 171.747f64,
-                tortuosity: 1.0f64,
-            },
-            NeuroFXTextureClass::Loam => Self {
-                theta_s: 0.491f64,
-                alpha: 0.073f64,
-                n: 1.158f64,
-                m: 0.233f64,
-                k_sat: 40.876f64,
-                tortuosity: 2.76f64,
-            },
-            NeuroFXTextureClass::LoamySand => Self {
-                theta_s: 0.376f64,
-                alpha: 0.025f64,
-                n: 3.576f64,
-                m: 0.62f64,
-                k_sat: 82.551f64,
-                tortuosity: 2.994f64,
-            },
-            NeuroFXTextureClass::Sand => Self {
-                theta_s: 0.376f64,
-                alpha: 0.036f64,
-                n: 10.0f64,
-                m: 0.836f64,
-                k_sat: 669.753f64,
-                tortuosity: 2.98f64,
-            },
-            NeuroFXTextureClass::SandyClayLoam => Self {
-                theta_s: 0.483f64,
-                alpha: 0.043f64,
-                n: 2.46f64,
-                m: 0.225f64,
-                k_sat: 741.395f64,
-                tortuosity: 6.452f64,
-            },
-            NeuroFXTextureClass::SandyLoam => Self {
-                theta_s: 0.414f64,
-                alpha: 0.025f64,
-                n: 1.1f64,
-                m: 0.55f64,
-                k_sat: 29.782f64,
-                tortuosity: 3.527f64,
-            },
-            NeuroFXTextureClass::Silt => Self {
-                theta_s: 0.406f64,
-                alpha: 0.003f64,
-                n: 1.1f64,
-                m: 0.812f64,
-                k_sat: 36.411f64,
-                tortuosity: 4.073f64,
-            },
-            NeuroFXTextureClass::SiltLoam => Self {
-                theta_s: 0.405f64,
-                alpha: 0.01f64,
-                n: 1.1f64,
-                m: 0.458f64,
-                k_sat: 9.194f64,
-                tortuosity: 3.466f64,
-            },
-            NeuroFXTextureClass::SiltyClay => Self {
-                theta_s: 0.457f64,
-                alpha: 0.042f64,
-                n: 1.1f64,
-                m: 0.126f64,
-                k_sat: 37.726f64,
-                tortuosity: 2.764f64,
-            },
-            NeuroFXTextureClass::SiltyClayLoam => Self {
-                theta_s: 0.569f64,
-                alpha: 0.032f64,
-                n: 1.331f64,
-                m: 0.35f64,
-                k_sat: 2.325f64,
-                tortuosity: 1.0f64,
-            },
-        }
+        lookup_parameters_by_texture(value)
     }
 }
 #[doc = r"Results returned by `calc_ptf_rudiyanto2021_sscbd`."]
@@ -10290,7 +10293,7 @@ Independent-soil validation of the class PTF is identified as future work in sec
 pub fn calc_ptf_rudiyanto2021_texture(
     soil_texture: NeuroFXTextureClass,
 ) -> Rudiyanto2021Parameters {
-    soil_texture.into()
+    lookup_parameters_by_texture(soil_texture)
 }
 #[cfg(test)]
 mod calc_ptf_rudiyanto2021_texture_tests {

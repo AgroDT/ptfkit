@@ -249,7 +249,7 @@ export struct Wosten2001Table5Parameters {
 };
 
 [[nodiscard]] inline Wosten2001ClassParameters
-wosten2001_class_parameters_from_wosten_2001_soil_class(Wosten2001SoilClass value) {
+ptfkit_wosten2001_lookup_wosten2001_class_parameters_by_soil_class(Wosten2001SoilClass value) {
     static constexpr Wosten2001ClassParameters table[] = {
         {0.02, 0.43, 23.41, 0.0234, 0.0, 1.801},    {0.02, 0.42, 12.52, 0.0276, -1.06, 1.491},
         {0.02, 0.46, 15.42, 0.0144, -0.215, 1.534}, {0.02, 0.46, 29.22, 0.0156, 0.0, 1.406},
@@ -297,7 +297,7 @@ export [[nodiscard]]
 inline Wosten2001ClassParameters
 calc_ptf_wosten2001_class_parameters(Wosten2001SoilClass soil_class) {
     const Wosten2001ClassParameters parameters =
-        wosten2001_class_parameters_from_wosten_2001_soil_class(soil_class);
+        ptfkit_wosten2001_lookup_wosten2001_class_parameters_by_soil_class(soil_class);
     return parameters;
 }
 

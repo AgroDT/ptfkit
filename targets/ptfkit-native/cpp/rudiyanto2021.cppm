@@ -65,7 +65,7 @@ export struct Rudiyanto2021Parameters {
 };
 
 [[nodiscard]] inline Rudiyanto2021Parameters
-rudiyanto2021_parameters_from_neuro_fx_texture_class(NeuroFXTextureClass value) {
+ptfkit_rudiyanto2021_lookup_parameters_by_texture(NeuroFXTextureClass value) {
     static constexpr Rudiyanto2021Parameters table[] = {
         {0.521, 0.027, 1.1, 0.128, 13.703, 5.078},  {0.536, 0.068, 1.311, 0.261, 171.747, 1.0},
         {0.491, 0.073, 1.158, 0.233, 40.876, 2.76}, {0.376, 0.025, 3.576, 0.62, 82.551, 2.994},
@@ -6316,7 +6316,7 @@ inline Rudiyanto2021Parameters calc_ptf_rudiyanto2021_ssc(double sand, double si
 export [[nodiscard]]
 inline Rudiyanto2021Parameters calc_ptf_rudiyanto2021_texture(NeuroFXTextureClass soil_texture) {
     const Rudiyanto2021Parameters parameters =
-        rudiyanto2021_parameters_from_neuro_fx_texture_class(soil_texture);
+        ptfkit_rudiyanto2021_lookup_parameters_by_texture(soil_texture);
     return parameters;
 }
 

@@ -6,7 +6,7 @@
 
 Test (2026)."]
 
-# [doc = r"Texture class."] # [derive (Clone , Copy , Debug , Eq , PartialEq)] pub enum Texture { Sand , Clay } # [derive (Clone , Copy , Debug , PartialEq)] struct Parameters { factor : f64 } impl From < Texture > for Parameters { fn from (value : Texture) -> Self { match value { Texture :: Sand => Self { factor : 2.0f64 } , Texture :: Clay => Self { factor : 3.0f64 } } } } # [doc = r"Test value.
+# [doc = r"Texture class."] # [derive (Clone , Copy , Debug , Eq , PartialEq)] pub enum Texture { Sand , Clay } # [derive (Clone , Copy , Debug , PartialEq)] struct Parameters { factor : f64 } fn lookup_parameters_by_texture (value : Texture) -> Parameters { match value { Texture :: Sand => Parameters { factor : 2.0f64 } , Texture :: Clay => Parameters { factor : 3.0f64 } } } impl From < Texture > for Parameters { fn from (value : Texture) -> Self { lookup_parameters_by_texture (value) } } # [doc = r"Test value.
 
 # Arguments
 
@@ -19,4 +19,4 @@ Test (2026)."]
 
 # Notes
 
-Prediction target: Test value."] # [cfg_attr (feature = "inline" , inline)] # [must_use] pub fn calc_ptf_record_lookup_expression (texture : Texture , x : f64) -> f64 { let parameters : Parameters = texture . into () ; parameters . factor * x } # [cfg (test)] mod tests { use super :: * ; use crate :: test_support :: assert_close ; # [test] fn sand () { let result = calc_ptf_record_lookup_expression (Texture :: Sand , 1f64) ; assert_close (result , 2f64 , 0.001f64 , 0f64 , "volumetric_water_content" , "volume_fraction" , "registry") ; } }
+Prediction target: Test value."] # [cfg_attr (feature = "inline" , inline)] # [must_use] pub fn calc_ptf_record_lookup_expression (texture : Texture , x : f64) -> f64 { let parameters : Parameters = lookup_parameters_by_texture (texture) ; parameters . factor * x } # [cfg (test)] mod tests { use super :: * ; use crate :: test_support :: assert_close ; # [test] fn sand () { let result = calc_ptf_record_lookup_expression (Texture :: Sand , 1f64) ; assert_close (result , 2f64 , 0.001f64 , 0f64 , "volumetric_water_content" , "volume_fraction" , "registry") ; } }

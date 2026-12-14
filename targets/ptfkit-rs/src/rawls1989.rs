@@ -45,210 +45,219 @@ pub enum TillageSystem {
 struct Rawls1989TillageResult {
     porosity_ratio: f64,
 }
+fn lookup_hydraulic_parameters_by_texture(value: UsdaTextureClass) -> Rawls1989TextureResult {
+    match value {
+        UsdaTextureClass::Sand => Rawls1989TextureResult {
+            total_porosity: 0.437f64,
+            residual_water_content: 0.02f64,
+            effective_porosity: 0.417f64,
+            bubbling_pressure_arithmetic: 15.98f64,
+            bubbling_pressure_geometric: 7.26f64,
+            pore_size_index_arithmetic: 0.694f64,
+            pore_size_index_geometric: 0.592f64,
+            water_content_033_bar: 0.091f64,
+            water_content_15_bar: 0.033f64,
+            saturated_conductivity: 21.0f64,
+        },
+        UsdaTextureClass::LoamySand => Rawls1989TextureResult {
+            total_porosity: 0.437f64,
+            residual_water_content: 0.035f64,
+            effective_porosity: 0.401f64,
+            bubbling_pressure_arithmetic: 20.58f64,
+            bubbling_pressure_geometric: 8.69f64,
+            pore_size_index_arithmetic: 0.553f64,
+            pore_size_index_geometric: 0.474f64,
+            water_content_033_bar: 0.125f64,
+            water_content_15_bar: 0.055f64,
+            saturated_conductivity: 6.11f64,
+        },
+        UsdaTextureClass::SandyLoam => Rawls1989TextureResult {
+            total_porosity: 0.453f64,
+            residual_water_content: 0.041f64,
+            effective_porosity: 0.412f64,
+            bubbling_pressure_arithmetic: 30.2f64,
+            bubbling_pressure_geometric: 14.66f64,
+            pore_size_index_arithmetic: 0.378f64,
+            pore_size_index_geometric: 0.322f64,
+            water_content_033_bar: 0.207f64,
+            water_content_15_bar: 0.095f64,
+            saturated_conductivity: 2.59f64,
+        },
+        UsdaTextureClass::Loam => Rawls1989TextureResult {
+            total_porosity: 0.463f64,
+            residual_water_content: 0.027f64,
+            effective_porosity: 0.434f64,
+            bubbling_pressure_arithmetic: 40.12f64,
+            bubbling_pressure_geometric: 11.15f64,
+            pore_size_index_arithmetic: 0.252f64,
+            pore_size_index_geometric: 0.22f64,
+            water_content_033_bar: 0.27f64,
+            water_content_15_bar: 0.117f64,
+            saturated_conductivity: 0.68f64,
+        },
+        UsdaTextureClass::SiltLoam => Rawls1989TextureResult {
+            total_porosity: 0.501f64,
+            residual_water_content: 0.015f64,
+            effective_porosity: 0.486f64,
+            bubbling_pressure_arithmetic: 50.87f64,
+            bubbling_pressure_geometric: 20.76f64,
+            pore_size_index_arithmetic: 0.234f64,
+            pore_size_index_geometric: 0.211f64,
+            water_content_033_bar: 0.33f64,
+            water_content_15_bar: 0.133f64,
+            saturated_conductivity: 1.32f64,
+        },
+        UsdaTextureClass::SandyClayLoam => Rawls1989TextureResult {
+            total_porosity: 0.398f64,
+            residual_water_content: 0.068f64,
+            effective_porosity: 0.33f64,
+            bubbling_pressure_arithmetic: 59.41f64,
+            bubbling_pressure_geometric: 28.08f64,
+            pore_size_index_arithmetic: 0.319f64,
+            pore_size_index_geometric: 0.25f64,
+            water_content_033_bar: 0.255f64,
+            water_content_15_bar: 0.148f64,
+            saturated_conductivity: 0.43f64,
+        },
+        UsdaTextureClass::ClayLoam => Rawls1989TextureResult {
+            total_porosity: 0.464f64,
+            residual_water_content: 0.075f64,
+            effective_porosity: 0.39f64,
+            bubbling_pressure_arithmetic: 56.43f64,
+            bubbling_pressure_geometric: 25.89f64,
+            pore_size_index_arithmetic: 0.242f64,
+            pore_size_index_geometric: 0.194f64,
+            water_content_033_bar: 0.318f64,
+            water_content_15_bar: 0.197f64,
+            saturated_conductivity: 0.23f64,
+        },
+        UsdaTextureClass::SiltyClayLoam => Rawls1989TextureResult {
+            total_porosity: 0.471f64,
+            residual_water_content: 0.04f64,
+            effective_porosity: 0.432f64,
+            bubbling_pressure_arithmetic: 70.33f64,
+            bubbling_pressure_geometric: 32.56f64,
+            pore_size_index_arithmetic: 0.177f64,
+            pore_size_index_geometric: 0.151f64,
+            water_content_033_bar: 0.366f64,
+            water_content_15_bar: 0.208f64,
+            saturated_conductivity: 0.15f64,
+        },
+        UsdaTextureClass::SandyClay => Rawls1989TextureResult {
+            total_porosity: 0.43f64,
+            residual_water_content: 0.109f64,
+            effective_porosity: 0.321f64,
+            bubbling_pressure_arithmetic: 79.48f64,
+            bubbling_pressure_geometric: 29.17f64,
+            pore_size_index_arithmetic: 0.223f64,
+            pore_size_index_geometric: 0.168f64,
+            water_content_033_bar: 0.339f64,
+            water_content_15_bar: 0.239f64,
+            saturated_conductivity: 0.12f64,
+        },
+        UsdaTextureClass::SiltyClay => Rawls1989TextureResult {
+            total_porosity: 0.479f64,
+            residual_water_content: 0.056f64,
+            effective_porosity: 0.423f64,
+            bubbling_pressure_arithmetic: 76.54f64,
+            bubbling_pressure_geometric: 34.19f64,
+            pore_size_index_arithmetic: 0.15f64,
+            pore_size_index_geometric: 0.127f64,
+            water_content_033_bar: 0.387f64,
+            water_content_15_bar: 0.25f64,
+            saturated_conductivity: 0.09f64,
+        },
+        UsdaTextureClass::Clay => Rawls1989TextureResult {
+            total_porosity: 0.475f64,
+            residual_water_content: 0.09f64,
+            effective_porosity: 0.385f64,
+            bubbling_pressure_arithmetic: 85.6f64,
+            bubbling_pressure_geometric: 37.3f64,
+            pore_size_index_arithmetic: 0.165f64,
+            pore_size_index_geometric: 0.131f64,
+            water_content_033_bar: 0.396f64,
+            water_content_15_bar: 0.272f64,
+            saturated_conductivity: 0.06f64,
+        },
+    }
+}
 impl From<UsdaTextureClass> for Rawls1989TextureResult {
     fn from(value: UsdaTextureClass) -> Self {
-        match value {
-            UsdaTextureClass::Sand => Self {
-                total_porosity: 0.437f64,
-                residual_water_content: 0.02f64,
-                effective_porosity: 0.417f64,
-                bubbling_pressure_arithmetic: 15.98f64,
-                bubbling_pressure_geometric: 7.26f64,
-                pore_size_index_arithmetic: 0.694f64,
-                pore_size_index_geometric: 0.592f64,
-                water_content_033_bar: 0.091f64,
-                water_content_15_bar: 0.033f64,
-                saturated_conductivity: 21.0f64,
-            },
-            UsdaTextureClass::LoamySand => Self {
-                total_porosity: 0.437f64,
-                residual_water_content: 0.035f64,
-                effective_porosity: 0.401f64,
-                bubbling_pressure_arithmetic: 20.58f64,
-                bubbling_pressure_geometric: 8.69f64,
-                pore_size_index_arithmetic: 0.553f64,
-                pore_size_index_geometric: 0.474f64,
-                water_content_033_bar: 0.125f64,
-                water_content_15_bar: 0.055f64,
-                saturated_conductivity: 6.11f64,
-            },
-            UsdaTextureClass::SandyLoam => Self {
-                total_porosity: 0.453f64,
-                residual_water_content: 0.041f64,
-                effective_porosity: 0.412f64,
-                bubbling_pressure_arithmetic: 30.2f64,
-                bubbling_pressure_geometric: 14.66f64,
-                pore_size_index_arithmetic: 0.378f64,
-                pore_size_index_geometric: 0.322f64,
-                water_content_033_bar: 0.207f64,
-                water_content_15_bar: 0.095f64,
-                saturated_conductivity: 2.59f64,
-            },
-            UsdaTextureClass::Loam => Self {
-                total_porosity: 0.463f64,
-                residual_water_content: 0.027f64,
-                effective_porosity: 0.434f64,
-                bubbling_pressure_arithmetic: 40.12f64,
-                bubbling_pressure_geometric: 11.15f64,
-                pore_size_index_arithmetic: 0.252f64,
-                pore_size_index_geometric: 0.22f64,
-                water_content_033_bar: 0.27f64,
-                water_content_15_bar: 0.117f64,
-                saturated_conductivity: 0.68f64,
-            },
-            UsdaTextureClass::SiltLoam => Self {
-                total_porosity: 0.501f64,
-                residual_water_content: 0.015f64,
-                effective_porosity: 0.486f64,
-                bubbling_pressure_arithmetic: 50.87f64,
-                bubbling_pressure_geometric: 20.76f64,
-                pore_size_index_arithmetic: 0.234f64,
-                pore_size_index_geometric: 0.211f64,
-                water_content_033_bar: 0.33f64,
-                water_content_15_bar: 0.133f64,
-                saturated_conductivity: 1.32f64,
-            },
-            UsdaTextureClass::SandyClayLoam => Self {
-                total_porosity: 0.398f64,
-                residual_water_content: 0.068f64,
-                effective_porosity: 0.33f64,
-                bubbling_pressure_arithmetic: 59.41f64,
-                bubbling_pressure_geometric: 28.08f64,
-                pore_size_index_arithmetic: 0.319f64,
-                pore_size_index_geometric: 0.25f64,
-                water_content_033_bar: 0.255f64,
-                water_content_15_bar: 0.148f64,
-                saturated_conductivity: 0.43f64,
-            },
-            UsdaTextureClass::ClayLoam => Self {
-                total_porosity: 0.464f64,
-                residual_water_content: 0.075f64,
-                effective_porosity: 0.39f64,
-                bubbling_pressure_arithmetic: 56.43f64,
-                bubbling_pressure_geometric: 25.89f64,
-                pore_size_index_arithmetic: 0.242f64,
-                pore_size_index_geometric: 0.194f64,
-                water_content_033_bar: 0.318f64,
-                water_content_15_bar: 0.197f64,
-                saturated_conductivity: 0.23f64,
-            },
-            UsdaTextureClass::SiltyClayLoam => Self {
-                total_porosity: 0.471f64,
-                residual_water_content: 0.04f64,
-                effective_porosity: 0.432f64,
-                bubbling_pressure_arithmetic: 70.33f64,
-                bubbling_pressure_geometric: 32.56f64,
-                pore_size_index_arithmetic: 0.177f64,
-                pore_size_index_geometric: 0.151f64,
-                water_content_033_bar: 0.366f64,
-                water_content_15_bar: 0.208f64,
-                saturated_conductivity: 0.15f64,
-            },
-            UsdaTextureClass::SandyClay => Self {
-                total_porosity: 0.43f64,
-                residual_water_content: 0.109f64,
-                effective_porosity: 0.321f64,
-                bubbling_pressure_arithmetic: 79.48f64,
-                bubbling_pressure_geometric: 29.17f64,
-                pore_size_index_arithmetic: 0.223f64,
-                pore_size_index_geometric: 0.168f64,
-                water_content_033_bar: 0.339f64,
-                water_content_15_bar: 0.239f64,
-                saturated_conductivity: 0.12f64,
-            },
-            UsdaTextureClass::SiltyClay => Self {
-                total_porosity: 0.479f64,
-                residual_water_content: 0.056f64,
-                effective_porosity: 0.423f64,
-                bubbling_pressure_arithmetic: 76.54f64,
-                bubbling_pressure_geometric: 34.19f64,
-                pore_size_index_arithmetic: 0.15f64,
-                pore_size_index_geometric: 0.127f64,
-                water_content_033_bar: 0.387f64,
-                water_content_15_bar: 0.25f64,
-                saturated_conductivity: 0.09f64,
-            },
-            UsdaTextureClass::Clay => Self {
-                total_porosity: 0.475f64,
-                residual_water_content: 0.09f64,
-                effective_porosity: 0.385f64,
-                bubbling_pressure_arithmetic: 85.6f64,
-                bubbling_pressure_geometric: 37.3f64,
-                pore_size_index_arithmetic: 0.165f64,
-                pore_size_index_geometric: 0.131f64,
-                water_content_033_bar: 0.396f64,
-                water_content_15_bar: 0.272f64,
-                saturated_conductivity: 0.06f64,
-            },
-        }
+        lookup_hydraulic_parameters_by_texture(value)
+    }
+}
+fn lookup_crust_parameters_by_texture(value: UsdaTextureClass) -> Rawls1989CrustResult {
+    match value {
+        UsdaTextureClass::Sand => Rawls1989CrustResult {
+            interface_suction: 2.0f64,
+            subcrust_factor: 0.91f64,
+        },
+        UsdaTextureClass::LoamySand => Rawls1989CrustResult {
+            interface_suction: 3.0f64,
+            subcrust_factor: 0.89f64,
+        },
+        UsdaTextureClass::SandyLoam => Rawls1989CrustResult {
+            interface_suction: 6.0f64,
+            subcrust_factor: 0.86f64,
+        },
+        UsdaTextureClass::Loam => Rawls1989CrustResult {
+            interface_suction: 7.0f64,
+            subcrust_factor: 0.82f64,
+        },
+        UsdaTextureClass::SiltLoam => Rawls1989CrustResult {
+            interface_suction: 10.0f64,
+            subcrust_factor: 0.81f64,
+        },
+        UsdaTextureClass::SandyClayLoam => Rawls1989CrustResult {
+            interface_suction: 5.0f64,
+            subcrust_factor: 0.85f64,
+        },
+        UsdaTextureClass::ClayLoam => Rawls1989CrustResult {
+            interface_suction: 8.0f64,
+            subcrust_factor: 0.82f64,
+        },
+        UsdaTextureClass::SiltyClayLoam => Rawls1989CrustResult {
+            interface_suction: 10.0f64,
+            subcrust_factor: 0.76f64,
+        },
+        UsdaTextureClass::SandyClay => Rawls1989CrustResult {
+            interface_suction: 6.0f64,
+            subcrust_factor: 0.8f64,
+        },
+        UsdaTextureClass::SiltyClay => Rawls1989CrustResult {
+            interface_suction: 11.0f64,
+            subcrust_factor: 0.73f64,
+        },
+        UsdaTextureClass::Clay => Rawls1989CrustResult {
+            interface_suction: 9.0f64,
+            subcrust_factor: 0.75f64,
+        },
     }
 }
 impl From<UsdaTextureClass> for Rawls1989CrustResult {
     fn from(value: UsdaTextureClass) -> Self {
-        match value {
-            UsdaTextureClass::Sand => Self {
-                interface_suction: 2.0f64,
-                subcrust_factor: 0.91f64,
-            },
-            UsdaTextureClass::LoamySand => Self {
-                interface_suction: 3.0f64,
-                subcrust_factor: 0.89f64,
-            },
-            UsdaTextureClass::SandyLoam => Self {
-                interface_suction: 6.0f64,
-                subcrust_factor: 0.86f64,
-            },
-            UsdaTextureClass::Loam => Self {
-                interface_suction: 7.0f64,
-                subcrust_factor: 0.82f64,
-            },
-            UsdaTextureClass::SiltLoam => Self {
-                interface_suction: 10.0f64,
-                subcrust_factor: 0.81f64,
-            },
-            UsdaTextureClass::SandyClayLoam => Self {
-                interface_suction: 5.0f64,
-                subcrust_factor: 0.85f64,
-            },
-            UsdaTextureClass::ClayLoam => Self {
-                interface_suction: 8.0f64,
-                subcrust_factor: 0.82f64,
-            },
-            UsdaTextureClass::SiltyClayLoam => Self {
-                interface_suction: 10.0f64,
-                subcrust_factor: 0.76f64,
-            },
-            UsdaTextureClass::SandyClay => Self {
-                interface_suction: 6.0f64,
-                subcrust_factor: 0.8f64,
-            },
-            UsdaTextureClass::SiltyClay => Self {
-                interface_suction: 11.0f64,
-                subcrust_factor: 0.73f64,
-            },
-            UsdaTextureClass::Clay => Self {
-                interface_suction: 9.0f64,
-                subcrust_factor: 0.75f64,
-            },
-        }
+        lookup_crust_parameters_by_texture(value)
+    }
+}
+fn lookup_porosity_ratios_by_tillage(value: TillageSystem) -> Rawls1989TillageResult {
+    match value {
+        TillageSystem::Chisel => Rawls1989TillageResult {
+            porosity_ratio: 1.02f64,
+        },
+        TillageSystem::PlowDiskHarrow => Rawls1989TillageResult {
+            porosity_ratio: 0.97f64,
+        },
+        TillageSystem::Rotary => Rawls1989TillageResult {
+            porosity_ratio: 0.95f64,
+        },
+        TillageSystem::PlowAndPack => Rawls1989TillageResult {
+            porosity_ratio: 0.82f64,
+        },
     }
 }
 impl From<TillageSystem> for Rawls1989TillageResult {
     fn from(value: TillageSystem) -> Self {
-        match value {
-            TillageSystem::Chisel => Self {
-                porosity_ratio: 1.02f64,
-            },
-            TillageSystem::PlowDiskHarrow => Self {
-                porosity_ratio: 0.97f64,
-            },
-            TillageSystem::Rotary => Self {
-                porosity_ratio: 0.95f64,
-            },
-            TillageSystem::PlowAndPack => Self {
-                porosity_ratio: 0.82f64,
-            },
-        }
+        lookup_porosity_ratios_by_tillage(value)
     }
 }
 #[doc = r"Soil porosity computed from bulk density.
@@ -703,7 +712,7 @@ loam 1206; Sandy clay loam 498; Clay loam 366; Silty clay loam 689; Sandy clay 4
 #[cfg_attr(feature = "inline", inline)]
 #[must_use]
 pub fn calc_ptf_rawls1989_texture(texture: UsdaTextureClass) -> Rawls1989TextureResult {
-    texture.into()
+    lookup_hydraulic_parameters_by_texture(texture)
 }
 #[cfg(test)]
 mod calc_ptf_rawls1989_texture_tests {
@@ -3863,7 +3872,7 @@ SC."]
 #[cfg_attr(feature = "inline", inline)]
 #[must_use]
 pub fn calc_ptf_rawls1989_crust_texture(texture: UsdaTextureClass) -> Rawls1989CrustResult {
-    texture.into()
+    lookup_crust_parameters_by_texture(texture)
 }
 #[cfg(test)]
 mod calc_ptf_rawls1989_crust_texture_tests {
@@ -4541,7 +4550,7 @@ moldboard plowing in Figure 5. No numerical interpolation contract for Figure 5 
 #[cfg_attr(feature = "inline", inline)]
 #[must_use]
 pub fn calc_ptf_rawls1989_tillage_porosity_ratio(tillage: TillageSystem) -> f64 {
-    let parameters: Rawls1989TillageResult = tillage.into();
+    let parameters: Rawls1989TillageResult = lookup_porosity_ratios_by_tillage(tillage);
     parameters.porosity_ratio
 }
 #[cfg(test)]

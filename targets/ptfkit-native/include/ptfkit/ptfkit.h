@@ -47,6 +47,7 @@
 #include <ptfkit/weynants2009.h>
 #include <ptfkit/williams1992.h>
 #include <ptfkit/wosten1995.h>
+#include <ptfkit/wosten1999.h>
 #include <ptfkit/wosten2001.h>
 #include <ptfkit/zhao2016.h>
 

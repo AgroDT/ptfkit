@@ -61,6 +61,7 @@ ptfkit's C++ API is organized around C++23 modules.
 - [`ptfkit.weynants2009`](modules/weynants2009.md) — Corrected Weynants et al. hydraulic-parameter pedotransfer function.
 - [`ptfkit.williams1992`](modules/williams1992.md) — Williams et al. (1992) Campbell water-retention regressions and parameter table.
 - [`ptfkit.wosten1995`](modules/wosten1995.md) — Class and continuous hydraulic pedotransfer functions for Dutch sandy soils.
+- [`ptfkit.wosten1999`](modules/wosten1999.md) — HYPRES class and continuous hydraulic pedotransfer functions for European soils.
 - [`ptfkit.wosten2001`](modules/wosten2001.md) — Wösten et al. (2001), Staring Series hydraulic parameters for Dutch soils.
 - [`ptfkit.zhao2016`](modules/zhao2016.md) — Saturated hydraulic conductivity PTFs for the Loess Plateau of China.
 

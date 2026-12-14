@@ -123,7 +123,7 @@ struct Rawls1989TillageResult {
 };
 
 [[nodiscard]] inline Rawls1989TextureResult
-rawls1989_texture_result_from_usda_texture_class(UsdaTextureClass value) {
+ptfkit_rawls1989_lookup_hydraulic_parameters_by_texture(UsdaTextureClass value) {
     static constexpr Rawls1989TextureResult table[] = {
         {0.437, 0.02, 0.417, 15.98, 7.26, 0.694, 0.592, 0.091, 0.033, 21.0},
         {0.437, 0.035, 0.401, 20.58, 8.69, 0.553, 0.474, 0.125, 0.055, 6.11},
@@ -141,7 +141,7 @@ rawls1989_texture_result_from_usda_texture_class(UsdaTextureClass value) {
 }
 
 [[nodiscard]] inline Rawls1989CrustResult
-rawls1989_crust_result_from_usda_texture_class(UsdaTextureClass value) {
+ptfkit_rawls1989_lookup_crust_parameters_by_texture(UsdaTextureClass value) {
     static constexpr Rawls1989CrustResult table[] = {
         {2.0, 0.91}, {3.0, 0.89},  {6.0, 0.86}, {7.0, 0.82},  {10.0, 0.81}, {5.0, 0.85},
         {8.0, 0.82}, {10.0, 0.76}, {6.0, 0.8},  {11.0, 0.73}, {9.0, 0.75},
@@ -150,7 +150,7 @@ rawls1989_crust_result_from_usda_texture_class(UsdaTextureClass value) {
 }
 
 [[nodiscard]] inline Rawls1989TillageResult
-rawls1989_tillage_result_from_tillage_system(TillageSystem value) {
+ptfkit_rawls1989_lookup_porosity_ratios_by_tillage(TillageSystem value) {
     static constexpr Rawls1989TillageResult table[] = {
         {1.02},
         {0.97},
@@ -333,7 +333,7 @@ inline double calc_ptf_rawls1989_saturated_conductivity(double sand, double clay
 export [[nodiscard]]
 inline Rawls1989TextureResult calc_ptf_rawls1989_texture(UsdaTextureClass texture) {
     const Rawls1989TextureResult parameters =
-        rawls1989_texture_result_from_usda_texture_class(texture);
+        ptfkit_rawls1989_lookup_hydraulic_parameters_by_texture(texture);
     return parameters;
 }
 
@@ -1330,7 +1330,8 @@ inline double calc_ptf_rawls1989_crust_conductivity_generalized(double crust_con
  */
 export [[nodiscard]]
 inline Rawls1989CrustResult calc_ptf_rawls1989_crust_texture(UsdaTextureClass texture) {
-    const Rawls1989CrustResult parameters = rawls1989_crust_result_from_usda_texture_class(texture);
+    const Rawls1989CrustResult parameters =
+        ptfkit_rawls1989_lookup_crust_parameters_by_texture(texture);
     return parameters;
 }
 
@@ -1532,7 +1533,8 @@ inline double calc_ptf_rawls1989_conductivity_total_expanded(
  */
 export [[nodiscard]]
 inline double calc_ptf_rawls1989_tillage_porosity_ratio(TillageSystem tillage) {
-    const Rawls1989TillageResult parameters = rawls1989_tillage_result_from_tillage_system(tillage);
+    const Rawls1989TillageResult parameters =
+        ptfkit_rawls1989_lookup_porosity_ratios_by_tillage(tillage);
     return parameters.porosity_ratio;
 }
 

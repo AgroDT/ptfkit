@@ -1021,6 +1021,56 @@ functions:
     }
 
     #[test]
+    fn preserves_distinct_lookup_tables_with_identical_input_and_output_types() {
+        let root = fixture_root("distinct-lookup-tables");
+        fs::write(
+            root.join("specs/functions/distinct_lookups.yaml"),
+            include_str!("fixtures/distinct_lookups.yaml"),
+        )
+        .unwrap();
+        let functions = crate::compile::functions(load(&root).unwrap()).unwrap();
+        let rust = crate::targets::render_rust_for_test(&functions).unwrap();
+        let rust = &rust
+            .iter()
+            .find(|file| file.path.ends_with("distinct_lookups.rs"))
+            .unwrap()
+            .contents;
+        crate::test_support::execute_rust(
+            &root,
+            &format!(
+                "{rust}\nfn main() {{
+                    assert_eq!(calc_ptf_distinct_topsoil(Texture::Sand).factor, 2.0);
+                    assert_eq!(calc_ptf_distinct_topsoil(Texture::Clay).factor, 3.0);
+                    assert_eq!(calc_ptf_distinct_subsoil(Texture::Sand).factor, 5.0);
+                    assert_eq!(calc_ptf_distinct_subsoil(Texture::Clay).factor, 7.0);
+                    assert_eq!(calc_ptf_distinct_combined(Texture::Sand), 7.0);
+                    assert_eq!(calc_ptf_distinct_combined(Texture::Clay), 10.0);
+                }}\n"
+            ),
+        );
+        let (headers, modules) = crate::targets::render_native_for_test(&functions).unwrap();
+        let c = &headers
+            .iter()
+            .find(|file| file.path.ends_with("distinct_lookups.h"))
+            .unwrap()
+            .contents;
+        snapbox::assert_data_eq!(
+            c,
+            snapbox::file!["fixtures/expected/distinct_lookups/source.h"]
+        );
+        let cpp = &modules
+            .iter()
+            .find(|file| file.path.ends_with("distinct_lookups.cppm"))
+            .unwrap()
+            .contents;
+        snapbox::assert_data_eq!(
+            cpp,
+            snapbox::file!["fixtures/expected/distinct_lookups/source.cppm"]
+        );
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
     fn compiles_a_record_lookup_with_additional_inputs_and_later_field_expressions() {
         let root = fixture_root("record-lookup-expression");
         let specification = r#"source:
@@ -1097,7 +1147,7 @@ functions:
         crate::test_support::execute_rust(
             &root,
             &format!(
-                "{rust}\nfn main() {{\nassert_eq!(calc_ptf_record_lookup_expression(Texture::Sand, 4.0), 8.0);\nassert_eq!(calc_ptf_record_lookup_expression(Texture::Clay, 4.0), 12.0);\n}}\n"
+                "{rust}\nfn main() {{\nassert_eq!(calc_ptf_record_lookup_expression(Texture::Sand, 4.0), 8.0);\nassert_eq!(calc_ptf_record_lookup_expression(Texture::Clay, 4.0), 12.0);\nassert_eq!(Parameters::from(Texture::Sand).factor, 2.0);\nassert_eq!(Parameters::from(Texture::Clay).factor, 3.0);\n}}\n"
             ),
         );
         let (c_headers, cpp_modules) = crate::targets::render_native_for_test(&compiled).unwrap();
@@ -1120,7 +1170,9 @@ functions:
         assert!(cpp.contains("export enum class Texture"));
         assert!(cpp.contains("struct Parameters"));
         assert!(!cpp.contains("export struct Parameters"));
-        assert!(!cpp.contains("export [[nodiscard]] inline Parameters parameters_from_texture"));
+        assert!(!cpp.contains(
+            "export [[nodiscard]] inline Parameters ptfkit_record_lookup_expression_lookup_parameters_by_texture"
+        ));
         assert!(
             cpp.contains(
                 "export [[nodiscard]]\n    inline double calc_ptf_record_lookup_expression"

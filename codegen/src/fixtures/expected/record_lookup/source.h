@@ -22,7 +22,7 @@ typedef struct {
     double factor;
 } parameters;
 
-static inline parameters parameters_from_texture(record_lookup_expression_texture value) {
+static inline parameters ptfkit_record_lookup_expression_lookup_parameters_by_texture(record_lookup_expression_texture value) {
     static const parameters table[] = {
         {2.0},
         {3.0},
@@ -45,7 +45,7 @@ static inline parameters parameters_from_texture(record_lookup_expression_textur
  * Test value.
  */
 static inline double calc_ptf_record_lookup_expression(record_lookup_expression_texture texture, double x) {
-    const parameters parameters = parameters_from_texture(texture);
+    const parameters parameters = ptfkit_record_lookup_expression_lookup_parameters_by_texture(texture);
     return parameters.factor * x;
 }
 

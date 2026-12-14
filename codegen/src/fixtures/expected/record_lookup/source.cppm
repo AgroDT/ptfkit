@@ -21,7 +21,7 @@ namespace ptfkit::record_lookup_expression {
         double factor;
     };
 
-    [[nodiscard]] inline Parameters parameters_from_texture(Texture value) {
+    [[nodiscard]] inline Parameters ptfkit_record_lookup_expression_lookup_parameters_by_texture(Texture value) {
         static constexpr Parameters table[] = {
             {2.0},
             {3.0},
@@ -40,7 +40,7 @@ namespace ptfkit::record_lookup_expression {
      */
     export [[nodiscard]]
     inline double calc_ptf_record_lookup_expression(Texture texture, double x) {
-        const Parameters parameters = parameters_from_texture(texture);
+        const Parameters parameters = ptfkit_record_lookup_expression_lookup_parameters_by_texture(texture);
         return parameters.factor * x;
     }
 

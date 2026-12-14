@@ -60,8 +60,7 @@ export struct Petersen1968WaterContents {
 };
 
 [[nodiscard]] inline Petersen1968WaterContents
-petersen1968_water_contents_from_petersen_1968_usda_texture_class(
-    Petersen1968UsdaTextureClass value) {
+ptfkit_petersen1968_lookup_mean_water_contents_by_usda_texture(Petersen1968UsdaTextureClass value) {
     static constexpr Petersen1968WaterContents table[] = {
         {6.8, 2.8, 4.0},    {11.3, 3.8, 7.5},   {22.0, 8.9, 13.1},  {28.0, 14.6, 13.4},
         {32.3, 14.4, 17.9}, {27.7, 10.7, 17.0}, {27.2, 16.8, 10.4}, {32.7, 21.2, 11.5},
@@ -71,7 +70,7 @@ petersen1968_water_contents_from_petersen_1968_usda_texture_class(
 }
 
 [[nodiscard]] inline Petersen1968WaterContents
-petersen1968_water_contents_from_petersen_1968_family_texture_class(
+ptfkit_petersen1968_lookup_mean_water_contents_by_family_texture(
     Petersen1968FamilyTextureClass value) {
     static constexpr Petersen1968WaterContents table[] = {
         {10.6, 3.4, 7.2},   {26.2, 10.9, 15.3}, {31.1, 17.3, 13.8}, {33.9, 11.9, 22.0},
@@ -126,7 +125,7 @@ export [[nodiscard]]
 inline Petersen1968WaterContents
 calc_ptf_petersen1968_usda_means(Petersen1968UsdaTextureClass texture) {
     const Petersen1968WaterContents water_contents =
-        petersen1968_water_contents_from_petersen_1968_usda_texture_class(texture);
+        ptfkit_petersen1968_lookup_mean_water_contents_by_usda_texture(texture);
     return water_contents;
 }
 
@@ -148,7 +147,7 @@ export [[nodiscard]]
 inline Petersen1968WaterContents
 calc_ptf_petersen1968_family_means(Petersen1968FamilyTextureClass texture) {
     const Petersen1968WaterContents water_contents =
-        petersen1968_water_contents_from_petersen_1968_family_texture_class(texture);
+        ptfkit_petersen1968_lookup_mean_water_contents_by_family_texture(texture);
     return water_contents;
 }
 

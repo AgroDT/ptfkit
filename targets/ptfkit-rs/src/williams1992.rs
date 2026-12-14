@@ -59,58 +59,61 @@ pub enum Table5SoilGroup {
     StructuredClass5,
     StructuredClass6,
 }
+fn lookup_table5_parameters_by_soil_group(value: Table5SoilGroup) -> Williams1992Table5Parameters {
+    match value {
+        Table5SoilGroup::MassiveClass1 => Williams1992Table5Parameters {
+            b: 4.1f64,
+            air_entry_head: 4.5f64,
+        },
+        Table5SoilGroup::MassiveClass2 => Williams1992Table5Parameters {
+            b: 5.2f64,
+            air_entry_head: 4.2f64,
+        },
+        Table5SoilGroup::MassiveClass3 => Williams1992Table5Parameters {
+            b: 6.3f64,
+            air_entry_head: 4.6f64,
+        },
+        Table5SoilGroup::MassiveClass4 => Williams1992Table5Parameters {
+            b: 7.3f64,
+            air_entry_head: 5.6f64,
+        },
+        Table5SoilGroup::MassiveClass5 => Williams1992Table5Parameters {
+            b: 8.4f64,
+            air_entry_head: 7.6f64,
+        },
+        Table5SoilGroup::MassiveClass6 => Williams1992Table5Parameters {
+            b: 9.5f64,
+            air_entry_head: 11.7f64,
+        },
+        Table5SoilGroup::StructuredClass1 => Williams1992Table5Parameters {
+            b: 5.0f64,
+            air_entry_head: 5.3f64,
+        },
+        Table5SoilGroup::StructuredClass2 => Williams1992Table5Parameters {
+            b: 6.8f64,
+            air_entry_head: 5.1f64,
+        },
+        Table5SoilGroup::StructuredClass3 => Williams1992Table5Parameters {
+            b: 8.7f64,
+            air_entry_head: 6.0f64,
+        },
+        Table5SoilGroup::StructuredClass4 => Williams1992Table5Parameters {
+            b: 10.9f64,
+            air_entry_head: 8.7f64,
+        },
+        Table5SoilGroup::StructuredClass5 => Williams1992Table5Parameters {
+            b: 13.4f64,
+            air_entry_head: 15.8f64,
+        },
+        Table5SoilGroup::StructuredClass6 => Williams1992Table5Parameters {
+            b: 16.6f64,
+            air_entry_head: 39.8f64,
+        },
+    }
+}
 impl From<Table5SoilGroup> for Williams1992Table5Parameters {
     fn from(value: Table5SoilGroup) -> Self {
-        match value {
-            Table5SoilGroup::MassiveClass1 => Self {
-                b: 4.1f64,
-                air_entry_head: 4.5f64,
-            },
-            Table5SoilGroup::MassiveClass2 => Self {
-                b: 5.2f64,
-                air_entry_head: 4.2f64,
-            },
-            Table5SoilGroup::MassiveClass3 => Self {
-                b: 6.3f64,
-                air_entry_head: 4.6f64,
-            },
-            Table5SoilGroup::MassiveClass4 => Self {
-                b: 7.3f64,
-                air_entry_head: 5.6f64,
-            },
-            Table5SoilGroup::MassiveClass5 => Self {
-                b: 8.4f64,
-                air_entry_head: 7.6f64,
-            },
-            Table5SoilGroup::MassiveClass6 => Self {
-                b: 9.5f64,
-                air_entry_head: 11.7f64,
-            },
-            Table5SoilGroup::StructuredClass1 => Self {
-                b: 5.0f64,
-                air_entry_head: 5.3f64,
-            },
-            Table5SoilGroup::StructuredClass2 => Self {
-                b: 6.8f64,
-                air_entry_head: 5.1f64,
-            },
-            Table5SoilGroup::StructuredClass3 => Self {
-                b: 8.7f64,
-                air_entry_head: 6.0f64,
-            },
-            Table5SoilGroup::StructuredClass4 => Self {
-                b: 10.9f64,
-                air_entry_head: 8.7f64,
-            },
-            Table5SoilGroup::StructuredClass5 => Self {
-                b: 13.4f64,
-                air_entry_head: 15.8f64,
-            },
-            Table5SoilGroup::StructuredClass6 => Self {
-                b: 16.6f64,
-                air_entry_head: 39.8f64,
-            },
-        }
+        lookup_table5_parameters_by_soil_group(value)
     }
 }
 #[inline]
@@ -709,7 +712,7 @@ The tabulated values are rounded predictions from Function 7."]
 #[cfg_attr(feature = "inline", inline)]
 #[must_use]
 pub fn calc_ptf_williams1992_table5(soil_group: Table5SoilGroup) -> Williams1992Table5Parameters {
-    soil_group.into()
+    lookup_table5_parameters_by_soil_group(soil_group)
 }
 #[cfg(test)]
 mod calc_ptf_williams1992_table5_tests {

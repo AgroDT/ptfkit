@@ -459,7 +459,8 @@ fn record_lookup_tokens(
     variables: &[semantic::Variable],
 ) -> Result<TokenStream> {
     let key = reference_ident(lookup.key, inputs, variables);
-    Ok(quote!(#key.into()))
+    let helper = format_ident!("lookup_{}", lookup.name);
+    Ok(quote!(#helper(#key)))
 }
 
 fn tree_node_tokens(
@@ -678,7 +679,7 @@ fn forest_definition_tokens(definition: &RandomForestDefinition) -> TokenStream 
 
 fn lookup_conversion_tokens(functions: &[&CompiledFunction]) -> Vec<TokenStream> {
     let mut names = BTreeSet::new();
-    functions
+    let lookups = functions
         .iter()
         .flat_map(|function| &function.ir.variables)
         .filter_map(|variable| match &variable.value {
@@ -689,10 +690,30 @@ fn lookup_conversion_tokens(functions: &[&CompiledFunction]) -> Vec<TokenStream>
             | VariableValue::Neural(_)
             | VariableValue::Qrf(_) => None,
         })
-        .filter(|lookup| names.insert((lookup.enum_type.clone(), lookup.output.name.clone())))
+        .filter(|lookup| names.insert(lookup.name.clone()))
+        .collect::<Vec<_>>();
+    lookups
+        .iter()
         .map(|lookup| {
             let enum_name = enum_type_tokens(&lookup.enum_type);
             let output = format_ident!("{}", lookup.output.name);
+            let helper = format_ident!("lookup_{}", lookup.name);
+            let conversion = (lookups
+                .iter()
+                .filter(|other| {
+                    other.enum_type == lookup.enum_type && other.output.name == lookup.output.name
+                })
+                .count()
+                == 1)
+                .then(|| {
+                    quote! {
+                        impl From<#enum_name> for #output {
+                            fn from(value: #enum_name) -> Self {
+                                #helper(value)
+                            }
+                        }
+                    }
+                });
             let fields = lookup
                 .output
                 .fields
@@ -702,16 +723,15 @@ fn lookup_conversion_tokens(functions: &[&CompiledFunction]) -> Vec<TokenStream>
             let arms = lookup.cases.iter().map(|case| {
                 let member = format_ident!("{}", case.member.to_case(Case::Pascal));
                 let values = case.values.iter().map(rust_float_literal);
-                quote!(#enum_name::#member => Self { #(#fields: #values),* })
+                quote!(#enum_name::#member => #output { #(#fields: #values),* })
             });
             quote! {
-                impl From<#enum_name> for #output {
-                    fn from(value: #enum_name) -> Self {
-                        match value {
-                            #(#arms),*
-                        }
+                fn #helper(value: #enum_name) -> #output {
+                    match value {
+                        #(#arms),*
                     }
                 }
+                #conversion
             }
         })
         .collect()

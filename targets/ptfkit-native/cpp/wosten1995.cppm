@@ -235,7 +235,7 @@ struct Wosten1995HorizonIndicators {
 };
 
 [[nodiscard]] inline Wosten1995ClassParameters
-wosten1995_class_parameters_from_wosten_1995_soil_class(Wosten1995SoilClass value) {
+ptfkit_wosten1995_lookup_class_parameters_by_soil_class(Wosten1995SoilClass value) {
     static constexpr Wosten1995ClassParameters table[] = {
         {0.01, 0.43, 17.46, 0.0249, -0.14, 1.507},  {0.02, 0.43, 9.65, 0.0227, -0.983, 1.548},
         {0.01, 0.45, 17.81, 0.0152, -0.213, 1.412}, {0.01, 0.42, 54.8, 0.0163, 0.177, 1.559},
@@ -257,7 +257,7 @@ wosten1995_class_parameters_from_wosten_1995_soil_class(Wosten1995SoilClass valu
 }
 
 [[nodiscard]] inline Wosten1995HorizonIndicators
-wosten1995_horizon_indicators_from_wosten_1995_horizon(Wosten1995Horizon value) {
+ptfkit_wosten1995_lookup_indicators_by_horizon(Wosten1995Horizon value) {
     static constexpr Wosten1995HorizonIndicators table[] = {
         {1.0, 0.0},
         {0.0, 1.0},
@@ -296,7 +296,7 @@ wosten1995_horizon_indicators_from_wosten_1995_horizon(Wosten1995Horizon value) 
 export [[nodiscard]]
 inline Wosten1995ClassParameters calc_ptf_wosten1995_class(Wosten1995SoilClass soil_class) {
     const Wosten1995ClassParameters parameters =
-        wosten1995_class_parameters_from_wosten_1995_soil_class(soil_class);
+        ptfkit_wosten1995_lookup_class_parameters_by_soil_class(soil_class);
     return parameters;
 }
 
@@ -337,7 +337,7 @@ export [[nodiscard]]
 inline Wosten1995Parameters calc_ptf_wosten1995_continuous(double cs, double om, double d,
                                                            double m50, Wosten1995Horizon horizon) {
     const Wosten1995HorizonIndicators indicators =
-        wosten1995_horizon_indicators_from_wosten_1995_horizon(horizon);
+        ptfkit_wosten1995_lookup_indicators_by_horizon(horizon);
     const double ln_cs = std::log(cs);
     const double ln_om = std::log(om);
     const double ln_m50 = std::log(m50);
