@@ -30,6 +30,7 @@
 #include <ptfkit/pidgeon1972.h>
 #include <ptfkit/puckett1985.h>
 #include <ptfkit/rawls1982.h>
+#include <ptfkit/rawls1989.h>
 #include <ptfkit/rawls2003.h>
 #include <ptfkit/rudiyanto2021.h>
 #include <ptfkit/saxton1986.h>

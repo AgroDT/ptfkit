@@ -74,3 +74,27 @@ pub(crate) fn copy_shared_definition_fixture(root: &Path) {
 pub(crate) fn functions() -> Vec<crate::model::CompiledFunction> {
     crate::compile::functions(entries()).expect("test specifications compile")
 }
+
+pub(crate) fn execute_rust(root: &Path, source: &str) {
+    let path = root.join("generated.rs");
+    let executable = root.join(format!("generated{}", std::env::consts::EXE_SUFFIX));
+    fs::write(&path, source).unwrap();
+    let compiled = std::process::Command::new("rustc")
+        .args(["--edition=2024", "--deny=warnings"])
+        .arg(&path)
+        .arg("-o")
+        .arg(&executable)
+        .output()
+        .unwrap();
+    assert!(
+        compiled.status.success(),
+        "{}",
+        String::from_utf8_lossy(&compiled.stderr)
+    );
+    let executed = std::process::Command::new(&executable).output().unwrap();
+    assert!(
+        executed.status.success(),
+        "{}",
+        String::from_utf8_lossy(&executed.stderr)
+    );
+}

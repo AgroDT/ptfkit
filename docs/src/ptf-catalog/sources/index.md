@@ -36,6 +36,7 @@ Each page describes the source, scope, inputs, outputs, status, and limitations 
 | [Pidgeon (1972), available-water regressions for ferrallitic soils in Uganda.](./pidgeon1972.md) | Non-alluvial ferrallitic soils in Uganda, predominantly kaolinitic and possibly illitic | 17 |
 | [Puckett et al. (1985), Alabama Lower Coastal Plain Ultisols.](./puckett1985.md) | Lower Coastal Plain of Alabama, USA | 1 |
 | [Rawls et al. (1982), water-retention regressions for soils across the USA.](./rawls1982.md) | Agricultural soils from 32 states of the USA | 3 |
+| [Rawls and Brakensiek (1989), soil water retention and hydraulic-property estimation.](./rawls1989.md) | USA for the analyses underlying Tables III and IV. | 68 |
 | [Rawls et al. (2003), organic-carbon effects on soil water retention.](./rawls2003.md) | United States | 4 |
 | [Rudiyanto et al. (2021), neuroFX hydraulic parameters from saturation to dryness.](./rudiyanto2021.md) | — | 3 |
 | [Saxton et al. retention relationships parameterized by USDA CalcPTF.](./saxton1986.md) | United States | 1 |

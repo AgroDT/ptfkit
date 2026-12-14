@@ -1094,6 +1094,12 @@ functions:
             rust,
             snapbox::file!["fixtures/expected/record_lookup/source.rs"]
         );
+        crate::test_support::execute_rust(
+            &root,
+            &format!(
+                "{rust}\nfn main() {{\nassert_eq!(calc_ptf_record_lookup_expression(Texture::Sand, 4.0), 8.0);\nassert_eq!(calc_ptf_record_lookup_expression(Texture::Clay, 4.0), 12.0);\n}}\n"
+            ),
+        );
         let (c_headers, cpp_modules) = crate::targets::render_native_for_test(&compiled).unwrap();
         let c = &c_headers
             .iter()

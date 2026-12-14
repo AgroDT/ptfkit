@@ -211,15 +211,32 @@ fn module_tokens(
         }
         ResultBinding::Fields | ResultBinding::RecordVariable(_) => None,
     };
+    let mut referenced = referenced_variables(ir);
+    for (index, variable) in ir.variables.iter().enumerate() {
+        if specification
+            .outputs
+            .fields()
+            .iter()
+            .any(|field| field.name == variable.name)
+            || ir.result == ResultBinding::RecordVariable(index)
+        {
+            referenced.insert(index);
+        }
+    }
     let variables = ir
         .variables
         .iter()
+        .enumerate()
         .take(
             ir.variables.len()
                 - usize::from(terminal_output.is_some() || terminal_record.is_some()),
         )
-        .map(|variable| {
-            let name = format_ident!("{}", variable.name);
+        .map(|(index, variable)| {
+            let name = if referenced.contains(&index) {
+                format_ident!("{}", variable.name)
+            } else {
+                format_ident!("_{}", variable.name)
+            };
             match &variable.value {
                 VariableValue::Neural(_) | VariableValue::Qrf(_) => {
                     unreachable!("model functions use dedicated backends")
@@ -230,7 +247,8 @@ fn module_tokens(
                 }
                 VariableValue::RecordLookup(lookup) => {
                     let expression = record_lookup_tokens(lookup, &inputs, &ir.variables)?;
-                    Ok(quote!(let #name = #expression;))
+                    let output = format_ident!("{}", lookup.output.name);
+                    Ok(quote!(let #name: #output = #expression;))
                 }
                 VariableValue::Tree(tree) => {
                     let expression = tree_call_tokens(tree, &inputs, &ir.variables);
@@ -271,6 +289,51 @@ fn module_tokens(
 
         #tests
     })
+}
+
+fn referenced_variables(function: &semantic::Function) -> BTreeSet<usize> {
+    fn reference(value: Reference, used: &mut BTreeSet<usize>) {
+        if let Reference::Variable(index) = value {
+            used.insert(index);
+        }
+    }
+    fn expression(value: &Expr, used: &mut BTreeSet<usize>) {
+        match value {
+            Expr::Number(_) => {}
+            Expr::Reference(value) | Expr::Field { record: value, .. } => reference(*value, used),
+            Expr::Unary { operand, .. } => expression(operand, used),
+            Expr::Binary { left, right, .. } => {
+                expression(left, used);
+                expression(right, used);
+            }
+            Expr::Call { args, .. } => {
+                for arg in args {
+                    expression(arg, used);
+                }
+            }
+        }
+    }
+    let mut used = BTreeSet::new();
+    for variable in &function.variables {
+        match &variable.value {
+            VariableValue::Expression(value) => expression(value, &mut used),
+            VariableValue::RecordLookup(lookup) => reference(lookup.key, &mut used),
+            VariableValue::Tree(tree) => {
+                for argument in &tree.arguments {
+                    reference(*argument, &mut used);
+                }
+            }
+            VariableValue::Forest(forest) => {
+                for argument in &forest.arguments {
+                    reference(*argument, &mut used);
+                }
+            }
+            VariableValue::Neural(_) | VariableValue::Qrf(_) => {
+                unreachable!("model functions use dedicated backends")
+            }
+        }
+    }
+    used
 }
 
 fn enum_tokens(definition: &EnumDefinition) -> TokenStream {
@@ -1105,6 +1168,31 @@ mod tests {
     use crate::documentation::Returns;
     use crate::model::OutputField;
     use crate::semantic::{BinaryOp, Expr, MathFunction, Reference};
+
+    #[test]
+    fn unused_locals_compile_without_warnings_and_record_fields_remain_live() {
+        let root = crate::test_support::fixture_root("rust-unused-local");
+        let specification = include_str!("../fixtures/source.yaml").replace(
+            "variables: [{name: value, expr: x + y}]",
+            "variables: [{name: spare, expr: x * x}, {name: value, expr: x + y}]",
+        );
+        std::fs::write(root.join("specs/functions/example2026.yaml"), specification).unwrap();
+        let entries = crate::load_validated_specifications(&root).unwrap();
+        let functions = crate::compile::functions(entries).unwrap();
+        let rendered = render(&functions).unwrap();
+        let source = &rendered
+            .iter()
+            .find(|file| file.path == std::path::Path::new("example2026.rs"))
+            .unwrap()
+            .contents;
+        crate::test_support::execute_rust(
+            &root,
+            &format!(
+                "{source}\nfn main() {{\nassert_eq!(calc_ptf_example_scalar(3.0, 4.0), 7.0);\nlet result = calc_ptf_example_record(5.0);\nassert_eq!(result.first, 5.0);\nassert_eq!(result.second, 10.0);\n}}\n"
+            ),
+        );
+        std::fs::remove_dir_all(root).unwrap();
+    }
 
     #[test]
     fn crate_root_registers_every_source_once_without_shared_definitions() {

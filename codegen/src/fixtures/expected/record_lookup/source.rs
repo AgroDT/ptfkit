@@ -19,4 +19,4 @@ Test (2026)."]
 
 # Notes
 
-Prediction target: Test value."] # [cfg_attr (feature = "inline" , inline)] # [must_use] pub fn calc_ptf_record_lookup_expression (texture : Texture , x : f64) -> f64 { let parameters = texture . into () ; parameters . factor * x } # [cfg (test)] mod tests { use super :: * ; use crate :: test_support :: assert_close ; # [test] fn sand () { let result = calc_ptf_record_lookup_expression (Texture :: Sand , 1f64) ; assert_close (result , 2f64 , 0.001f64 , 0f64 , "volumetric_water_content" , "volume_fraction" , "registry") ; } }
+Prediction target: Test value."] # [cfg_attr (feature = "inline" , inline)] # [must_use] pub fn calc_ptf_record_lookup_expression (texture : Texture , x : f64) -> f64 { let parameters : Parameters = texture . into () ; parameters . factor * x } # [cfg (test)] mod tests { use super :: * ; use crate :: test_support :: assert_close ; # [test] fn sand () { let result = calc_ptf_record_lookup_expression (Texture :: Sand , 1f64) ; assert_close (result , 2f64 , 0.001f64 , 0f64 , "volumetric_water_content" , "volume_fraction" , "registry") ; } }
