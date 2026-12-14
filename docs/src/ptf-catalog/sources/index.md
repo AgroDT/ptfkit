@@ -46,6 +46,7 @@ Each page describes the source, scope, inputs, outputs, status, and limitations 
 | [Tomasella and Hodnett (1998), point-retention regressions for Amazonian soils.](./tomasella1998.md) | Brazilian Amazonia | 1 |
 | [Varallyai et al. (1982), water-retention parameter regressions for Hungarian soils.](./varallyai1982.md) | Hungary, mainly the Hungarian Plain | 4 |
 | [Vereecken et al. soil-moisture retention regressions for Belgian soils.](./vereecken1989.md) | Belgian territory north of the river axis Samber and Meuse | 2 |
+| [Gardner conductivity-parameter regressions for Belgian soil horizons.](./vereecken1990.md) | Belgium | 14 |
 | [Wang et al. (2012), surface loess across China's Loess Plateau.](./wang2012.md) | Surface soils across the entire Loess Plateau, China | 1 |
 | [Wang et al. (2022), random-forest PTFs for soil hydraulic-model parameters.](./wang2022.md) | — | 2 |
 | [Weber et al. (2020), compiled international soil hydraulic data.](./weber2020.md) | Portuguese, German, UNSODA, and Vereecken soil data collections | 1 |
