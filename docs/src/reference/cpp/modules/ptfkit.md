@@ -57,5 +57,6 @@ This umbrella module re-exports every public ptfkit module. Import an individual
 - [`ptfkit.weber2020`](weber2020.md) — Weber et al. (2020), compiled international soil hydraulic data.
 - [`ptfkit.weynants2009`](weynants2009.md) — Corrected Weynants et al. hydraulic-parameter pedotransfer function.
 - [`ptfkit.williams1992`](williams1992.md) — Williams et al. (1992) Campbell water-retention regressions and parameter table.
+- [`ptfkit.wosten1995`](wosten1995.md) — Class and continuous hydraulic pedotransfer functions for Dutch sandy soils.
 - [`ptfkit.wosten2001`](wosten2001.md) — Wösten et al. (2001), Staring Series hydraulic parameters for Dutch soils.
 - [`ptfkit.zhao2016`](zhao2016.md) — Saturated hydraulic conductivity PTFs for the Loess Plateau of China.

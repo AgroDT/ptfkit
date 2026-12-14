@@ -1,0 +1,595 @@
+source:
+  summary: Class and continuous hydraulic pedotransfer functions for Dutch sandy soils.
+  citation_apa: >-
+    Wösten, J. H. M., Finke, P. A., & Jansen, M. J. W. (1995). Comparison of
+    class and continuous pedotransfer functions to generate soil hydraulic
+    characteristics. Geoderma, 66(3-4), 227-237.
+  doi:
+    identifier: 10.1016/0016-7061(94)00079-P
+    url: https://doi.org/10.1016/0016-7061(94)00079-P
+scope:
+  territory: Netherlands; continuous regressions restricted to sandy soils in the northeastern Netherlands.
+  dataset: >-
+    Database of 620 measured soil hydraulic characteristics. Class functions
+    distinguish 18 texture classes for topsoils and 18 for subsoils; the cited
+    1994 Staring Series publishes fitted parameters for 30 of those 36 classes.
+    Comparison
+    simulations use 88 profiles representing a 115 km² cover-sand mapping unit.
+$defs:
+  Wosten1995Horizon:
+    type: enum
+    description: >-
+      Horizon categories in Sections 2.3-2.4, pp. 230-231. The paper identifies
+      topsoil with A horizons and subsoil with B and C horizons. Stolte,
+      Wesseling, and Wösten (1996), Table 1, p. 17, identify the corresponding
+      qualitative regression terms as 0/1 indicators.
+    values:
+      - {name: topsoil, value: topsoil, description: A horizon.}
+      - {name: subsoil, value: subsoil, description: B or C horizon.}
+  Wosten1995SoilClass:
+    type: enum
+    description: >-
+      The 30 classes with fitted parameters in Wösten, Veerman, and Stolte
+      (1994), Tables 1-2, pp. 18-20 (https://edepot.wur.nl/359376).
+      Canonical B and O codes identify topsoils and subsoils, respectively.
+      B5, B6, B13, B15, O7, and O18 have no published mean parameters and
+      are outside this lookup's domain.
+    values:
+      - {name: b1, value: B1, description: "Topsoil: 0-10% particles below 50 µm, 0-15% organic matter, M50 105-210 µm."}
+      - {name: b2, value: B2, description: "Topsoil: 10-18% particles below 50 µm, 0-15% organic matter, M50 105-210 µm."}
+      - {name: b3, value: B3, description: "Topsoil: 18-33% particles below 50 µm, 0-15% organic matter, M50 105-210 µm."}
+      - {name: b4, value: B4, description: "Topsoil: 33-50% particles below 50 µm, 0-15% organic matter, M50 105-210 µm."}
+      - {name: b7, value: B7, description: "Topsoil: 8-12% clay and 0-15% organic matter."}
+      - {name: b8, value: B8, description: "Topsoil: 12-18% clay and 0-15% organic matter."}
+      - {name: b9, value: B9, description: "Topsoil: 18-25% clay and 0-15% organic matter."}
+      - {name: b10, value: B10, description: "Topsoil: 25-35% clay and 0-15% organic matter."}
+      - {name: b11, value: B11, description: "Topsoil: 35-50% clay and 0-15% organic matter."}
+      - {name: b12, value: B12, description: "Topsoil: 50-100% clay and 0-15% organic matter."}
+      - {name: b14, value: B14, description: "Topsoil: 85-100% particles below 50 µm and 0-15% organic matter."}
+      - {name: b16, value: B16, description: "Topsoil: sandy peat and peat; 0-8% clay and 23-100% organic matter."}
+      - {name: b17, value: B17, description: "Topsoil: peaty clay; 8-100% clay and 16-45% organic matter."}
+      - {name: b18, value: B18, description: "Topsoil: clayey peat; 8-100% clay and 25-70% organic matter."}
+      - {name: o1, value: O1, description: "Subsoil: 0-10% particles below 50 µm, 0-3% organic matter, M50 105-210 µm."}
+      - {name: o2, value: O2, description: "Subsoil: 10-18% particles below 50 µm, 0-3% organic matter, M50 105-210 µm."}
+      - {name: o3, value: O3, description: "Subsoil: 18-33% particles below 50 µm, 0-3% organic matter, M50 105-210 µm."}
+      - {name: o4, value: O4, description: "Subsoil: 33-50% particles below 50 µm, 0-3% organic matter, M50 105-210 µm."}
+      - {name: o5, value: O5, description: "Subsoil: coarse sand; 0-3% organic matter and M50 210-2000 µm."}
+      - {name: o6, value: O6, description: "Subsoil: glacial till; 0-50% particles below 50 µm, 0-3% organic matter, M50 50-2000 µm."}
+      - {name: o8, value: O8, description: "Subsoil: 8-12% clay and 0-3% organic matter."}
+      - {name: o9, value: O9, description: "Subsoil: 12-18% clay and 0-3% organic matter."}
+      - {name: o10, value: O10, description: "Subsoil: 18-25% clay and 0-3% organic matter."}
+      - {name: o11, value: O11, description: "Subsoil: 25-35% clay and 0-3% organic matter."}
+      - {name: o12, value: O12, description: "Subsoil: 35-50% clay and 0-3% organic matter."}
+      - {name: o13, value: O13, description: "Subsoil: 50-100% clay and 0-3% organic matter."}
+      - {name: o14, value: O14, description: "Subsoil: 50-85% particles below 50 µm and 0-3% organic matter."}
+      - {name: o15, value: O15, description: "Subsoil: 85-100% particles below 50 µm and 0-3% organic matter."}
+      - {name: o16, value: O16, description: "Subsoil: oligotrophic peat; 35-100% organic matter."}
+      - {name: o17, value: O17, description: "Subsoil: mesotrophic and eutrophic peat; 35-100% organic matter."}
+  Wosten1995ClassParameters:
+    type: record
+    name: Wosten1995ClassParameters
+    fields:
+      - {name: theta_r, quantity: volumetric_water_content, symbol: theta_r, unit: volume_fraction, reported_unit: cm³.cm⁻³, domain: "0 <= value < theta_s", description: Fitted residual volumetric water content.}
+      - {name: theta_s, quantity: volumetric_water_content, symbol: theta_s, unit: volume_fraction, reported_unit: cm³.cm⁻³, domain: "theta_r < value <= 1", description: Fitted saturated volumetric water content.}
+      - {name: ks, quantity: saturated_hydraulic_conductivity, symbol: K_s, unit: centimeter_per_day, reported_unit: cm.d⁻¹, domain: value > 0, description: Fitted saturated hydraulic conductivity.}
+      - {name: alpha, quantity: van_genuchten_alpha, symbol: alpha, unit: inverse_centimeter, reported_unit: cm⁻¹, domain: value > 0, description: Fitted inverse pressure-head scale.}
+      - {name: conductivity_shape_parameter, quantity: conductivity_shape_parameter, symbol: l, unit: dimensionless, reported_unit: "-", domain: null, description: Fitted conductivity-curve shape parameter without the continuous sandy-soil bounds.}
+      - {name: n, quantity: van_genuchten_n, symbol: n, unit: dimensionless, reported_unit: "-", domain: value > 1, description: Fitted retention-curve shape parameter.}
+  class_parameters_by_soil_class:
+    type: lookup
+    input:
+      $ref: "#/$defs/Wosten1995SoilClass"
+    output:
+      $ref: "#/$defs/Wosten1995ClassParameters"
+    values:
+      - {key: b1, value: {theta_r: 0.01, theta_s: 0.43, ks: 17.46, alpha: 0.0249, conductivity_shape_parameter: -0.140, n: 1.507}}
+      - {key: b2, value: {theta_r: 0.02, theta_s: 0.43, ks: 9.65, alpha: 0.0227, conductivity_shape_parameter: -0.983, n: 1.548}}
+      - {key: b3, value: {theta_r: 0.01, theta_s: 0.45, ks: 17.81, alpha: 0.0152, conductivity_shape_parameter: -0.213, n: 1.412}}
+      - {key: b4, value: {theta_r: 0.01, theta_s: 0.42, ks: 54.80, alpha: 0.0163, conductivity_shape_parameter: 0.177, n: 1.559}}
+      - {key: b7, value: {theta_r: 0.00, theta_s: 0.40, ks: 14.07, alpha: 0.0194, conductivity_shape_parameter: -0.802, n: 1.250}}
+      - {key: b8, value: {theta_r: 0.00, theta_s: 0.43, ks: 2.25, alpha: 0.0096, conductivity_shape_parameter: -2.733, n: 1.284}}
+      - {key: b9, value: {theta_r: 0.00, theta_s: 0.43, ks: 1.54, alpha: 0.0065, conductivity_shape_parameter: -2.161, n: 1.325}}
+      - {key: b10, value: {theta_r: 0.01, theta_s: 0.42, ks: 1.17, alpha: 0.0118, conductivity_shape_parameter: -4.795, n: 1.224}}
+      - {key: b11, value: {theta_r: 0.00, theta_s: 0.60, ks: 5.26, alpha: 0.0243, conductivity_shape_parameter: -5.395, n: 1.111}}
+      - {key: b12, value: {theta_r: 0.00, theta_s: 0.55, ks: 15.46, alpha: 0.0532, conductivity_shape_parameter: -8.823, n: 1.081}}
+      - {key: b14, value: {theta_r: 0.01, theta_s: 0.42, ks: 0.80, alpha: 0.0051, conductivity_shape_parameter: 0.000, n: 1.305}}
+      - {key: b16, value: {theta_r: 0.00, theta_s: 0.73, ks: 13.44, alpha: 0.0134, conductivity_shape_parameter: 0.534, n: 1.320}}
+      - {key: b17, value: {theta_r: 0.00, theta_s: 0.72, ks: 4.46, alpha: 0.0180, conductivity_shape_parameter: -0.350, n: 1.140}}
+      - {key: b18, value: {theta_r: 0.00, theta_s: 0.77, ks: 6.67, alpha: 0.0197, conductivity_shape_parameter: -1.845, n: 1.154}}
+      - {key: o1, value: {theta_r: 0.01, theta_s: 0.36, ks: 13.21, alpha: 0.0224, conductivity_shape_parameter: 0.000, n: 2.167}}
+      - {key: o2, value: {theta_r: 0.02, theta_s: 0.38, ks: 15.56, alpha: 0.0214, conductivity_shape_parameter: 0.039, n: 2.075}}
+      - {key: o3, value: {theta_r: 0.01, theta_s: 0.34, ks: 18.30, alpha: 0.0211, conductivity_shape_parameter: -0.522, n: 1.564}}
+      - {key: o4, value: {theta_r: 0.00, theta_s: 0.36, ks: 53.10, alpha: 0.0216, conductivity_shape_parameter: -0.520, n: 1.540}}
+      - {key: o5, value: {theta_r: 0.01, theta_s: 0.32, ks: 43.55, alpha: 0.0597, conductivity_shape_parameter: 0.343, n: 2.059}}
+      - {key: o6, value: {theta_r: 0.00, theta_s: 0.41, ks: 5.48, alpha: 0.0291, conductivity_shape_parameter: -6.864, n: 1.152}}
+      - {key: o8, value: {theta_r: 0.00, theta_s: 0.47, ks: 9.08, alpha: 0.0136, conductivity_shape_parameter: -0.803, n: 1.342}}
+      - {key: o9, value: {theta_r: 0.00, theta_s: 0.46, ks: 2.23, alpha: 0.0094, conductivity_shape_parameter: -1.382, n: 1.400}}
+      - {key: o10, value: {theta_r: 0.00, theta_s: 0.49, ks: 2.22, alpha: 0.0107, conductivity_shape_parameter: -2.123, n: 1.280}}
+      - {key: o11, value: {theta_r: 0.00, theta_s: 0.42, ks: 13.79, alpha: 0.0191, conductivity_shape_parameter: -1.384, n: 1.152}}
+      - {key: o12, value: {theta_r: 0.00, theta_s: 0.56, ks: 1.14, alpha: 0.0095, conductivity_shape_parameter: -4.171, n: 1.159}}
+      - {key: o13, value: {theta_r: 0.00, theta_s: 0.57, ks: 3.32, alpha: 0.0171, conductivity_shape_parameter: -4.645, n: 1.110}}
+      - {key: o14, value: {theta_r: 0.00, theta_s: 0.38, ks: 0.36, alpha: 0.0025, conductivity_shape_parameter: 0.057, n: 1.686}}
+      - {key: o15, value: {theta_r: 0.01, theta_s: 0.41, ks: 3.70, alpha: 0.0071, conductivity_shape_parameter: 0.912, n: 1.298}}
+      - {key: o16, value: {theta_r: 0.00, theta_s: 0.89, ks: 1.07, alpha: 0.0103, conductivity_shape_parameter: -1.411, n: 1.376}}
+      - {key: o17, value: {theta_r: 0.00, theta_s: 0.86, ks: 2.75, alpha: 0.0127, conductivity_shape_parameter: -1.832, n: 1.274}}
+  Wosten1995HorizonIndicators:
+    type: record
+    name: Wosten1995HorizonIndicators
+    fields:
+      - {name: topsoil, quantity: soil_horizon_indicator, symbol: topsoil, unit: dimensionless, reported_unit: "1", domain: value is 0 or 1, description: One for an A horizon and zero for a B or C horizon.}
+      - {name: subsoil, quantity: soil_horizon_indicator, symbol: subsoil, unit: dimensionless, reported_unit: "1", domain: value is 0 or 1, description: One for a B or C horizon and zero for an A horizon.}
+  indicators_by_horizon:
+    type: lookup
+    input:
+      $ref: "#/$defs/Wosten1995Horizon"
+    output:
+      $ref: "#/$defs/Wosten1995HorizonIndicators"
+    values:
+      - {key: topsoil, value: {topsoil: 1, subsoil: 0}}
+      - {key: subsoil, value: {topsoil: 0, subsoil: 1}}
+  Wosten1995Parameters:
+    type: record
+    name: Wosten1995Parameters
+    fields:
+      - {name: theta_r, quantity: volumetric_water_content, symbol: theta_r, unit: volume_fraction, reported_unit: cm³.cm⁻³, domain: null, description: Residual volumetric water content fixed at 0.01 during parameterization.}
+      - {name: theta_s, quantity: volumetric_water_content, symbol: theta_s, unit: volume_fraction, reported_unit: cm³.cm⁻³, domain: null, description: Saturated volumetric water content predicted directly by regression.}
+      - {name: ks, quantity: saturated_hydraulic_conductivity, symbol: K_s, unit: centimeter_per_day, reported_unit: cm.d⁻¹, domain: value > 0, description: Saturated hydraulic conductivity after back-transformation.}
+      - {name: alpha, quantity: van_genuchten_alpha, symbol: alpha, unit: inverse_centimeter, reported_unit: cm⁻¹, domain: value > 0, description: Inverse pressure-head scale after back-transformation.}
+      - {name: n, quantity: van_genuchten_n, symbol: n, unit: dimensionless, reported_unit: dimensionless, domain: value > 1, description: Retention-curve shape parameter after back-transformation.}
+      - {name: conductivity_shape_parameter, quantity: conductivity_shape_parameter, symbol: l, unit: dimensionless, reported_unit: dimensionless, domain: -2 < value < 2, description: Conductivity-curve shape parameter after back-transformation.}
+functions:
+  - name: calc_ptf_wosten1995_class
+    status: implemented
+    public_api:
+      name: calc_ptf_wosten1995_class
+      result_class: Wosten1995ClassParameters
+      summary: Select the original Staring Series class parameters cited by the 1995 paper.
+    scope:
+      territory: Netherlands
+      prediction_target: Fitted hydraulic parameters for a published 1994 Staring Series soil class.
+      models:
+        h_theta: van Genuchten water-retention model
+        k_h: van Genuchten hydraulic-conductivity model with fitted l
+    inputs:
+      - name: soil_class
+        $ref: "#/$defs/Wosten1995SoilClass"
+    outputs:
+      $ref: "#/$defs/Wosten1995ClassParameters"
+    verification_cases:
+      - id: table_2_b1
+        kind: published
+        inputs: {soil_class: b1}
+        expected: {theta_r: 0.01, theta_s: 0.43, ks: 17.46, alpha: 0.0249, conductivity_shape_parameter: -0.140, n: 1.507}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B1 row; https://edepot.wur.nl/359376"
+      - id: table_2_b2
+        kind: published
+        inputs: {soil_class: b2}
+        expected: {theta_r: 0.02, theta_s: 0.43, ks: 9.65, alpha: 0.0227, conductivity_shape_parameter: -0.983, n: 1.548}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B2 row; https://edepot.wur.nl/359376"
+      - id: table_2_b3
+        kind: published
+        inputs: {soil_class: b3}
+        expected: {theta_r: 0.01, theta_s: 0.45, ks: 17.81, alpha: 0.0152, conductivity_shape_parameter: -0.213, n: 1.412}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B3 row; https://edepot.wur.nl/359376"
+      - id: table_2_b4
+        kind: published
+        inputs: {soil_class: b4}
+        expected: {theta_r: 0.01, theta_s: 0.42, ks: 54.80, alpha: 0.0163, conductivity_shape_parameter: 0.177, n: 1.559}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B4 row; https://edepot.wur.nl/359376"
+      - id: table_2_b7
+        kind: published
+        inputs: {soil_class: b7}
+        expected: {theta_r: 0.00, theta_s: 0.40, ks: 14.07, alpha: 0.0194, conductivity_shape_parameter: -0.802, n: 1.250}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B7 row; https://edepot.wur.nl/359376"
+      - id: table_2_b8
+        kind: published
+        inputs: {soil_class: b8}
+        expected: {theta_r: 0.00, theta_s: 0.43, ks: 2.25, alpha: 0.0096, conductivity_shape_parameter: -2.733, n: 1.284}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B8 row; https://edepot.wur.nl/359376"
+      - id: table_2_b9
+        kind: published
+        inputs: {soil_class: b9}
+        expected: {theta_r: 0.00, theta_s: 0.43, ks: 1.54, alpha: 0.0065, conductivity_shape_parameter: -2.161, n: 1.325}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B9 row; https://edepot.wur.nl/359376"
+      - id: table_2_b10
+        kind: published
+        inputs: {soil_class: b10}
+        expected: {theta_r: 0.01, theta_s: 0.42, ks: 1.17, alpha: 0.0118, conductivity_shape_parameter: -4.795, n: 1.224}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B10 row; https://edepot.wur.nl/359376"
+      - id: table_2_b11
+        kind: published
+        inputs: {soil_class: b11}
+        expected: {theta_r: 0.00, theta_s: 0.60, ks: 5.26, alpha: 0.0243, conductivity_shape_parameter: -5.395, n: 1.111}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B11 row; https://edepot.wur.nl/359376"
+      - id: table_2_b12
+        kind: published
+        inputs: {soil_class: b12}
+        expected: {theta_r: 0.00, theta_s: 0.55, ks: 15.46, alpha: 0.0532, conductivity_shape_parameter: -8.823, n: 1.081}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B12 row; https://edepot.wur.nl/359376"
+      - id: table_2_b14
+        kind: published
+        inputs: {soil_class: b14}
+        expected: {theta_r: 0.01, theta_s: 0.42, ks: 0.80, alpha: 0.0051, conductivity_shape_parameter: 0.000, n: 1.305}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B14 row; https://edepot.wur.nl/359376"
+      - id: table_2_b16
+        kind: published
+        inputs: {soil_class: b16}
+        expected: {theta_r: 0.00, theta_s: 0.73, ks: 13.44, alpha: 0.0134, conductivity_shape_parameter: 0.534, n: 1.320}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B16 row; https://edepot.wur.nl/359376"
+      - id: table_2_b17
+        kind: published
+        inputs: {soil_class: b17}
+        expected: {theta_r: 0.00, theta_s: 0.72, ks: 4.46, alpha: 0.0180, conductivity_shape_parameter: -0.350, n: 1.140}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B17 row; https://edepot.wur.nl/359376"
+      - id: table_2_b18
+        kind: published
+        inputs: {soil_class: b18}
+        expected: {theta_r: 0.00, theta_s: 0.77, ks: 6.67, alpha: 0.0197, conductivity_shape_parameter: -1.845, n: 1.154}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, B18 row; https://edepot.wur.nl/359376"
+      - id: table_2_o1
+        kind: published
+        inputs: {soil_class: o1}
+        expected: {theta_r: 0.01, theta_s: 0.36, ks: 13.21, alpha: 0.0224, conductivity_shape_parameter: 0.000, n: 2.167}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O1 row; https://edepot.wur.nl/359376"
+      - id: table_2_o2
+        kind: published
+        inputs: {soil_class: o2}
+        expected: {theta_r: 0.02, theta_s: 0.38, ks: 15.56, alpha: 0.0214, conductivity_shape_parameter: 0.039, n: 2.075}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O2 row; https://edepot.wur.nl/359376"
+      - id: table_2_o3
+        kind: published
+        inputs: {soil_class: o3}
+        expected: {theta_r: 0.01, theta_s: 0.34, ks: 18.30, alpha: 0.0211, conductivity_shape_parameter: -0.522, n: 1.564}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O3 row; https://edepot.wur.nl/359376"
+      - id: table_2_o4
+        kind: published
+        inputs: {soil_class: o4}
+        expected: {theta_r: 0.00, theta_s: 0.36, ks: 53.10, alpha: 0.0216, conductivity_shape_parameter: -0.520, n: 1.540}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O4 row; https://edepot.wur.nl/359376"
+      - id: table_2_o5
+        kind: published
+        inputs: {soil_class: o5}
+        expected: {theta_r: 0.01, theta_s: 0.32, ks: 43.55, alpha: 0.0597, conductivity_shape_parameter: 0.343, n: 2.059}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O5 row; https://edepot.wur.nl/359376"
+      - id: table_2_o6
+        kind: published
+        inputs: {soil_class: o6}
+        expected: {theta_r: 0.00, theta_s: 0.41, ks: 5.48, alpha: 0.0291, conductivity_shape_parameter: -6.864, n: 1.152}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O6 row; https://edepot.wur.nl/359376"
+      - id: table_2_o8
+        kind: published
+        inputs: {soil_class: o8}
+        expected: {theta_r: 0.00, theta_s: 0.47, ks: 9.08, alpha: 0.0136, conductivity_shape_parameter: -0.803, n: 1.342}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O8 row; https://edepot.wur.nl/359376"
+      - id: table_2_o9
+        kind: published
+        inputs: {soil_class: o9}
+        expected: {theta_r: 0.00, theta_s: 0.46, ks: 2.23, alpha: 0.0094, conductivity_shape_parameter: -1.382, n: 1.400}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O9 row; https://edepot.wur.nl/359376"
+      - id: table_2_o10
+        kind: published
+        inputs: {soil_class: o10}
+        expected: {theta_r: 0.00, theta_s: 0.49, ks: 2.22, alpha: 0.0107, conductivity_shape_parameter: -2.123, n: 1.280}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O10 row; https://edepot.wur.nl/359376"
+      - id: table_2_o11
+        kind: published
+        inputs: {soil_class: o11}
+        expected: {theta_r: 0.00, theta_s: 0.42, ks: 13.79, alpha: 0.0191, conductivity_shape_parameter: -1.384, n: 1.152}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O11 row; https://edepot.wur.nl/359376"
+      - id: table_2_o12
+        kind: published
+        inputs: {soil_class: o12}
+        expected: {theta_r: 0.00, theta_s: 0.56, ks: 1.14, alpha: 0.0095, conductivity_shape_parameter: -4.171, n: 1.159}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O12 row; https://edepot.wur.nl/359376"
+      - id: table_2_o13
+        kind: published
+        inputs: {soil_class: o13}
+        expected: {theta_r: 0.00, theta_s: 0.57, ks: 3.32, alpha: 0.0171, conductivity_shape_parameter: -4.645, n: 1.110}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O13 row; https://edepot.wur.nl/359376"
+      - id: table_2_o14
+        kind: published
+        inputs: {soil_class: o14}
+        expected: {theta_r: 0.00, theta_s: 0.38, ks: 0.36, alpha: 0.0025, conductivity_shape_parameter: 0.057, n: 1.686}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O14 row; https://edepot.wur.nl/359376"
+      - id: table_2_o15
+        kind: published
+        inputs: {soil_class: o15}
+        expected: {theta_r: 0.01, theta_s: 0.41, ks: 3.70, alpha: 0.0071, conductivity_shape_parameter: 0.912, n: 1.298}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O15 row; https://edepot.wur.nl/359376"
+      - id: table_2_o16
+        kind: published
+        inputs: {soil_class: o16}
+        expected: {theta_r: 0.00, theta_s: 0.89, ks: 1.07, alpha: 0.0103, conductivity_shape_parameter: -1.411, n: 1.376}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O16 row; https://edepot.wur.nl/359376"
+      - id: table_2_o17
+        kind: published
+        inputs: {soil_class: o17}
+        expected: {theta_r: 0.00, theta_s: 0.86, ks: 2.75, alpha: 0.0127, conductivity_shape_parameter: -1.832, n: 1.274}
+        source_location: "Wösten, Veerman, and Stolte (1994), Table 2, p. 20, O17 row; https://edepot.wur.nl/359376"
+    edge_cases: []
+    documentation:
+      notes:
+        - The class coefficients are from the 1994 report cited by Wösten et al. (1995), not the revised 2001 Staring Series.
+        - Selection uses an existing class identifier; the function does not infer a class from continuous predictors.
+        - Output units follow Figure 1 and Section 2.3 of the 1995 paper; Table 2 of the 1994 report uses numerically equivalent cm³/cm³, cm/d, and 1/cm.
+      warnings:
+        - Six source-defined classes lack sufficient measurements and have no fitted parameter row; this API accepts only the 30 published classes.
+        - These are class means for regional applications; the 1994 report cautions against local precision and extrapolation outside Dutch soils.
+    implementation:
+      variables:
+        - name: parameters
+          lookup:
+            table:
+              $ref: "#/$defs/class_parameters_by_soil_class"
+            key: soil_class
+
+  - name: calc_ptf_wosten1995_continuous
+    status: implemented
+    public_api:
+      name: calc_ptf_wosten1995_continuous
+      result_class: Wosten1995Parameters
+      summary: Predict hydraulic model parameters for sandy soils from basic soil properties.
+    scope:
+      prediction_target: Residual and saturated water contents, saturated conductivity, alpha, n, and l.
+      models:
+        h_theta: van Genuchten water-retention model
+        k_h: van Genuchten hydraulic-conductivity model with fitted l
+    inputs:
+      - name: cs
+        symbol: CS
+        unit: "%"
+        domain: value > 0
+        description: Percent clay plus silt, particles smaller than 50 µm; positive for logarithms and reciprocals.
+      - name: om
+        symbol: OM
+        unit: "%"
+        domain: value > 0
+        description: Percent organic matter; positive for logarithms and reciprocals.
+      - name: d
+        symbol: D
+        unit: g/cm³
+        domain: value > 0
+        description: Bulk density; the unit is specified in Wösten (1997), Report 563, Table 1, p. 18.
+      - name: m50
+        symbol: M50
+        unit: µm
+        domain: value > 0
+        description: Median sand particle size; the unit is specified in Wösten (1997), Report 563, Table 1, p. 18.
+      - name: horizon
+        $ref: "#/$defs/Wosten1995Horizon"
+    outputs:
+      $ref: "#/$defs/Wosten1995Parameters"
+    verification_cases:
+      - id: typical_sandy_topsoil
+        kind: calculated
+        inputs: {cs: 10, om: 2, d: 1.5, m50: 160, horizon: topsoil}
+        expected: {theta_r: 0.01, theta_s: 0.39469675341465477, ks: 66.51262299526074, alpha: 0.016607300905538785, n: 1.5477000342222147, conductivity_shape_parameter: -0.1140760487096344}
+        rationale: >-
+          Expert-selected mineral sandy soil with 90% particles at or above 50 µm,
+          2% organic matter, bulk density 1.5 g/cm³, and median sand size 160 µm.
+          All logarithm and reciprocal arguments are positive. The topsoil case
+          uses topsoil = 1 and subsoil = 0. Expected values were calculated in
+          Python with math.log and math.exp by direct substitution into the five
+          regressions on p. 232 and algebraic inversion of the p. 231 transforms.
+          These values do not quantify predictive accuracy.
+        source_location: >-
+          Wösten et al. (1995), Section 2.4, pp. 231-232; Wösten (1997),
+          Report 563, Table 1, p. 18, https://edepot.wur.nl/299664, for units
+          and indicator semantics.
+      - id: typical_sandy_subsoil
+        kind: calculated
+        inputs: {cs: 10, om: 2, d: 1.5, m50: 160, horizon: subsoil}
+        expected: {theta_r: 0.01, theta_s: 0.39469675341465477, ks: 66.51262299526074, alpha: 0.024651614918048608, n: 1.5477000342222147, conductivity_shape_parameter: 0.45091785682611846}
+        rationale: >-
+          The same physically valid selected sandy-soil composition and density,
+          evaluated as a B or C horizon with topsoil = 0 and subsoil = 1. Direct
+          Python calculation follows the original 1995 subsoil term in l*, not
+          the different topsoil term in later restatements. Together with the
+          topsoil case this covers both categorical selections.
+        source_location: >-
+          Wösten et al. (1995), Section 2.4, pp. 231-232; Wösten (1997),
+          Report 563, Table 1, p. 18, https://edepot.wur.nl/299664, for units
+          and indicator semantics.
+    edge_cases: []
+    documentation:
+      notes:
+        - Regression equations and transformations are published in Section 2.4, pp. 231-232.
+        - The residual water content was fixed at 0.01 during parameterization (Section 2.3, p. 231).
+        - D and M50 units and 0/1 horizon-indicator semantics are supplied by the author's 1997 Report 563, Table 1, p. 18 (https://edepot.wur.nl/299664).
+      warnings:
+        - The paper restricts these continuous regressions to sandy soils and does not provide fitted predictor ranges.
+        - The l* regression retains the subsoil term printed in 1995; later reports print topsoil with the same coefficient and are not substituted for this version.
+    implementation:
+      variables:
+        - name: indicators
+          lookup:
+            table:
+              $ref: "#/$defs/indicators_by_horizon"
+            key: horizon
+        - {name: ln_cs, expr: "ln(cs)"}
+        - {name: ln_om, expr: "ln(om)"}
+        - {name: ln_m50, expr: "ln(m50)"}
+        - {name: inverse_cs, expr: "1 / cs"}
+        - {name: inverse_om, expr: "1 / om"}
+        - {name: inverse_d, expr: "1 / d"}
+        - {name: inverse_m50, expr: "1 / m50"}
+        - {name: om_squared, expr: "om ^ 2"}
+        - {name: d_squared, expr: "d ^ 2"}
+        - {name: d_cs, expr: "d * cs"}
+        - {name: ks_star, expr: "9.5 - 1.471 * d_squared - 0.688 * om + 0.0369 * om_squared - 0.332 * ln_cs"}
+        - {name: alpha_star, expr: "146.9 - 0.0832 * om - 0.395 * indicators.topsoil - 102.1 * d + 22.61 * d_squared - 70.6 * inverse_d - 1.872 * inverse_cs - 0.3931 * ln_cs"}
+        - {name: n_star, expr: "1092 + 0.0957 * cs + 1.336 * m50 - 13229 * inverse_m50 - 0.001203 * m50 ^ 2 - 234.6 * ln_m50 - 2.67 * inverse_d - 0.115 * inverse_om - 0.4129 * ln_om - 0.0721 * d_cs"}
+        - {name: l_star, expr: "0.797 - 0.591 * om + 0.0677 * om_squared + 0.573 * indicators.subsoil"}
+        - {name: exp_l_star, expr: "exp(l_star)"}
+        - {name: theta_r, expr: "0.01"}
+        - {name: theta_s, expr: "-13.6 - 0.01533 * cs + 0.0000836 * cs ^ 2 - 0.0973 * inverse_cs + 0.708 * inverse_d - 0.00703 * m50 + 225.3 * inverse_m50 + 2.614 * ln_m50 + 0.0084 * inverse_om + 0.02256 * ln_om + 0.00718 * d_cs"}
+        - {name: ks, expr: "exp(ks_star)"}
+        - {name: alpha, expr: "exp(alpha_star)"}
+        - {name: n, expr: "1 + exp(n_star)"}
+        - {name: conductivity_shape_parameter, expr: "2 * (exp_l_star - 1) / (exp_l_star + 1)"}
+
+  - name: calc_ptf_wosten1995_hydraulic
+    status: implemented
+    public_api:
+      name: calc_ptf_wosten1995_hydraulic
+      result_class: Wosten1995HydraulicResult
+      summary: Evaluate the published water-retention and conductivity equations from supplied parameters.
+    scope:
+      prediction_target: Volumetric water content and hydraulic conductivity at a supplied soil pressure head.
+      models:
+        h_theta: van Genuchten model with m = 1 - 1 / n
+        k_h: van Genuchten hydraulic-conductivity equation in Section 2.3, p. 231
+    inputs:
+      - {name: theta_r, symbol: theta_r, unit: cm³.cm⁻³, domain: "0 <= value < theta_s", description: Residual volumetric water content.}
+      - {name: theta_s, symbol: theta_s, unit: cm³.cm⁻³, domain: "theta_r < value <= 1", description: Saturated volumetric water content.}
+      - {name: ks, symbol: K_s, unit: cm.d⁻¹, domain: value > 0, description: Saturated hydraulic conductivity.}
+      - {name: alpha, symbol: alpha, unit: cm⁻¹, domain: value > 0, description: Inverse pressure-head scale.}
+      - {name: n, symbol: n, unit: dimensionless, domain: value > 1, description: Retention-curve shape parameter.}
+      - {name: conductivity_shape_parameter, symbol: l, unit: dimensionless, domain: null, description: Hydraulic-conductivity shape parameter.}
+      - {name: h, symbol: h, unit: cm, domain: value <= 0, description: Soil water pressure head in the unsaturated range or at saturation.}
+    outputs:
+      type: record
+      name: Wosten1995HydraulicResult
+      fields:
+        - {name: water_content, quantity: volumetric_water_content, symbol: theta, unit: volume_fraction, reported_unit: cm³.cm⁻³, domain: theta_r <= value <= theta_s, description: Volumetric water content at the supplied pressure head.}
+        - {name: conductivity, quantity: unsaturated_hydraulic_conductivity, symbol: K, unit: centimeter_per_day, reported_unit: cm.d⁻¹, domain: value >= 0, description: Hydraulic conductivity at the supplied pressure head.}
+    verification_cases:
+      - id: typical_sandy_soil_hundred_cm
+        kind: calculated
+        inputs: {theta_r: 0.01, theta_s: 0.40, ks: 10, alpha: 0.02, n: 1.5, conductivity_shape_parameter: 0.5, h: -100}
+        expected: {water_content: 0.25930126306744067, conductivity: 0.07366329169977394}
+        rationale: >-
+          Expert-selected physically valid hydraulic parameters for a typical
+          sandy soil, with the source-fixed residual water content and interior
+          pressure head. Calculated in Python from the published equations using
+          effective saturation S = (1 + abs(alpha*h)^n)^(-(1-1/n)), then
+          theta = theta_r + (theta_s-theta_r)*S and
+          K = ks*S^l*(1-(1-S^(1/(1-1/n)))^(1-1/n))^2.
+        source_location: Section 2.3, p. 231; Figure 1, p. 230, for units.
+      - id: typical_sandy_soil_three_hundred_cm
+        kind: calculated
+        inputs: {theta_r: 0.01, theta_s: 0.40, ks: 10, alpha: 0.02, n: 1.5, conductivity_shape_parameter: 0.5, h: -300}
+        expected: {water_content: 0.16576132103723673, conductivity: 0.002976764076327871}
+        rationale: >-
+          The same physically valid selected parameters at a drier pressure head,
+          checking the decline in water content and conductivity while keeping
+          conductivity above the registry absolute tolerance. Expected values
+          were calculated in Python using the effective-saturation evaluation
+          described in typical_sandy_soil_hundred_cm.
+        source_location: Section 2.3, p. 231.
+      - id: saturation_limit
+        kind: calculated
+        inputs: {theta_r: 0.01, theta_s: 0.40, ks: 10, alpha: 0.02, n: 1.5, conductivity_shape_parameter: 0.5, h: 0}
+        expected: {water_content: 0.40, conductivity: 10}
+        rationale: >-
+          The same selected parameters at zero pressure head. Direct substitution
+          in the published equations yields theta_s and K_s, checking the
+          saturation endpoint without any extrapolated saturated-soil branch.
+        source_location: Section 2.3, p. 231.
+    edge_cases: []
+    documentation:
+      notes:
+        - This function evaluates the hydraulic equations from supplied parameters; it does not apply the continuous regressions.
+        - Figure 1 reports water content in cm³.cm⁻³ and conductivity in cm.d⁻¹; Section 2.3 specifies alpha in cm⁻¹ and n and l as dimensionless.
+      warnings: []
+    implementation:
+      variables:
+        - {name: m, expr: "1 - 1 / n"}
+        - {name: ah, expr: "abs(alpha * h)"}
+        - {name: head_factor, expr: "1 + ah ^ n"}
+        - {name: retention_factor, expr: "head_factor ^ m"}
+        - {name: water_content, expr: "theta_r + (theta_s - theta_r) / retention_factor"}
+        - {name: conductivity, expr: "ks * (retention_factor - ah ^ (n - 1)) ^ 2 / head_factor ^ (m * (conductivity_shape_parameter + 2))"}
+scientific_notes: |
+  ## Supported models
+
+  - Sections 2.3-2.4, pp. 230-232, describe class means and continuous sandy-soil
+    regressions. The hydraulic evaluator implements the two analytical equations
+    printed on p. 231, separately from parameter prediction.
+  - The class lookup returns the 30 rows in Table 2 of the 1994 Staring Series
+    report cited by the 1995 paper. It does not construct unavailable class means.
+  - The study compares simulations, not measured functional outcomes. Table 1
+    contains aggregate simulation results, not PTF predictor-output examples.
+    There are no complete regression predictor-output pairs in the supplied
+    article; its continuous and hydraulic cases are calculated. The class cases
+    are published rows of the cited 1994 parameter table.
+
+  ## Supporting references and resolved blockers
+
+  - Wösten, J. H. M., Veerman, G. J., & Stolte, J. (1994). Waterretentie- en
+    doorlatendheidskarakteristieken van boven- en ondergronden in Nederland:
+    de Staringreeks. Vernieuwde uitgave 1994. Technisch Document 18.
+    https://edepot.wur.nl/359376
+    Table 1, pp. 18-19 (PDF pp. 14-15), identifies the soil classes and their
+    texture, organic-matter, and sand-size ranges. Table 2, p. 20 (PDF p. 16),
+    supplies every fitted parameter used by the class lookup. It contains 14
+    topsoil and 16 subsoil rows. B5, B6, B13, B15, O7, and O18 are marked as
+    lacking sufficient measurements; excluding them preserves the published
+    availability rather than substituting the 2001 revision.
+  - Wösten, J. H. M. (1997). Bodemkundige vertaalfuncties bij SC-DLO:
+    State of the art. Rapport 563. https://edepot.wur.nl/299664
+    Table 1, p. 18 (PDF p. 15), restates the sandy-soil regressions, defines D
+    in g.cm⁻³ and M50 in µm, and identifies topsoil/subsoil as qualitative 0/1
+    variables. These definitions supply the missing input-unit and coding
+    evidence. The horizon indicator is one when the named category is present
+    and zero otherwise. The A versus B/C meanings come from the 1995 paper.
+  - Stolte, J., Wesseling, J. G., & Wösten, J. H. M. (1996). Pedotransfer
+    functions for hydraulic and thermal properties of soil and the tool HERCULES.
+    Report 126. https://edepot.wur.nl/362599
+    Table 1, p. 17 (PDF p. 12), also defines the qualitative variables as 0/1;
+    p. 18 and the example on p. 31 confirm the density unit.
+  - The publisher record verifies the article DOI and issue numbers:
+    https://www.sciencedirect.com/science/article/pii/001670619400079P
+
+  ## Review decisions
+
+  - Equations and superscripts were checked against rendered pp. 231-232,
+    including the reciprocal D term in theta_s and the positive final
+    D × CS term. The continuous implementation retains the 1995 coefficients.
+    The printed 13,229 in n* is a thousands-separated 13229, corroborated by
+    the same coefficient printed without a separator in the author's 1997
+    Report 563, Table 1.
+  - Version difference in l*: the 1995 paper, p. 232, prints a subsoil term.
+    The 1996 and 1997 reports instead print topsoil with the same coefficient.
+    This specification implements the 1995 equation as printed. Later sources
+    establish missing units and indicator semantics; they are not treated as
+    an erratum changing that equation. No claim is made that the variants are
+    equivalent or that an author correction has been located.
+  - Residual water content: the 1995 article states that theta_r was fixed at
+    0.01 during parameterization. The continuous function uses that value.
+    Table 2 of the cited 1994 report publishes class-specific residual values,
+    including 0.00 and 0.02. The class lookup returns those exact table rows;
+    it does not force the article's fitting statement onto the published table.
+    The hydraulic evaluator accepts theta_r explicitly for either use.
+  - Figure 1, p. 230, supplies the literal water-content and conductivity units.
+    User-approved aliases cm³.cm⁻³ and cm.d⁻¹ preserve values and existing
+    quantity-unit tolerances. Class outputs use this main-article notation;
+    the 1994 table's cm³/cm³, cm/d, and 1/cm represent identical numerical
+    scales. The registry entry soil_horizon_indicator and its dimensionless
+    absolute tolerance of 0.001 were separately approved by the user.
+    Regression R² values are not implementation tolerances.
+  - The user approved conductivity_shape_parameter as the API and implementation
+    name for source symbol l, matching wosten2001 and the existing quantity
+    registry. This avoids Python Ruff E741 without changing numeric values.
+  - Identifiers for the declared inputs, output fields, enum members, and local
+    variables were checked against Python, Rust, C11, and C++23 reserved words;
+    none collides. Source symbols remain distinct from descriptive API names.
+
+  ## Documented limitations
+
+  - The continuous equations apply to sandy soils in the northeastern
+    Netherlands. Loamy and clayey soils would require different predictors and
+    constraints; their equations are not published here (p. 232).
+  - Predictor calibration ranges are not given in the 1995 article. Positive domains on CS, OM,
+    D, and M50 describe mathematical requirements, not measured applicability
+    limits. No clipping or out-of-domain fallback is specified.
+  - The 1994 class report cautions that regional means are too general for
+    detailed local applications, that conductivity near saturation can be
+    underestimated in structured soils, and that use outside Dutch soils is
+    extrapolation. Class means have no fitted predictors for the six omitted
+    classes; those classes are outside this lookup's domain.
+
+  ## Blockers
+
+  - None for the three declared functions. Source-version differences and
+    unavailable class means are preserved explicitly above.
