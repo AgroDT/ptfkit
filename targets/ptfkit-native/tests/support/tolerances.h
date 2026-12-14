@@ -177,6 +177,9 @@ static const ptfkit_test_tolerance SORPTIVITY_CENTIMETER_PER_SQUARE_ROOT_MINUTE 
 static const ptfkit_test_tolerance TILLAGE_POROSITY_RATIO_DIMENSIONLESS = {
     0.001, 0.0, "tillage_porosity_ratio", "dimensionless", "registry"};
 
+static const ptfkit_test_tolerance UNSATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY = {
+    0.0001, 0.01, "unsaturated_hydraulic_conductivity", "centimeter_per_day", "registry"};
+
 static const ptfkit_test_tolerance UNSATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR = {
     0.0001, 0.01, "unsaturated_hydraulic_conductivity", "millimeter_per_hour", "registry"};
 

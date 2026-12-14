@@ -314,6 +314,9 @@ calc_ptf_williams1992_function_6: ufunc
 calc_ptf_williams1992_function_7: ufunc
 calc_ptf_williams1992_function_8: ufunc
 calc_ptf_williams1992_table5: ufunc
+calc_ptf_wosten1995_class: ufunc
+calc_ptf_wosten1995_continuous: ufunc
+calc_ptf_wosten1995_hydraulic: ufunc
 calc_ptf_wosten2001_class_parameters: ufunc
 calc_ptf_wosten2001_hydraulic: ufunc
 calc_ptf_wosten2001_loam_clay_table5: ufunc

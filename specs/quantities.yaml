@@ -303,6 +303,15 @@ field_texture_class_code:
         Project-default numerical resolution for preserving exact integer
         field-texture class codes used within published equations.
 
+soil_horizon_indicator:
+  description: Numeric zero-or-one indicator identifying membership in a soil-horizon category.
+  units:
+    dimensionless:
+      absolute: 0.001
+      rationale: >-
+        User-reviewed numerical resolution for categorical horizon indicators,
+        analogous to field_texture_class_code and soil_structure_class_code.
+
 soil_structure_class_code:
   description: Numeric code assigned to a source-defined soil-structure class.
   units:

@@ -44,6 +44,7 @@ mod wang2022;
 mod weber2020;
 mod weynants2009;
 mod williams1992;
+mod wosten1995;
 mod wosten2001;
 mod zhang2017;
 mod zhao2016;
@@ -649,6 +650,14 @@ pub(super) const SUITES: &[Suite] = &[
             function!(williams1992::calc_ptf_williams1992_function_7),
             function!(williams1992::calc_ptf_williams1992_function_8),
             function!(williams1992::calc_ptf_williams1992_table5),
+        ],
+    },
+    Suite {
+        file: "wosten1995.yaml",
+        functions: &[
+            function!(wosten1995::calc_ptf_wosten1995_class),
+            function!(wosten1995::calc_ptf_wosten1995_continuous),
+            function!(wosten1995::calc_ptf_wosten1995_hydraulic),
         ],
     },
     Suite {
