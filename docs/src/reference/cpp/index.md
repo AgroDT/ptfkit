@@ -53,6 +53,7 @@ ptfkit's C++ API is organized around C++23 modules.
 - [`ptfkit.tomasella1998`](modules/tomasella1998.md) — Tomasella and Hodnett (1998), point-retention regressions for Amazonian soils.
 - [`ptfkit.varallyai1982`](modules/varallyai1982.md) — Varallyai et al. (1982), water-retention parameter regressions for Hungarian soils.
 - [`ptfkit.vereecken1989`](modules/vereecken1989.md) — Vereecken et al. soil-moisture retention regressions for Belgian soils.
+- [`ptfkit.vereecken1990`](modules/vereecken1990.md) — Gardner conductivity-parameter regressions for Belgian soil horizons.
 - [`ptfkit.wang2012`](modules/wang2012.md) — Wang et al. (2012), surface loess across China's Loess Plateau.
 - [`ptfkit.wang2022`](modules/wang2022.md) — Wang et al. (2022), random-forest PTFs for soil hydraulic-model parameters.
 - [`ptfkit.weber2020`](modules/weber2020.md) — Weber et al. (2020), compiled international soil hydraulic data.

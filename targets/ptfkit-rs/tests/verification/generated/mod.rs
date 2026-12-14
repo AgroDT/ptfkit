@@ -38,6 +38,7 @@ mod tiwary2014;
 mod tomasella1998;
 mod varallyai1982;
 mod vereecken1989;
+mod vereecken1990;
 mod wang2012;
 mod wang2022;
 mod weber2020;
@@ -603,6 +604,18 @@ pub(super) const SUITES: &[Suite] = &[
         functions: &[
             function!(vereecken1989::calc_ptf_vereecken1989),
             function!(vereecken1989::calc_ptf_vereecken1989_detailed),
+        ],
+    },
+    Suite {
+        file: "vereecken1990.yaml",
+        functions: &[
+            function!(vereecken1990::calc_ptf_vereecken1990_level1_log_b),
+            function!(vereecken1990::calc_ptf_vereecken1990_level1_n),
+            function!(vereecken1990::calc_ptf_vereecken1990_level1_n_cross_validation_a),
+            function!(vereecken1990::calc_ptf_vereecken1990_level1_n_cross_validation_b),
+            function!(vereecken1990::calc_ptf_vereecken1990_level3_log_b),
+            function!(vereecken1990::calc_ptf_vereecken1990_level3_log_b_cross_validation_a),
+            function!(vereecken1990::calc_ptf_vereecken1990_level3_log_b_cross_validation_b),
         ],
     },
     Suite {

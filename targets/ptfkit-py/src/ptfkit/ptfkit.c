@@ -41,6 +41,7 @@
 #include "tomasella1998.c"
 #include "varallyai1982.c"
 #include "vereecken1989.c"
+#include "vereecken1990.c"
 #include "wang2012.c"
 #include "wang2022.c"
 #include "weber2020.c"
@@ -194,6 +195,10 @@ PyMODINIT_FUNC PyInit__ptfkit(void) {
         return NULL;
     }
     if (ptfkit_register_vereecken1989(module) < 0) {
+        Py_DECREF(module);
+        return NULL;
+    }
+    if (ptfkit_register_vereecken1990(module) < 0) {
         Py_DECREF(module);
         return NULL;
     }

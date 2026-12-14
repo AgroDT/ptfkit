@@ -38,6 +38,7 @@ export import ptfkit.tiwary2014;
 export import ptfkit.tomasella1998;
 export import ptfkit.varallyai1982;
 export import ptfkit.vereecken1989;
+export import ptfkit.vereecken1990;
 export import ptfkit.wang2012;
 export import ptfkit.wang2022;
 export import ptfkit.weber2020;
