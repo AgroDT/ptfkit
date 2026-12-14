@@ -505,7 +505,7 @@ impl NativeFunction<'_> {
         };
         writer.line(format_args!(
             "const {result} {name} = {}({key});",
-            record_lookup_function_name(lookup)
+            record_lookup_function_name(&self.function.entry.slug, lookup)
         ));
     }
 
@@ -571,7 +571,7 @@ fn lookup_definitions<'a>(functions: &[&'a CompiledFunction]) -> Vec<&'a RecordL
             | VariableValue::Neural(_)
             | VariableValue::Qrf(_) => None,
         })
-        .filter(|lookup| names.insert((lookup.enum_type.clone(), lookup.output.name.clone())))
+        .filter(|lookup| names.insert(lookup.name.clone()))
         .collect()
 }
 
@@ -925,18 +925,8 @@ impl NativeTreeRenderer<'_> {
     }
 }
 
-fn record_lookup_function_name(lookup: &RecordLookup) -> String {
-    format!(
-        "{}_from_{}",
-        c_result_name(&lookup.output.name),
-        lookup.enum_type.shared_module.as_ref().map_or_else(
-            || lookup.enum_type.name.to_case(Case::Snake),
-            |module| format!(
-                "ptfkit_{module}_{}",
-                lookup.enum_type.name.to_case(Case::Snake)
-            )
-        )
-    )
+fn record_lookup_function_name(slug: &str, lookup: &RecordLookup) -> String {
+    format!("ptfkit_{slug}_lookup_{}", lookup.name)
 }
 
 fn render_record_lookup_helper(
@@ -956,7 +946,7 @@ fn render_record_lookup_helper(
     }
     writer.line(format_args!(
         "{result} {}({enum_name} value) {{",
-        record_lookup_function_name(lookup)
+        record_lookup_function_name(slug, lookup)
     ));
     writer.indented(|writer| {
         match dialect {

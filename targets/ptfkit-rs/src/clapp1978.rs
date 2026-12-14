@@ -67,98 +67,101 @@ impl std::str::FromStr for UsdaTextureClass {
         }
     }
 }
+fn lookup_clapp1978_parameters_by_texture(value: UsdaTextureClass) -> Clapp1978Parameters {
+    match value {
+        UsdaTextureClass::Sand => Clapp1978Parameters {
+            b: 4.05f64,
+            saturation_suction: 3.5f64,
+            wetting_front_suction: 4.66f64,
+            saturated_water_content: 0.395f64,
+            saturated_hydraulic_conductivity: 1.056f64,
+            sorptivity: 1.52f64,
+        },
+        UsdaTextureClass::LoamySand => Clapp1978Parameters {
+            b: 4.38f64,
+            saturation_suction: 1.78f64,
+            wetting_front_suction: 2.38f64,
+            saturated_water_content: 0.41f64,
+            saturated_hydraulic_conductivity: 0.938f64,
+            sorptivity: 1.04f64,
+        },
+        UsdaTextureClass::SandyLoam => Clapp1978Parameters {
+            b: 4.9f64,
+            saturation_suction: 7.18f64,
+            wetting_front_suction: 9.52f64,
+            saturated_water_content: 0.435f64,
+            saturated_hydraulic_conductivity: 0.208f64,
+            sorptivity: 1.03f64,
+        },
+        UsdaTextureClass::SiltLoam => Clapp1978Parameters {
+            b: 5.3f64,
+            saturation_suction: 56.6f64,
+            wetting_front_suction: 75.3f64,
+            saturated_water_content: 0.485f64,
+            saturated_hydraulic_conductivity: 0.0432f64,
+            sorptivity: 1.26f64,
+        },
+        UsdaTextureClass::Loam => Clapp1978Parameters {
+            b: 5.39f64,
+            saturation_suction: 14.6f64,
+            wetting_front_suction: 20.0f64,
+            saturated_water_content: 0.451f64,
+            saturated_hydraulic_conductivity: 0.0417f64,
+            sorptivity: 0.693f64,
+        },
+        UsdaTextureClass::SandyClayLoam => Clapp1978Parameters {
+            b: 7.12f64,
+            saturation_suction: 8.63f64,
+            wetting_front_suction: 11.7f64,
+            saturated_water_content: 0.42f64,
+            saturated_hydraulic_conductivity: 0.0378f64,
+            sorptivity: 0.488f64,
+        },
+        UsdaTextureClass::SiltyClayLoam => Clapp1978Parameters {
+            b: 7.75f64,
+            saturation_suction: 14.6f64,
+            wetting_front_suction: 19.7f64,
+            saturated_water_content: 0.477f64,
+            saturated_hydraulic_conductivity: 0.0102f64,
+            sorptivity: 0.31f64,
+        },
+        UsdaTextureClass::ClayLoam => Clapp1978Parameters {
+            b: 8.52f64,
+            saturation_suction: 36.1f64,
+            wetting_front_suction: 48.1f64,
+            saturated_water_content: 0.476f64,
+            saturated_hydraulic_conductivity: 0.0147f64,
+            sorptivity: 0.537f64,
+        },
+        UsdaTextureClass::SandyClay => Clapp1978Parameters {
+            b: 10.4f64,
+            saturation_suction: 6.16f64,
+            wetting_front_suction: 8.18f64,
+            saturated_water_content: 0.426f64,
+            saturated_hydraulic_conductivity: 0.013f64,
+            sorptivity: 0.223f64,
+        },
+        UsdaTextureClass::SiltyClay => Clapp1978Parameters {
+            b: 10.4f64,
+            saturation_suction: 17.4f64,
+            wetting_front_suction: 23.0f64,
+            saturated_water_content: 0.492f64,
+            saturated_hydraulic_conductivity: 0.0062f64,
+            sorptivity: 0.242f64,
+        },
+        UsdaTextureClass::Clay => Clapp1978Parameters {
+            b: 11.4f64,
+            saturation_suction: 18.6f64,
+            wetting_front_suction: 24.3f64,
+            saturated_water_content: 0.482f64,
+            saturated_hydraulic_conductivity: 0.0077f64,
+            sorptivity: 0.268f64,
+        },
+    }
+}
 impl From<UsdaTextureClass> for Clapp1978Parameters {
     fn from(value: UsdaTextureClass) -> Self {
-        match value {
-            UsdaTextureClass::Sand => Self {
-                b: 4.05f64,
-                saturation_suction: 3.5f64,
-                wetting_front_suction: 4.66f64,
-                saturated_water_content: 0.395f64,
-                saturated_hydraulic_conductivity: 1.056f64,
-                sorptivity: 1.52f64,
-            },
-            UsdaTextureClass::LoamySand => Self {
-                b: 4.38f64,
-                saturation_suction: 1.78f64,
-                wetting_front_suction: 2.38f64,
-                saturated_water_content: 0.41f64,
-                saturated_hydraulic_conductivity: 0.938f64,
-                sorptivity: 1.04f64,
-            },
-            UsdaTextureClass::SandyLoam => Self {
-                b: 4.9f64,
-                saturation_suction: 7.18f64,
-                wetting_front_suction: 9.52f64,
-                saturated_water_content: 0.435f64,
-                saturated_hydraulic_conductivity: 0.208f64,
-                sorptivity: 1.03f64,
-            },
-            UsdaTextureClass::SiltLoam => Self {
-                b: 5.3f64,
-                saturation_suction: 56.6f64,
-                wetting_front_suction: 75.3f64,
-                saturated_water_content: 0.485f64,
-                saturated_hydraulic_conductivity: 0.0432f64,
-                sorptivity: 1.26f64,
-            },
-            UsdaTextureClass::Loam => Self {
-                b: 5.39f64,
-                saturation_suction: 14.6f64,
-                wetting_front_suction: 20.0f64,
-                saturated_water_content: 0.451f64,
-                saturated_hydraulic_conductivity: 0.0417f64,
-                sorptivity: 0.693f64,
-            },
-            UsdaTextureClass::SandyClayLoam => Self {
-                b: 7.12f64,
-                saturation_suction: 8.63f64,
-                wetting_front_suction: 11.7f64,
-                saturated_water_content: 0.42f64,
-                saturated_hydraulic_conductivity: 0.0378f64,
-                sorptivity: 0.488f64,
-            },
-            UsdaTextureClass::SiltyClayLoam => Self {
-                b: 7.75f64,
-                saturation_suction: 14.6f64,
-                wetting_front_suction: 19.7f64,
-                saturated_water_content: 0.477f64,
-                saturated_hydraulic_conductivity: 0.0102f64,
-                sorptivity: 0.31f64,
-            },
-            UsdaTextureClass::ClayLoam => Self {
-                b: 8.52f64,
-                saturation_suction: 36.1f64,
-                wetting_front_suction: 48.1f64,
-                saturated_water_content: 0.476f64,
-                saturated_hydraulic_conductivity: 0.0147f64,
-                sorptivity: 0.537f64,
-            },
-            UsdaTextureClass::SandyClay => Self {
-                b: 10.4f64,
-                saturation_suction: 6.16f64,
-                wetting_front_suction: 8.18f64,
-                saturated_water_content: 0.426f64,
-                saturated_hydraulic_conductivity: 0.013f64,
-                sorptivity: 0.223f64,
-            },
-            UsdaTextureClass::SiltyClay => Self {
-                b: 10.4f64,
-                saturation_suction: 17.4f64,
-                wetting_front_suction: 23.0f64,
-                saturated_water_content: 0.492f64,
-                saturated_hydraulic_conductivity: 0.0062f64,
-                sorptivity: 0.242f64,
-            },
-            UsdaTextureClass::Clay => Self {
-                b: 11.4f64,
-                saturation_suction: 18.6f64,
-                wetting_front_suction: 24.3f64,
-                saturated_water_content: 0.482f64,
-                saturated_hydraulic_conductivity: 0.0077f64,
-                sorptivity: 0.268f64,
-            },
-        }
+        lookup_clapp1978_parameters_by_texture(value)
     }
 }
 /// Results returned by `calc_ptf_clapp1978`.
@@ -215,5 +218,5 @@ pub struct Clapp1978Parameters {
 #[cfg_attr(feature = "inline", inline)]
 #[must_use]
 pub fn calc_ptf_clapp1978(soil_texture: UsdaTextureClass) -> Clapp1978Parameters {
-    soil_texture.into()
+    self::lookup_clapp1978_parameters_by_texture(soil_texture)
 }

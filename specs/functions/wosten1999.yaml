@@ -1,0 +1,425 @@
+source:
+  summary: HYPRES class and continuous hydraulic pedotransfer functions for European soils.
+  citation_apa: >-
+    Wösten, J. H. M., Lilly, A., Nemes, A., & Le Bas, C. (1999). Development
+    and use of a database of hydraulic properties of European soils.
+    Geoderma, 90, 169-185.
+  doi:
+    identifier: 10.1016/S0016-7061(98)00132-3
+    url: https://doi.org/10.1016/S0016-7061(98)00132-3
+scope:
+  territory: Europe; the authors explicitly advise against application outside Europe.
+  dataset: >-
+    HYPRES, contributed by 20 institutions from 12 countries: 5521 samples
+    including replicates, 4486 distinct horizons at 1777 locations. The paper
+    reports 4030 horizons used for pedotransfer derivation, of which 1136 have
+    both retention and conductivity data and 2894 have retention alone.
+$defs:
+  Wosten1999MineralTexture:
+    type: enum
+    description: >-
+      Exact mineral row labels in Table 4, p. 177. Table 3, p. 175, instead
+      spells Mediumfine as Medium Fine; no alias is introduced. Table 3 defines
+      Coarse by clay < 18% and sand > 65%; Medium by 18% < clay < 35% and
+      sand > 15%, or clay < 18% and 15% < sand < 65%; Medium Fine by clay
+      < 35% and sand < 15%; Fine by 35% < clay < 60%; Very Fine by clay
+      > 60%. Printed inequalities leave exact boundaries unspecified. Texture
+      is supplied as a class; no automatic classifier is implemented.
+    values:
+      - {name: coarse, value: Coarse}
+      - {name: medium, value: Medium}
+      - {name: medium_fine, value: Mediumfine}
+      - {name: fine, value: Fine}
+      - {name: very_fine, value: Very Fine}
+  Wosten1999OrganicClass:
+    type: enum
+    description: >-
+      Organic row in Table 4, p. 177. Its footnote explicitly makes no
+      topsoil/subsoil distinction. Section 2.3 refers the definition of organic
+      (Histic) layers to FAO (1990), without reproducing the criteria.
+    values:
+      - {name: organic, value: Organic}
+  Wosten1999ClassParameters:
+    type: record
+    name: Wosten1999ClassParameters
+    fields:
+      - name: theta_r
+        quantity: volumetric_water_content
+        symbol: θ_r
+        unit: volume_fraction
+        reported_unit: cm³/cm³
+        domain: null
+        description: Residual volumetric water content in Table 4; notation from Figure 2.
+      - name: theta_s
+        quantity: volumetric_water_content
+        symbol: θ_s
+        unit: volume_fraction
+        reported_unit: cm³/cm³
+        domain: null
+        description: Saturated volumetric water content in Table 4; notation from Figure 2.
+      - name: ks
+        quantity: saturated_hydraulic_conductivity
+        symbol: K_s
+        unit: centimeter_per_day
+        reported_unit: cm/d
+        domain: value > 0
+        description: Saturated hydraulic conductivity in Table 4; notation from Figure 2.
+      - name: alpha
+        quantity: van_genuchten_alpha
+        symbol: α
+        unit: inverse_centimeter
+        reported_unit: 1/cm
+        domain: value > 0
+        description: Published inverse pressure-head scale; notation confirmed by OBIC documentation.
+      - name: n
+        quantity: van_genuchten_n
+        symbol: n
+        unit: dimensionless
+        reported_unit: dimensionless
+        domain: value > 1
+        description: Published retention shape parameter; unit confirmed by OBIC documentation.
+      - name: m
+        quantity: van_genuchten_m
+        symbol: m
+        unit: dimensionless
+        reported_unit: "-"
+        domain: null
+        description: Published rounded retention shape parameter; unit confirmed by Piemonte Appendix 2.
+      - name: conductivity_shape_parameter
+        quantity: conductivity_shape_parameter
+        symbol: l
+        unit: dimensionless
+        reported_unit: "-"
+        domain: null
+        description: Published conductivity shape parameter; unit confirmed by PLAXIS Table 6.1.
+  topsoil_outputs_by_texture:
+    type: lookup
+    input: {$ref: "#/$defs/Wosten1999MineralTexture"}
+    output: {$ref: "#/$defs/Wosten1999ClassParameters"}
+    values:
+      - {key: coarse, value: {theta_r: 0.025, theta_s: 0.403, ks: 60.000, alpha: 0.0383, n: 1.3774, m: 0.2740, conductivity_shape_parameter: 1.2500}}
+      - {key: medium, value: {theta_r: 0.010, theta_s: 0.439, ks: 12.061, alpha: 0.0314, n: 1.1804, m: 0.1528, conductivity_shape_parameter: -2.3421}}
+      - {key: medium_fine, value: {theta_r: 0.010, theta_s: 0.430, ks: 2.272, alpha: 0.0083, n: 1.2539, m: 0.2025, conductivity_shape_parameter: -0.5884}}
+      - {key: fine, value: {theta_r: 0.010, theta_s: 0.520, ks: 24.800, alpha: 0.0367, n: 1.1012, m: 0.0919, conductivity_shape_parameter: -1.9772}}
+      - {key: very_fine, value: {theta_r: 0.010, theta_s: 0.614, ks: 15.000, alpha: 0.0265, n: 1.1033, m: 0.0936, conductivity_shape_parameter: 2.5000}}
+  subsoil_outputs_by_texture:
+    type: lookup
+    input: {$ref: "#/$defs/Wosten1999MineralTexture"}
+    output: {$ref: "#/$defs/Wosten1999ClassParameters"}
+    values:
+      - {key: coarse, value: {theta_r: 0.025, theta_s: 0.366, ks: 70.000, alpha: 0.0430, n: 1.5206, m: 0.3424, conductivity_shape_parameter: 1.2500}}
+      - {key: medium, value: {theta_r: 0.010, theta_s: 0.392, ks: 10.755, alpha: 0.0249, n: 1.1689, m: 0.1445, conductivity_shape_parameter: -0.7437}}
+      - {key: medium_fine, value: {theta_r: 0.010, theta_s: 0.412, ks: 4.000, alpha: 0.0082, n: 1.2179, m: 0.1789, conductivity_shape_parameter: 0.5000}}
+      - {key: fine, value: {theta_r: 0.010, theta_s: 0.481, ks: 8.500, alpha: 0.0198, n: 1.0861, m: 0.0793, conductivity_shape_parameter: -3.7124}}
+      - {key: very_fine, value: {theta_r: 0.010, theta_s: 0.538, ks: 8.235, alpha: 0.0168, n: 1.0730, m: 0.0680, conductivity_shape_parameter: 0.0001}}
+  organic_outputs_by_class:
+    type: lookup
+    input: {$ref: "#/$defs/Wosten1999OrganicClass"}
+    output: {$ref: "#/$defs/Wosten1999ClassParameters"}
+    values:
+      - {key: organic, value: {theta_r: 0.010, theta_s: 0.766, ks: 8.000, alpha: 0.0130, n: 1.2039, m: 0.1694, conductivity_shape_parameter: 0.4000}}
+functions:
+  - name: calc_ptf_wosten1999_topsoil
+    status: implemented
+    public_api:
+      name: calc_ptf_wosten1999_topsoil
+      result_class: Wosten1999ClassParameters
+      summary: Select the seven published HYPRES mineral topsoil class parameters.
+    scope:
+      prediction_target: Seven fitted class hydraulic parameters from Table 4.
+      models:
+        h_theta: Mualem-van Genuchten
+        k_h: Mualem-van Genuchten
+    inputs:
+      - {name: texture, $ref: "#/$defs/Wosten1999MineralTexture"}
+    outputs: {$ref: "#/$defs/Wosten1999ClassParameters"}
+    edge_cases: []
+    documentation:
+      notes:
+        - All seven Table 4 parameters are returned; supporting unit evidence is recorded in scientific_notes.
+      warnings:
+        - Class functions are intended for scales of 1:1000000 or more general, not detailed local applications (Section 4.1).
+    implementation:
+      variables:
+        - name: parameters
+          lookup:
+            table: {$ref: "#/$defs/topsoil_outputs_by_texture"}
+            key: texture
+  - name: calc_ptf_wosten1999_subsoil
+    status: implemented
+    public_api:
+      name: calc_ptf_wosten1999_subsoil
+      result_class: Wosten1999ClassParameters
+      summary: Select the seven published HYPRES mineral subsoil class parameters.
+    scope:
+      prediction_target: Seven fitted class hydraulic parameters from Table 4.
+      models:
+        h_theta: Mualem-van Genuchten
+        k_h: Mualem-van Genuchten
+    inputs:
+      - {name: texture, $ref: "#/$defs/Wosten1999MineralTexture"}
+    outputs: {$ref: "#/$defs/Wosten1999ClassParameters"}
+    edge_cases: []
+    documentation:
+      notes:
+        - All seven Table 4 parameters are returned unchanged, including the published rounded m values.
+      warnings:
+        - Class means provide limited site-specific information and should not be applied outside Europe.
+    implementation:
+      variables:
+        - name: parameters
+          lookup:
+            table: {$ref: "#/$defs/subsoil_outputs_by_texture"}
+            key: texture
+  - name: calc_ptf_wosten1999_organic
+    status: implemented
+    public_api:
+      name: calc_ptf_wosten1999_organic
+      result_class: Wosten1999ClassParameters
+      summary: Select the seven published HYPRES organic class parameters.
+    scope:
+      prediction_target: Seven fitted organic class hydraulic parameters from Table 4.
+      models:
+        h_theta: Mualem-van Genuchten
+        k_h: Mualem-van Genuchten
+    inputs:
+      - {name: soil_class, $ref: "#/$defs/Wosten1999OrganicClass"}
+    outputs: {$ref: "#/$defs/Wosten1999ClassParameters"}
+    edge_cases: []
+    documentation:
+      notes:
+        - Organic soils have one shared row for topsoils and subsoils.
+      warnings:
+        - Organic membership must be supplied using the Histic criteria cited by the paper; this function does not classify soil.
+    implementation:
+      variables:
+        - name: parameters
+          lookup:
+            table: {$ref: "#/$defs/organic_outputs_by_class"}
+            key: soil_class
+  - name: calc_ptf_wosten1999_continuous
+    status: blocked
+    public_api:
+      name: calc_ptf_wosten1999_continuous
+      result_class: Wosten1999DocumentedContinuousOutputs
+      summary: Predict hydraulic parameters from basic soil properties using HYPRES regressions.
+    scope:
+      prediction_target: Continuous hydraulic parameters; incomplete computational contract.
+      models:
+        h_theta: Mualem-van Genuchten
+        k_h: Mualem-van Genuchten
+    inputs:
+      - name: clay
+        symbol: C
+        unit: "%"
+        domain: value > 0
+        description: Percentage particles below 2 µm; positivity is required by reciprocal terms.
+      - name: silt
+        symbol: S
+        unit: "%"
+        domain: value > 0
+        description: Percentage particles between 2 and 50 µm; positivity is required by logarithms and reciprocals.
+      - name: organic_matter
+        symbol: OM
+        unit: "%"
+        domain: value > 0
+        description: Percentage organic matter; positivity is required by logarithms and reciprocals.
+      - name: bulk_density
+        symbol: D
+        unit: g/cm^3
+        domain: value > 0
+        description: Bulk density in g/cm³, confirmed by Piemonte Appendix 2, Table A.1.
+      - name: topsoil
+        symbol: topsoil
+        unit: "1"
+        domain: value is 0 or 1
+        description: One for topsoil and zero for subsoil, confirmed by Piemonte Appendix 2, Table A.1.
+    outputs:
+      type: record
+      name: Wosten1999DocumentedContinuousOutputs
+      fields:
+        - name: theta_s
+          quantity: volumetric_water_content
+          symbol: θ_s
+          unit: volume_fraction
+          reported_unit: cm³/cm³
+          domain: null
+          description: Saturated volumetric water content; Figure 2 supplies water-content notation.
+        - name: ks
+          quantity: saturated_hydraulic_conductivity
+          symbol: K_s
+          unit: centimeter_per_day
+          reported_unit: cm/d
+          domain: value > 0
+          description: Saturated hydraulic conductivity after back-transformation; Figure 2 supplies conductivity notation.
+    edge_cases: []
+    documentation:
+      notes:
+        - Table 5 equations and the published parameter transforms are preserved in scientific_notes pending resolution of the computational contract.
+      warnings:
+        - Density units and topsoil coding are resolved; the n regression sign and residual-water-content rule remain unresolved.
+        - No residual-water-content rule or predictor calibration ranges are provided for this continuous model.
+scientific_notes: |
+  ## Supported models
+
+  - The supplied local paper is the primary scientific source for this draft;
+    supplementary evidence is identified under Supporting sources below.
+    Section 2.3, pp. 174-176, defines clay below 2 µm, silt from 2 to 50 µm,
+    and sand from 50 to 2000 µm. It describes particle-size standardization
+    and fitting with RETC; the reference dataset and full interpolation
+    algorithm are not supplied and are not implemented here.
+  - Section 3.1, pp. 176-177, derives 11 class curves from geometric means
+    at 14 heads: 0, -10, -20, -50, -100, -200, -250, -500, -1000, -2000,
+    -5000, -10000, -15000, and -16000 cm. Fits to these class curves give
+    the seven Table 4 parameters. Table 5, p. 180, gives five regressions.
+  - Section 3.2, pp. 179-181, calculates available water between -50 and
+    -15000 cm, multiplies by horizon thickness and sums across horizons.
+    This application is documented rather than implemented: the paper cites
+    the hydraulic equations but does not print their complete evaluation
+    contract, and the mapping dataset is not supplied.
+
+  ## Complete published class table
+
+  The following transcription retains all Table 4 columns and numeric lexemes
+  for review. All seven columns have structured class outputs. Parameter units
+  absent from the article were confirmed by the supporting sources below.
+
+  Group     Class       theta_r theta_s alpha  n      m      l       K_s
+  Topsoils  Coarse      0.025   0.403   0.0383 1.3774 0.2740  1.2500 60.000
+  Topsoils  Medium      0.010   0.439   0.0314 1.1804 0.1528 -2.3421 12.061
+  Topsoils  Mediumfine  0.010   0.430   0.0083 1.2539 0.2025 -0.5884  2.272
+  Topsoils  Fine        0.010   0.520   0.0367 1.1012 0.0919 -1.9772 24.800
+  Topsoils  Very Fine   0.010   0.614   0.0265 1.1033 0.0936  2.5000 15.000
+  Subsoils  Coarse      0.025   0.366   0.0430 1.5206 0.3424  1.2500 70.000
+  Subsoils  Medium      0.010   0.392   0.0249 1.1689 0.1445 -0.7437 10.755
+  Subsoils  Mediumfine  0.010   0.412   0.0082 1.2179 0.1789  0.5000  4.000
+  Subsoils  Fine        0.010   0.481   0.0198 1.0861 0.0793 -3.7124  8.500
+  Subsoils  Very Fine   0.010   0.538   0.0168 1.0730 0.0680  0.0001  8.235
+            Organic     0.010   0.766   0.0130 1.2039 0.1694  0.4000  8.000
+
+  ## Deliberately unimplemented regression evidence
+
+  Table 5, p. 180, is transcribed below in source notation to preserve the
+  equations while the regression sign and full parameter contract remain unresolved. Juxtaposed
+  factors denote multiplication. These are review evidence, not DSL expressions.
+
+  θ_s = 0.7919 + 0.001691 C - 0.29619 D - 0.000001491 S²
+        + 0.0000821 OM² + 0.02427 C⁻¹ + 0.01113 S⁻¹
+        + 0.01472 ln(S) - 0.0000733 OM C - 0.000619 D C
+        - 0.001183 D OM - 0.0001664 topsoil S
+  α* = -14.96 + 0.03135 C + 0.0351 S + 0.646 OM + 15.29 D
+       - 0.192 topsoil - 4.671 D² - 0.000781 C² - 0.00687 OM²
+       + 0.0449 OM⁻¹ + 0.0663 ln(S) + 0.1482 ln(OM)
+       - 0.04546 D S - 0.4852 D OM + 0.00673 topsoil C
+  n* = -25.23 - 0.02195 C + 0.0074 S - 0.1940 OM + 45.5 D
+       - 7.24 D² + 0.0003658 C² + 0.002885 OM² - 12.81 D⁻¹
+       - 0.1524 S⁻¹ - 0.01958 OM⁻¹ - 0.2876 ln(S) - 0.0709 ln(OM)
+       - 44.6 ln(D) - 0.02264 D C + 0.0896 D OM - 0.00718 topsoil C
+  l* = 0.0202 + 0.0006193 C² - 0.001136 OM² - 0.2316 ln(OM)
+       - 0.03544 D C + 0.00283 D S + 0.0488 D OM
+  K_s* = 7.755 + 0.0352 S + 0.93 topsoil - 0.967 D² - 0.000484 C²
+         - 0.000322 S² + 0.001 S⁻¹ - 0.0748 OM⁻¹ - 0.643 ln(S)
+         - 0.01398 D C - 0.1673 D OM + 0.02986 topsoil C
+         - 0.03305 topsoil S
+
+  Section 3.1, p. 177, defines K_s* = ln(K_s), α* = ln(α),
+  n* = ln(n - 1), and l* = ln((l + 10)/(10 - l)), with K_s > 0,
+  α > 0, n > 1, and -10 < l < +10. Table 5 defines ln as natural logarithm.
+  Reported R² values are 76%, 20%, 54%, 12%, and 19% for θ_s, α*, n*,
+  l*, and K_s*, respectively. They are model-fit statistics, not implementation
+  tolerances. No accuracy-based tolerance override is proposed.
+
+  ## Review decisions
+
+  - The user approved an absolute verification tolerance of 0.00001 for
+    conductivity_shape_parameter in calc_ptf_wosten1999_subsoil. The registry
+    default of 0.001 exceeds the published Very Fine Subsoils value 0.0001.
+    This function-level project policy distinguishes that value from zero;
+    it does not represent source-reported model accuracy. Other functions
+    and the quantity registry retain their existing tolerance policies.
+  - Equations and Table 4 were checked against rendered PDF pages 9 and 12
+    (printed pp. 177 and 180); units were checked against Figure 2 on p. 178.
+    Water-content notation is cm³/cm³; conductivity notation is cm/d.
+    The user approved cm/d as an alias of centimeter_per_day with its existing
+    tolerances (absolute 0.0001, relative 0.01); no numerical conversion occurs.
+  - Separate topsoil, subsoil, and organic lookups preserve Table 4's row
+    labels without inventing combined categorical strings. Mediumfine remains
+    the Table 4 textual value; Medium Fine in Table 3 is documented separately.
+    Organic has no invented horizon category. Class determination is external
+    to these lookups; exact texture-boundary membership is unresolved.
+  - All 11 rows are published verification cases for all seven class output
+    fields. Published m values are retained without recomputing them. Figure 2
+    gives curves without exact tabulated pairs; it is not digitized into cases.
+    No complete Table 5 predictor-output example is published. Calculated
+    regression cases are deferred while the n regression sign and full
+    parameter contract remain unresolved, not because published cases are absent.
+  - Declared argument, field, enum-member, and local-variable identifiers were
+    checked against Python, Rust, C11, and C++23 reserved keywords; none collides.
+    Source symbols C, S, OM, and D remain in symbol fields and source equations.
+  - The DOI was verified from the publisher record, rather than inferred from
+    the article's PII: https://www.sciencedirect.com/science/article/pii/S0016706198001323
+
+  ## Supporting sources and resolved blockers
+
+  - Regione Piemonte (2004), document 1570-03-40101, Appendix 2, Table A.1,
+    PDF p. 62, explicitly gives D in g/cm³ and topsoil = 1 for topsoil, 0 for
+    subsoil. PDF p. 61 states m = 1 - 1/n; PDF p. 65 labels n and m with
+    the dimensionless notation (-). This resolves density, coding, and the
+    continuous m relationship. This report prints +0.00718 topsoil C in n*,
+    unlike the negative sign in the supplied 1999 article. Its coefficients
+    do not overwrite the primary article's transcription.
+    https://www.regione.piemonte.it/web/sites/default/files/media/documenti/2018-11/iiin01_0.pdf
+  - OBIC 3.0.2, pFpara_ptf_Wosten1999 documentation, Arguments and Value,
+    confirms the mineral-fraction basis for clay and silt, density in g/cm3,
+    α in 1/cm, n as dimensionless, and conductivity in cm/d. It supplies unit
+    notation, not replacement regression coefficients or verification values.
+    https://search.r-project.org/CRAN/refmans/OBIC/html/pFpara_ptf_Wosten1999.html
+  - PLAXIS 2D Reference Manual (2017), Table 6.1, pp. 160-161, explicitly
+    identifies the HYPRES class n and l parameters as dimensionless (-).
+    The consulted copy is a third-party mirror of the manual. Its converted
+    and rounded conductivity/alpha entries are not used as source values.
+    https://pdfcoffee.com/referencias-plaxis-pdf-free.html
+  - Lambot, Javaux, Hupet, and Vanclooster (2002), Table 1, independently
+    reproduces the five mineral topsoil alpha values with units cm⁻¹.
+    https://doi.org/10.1029/2001WR001224
+  - Schaap, Nemes, and van Genuchten (2004), description of the Wösten PTF,
+    uses θ_r = 0.01. In contrast, Kværnø's 2011 thesis, printed p. 12,
+    assigns θ_r from the soil classes (0.01 or 0.025). These are conflicting
+    usage conventions, not evidence for a unique original continuous θ_r rule.
+    https://doi.org/10.2136/vzj2004.1455
+    https://nmbu.brage.unit.no/nmbu-xmlui/bitstream/handle/11250/2434183/2011-40_Sigrun%20Hjalmarsdottir%20Kv%C3%A6rn%C3%B8_%28IMV%29.pdf?isAllowed=y&sequence=1
+  - The original 1998 HYPRES project report was located at ESDAC. Its scanned
+    computational content could not be inspected in this session and is not
+    used to claim resolution of the remaining disagreements.
+    https://esdac.jrc.ec.europa.eu/public_path/shared_folder/pubblications/Hypres_report.pdf
+
+  ## Documented limitations
+
+  - Section 4.1, pp. 182-183, restricts use to European soils with comparable
+    texture and states that class functions are for scales of 1:1000000 or more
+    general. Broad classes give limited local information; the continuous
+    equations are more site-specific but less generally applicable.
+  - Class sizes vary strongly. Geological formation, soil structure, and
+    measurement-method effects are not separately represented. Section 3.1
+    warns of saturated-conductivity fitting errors for coarse and very fine
+    textures due to macropores and cracks.
+  - There is a source count discrepancy: Table 3 lists 1600 topsoils, 3382
+    subsoils, and 148 organic horizons (5130 total), whereas Table 2 and the
+    abstract report 4030 horizons used in derivation. No row count is corrected.
+  - Predictor calibration ranges, clipping, and out-of-domain fallback rules
+    are not supplied. Positive input domains describe mathematical requirements,
+    not empirical applicability ranges. No combined hydraulic evaluator is
+    reconstructed from an external standard model.
+
+  ## Blockers
+
+  - None for the three class functions: supporting unit evidence resolves
+    CLASS-UNITS, and all seven published parameters are returned unchanged.
+  - CONTINUOUS-SIGN: the supplied article's Table 5 prints -0.00718 topsoil C
+    in n*, whereas Piemonte Table A.1 prints +0.00718 topsoil C. No author
+    erratum was located. Resolve the intended source version before declaring
+    a complete continuous implementation; do not silently change the sign.
+  - CONTINUOUS-PARAMETERS: the original article does not specify a continuous
+    θ_r rule. Later implementations use conflicting fixed/class-dependent
+    conventions. Supply original author evidence or explicitly review the
+    intended parameter-only API scope before completing the continuous API.

@@ -105,6 +105,14 @@ CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN = Tolerance(
     'ptf2-collection.md#independent-verification.',
 )
 
+CALC_PTF_WOSTEN1999_SUBSOIL_CONDUCTIVITY_SHAPE_PARAMETER = Tolerance(
+    absolute=1e-5,
+    relative=0.0,
+    quantity='conductivity_shape_parameter',
+    unit='dimensionless',
+    source='source override: User-approved policy; Table 4, p. 177, Very Fine Subsoils.',
+)
+
 CALC_PTF_WOSTEN2001_HYDRAULIC_CONDUCTIVITY = Tolerance(
     absolute=0.005,
     relative=0.01,

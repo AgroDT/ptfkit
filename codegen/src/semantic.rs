@@ -191,6 +191,7 @@ pub(crate) enum DecisionTreePredicate {
 
 #[derive(Clone, Debug, PartialEq)]
 pub(crate) struct RecordLookup {
+    pub(crate) name: String,
     pub(crate) key: Reference,
     pub(crate) enum_type: crate::model::EnumType,
     pub(crate) output: RecordType,
@@ -805,6 +806,7 @@ fn compile_lookup(
         .collect();
     Ok((
         RecordLookup {
+            name: lookup.definition.name.clone(),
             key: binding.reference,
             enum_type: enum_type.enum_type.clone(),
             output: record_type.clone(),

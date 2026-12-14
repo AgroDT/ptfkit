@@ -152,7 +152,7 @@ typedef struct {
 } clapp1978_parameters;
 
 static inline clapp1978_parameters
-clapp1978_parameters_from_usda_texture_class(clapp1978_usda_texture_class value) {
+ptfkit_clapp1978_lookup_clapp1978_parameters_by_texture(clapp1978_usda_texture_class value) {
     static const clapp1978_parameters table[] = {
         {4.05, 3.5, 4.66, 0.395, 1.056, 1.52},    {4.38, 1.78, 2.38, 0.41, 0.938, 1.04},
         {4.9, 7.18, 9.52, 0.435, 0.208, 1.03},    {5.3, 56.6, 75.3, 0.485, 0.0432, 1.26},
@@ -199,7 +199,7 @@ clapp1978_parameters_from_usda_texture_class(clapp1978_usda_texture_class value)
  */
 static inline clapp1978_parameters calc_ptf_clapp1978(clapp1978_usda_texture_class soil_texture) {
     const clapp1978_parameters parameters =
-        clapp1978_parameters_from_usda_texture_class(soil_texture);
+        ptfkit_clapp1978_lookup_clapp1978_parameters_by_texture(soil_texture);
     return parameters;
 }
 

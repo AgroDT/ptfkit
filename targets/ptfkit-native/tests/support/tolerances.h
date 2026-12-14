@@ -56,6 +56,10 @@ static const ptfkit_test_tolerance CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN = {
     "source override: Binary64 upstream reproduction policy: "
     "docs/src/contributing/euptf2-collection.md#independent-verification."};
 
+static const ptfkit_test_tolerance CALC_PTF_WOSTEN1999_SUBSOIL_CONDUCTIVITY_SHAPE_PARAMETER = {
+    1e-5, 0.0, "conductivity_shape_parameter", "dimensionless",
+    "source override: User-approved policy; Table 4, p. 177, Very Fine Subsoils."};
+
 static const ptfkit_test_tolerance CALC_PTF_WOSTEN2001_HYDRAULIC_CONDUCTIVITY = {
     0.005, 0.01, "unsaturated_hydraulic_conductivity", "centimeter_per_day",
     "source override: Table 4, conductivity values reported to displayed precision"};

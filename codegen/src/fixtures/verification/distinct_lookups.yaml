@@ -1,0 +1,27 @@
+calc_ptf_distinct_topsoil:
+  cases:
+  - id: sand
+    kind: calculated
+    inputs:
+      lookup_topsoil_by_texture: sand
+    expected:
+      factor: 2.0
+    rationale: Controlled fixture.
+calc_ptf_distinct_subsoil:
+  cases:
+  - id: sand
+    kind: calculated
+    inputs:
+      texture: sand
+    expected:
+      factor: 5.0
+    rationale: Controlled fixture.
+calc_ptf_distinct_combined:
+  cases:
+  - id: sand
+    kind: calculated
+    inputs:
+      texture: sand
+    expected:
+      value: 7.0
+    rationale: Sum of the two controlled sand rows.

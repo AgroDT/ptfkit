@@ -31,7 +31,7 @@ typedef struct {
     double factor;
 } parameters;
 
-static inline parameters parameters_from_texture(test2026_texture value) {
+static inline parameters ptfkit_test2026_lookup_parameters_by_texture(test2026_texture value) {
     static const parameters table[] = {
         {2.0},
         {3.0},
@@ -54,7 +54,7 @@ static inline parameters parameters_from_texture(test2026_texture value) {
  * Test value.
  */
 static inline double calc_ptf_record_lookup_expression(test2026_texture texture, double x) {
-    const parameters parameters = parameters_from_texture(texture);
+    const parameters parameters = ptfkit_test2026_lookup_parameters_by_texture(texture);
     return parameters.factor * x;
 }
 

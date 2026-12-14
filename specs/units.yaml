@@ -44,7 +44,7 @@ millimeter_per_minute:
 
 centimeter_per_day:
   preferred_notation: "cm d^-1"
-  aliases: ["cm/day", "cm day⁻¹", "cm.d⁻¹"]
+  aliases: ["cm/day", "cm/d", "cm day⁻¹", "cm.d⁻¹"]
 
 gram_per_cubic_centimeter:
   preferred_notation: "g/cm^3"
