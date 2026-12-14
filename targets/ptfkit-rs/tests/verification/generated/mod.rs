@@ -46,6 +46,7 @@ mod weber2020;
 mod weynants2009;
 mod williams1992;
 mod wosten1995;
+mod wosten1999;
 mod wosten2001;
 mod zhang2017;
 mod zhao2016;
@@ -666,6 +667,14 @@ pub(super) const SUITES: &[Suite] = &[
             function!(wosten1995::calc_ptf_wosten1995_class),
             function!(wosten1995::calc_ptf_wosten1995_continuous),
             function!(wosten1995::calc_ptf_wosten1995_hydraulic),
+        ],
+    },
+    Suite {
+        file: "wosten1999.yaml",
+        functions: &[
+            function!(wosten1999::calc_ptf_wosten1999_topsoil),
+            function!(wosten1999::calc_ptf_wosten1999_subsoil),
+            function!(wosten1999::calc_ptf_wosten1999_organic),
         ],
     },
     Suite {

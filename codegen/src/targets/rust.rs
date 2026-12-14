@@ -400,7 +400,7 @@ fn render_record_lookup(
     variables: &[semantic::Variable],
 ) -> String {
     let key = reference_ident(lookup.key, inputs, variables);
-    format!("{key}.into()")
+    format!("self::lookup_{}({key})", lookup.name)
 }
 
 fn record_values(fields: &[String], values: &[Number]) -> String {
@@ -614,7 +614,7 @@ fn render_forest_definition(definition: &RandomForestDefinition) -> String {
 
 fn render_lookup_conversion(functions: &[&CompiledFunction]) -> Vec<String> {
     let mut names = BTreeSet::new();
-    functions
+    let lookups = functions
         .iter()
         .flat_map(|function| &function.ir.variables)
         .filter_map(|variable| match &variable.value {
@@ -625,7 +625,10 @@ fn render_lookup_conversion(functions: &[&CompiledFunction]) -> Vec<String> {
             | VariableValue::Neural(_)
             | VariableValue::Qrf(_) => None,
         })
-        .filter(|lookup| names.insert((lookup.enum_type.clone(), lookup.output.name.clone())))
+        .filter(|lookup| names.insert(lookup.name.clone()))
+        .collect::<Vec<_>>();
+    lookups
+        .iter()
         .map(|lookup| {
             let enum_name = enum_name(&lookup.enum_type);
             let output = &lookup.output.name;
@@ -635,17 +638,22 @@ fn render_lookup_conversion(functions: &[&CompiledFunction]) -> Vec<String> {
                 .map(|case| {
                     let member = case.member.to_case(Case::Pascal);
                     let values = record_values(&lookup.output.fields, &case.values);
-                    format!("{enum_name}::{member} => Self {{ {values} }}")
+                    format!("{enum_name}::{member} => {output} {{ {values} }}")
                 })
                 .collect::<Vec<_>>()
                 .join(", ");
-            format!(
-                "impl From<{enum_name}> for {output} {{
-                fn from(value: {enum_name}) -> Self {{
-                    match value {{ {arms} }}
-                }}
-            }}"
-            )
+            let helper = format!("lookup_{}", lookup.name);
+            let mut source = format!(
+                "fn {helper}(value: {enum_name}) -> {output} {{ match value {{ {arms} }} }}"
+            );
+            if !lookups.iter().any(|other| {
+                other.name != lookup.name && other.enum_type == lookup.enum_type && other.output.name == *output
+            }) {
+                source.push_str(&format!(
+                    "\nimpl From<{enum_name}> for {output} {{ fn from(value: {enum_name}) -> Self {{ {helper}(value) }} }}"
+                ));
+            }
+            source
         })
         .collect()
 }

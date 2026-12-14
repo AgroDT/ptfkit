@@ -168,7 +168,7 @@ export struct Williams1992Table5Parameters {
 };
 
 [[nodiscard]] inline Williams1992Table5Parameters
-williams1992_table5_parameters_from_table_5_soil_group(Table5SoilGroup value) {
+ptfkit_williams1992_lookup_table5_parameters_by_soil_group(Table5SoilGroup value) {
     static constexpr Williams1992Table5Parameters table[] = {
         {4.1, 4.5}, {5.2, 4.2}, {6.3, 4.6}, {7.3, 5.6},  {8.4, 7.6},   {9.5, 11.7},
         {5.0, 5.3}, {6.8, 5.1}, {8.7, 6.0}, {10.9, 8.7}, {13.4, 15.8}, {16.6, 39.8},
@@ -458,7 +458,7 @@ inline double calc_ptf_williams1992_function_8(double clay, double fine_sand, do
 export [[nodiscard]]
 inline Williams1992Table5Parameters calc_ptf_williams1992_table5(Table5SoilGroup soil_group) {
     const Williams1992Table5Parameters parameters =
-        williams1992_table5_parameters_from_table_5_soil_group(soil_group);
+        ptfkit_williams1992_lookup_table5_parameters_by_soil_group(soil_group);
     return parameters;
 }
 

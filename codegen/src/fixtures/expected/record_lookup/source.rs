@@ -28,11 +28,8 @@ _ => Err(format!("unknown Texture value {value:?}")),
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 struct Parameters { factor: f64 }
-impl From<Texture> for Parameters {
-                fn from(value: Texture) -> Self {
-                    match value { Texture::Sand => Self { factor: 2.0f64 }, Texture::Clay => Self { factor: 3.0f64 } }
-                }
-            }
+fn lookup_parameters_by_texture(value: Texture) -> Parameters { match value { Texture::Sand => Parameters { factor: 2.0f64 }, Texture::Clay => Parameters { factor: 3.0f64 } } }
+impl From<Texture> for Parameters { fn from(value: Texture) -> Self { lookup_parameters_by_texture(value) } }
 /// Test value.
 ///
 /// # Arguments
@@ -50,6 +47,6 @@ impl From<Texture> for Parameters {
 #[cfg_attr(feature = "inline", inline)]
 #[must_use]
 pub fn calc_ptf_record_lookup_expression(texture: Texture, x: f64) -> f64 {
-let parameters: Parameters = texture.into();
+let parameters: Parameters = self::lookup_parameters_by_texture(texture);
 parameters.factor * x
 }

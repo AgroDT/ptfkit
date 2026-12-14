@@ -46,6 +46,7 @@ export import ptfkit.weber2020;
 export import ptfkit.weynants2009;
 export import ptfkit.williams1992;
 export import ptfkit.wosten1995;
+export import ptfkit.wosten1999;
 export import ptfkit.wosten2001;
 export import ptfkit.zhao2016;
 

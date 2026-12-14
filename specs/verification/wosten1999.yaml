@@ -1,0 +1,153 @@
+calc_ptf_wosten1999_topsoil:
+  cases:
+  - id: coarse_table_row
+    kind: published
+    inputs:
+      texture: coarse
+    expected:
+      theta_r: 0.025
+      theta_s: 0.403
+      ks: 60.0
+      alpha: 0.0383
+      n: 1.3774
+      m: 0.274
+      conductivity_shape_parameter: 1.25
+    source_location: Table 4, p. 177, Topsoils / Coarse.
+  - id: medium_table_row
+    kind: published
+    inputs:
+      texture: medium
+    expected:
+      theta_r: 0.01
+      theta_s: 0.439
+      ks: 12.061
+      alpha: 0.0314
+      n: 1.1804
+      m: 0.1528
+      conductivity_shape_parameter: -2.3421
+    source_location: Table 4, p. 177, Topsoils / Medium.
+  - id: medium_fine_table_row
+    kind: published
+    inputs:
+      texture: medium_fine
+    expected:
+      theta_r: 0.01
+      theta_s: 0.43
+      ks: 2.272
+      alpha: 0.0083
+      n: 1.2539
+      m: 0.2025
+      conductivity_shape_parameter: -0.5884
+    source_location: Table 4, p. 177, Topsoils / Mediumfine.
+  - id: fine_table_row
+    kind: published
+    inputs:
+      texture: fine
+    expected:
+      theta_r: 0.01
+      theta_s: 0.52
+      ks: 24.8
+      alpha: 0.0367
+      n: 1.1012
+      m: 0.0919
+      conductivity_shape_parameter: -1.9772
+    source_location: Table 4, p. 177, Topsoils / Fine.
+  - id: very_fine_table_row
+    kind: published
+    inputs:
+      texture: very_fine
+    expected:
+      theta_r: 0.01
+      theta_s: 0.614
+      ks: 15.0
+      alpha: 0.0265
+      n: 1.1033
+      m: 0.0936
+      conductivity_shape_parameter: 2.5
+    source_location: Table 4, p. 177, Topsoils / Very Fine.
+calc_ptf_wosten1999_subsoil:
+  cases:
+  - id: coarse_table_row
+    kind: published
+    inputs:
+      texture: coarse
+    expected:
+      theta_r: 0.025
+      theta_s: 0.366
+      ks: 70.0
+      alpha: 0.043
+      n: 1.5206
+      m: 0.3424
+      conductivity_shape_parameter: 1.25
+    source_location: Table 4, p. 177, Subsoils / Coarse.
+  - id: medium_table_row
+    kind: published
+    inputs:
+      texture: medium
+    expected:
+      theta_r: 0.01
+      theta_s: 0.392
+      ks: 10.755
+      alpha: 0.0249
+      n: 1.1689
+      m: 0.1445
+      conductivity_shape_parameter: -0.7437
+    source_location: Table 4, p. 177, Subsoils / Medium.
+  - id: medium_fine_table_row
+    kind: published
+    inputs:
+      texture: medium_fine
+    expected:
+      theta_r: 0.01
+      theta_s: 0.412
+      ks: 4.0
+      alpha: 0.0082
+      n: 1.2179
+      m: 0.1789
+      conductivity_shape_parameter: 0.5
+    source_location: Table 4, p. 177, Subsoils / Mediumfine.
+  - id: fine_table_row
+    kind: published
+    inputs:
+      texture: fine
+    expected:
+      theta_r: 0.01
+      theta_s: 0.481
+      ks: 8.5
+      alpha: 0.0198
+      n: 1.0861
+      m: 0.0793
+      conductivity_shape_parameter: -3.7124
+    source_location: Table 4, p. 177, Subsoils / Fine.
+  - id: very_fine_table_row
+    kind: published
+    inputs:
+      texture: very_fine
+    expected:
+      theta_r: 0.01
+      theta_s: 0.538
+      ks: 8.235
+      alpha: 0.0168
+      n: 1.073
+      m: 0.068
+      conductivity_shape_parameter: 0.0001
+    source_location: Table 4, p. 177, Subsoils / Very Fine.
+  tolerances:
+    conductivity_shape_parameter:
+      absolute: 1.0e-05
+      source_location: User-approved policy; Table 4, p. 177, Very Fine Subsoils.
+calc_ptf_wosten1999_organic:
+  cases:
+  - id: organic_table_row
+    kind: published
+    inputs:
+      soil_class: organic
+    expected:
+      theta_r: 0.01
+      theta_s: 0.766
+      ks: 8.0
+      alpha: 0.013
+      n: 1.2039
+      m: 0.1694
+      conductivity_shape_parameter: 0.4
+    source_location: Table 4, p. 177, Organic and footnote a.

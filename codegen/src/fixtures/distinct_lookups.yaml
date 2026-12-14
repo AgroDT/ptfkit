@@ -1,0 +1,67 @@
+source:
+  summary: Distinct tables with shared input and output types.
+  citation_apa: Test (2026).
+  doi: null
+$defs:
+  Texture:
+    type: enum
+    description: Test texture categories.
+    values:
+      - {name: sand, value: sand}
+      - {name: clay, value: clay}
+  Parameters:
+    type: record
+    name: Parameters
+    fields:
+      - {name: factor, quantity: volumetric_water_content, symbol: f, unit: volume_fraction, reported_unit: '1', domain: null, description: Test factor.}
+  topsoil_by_texture:
+    type: lookup
+    input: {$ref: '#/$defs/Texture'}
+    output: {$ref: '#/$defs/Parameters'}
+    values:
+      - {key: sand, value: {factor: 2.0}}
+      - {key: clay, value: {factor: 3.0}}
+  subsoil_by_texture:
+    type: lookup
+    input: {$ref: '#/$defs/Texture'}
+    output: {$ref: '#/$defs/Parameters'}
+    values:
+      - {key: clay, value: {factor: 7.0}}
+      - {key: sand, value: {factor: 5.0}}
+functions:
+  - name: calc_ptf_distinct_topsoil
+    status: ready-for-implementation
+    public_api: {name: calc_ptf_distinct_topsoil, result_class: Parameters, summary: Select the first table.}
+    scope: {prediction_target: Test factor., models: {h_theta: null, k_h: null}}
+    inputs:
+      - {name: lookup_topsoil_by_texture, $ref: '#/$defs/Texture'}
+    outputs: {$ref: '#/$defs/Parameters'}
+    implementation:
+      variables:
+        - name: parameters
+          lookup: {table: {$ref: '#/$defs/topsoil_by_texture'}, key: lookup_topsoil_by_texture}
+  - name: calc_ptf_distinct_subsoil
+    status: ready-for-implementation
+    public_api: {name: calc_ptf_distinct_subsoil, result_class: Parameters, summary: Select the second table.}
+    scope: {prediction_target: Test factor., models: {h_theta: null, k_h: null}}
+    inputs:
+      - {name: texture, $ref: '#/$defs/Texture'}
+    outputs: {$ref: '#/$defs/Parameters'}
+    implementation:
+      variables:
+        - name: parameters
+          lookup: {table: {$ref: '#/$defs/subsoil_by_texture'}, key: texture}
+  - name: calc_ptf_distinct_combined
+    status: ready-for-implementation
+    public_api: {name: calc_ptf_distinct_combined, result_class: null, summary: Use both tables in one implementation.}
+    scope: {prediction_target: Test sum., models: {h_theta: null, k_h: null}}
+    inputs:
+      - {name: texture, $ref: '#/$defs/Texture'}
+    outputs: {type: scalar, name: value, quantity: volumetric_water_content, symbol: y, unit: volume_fraction, reported_unit: '1', domain: null, description: Test sum.}
+    implementation:
+      variables:
+        - name: topsoil
+          lookup: {table: {$ref: '#/$defs/topsoil_by_texture'}, key: texture}
+        - name: subsoil
+          lookup: {table: {$ref: '#/$defs/subsoil_by_texture'}, key: texture}
+        - {name: value, expr: topsoil.factor + subsoil.factor}
