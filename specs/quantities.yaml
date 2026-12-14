@@ -129,6 +129,15 @@ brooks_corey_alpha:
       absolute: 1.0e-5
       rationale: Project-default meaningful resolution for an inverse-length parameter.
 
+brooks_corey_lambda:
+  description: Dimensionless Brooks-Corey pore-size distribution index.
+  units:
+    dimensionless:
+      absolute: 0.001
+      rationale: >-
+        Project-default meaningful resolution for a fitted shape parameter,
+        analogous to campbell_b and van_genuchten_n.
+
 fredlund_xing_alpha:
   description: Inverse pressure-scale parameter of the modified Fredlund-Xing (FXW) retention model.
   units:
@@ -255,6 +264,11 @@ gravel_volume_fraction:
     volume_fraction:
       absolute: 0.001
       rationale: Project-default meaningful resolution for a volumetric fraction.
+    volume_percent:
+      absolute: 0.1
+      rationale: >-
+        Equivalent to the reviewed volume-fraction resolution of 0.001,
+        expressed in volume percentage points for coarse-fragment volume.
 
 brunswick_n:
   description: Brunswick-VGM pore-size distribution shape parameter.
@@ -287,3 +301,28 @@ soil_structure_class_code:
       rationale: >-
         Project-default numerical resolution for preserving exact integer
         soil-structure class codes used within published equations.
+
+hydraulic_conductivity_correction_factor:
+  description: Dimensionless multiplier correcting soil hydraulic conductivity.
+  units:
+    dimensionless:
+      absolute: 0.001
+      rationale: >-
+        Reviewed project-default numerical resolution for conductivity correction
+        factors, analogous to the resolution of conductivity_shape_parameter.
+
+tillage_porosity_ratio:
+  description: Ratio of tillage-induced porosity change to that caused by plowing.
+  units:
+    dimensionless:
+      absolute: 0.001
+      rationale: Reviewed project-default numerical resolution for a porosity-change ratio.
+
+wetting_front_depth:
+  description: Geometric depth of a soil wetting front.
+  units:
+    centimeter:
+      absolute: 0.01
+      rationale: >-
+        Reviewed project-default depth resolution in centimeters, numerically
+        analogous to centimeter_water_head without identifying depth with pressure head.

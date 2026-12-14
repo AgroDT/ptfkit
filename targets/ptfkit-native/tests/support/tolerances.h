@@ -17,6 +17,9 @@ static const ptfkit_test_tolerance AVAILABLE_WATER_CAPACITY_VOLUME_PERCENT = {
 static const ptfkit_test_tolerance BROOKS_COREY_ALPHA_INVERSE_CENTIMETER = {
     1e-5, 0.0, "brooks_corey_alpha", "inverse_centimeter", "registry"};
 
+static const ptfkit_test_tolerance BROOKS_COREY_LAMBDA_DIMENSIONLESS = {
+    0.001, 0.0, "brooks_corey_lambda", "dimensionless", "registry"};
+
 static const ptfkit_test_tolerance BRUNSWICK_N_DIMENSIONLESS = {0.001, 0.0, "brunswick_n",
                                                                 "dimensionless", "registry"};
 
@@ -102,6 +105,9 @@ static const ptfkit_test_tolerance FREDLUND_XING_N_DIMENSIONLESS = {0.001, 0.0, 
 static const ptfkit_test_tolerance GRAVEL_VOLUME_FRACTION_VOLUME_FRACTION = {
     0.001, 0.0, "gravel_volume_fraction", "volume_fraction", "registry"};
 
+static const ptfkit_test_tolerance GRAVEL_VOLUME_FRACTION_VOLUME_PERCENT = {
+    0.1, 0.0, "gravel_volume_fraction", "volume_percent", "registry"};
+
 static const ptfkit_test_tolerance GRAVIMETRIC_WATER_CONTENT_CUBIC_CENTIMETER_PER_GRAM = {
     0.001, 0.0, "gravimetric_water_content", "cubic_centimeter_per_gram", "registry"};
 
@@ -113,6 +119,9 @@ static const ptfkit_test_tolerance GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT = {
 
 static const ptfkit_test_tolerance HUTSON_CASS_B_DIMENSIONLESS = {0.001, 0.0, "hutson_cass_b",
                                                                   "dimensionless", "registry"};
+
+static const ptfkit_test_tolerance HYDRAULIC_CONDUCTIVITY_CORRECTION_FACTOR_DIMENSIONLESS = {
+    0.001, 0.0, "hydraulic_conductivity_correction_factor", "dimensionless", "registry"};
 
 static const ptfkit_test_tolerance INFILTRATION_RATE_MILLIMETER_PER_HOUR = {
     0.0001, 0.01, "infiltration_rate", "millimeter_per_hour", "registry"};
@@ -162,6 +171,9 @@ static const ptfkit_test_tolerance SOIL_HYDRAULIC_SLOPE_PARAMETER_DIMENSIONLESS 
 static const ptfkit_test_tolerance SORPTIVITY_CENTIMETER_PER_SQUARE_ROOT_MINUTE = {
     0.0001, 0.01, "sorptivity", "centimeter_per_square_root_minute", "registry"};
 
+static const ptfkit_test_tolerance TILLAGE_POROSITY_RATIO_DIMENSIONLESS = {
+    0.001, 0.0, "tillage_porosity_ratio", "dimensionless", "registry"};
+
 static const ptfkit_test_tolerance UNSATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR = {
     0.0001, 0.01, "unsaturated_hydraulic_conductivity", "millimeter_per_hour", "registry"};
 
@@ -188,5 +200,8 @@ static const ptfkit_test_tolerance VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION = {
 
 static const ptfkit_test_tolerance VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT = {
     0.1, 0.0, "volumetric_water_content", "volume_percent", "registry"};
+
+static const ptfkit_test_tolerance WETTING_FRONT_DEPTH_CENTIMETER = {
+    0.01, 0.0, "wetting_front_depth", "centimeter", "registry"};
 
 #endif

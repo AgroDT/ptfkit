@@ -1,0 +1,1346 @@
+calc_ptf_rawls1989_bulk_density:
+  cases:
+  - id: representative_loam
+    kind: calculated
+    inputs:
+      sand: 40
+      clay: 20
+      organic_matter: 1.5
+      cec_ratio: 0.5
+    expected:
+      bulk_density: 1.466
+    source_location: Eq. (1), p. 277.
+    rationale: Expert-selected loam with 40% sand, 20% clay, 1.5% organic matter and an interior CEC ratio of 0.5.
+      Decimal arithmetic applied directly to Eq. (1) gives a positive, physically plausible bulk density.
+calc_ptf_rawls1989_porosity:
+  cases:
+  - id: representative_bulk_density
+    kind: calculated
+    inputs:
+      bulk_density: 1.4
+    expected:
+      porosity: 0.4716981132075472
+    source_location: Eq. (2), p. 277.
+    rationale: Expert-selected mineral-soil bulk density 1.4 g/cm³ lies between zero and the published particle
+      density 2.65 g/cm³. Decimal division of Eq. (2) fixes the expected fraction.
+calc_ptf_rawls1989_entrapped_air_fraction:
+  cases:
+  - id: clay_rich_interior
+    kind: calculated
+    inputs:
+      sand: 10
+      clay: 40
+      organic_matter: 1.5
+      cec_ratio: 0.5
+    expected:
+      eac: 0.9674225
+    source_location: Eq. (3), p. 277.
+    rationale: Expert-selected 10% sand, 40% clay, 1.5% organic matter and CEC ratio 0.5 give a fraction between
+      zero and one. Decimal arithmetic follows Eq. (3); it does not resolve the EAC interpretation.
+calc_ptf_rawls1989_residual_water_content_cec:
+  cases:
+  - id: clay_rich_interior
+    kind: calculated
+    inputs:
+      clay: 40
+      organic_matter: 1.5
+      cec_ratio: 0.5
+      bulk_density: 1.3
+    expected:
+      residual_water_content: 0.09971557023646564
+    source_location: Eq. (4), p. 277; attributed to Rawls and Baumer (1989).
+    rationale: Expert-selected clay-rich mineral soil uses an interior CEC ratio and positive bulk density. Python
+      exponentiation and direct arithmetic follow Eq. (4); the resulting residual content is below porosity from
+      Eq. (2).
+calc_ptf_rawls1989_saturated_conductivity_cec:
+  cases:
+  - id: clay_rich_soil
+    kind: calculated
+    inputs:
+      sand: 10
+      clay: 40
+      bulk_density: 1.3
+      porosity: 0.5094339622641509
+      eac: 0.9674225
+      residual_water_content: 0.09971557023646564
+    expected:
+      saturated_conductivity: 0.03483052932230867
+    source_location: Eq. (5), p. 277; attributed to Rawls and Baumer (1989).
+    rationale: Physically ordered positive residual content and available porosity are supplied for a 10% sand,
+      40% clay soil. The porosity, EAC and residual values are calculated reference inputs from Eqs. (2)-(4); a
+      separate direct Python transcription of Eq. (5) fixes conductivity, without resolving the source interpretation
+      of EAC.
+calc_ptf_rawls1989_model_parameters:
+  cases:
+  - id: positive_brooks_corey_parameters
+    kind: calculated
+    inputs:
+      pore_size_index: 0.25
+      bubbling_pressure: 20
+    expected:
+      campbell_b: 4
+      van_genuchten_alpha: 0.05
+      van_genuchten_n: 1.25
+      van_genuchten_m: 0.2
+    source_location: Table I, p. 278, parameter estimation column.
+    rationale: Expert-selected positive Brooks-Corey index 0.25 and bubbling pressure 20 cm give exact decimal reciprocal
+      and rational conversions, calculated directly from the printed parameter mappings.
+calc_ptf_rawls1989_bubbling_pressure:
+  cases:
+  - id: interior_loam
+    kind: calculated
+    inputs:
+      sand: 40
+      clay: 20
+      porosity: 0.46
+    expected:
+      bubbling_pressure: 25.00802097474055
+    source_location: Table II, p. 279.
+    rationale: 'Expert-selected interior soil: sand and clay satisfy the strict published limits, the remaining
+      texture fraction is positive, and porosity is physically plausible. Expected value calculated with Python
+      math from a separate transcription of the printed equation.'
+  - id: interior_clay_loam
+    kind: calculated
+    inputs:
+      sand: 30
+      clay: 35
+      porosity: 0.48
+    expected:
+      bubbling_pressure: 38.43212015792921
+    source_location: Table II, p. 279.
+    rationale: 'Expert-selected interior soil: sand and clay satisfy the strict published limits, the remaining
+      texture fraction is positive, and porosity is physically plausible. Expected value calculated with Python
+      math from a separate transcription of the printed equation.'
+calc_ptf_rawls1989_pore_size_index:
+  cases:
+  - id: interior_loam
+    kind: calculated
+    inputs:
+      sand: 40
+      clay: 20
+      porosity: 0.46
+    expected:
+      pore_size_index: 0.321241659105405
+    source_location: Table II, p. 279.
+    rationale: 'Expert-selected interior soil: sand and clay satisfy the strict published limits, the remaining
+      texture fraction is positive, and porosity is physically plausible. Expected value calculated with Python
+      math from a separate transcription of the printed equation.'
+  - id: interior_clay_loam
+    kind: calculated
+    inputs:
+      sand: 30
+      clay: 35
+      porosity: 0.48
+    expected:
+      pore_size_index: 0.23500912912408142
+    source_location: Table II, p. 279.
+    rationale: 'Expert-selected interior soil: sand and clay satisfy the strict published limits, the remaining
+      texture fraction is positive, and porosity is physically plausible. Expected value calculated with Python
+      math from a separate transcription of the printed equation.'
+calc_ptf_rawls1989_residual_water_content:
+  cases:
+  - id: interior_loam
+    kind: calculated
+    inputs:
+      sand: 40
+      clay: 20
+      porosity: 0.46
+    expected:
+      residual_water_content: 0.08245639560000002
+    source_location: Table II, p. 279.
+    rationale: 'Expert-selected interior soil: sand and clay satisfy the strict published limits, the remaining
+      texture fraction is positive, and porosity is physically plausible. Expected value calculated with Python
+      math from a separate transcription of the printed equation.'
+  - id: interior_clay_loam
+    kind: calculated
+    inputs:
+      sand: 30
+      clay: 35
+      porosity: 0.48
+    expected:
+      residual_water_content: 0.10763692599999998
+    source_location: Table II, p. 279.
+    rationale: 'Expert-selected interior soil: sand and clay satisfy the strict published limits, the remaining
+      texture fraction is positive, and porosity is physically plausible. Expected value calculated with Python
+      math from a separate transcription of the printed equation.'
+calc_ptf_rawls1989_saturated_conductivity:
+  cases:
+  - id: interior_loam
+    kind: calculated
+    inputs:
+      sand: 40
+      clay: 20
+      porosity: 0.46
+    expected:
+      saturated_conductivity: 0.6372576863811941
+    source_location: Table II, p. 279.
+    rationale: 'Expert-selected interior soil: sand and clay satisfy the strict published limits, the remaining
+      texture fraction is positive, and porosity is physically plausible. Expected value calculated with Python
+      math from a separate transcription of the printed equation.'
+  - id: interior_clay_loam
+    kind: calculated
+    inputs:
+      sand: 30
+      clay: 35
+      porosity: 0.48
+    expected:
+      saturated_conductivity: 0.16853879538790079
+    source_location: Table II, p. 279.
+    rationale: 'Expert-selected interior soil: sand and clay satisfy the strict published limits, the remaining
+      texture fraction is positive, and porosity is physically plausible. Expected value calculated with Python
+      math from a separate transcription of the printed equation.'
+calc_ptf_rawls1989_texture:
+  cases:
+  - id: sand_published_row
+    kind: published
+    inputs:
+      texture: sand
+    expected:
+      total_porosity: 0.437
+      residual_water_content: 0.02
+      effective_porosity: 0.417
+      bubbling_pressure_arithmetic: 15.98
+      bubbling_pressure_geometric: 7.26
+      pore_size_index_arithmetic: 0.694
+      pore_size_index_geometric: 0.592
+      water_content_033_bar: 0.091
+      water_content_15_bar: 0.033
+      saturated_conductivity: 21.0
+    source_location: Table III, p. 283, Sand row; central values.
+  - id: loamy_sand_published_row
+    kind: published
+    inputs:
+      texture: loamy_sand
+    expected:
+      total_porosity: 0.437
+      residual_water_content: 0.035
+      effective_porosity: 0.401
+      bubbling_pressure_arithmetic: 20.58
+      bubbling_pressure_geometric: 8.69
+      pore_size_index_arithmetic: 0.553
+      pore_size_index_geometric: 0.474
+      water_content_033_bar: 0.125
+      water_content_15_bar: 0.055
+      saturated_conductivity: 6.11
+    source_location: Table III, p. 283, Loamy sand row; central values.
+  - id: sandy_loam_published_row
+    kind: published
+    inputs:
+      texture: sandy_loam
+    expected:
+      total_porosity: 0.453
+      residual_water_content: 0.041
+      effective_porosity: 0.412
+      bubbling_pressure_arithmetic: 30.2
+      bubbling_pressure_geometric: 14.66
+      pore_size_index_arithmetic: 0.378
+      pore_size_index_geometric: 0.322
+      water_content_033_bar: 0.207
+      water_content_15_bar: 0.095
+      saturated_conductivity: 2.59
+    source_location: Table III, p. 283, Sandy loam row; central values.
+  - id: loam_published_row
+    kind: published
+    inputs:
+      texture: loam
+    expected:
+      total_porosity: 0.463
+      residual_water_content: 0.027
+      effective_porosity: 0.434
+      bubbling_pressure_arithmetic: 40.12
+      bubbling_pressure_geometric: 11.15
+      pore_size_index_arithmetic: 0.252
+      pore_size_index_geometric: 0.22
+      water_content_033_bar: 0.27
+      water_content_15_bar: 0.117
+      saturated_conductivity: 0.68
+    source_location: Table III, p. 283, Loam row; central values.
+  - id: silt_loam_published_row
+    kind: published
+    inputs:
+      texture: silt_loam
+    expected:
+      total_porosity: 0.501
+      residual_water_content: 0.015
+      effective_porosity: 0.486
+      bubbling_pressure_arithmetic: 50.87
+      bubbling_pressure_geometric: 20.76
+      pore_size_index_arithmetic: 0.234
+      pore_size_index_geometric: 0.211
+      water_content_033_bar: 0.33
+      water_content_15_bar: 0.133
+      saturated_conductivity: 1.32
+    source_location: Table III, p. 283, Silt loam row; central values.
+  - id: sandy_clay_loam_published_row
+    kind: published
+    inputs:
+      texture: sandy_clay_loam
+    expected:
+      total_porosity: 0.398
+      residual_water_content: 0.068
+      effective_porosity: 0.33
+      bubbling_pressure_arithmetic: 59.41
+      bubbling_pressure_geometric: 28.08
+      pore_size_index_arithmetic: 0.319
+      pore_size_index_geometric: 0.25
+      water_content_033_bar: 0.255
+      water_content_15_bar: 0.148
+      saturated_conductivity: 0.43
+    source_location: Table III, p. 283, Sandy clay loam row; central values.
+  - id: clay_loam_published_row
+    kind: published
+    inputs:
+      texture: clay_loam
+    expected:
+      total_porosity: 0.464
+      residual_water_content: 0.075
+      effective_porosity: 0.39
+      bubbling_pressure_arithmetic: 56.43
+      bubbling_pressure_geometric: 25.89
+      pore_size_index_arithmetic: 0.242
+      pore_size_index_geometric: 0.194
+      water_content_033_bar: 0.318
+      water_content_15_bar: 0.197
+      saturated_conductivity: 0.23
+    source_location: Table III, p. 283, Clay loam row; central values.
+  - id: silty_clay_loam_published_row
+    kind: published
+    inputs:
+      texture: silty_clay_loam
+    expected:
+      total_porosity: 0.471
+      residual_water_content: 0.04
+      effective_porosity: 0.432
+      bubbling_pressure_arithmetic: 70.33
+      bubbling_pressure_geometric: 32.56
+      pore_size_index_arithmetic: 0.177
+      pore_size_index_geometric: 0.151
+      water_content_033_bar: 0.366
+      water_content_15_bar: 0.208
+      saturated_conductivity: 0.15
+    source_location: Table III, p. 283, Silty clay loam row; central values.
+  - id: sandy_clay_published_row
+    kind: published
+    inputs:
+      texture: sandy_clay
+    expected:
+      total_porosity: 0.43
+      residual_water_content: 0.109
+      effective_porosity: 0.321
+      bubbling_pressure_arithmetic: 79.48
+      bubbling_pressure_geometric: 29.17
+      pore_size_index_arithmetic: 0.223
+      pore_size_index_geometric: 0.168
+      water_content_033_bar: 0.339
+      water_content_15_bar: 0.239
+      saturated_conductivity: 0.12
+    source_location: Table III, p. 283, Sandy clay row; central values.
+  - id: silty_clay_published_row
+    kind: published
+    inputs:
+      texture: silty_clay
+    expected:
+      total_porosity: 0.479
+      residual_water_content: 0.056
+      effective_porosity: 0.423
+      bubbling_pressure_arithmetic: 76.54
+      bubbling_pressure_geometric: 34.19
+      pore_size_index_arithmetic: 0.15
+      pore_size_index_geometric: 0.127
+      water_content_033_bar: 0.387
+      water_content_15_bar: 0.25
+      saturated_conductivity: 0.09
+    source_location: Table III, p. 283, Silty clay row; central values.
+  - id: clay_published_row
+    kind: published
+    inputs:
+      texture: clay
+    expected:
+      total_porosity: 0.475
+      residual_water_content: 0.09
+      effective_porosity: 0.385
+      bubbling_pressure_arithmetic: 85.6
+      bubbling_pressure_geometric: 37.3
+      pore_size_index_arithmetic: 0.165
+      pore_size_index_geometric: 0.131
+      water_content_033_bar: 0.396
+      water_content_15_bar: 0.272
+      saturated_conductivity: 0.06
+    source_location: Table III, p. 283, Clay row; central values.
+calc_ptf_rawls1989_water_content_004_bar_row_1:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      sand: 40.0
+      organic_matter: 1.5
+      bulk_density: 1.4
+    expected:
+      water_content: 0.4728
+    source_location: Table IV, p. 284, .04 bar, regression row 1.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_004_bar_row_2:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      sand: 40.0
+      organic_matter: 1.5
+      theta_15: 0.12
+    expected:
+      water_content: 0.48975
+    source_location: Table IV, p. 284, .04 bar, regression row 2.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_004_bar_row_3:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      organic_matter: 1.5
+      bulk_density: 1.4
+      theta_033: 0.3
+      theta_15: 0.12
+    expected:
+      water_content: 0.49476
+    source_location: Table IV, p. 284, .04 bar, regression row 3.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_007_bar_row_1:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      sand: 40.0
+      clay: 20.0
+      bulk_density: 1.4
+    expected:
+      water_content: 0.39048
+    source_location: Table IV, p. 284, .07 bar, regression row 1.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_007_bar_row_2:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      sand: 40.0
+      organic_matter: 1.5
+      theta_15: 0.12
+    expected:
+      water_content: 0.41235
+    source_location: Table IV, p. 284, .07 bar, regression row 2.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_007_bar_row_3:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      sand: 40.0
+      organic_matter: 1.5
+      theta_033: 0.3
+      theta_15: 0.12
+    expected:
+      water_content: 0.42255
+    source_location: Table IV, p. 284, .07 bar, regression row 3.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_010_bar_row_1:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      sand: 40.0
+      clay: 20.0
+      organic_matter: 1.5
+    expected:
+      water_content: 0.38535
+    source_location: Table IV, p. 284, .10 bar, regression row 1.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_010_bar_row_2:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      sand: 40.0
+      organic_matter: 1.5
+      theta_15: 0.12
+    expected:
+      water_content: 0.3745
+    source_location: Table IV, p. 284, .10 bar, regression row 2.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_010_bar_row_3:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      sand: 40.0
+      organic_matter: 1.5
+      theta_033: 0.3
+      theta_15: 0.12
+    expected:
+      water_content: 0.38465
+    source_location: Table IV, p. 284, .10 bar, regression row 3.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_020_bar_row_1:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      sand: 40.0
+      clay: 20.0
+      organic_matter: 1.5
+    expected:
+      water_content: 0.3272
+    source_location: Table IV, p. 284, .20 bar, regression row 1.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_020_bar_row_2:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      sand: 40.0
+      organic_matter: 1.5
+      theta_15: 0.12
+    expected:
+      water_content: 0.31245
+    source_location: Rawls et al. (1982), Table 3, p. 1319, -0.20 bar second regression; correction of the sign
+      in Rawls and Brakensiek (1989), Table IV, p. 284. https://doi.org/10.13031/2013.33720
+    rationale: Expert-selected 40% sand, 1.5% organic matter and theta_15=0.12 cm³/cm³. Decimal arithmetic with
+      the original 1982 negative sand coefficient -0.0024 fixes the expected water content at 0.31245 cm³/cm³.
+calc_ptf_rawls1989_water_content_020_bar_row_3:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      sand: 40.0
+      theta_033: 0.3
+      theta_15: 0.12
+    expected:
+      water_content: 0.3197
+    source_location: Table IV, p. 284, .20 bar, regression row 3.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_033_bar_row_1:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      sand: 40.0
+      clay: 20.0
+      organic_matter: 1.5
+    expected:
+      water_content: 0.29445
+    source_location: Table IV, p. 284, .33 bar, regression row 1.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_033_bar_row_2:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      sand: 40.0
+      organic_matter: 1.5
+      theta_15: 0.12
+    expected:
+      water_content: 0.281
+    source_location: Table IV, p. 284, .33 bar, regression row 2.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_060_bar_row_1:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      sand: 40.0
+      clay: 20.0
+      organic_matter: 1.5
+    expected:
+      water_content: 0.26375
+    source_location: Table IV, p. 284, .60 bar, regression row 1.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_060_bar_row_2:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      sand: 40.0
+      organic_matter: 1.5
+      theta_15: 0.12
+    expected:
+      water_content: 0.2441
+    source_location: Table IV, p. 284, .60 bar, regression row 2.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_060_bar_row_3:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      bulk_density: 1.4
+      theta_033: 0.3
+      theta_15: 0.12
+    expected:
+      water_content: 0.24566
+    source_location: Table IV, p. 284, .60 bar, regression row 3.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_100_bar_row_1:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      silt: 40.0
+      clay: 20.0
+      organic_matter: 1.5
+    expected:
+      water_content: 0.23855
+    source_location: Table IV, p. 284, 1.0 bar, regression row 1.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_100_bar_row_2:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      sand: 40.0
+      organic_matter: 1.5
+      theta_15: 0.12
+    expected:
+      water_content: 0.21835
+    source_location: Table IV, p. 284, 1.0 bar, regression row 2.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_100_bar_row_3:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      organic_matter: 1.5
+      theta_033: 0.3
+      theta_15: 0.12
+    expected:
+      water_content: 0.2207
+    source_location: Table IV, p. 284, 1.0 bar, regression row 3.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_200_bar_row_1:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      silt: 40.0
+      clay: 20.0
+      organic_matter: 1.5
+    expected:
+      water_content: 0.2101
+    source_location: Table IV, p. 284, 2.0 bar, regression row 1.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_200_bar_row_2:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      sand: 40.0
+      organic_matter: 1.5
+      theta_15: 0.12
+    expected:
+      water_content: 0.188
+    source_location: Table IV, p. 284, 2.0 bar, regression row 2.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_200_bar_row_3:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      organic_matter: 1.5
+      theta_033: 0.3
+      theta_15: 0.12
+    expected:
+      water_content: 0.1904
+    source_location: Table IV, p. 284, 2.0 bar, regression row 3.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_400_bar_row_1:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      silt: 40.0
+      clay: 20.0
+      organic_matter: 1.5
+    expected:
+      water_content: 0.1883
+    source_location: Table IV, p. 284, 4.0 bar, regression row 1.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_400_bar_row_2:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      sand: 40.0
+      organic_matter: 1.5
+      theta_15: 0.12
+    expected:
+      water_content: 0.16525
+    source_location: Table IV, p. 284, 4.0 bar, regression row 2.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_400_bar_row_3:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      organic_matter: 1.5
+      theta_033: 0.3
+      theta_15: 0.12
+    expected:
+      water_content: 0.1669
+    source_location: Table IV, p. 284, 4.0 bar, regression row 3.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_700_bar_row_1:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      silt: 40.0
+      clay: 20.0
+      organic_matter: 1.5
+    expected:
+      water_content: 0.17065
+    source_location: Table IV, p. 284, 7.0 bar, regression row 1.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_700_bar_row_2:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      sand: 40.0
+      organic_matter: 1.5
+      theta_15: 0.12
+    expected:
+      water_content: 0.149
+    source_location: Table IV, p. 284, 7.0 bar, regression row 2.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_700_bar_row_3:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      organic_matter: 1.5
+      theta_033: 0.3
+      theta_15: 0.12
+    expected:
+      water_content: 0.1521
+    source_location: Table IV, p. 284, 7.0 bar, regression row 3.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_1000_bar_row_1:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      silt: 40.0
+      clay: 20.0
+      organic_matter: 1.5
+    expected:
+      water_content: 0.1616
+    source_location: Table IV, p. 284, 10.0 bar, regression row 1.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_1000_bar_row_2:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      sand: 40.0
+      organic_matter: 1.5
+      theta_15: 0.12
+    expected:
+      water_content: 0.14025
+    source_location: Table IV, p. 284, 10.0 bar, regression row 2.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_1000_bar_row_3:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      organic_matter: 1.5
+      theta_033: 0.3
+      theta_15: 0.12
+    expected:
+      water_content: 0.1412
+    source_location: Table IV, p. 284, 10.0 bar, regression row 3.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_water_content_1500_bar_row_1:
+  cases:
+  - id: representative_soil
+    kind: calculated
+    inputs:
+      clay: 20.0
+      organic_matter: 1.5
+    expected:
+      water_content: 0.1497
+    source_location: Table IV, p. 284, 15.0 bar, regression row 1.
+    rationale: Expert-selected soil with 40% sand, 40% silt, 20% clay, 1.5% organic matter and bulk density 1.4
+      g/cm³ as applicable. Retention inputs 0.30 and 0.12 cm³/cm³ are ordered and below plausible saturation. Expected
+      value calculated by decimal multiplication and addition of the transcribed coefficients. Reviewed predictor
+      suctions and the USDA sand definition apply.
+calc_ptf_rawls1989_coarse_fragment_volume:
+  cases:
+  - id: moderate_gravel
+    kind: calculated
+    inputs:
+      coarse_fragment_weight: 20
+      bulk_density: 1.3
+    expected:
+      coarse_fragment_volume: 10.92436974789916
+    source_location: Definition of VCF below Eq. (6), p. 285, interpreted using Brakensiek, Rawls and Stephenson
+      (1986), Table 1, p. 408. https://journals.uair.arizona.edu/index.php/jrm/article/viewFile/8028/7640
+    rationale: Expert-selected 20 weight percent coarse fragments and fine-earth bulk density 1.3 g/cm³. On a 100
+      g mass basis, coarse-fragment volume is 20/2.65 cm³ and fine-earth volume is 80/1.3 cm³. Decimal division
+      of coarse volume by total volume, times 100, fixes the expected percentage without using the YAML expression
+      as an oracle.
+calc_ptf_rawls1989_coarse_fragment_porosity_factor:
+  cases:
+  - id: moderate_gravel
+    kind: calculated
+    inputs:
+      coarse_fragment_volume: 20
+    expected:
+      fine_soil_volume_fraction: 0.8
+    source_location: Eq. (6), p. 285.
+    rationale: Expert-selected 20 volume percent coarse fragments is interior to the percentage domain; the complement
+      is calculated by decimal arithmetic.
+calc_ptf_rawls1989_bulk_density_mixture:
+  cases:
+  - id: mineral_soil_mixture
+    kind: calculated
+    inputs:
+      organic_matter: 1.5
+      mineral_bulk_density: 1.5
+    expected:
+      bulk_density: 1.3819198815497244
+    source_location: Figure 3, p. 285, algebraic soil-bulk-density mixing rule.
+    rationale: Expert-selected mineral bulk density 1.5 gm/cm³ and organic matter 1.5% use the published organic-matter
+      bulk density 0.224 gm/cm³; decimal arithmetic evaluates the printed mixing rule.
+calc_ptf_rawls1989_coarse_fragment_conductivity_factor:
+  cases:
+  - id: moderate_gravel
+    kind: calculated
+    inputs:
+      coarse_fragment_weight: 20
+    expected:
+      conductivity_factor: 0.8
+    source_location: Eq. (7), p. 286.
+    rationale: Expert-selected 20 weight percent coarse fragments is interior to the percentage domain; the complement
+      is calculated by decimal arithmetic.
+calc_ptf_rawls1989_frozen_ground_factor:
+  cases:
+  - id: below_field_capacity
+    kind: calculated
+    inputs:
+      freezing_water_ratio: 0.75
+    expected:
+      conductivity_factor: 0.575
+    source_location: Eq. (8), p. 286.
+    rationale: A positive interior water-content ratio below one exercises the printed linear branch with decimal
+      arithmetic.
+  - id: above_field_capacity
+    kind: calculated
+    inputs:
+      freezing_water_ratio: 1.2
+    expected:
+      conductivity_factor: 0.1
+    source_location: Eq. (8), p. 286.
+    rationale: The source explicitly sets the factor to 0.1 when PFC exceeds one; 1.2 exercises that branch.
+  - id: at_branch_boundary
+    kind: calculated
+    inputs:
+      freezing_water_ratio: 1
+    expected:
+      conductivity_factor: 0.1
+    source_location: Eq. (8), p. 286.
+    rationale: At PFC=1 the printed linear branch gives 0.1, matching the constant branch continuously.
+calc_ptf_rawls1989_crust_conductivity:
+  cases:
+  - id: loam_crust
+    kind: calculated
+    inputs:
+      crust_thickness: 0.5
+      interface_suction: 7
+      subcrust_factor: 0.82
+      subcrust_conductivity: 1
+    expected:
+      crust_conductivity: 0.05466666666666667
+    source_location: Eq. (9), p. 286; conductivity units follow K_su and the surrounding text.
+    rationale: The recommended 0.5 cm crust thickness and the published loam Table V suction and SC are combined
+      with an expert-selected positive subcrust conductivity of 1 cm/hr. Decimal arithmetic follows Eq. (9).
+calc_ptf_rawls1989_subcrust_factor:
+  cases:
+  - id: interior_loam
+    kind: calculated
+    inputs:
+      sand: 40
+    expected:
+      subcrust_factor: 0.812
+    source_location: Definition of SC below Eq. (9), p. 286.
+    rationale: An expert-selected 40% sand soil is interior to the percentage domain; decimal arithmetic evaluates
+      the continuous sand regression.
+calc_ptf_rawls1989_crust_conductivity_factor:
+  cases:
+  - id: loam_crust
+    kind: calculated
+    inputs:
+      sand: 40
+      crust_thickness: 0.5
+    expected:
+      crust_conductivity_factor: 0.07048
+    source_location: Definition of b below Eq. (10), p. 286.
+    rationale: Expert-selected 40% sand and the recommended 0.5 cm crust thickness give a positive multiplier. Expected
+      value is calculated from Eq. (10) with decimal arithmetic.
+calc_ptf_rawls1989_crust_conductivity_generalized:
+  cases:
+  - id: positive_subcrust
+    kind: calculated
+    inputs:
+      crust_conductivity_factor: 0.07048
+      subcrust_conductivity: 1
+    expected:
+      crust_conductivity: 0.07048
+    source_location: Eq. (10), p. 286.
+    rationale: Multiplier 0.07048 is calculated from Eq. (10) for 40% sand and a 0.5 cm crust; an expert-selected
+      subcrust conductivity of 1 cm/hr makes Eq. (10) directly checkable.
+calc_ptf_rawls1989_crust_texture:
+  cases:
+  - id: sand_published_row
+    kind: published
+    inputs:
+      texture: sand
+    expected:
+      interface_suction: 2
+      subcrust_factor: 0.91
+    source_location: Table V, p. 287, Sand row.
+  - id: loamy_sand_published_row
+    kind: published
+    inputs:
+      texture: loamy_sand
+    expected:
+      interface_suction: 3
+      subcrust_factor: 0.89
+    source_location: Table V, p. 287, Loamy sand row.
+  - id: sandy_loam_published_row
+    kind: published
+    inputs:
+      texture: sandy_loam
+    expected:
+      interface_suction: 6
+      subcrust_factor: 0.86
+    source_location: Table V, p. 287, Sandy loam row.
+  - id: loam_published_row
+    kind: published
+    inputs:
+      texture: loam
+    expected:
+      interface_suction: 7
+      subcrust_factor: 0.82
+    source_location: Table V, p. 287, Loam row.
+  - id: silt_loam_published_row
+    kind: published
+    inputs:
+      texture: silt_loam
+    expected:
+      interface_suction: 10
+      subcrust_factor: 0.81
+    source_location: Table V, p. 287, Silt loam row.
+  - id: sandy_clay_loam_published_row
+    kind: published
+    inputs:
+      texture: sandy_clay_loam
+    expected:
+      interface_suction: 5
+      subcrust_factor: 0.85
+    source_location: Table V, p. 287, Sandy clay loam row.
+  - id: clay_loam_published_row
+    kind: published
+    inputs:
+      texture: clay_loam
+    expected:
+      interface_suction: 8
+      subcrust_factor: 0.82
+    source_location: Table V, p. 287, Clay loam row.
+  - id: silty_clay_loam_published_row
+    kind: published
+    inputs:
+      texture: silty_clay_loam
+    expected:
+      interface_suction: 10
+      subcrust_factor: 0.76
+    source_location: Table V, p. 287, Silty clay loam row.
+  - id: sandy_clay_published_row
+    kind: published
+    inputs:
+      texture: sandy_clay
+    expected:
+      interface_suction: 6
+      subcrust_factor: 0.8
+    source_location: Table V, p. 287, Sandy clay row.
+  - id: silty_clay_published_row
+    kind: published
+    inputs:
+      texture: silty_clay
+    expected:
+      interface_suction: 11
+      subcrust_factor: 0.73
+    source_location: Table V, p. 287, Silty clay row.
+  - id: clay_published_row
+    kind: published
+    inputs:
+      texture: clay
+    expected:
+      interface_suction: 9
+      subcrust_factor: 0.75
+    source_location: Table V, p. 287, Clay row.
+calc_ptf_rawls1989_wetting_front_suction:
+  cases:
+  - id: positive_parameters
+    kind: calculated
+    inputs:
+      pore_size_index: 0.25
+      bubbling_pressure: 20
+    expected:
+      wetting_front_suction: 15.714285714285714
+    source_location: Eq. (11), p. 287; also Table VI, p. 288.
+    rationale: Expert-selected positive Brooks-Corey index 0.25 and bubbling pressure 20 cm are physically meaningful
+      interior parameter values. Decimal arithmetic follows the first equality in Eq. (11).
+calc_ptf_rawls1989_wetting_front_suction_texture:
+  cases:
+  - id: interior_loam
+    kind: calculated
+    inputs:
+      sand: 40
+      clay: 20
+      corrected_porosity: 0.45
+    expected:
+      wetting_front_suction: 20.72173185222581
+    source_location: Eq. (12), p. 289.
+    rationale: Expert-selected 40% sand, 20% clay and corrected porosity 0.45 are physically valid interior soil
+      properties. Python math.exp evaluates a separate direct transcription of Eq. (12). The corrected porosity
+      is supplied directly, without interpreting EAC.
+calc_ptf_rawls1989_conductivity_under_canopy:
+  cases:
+  - id: partly_covered_canopy
+    kind: calculated
+    inputs:
+      canopy_factor: 1.5
+      bare_under_canopy: 10
+      canopy_area: 40
+      crust_factor: 0.5
+      macroporosity_factor: 2
+      saturated_conductivity: 1
+    expected:
+      effective_conductivity: 2.4375
+    source_location: Eq. (13), p. 289.
+    rationale: Expert-selected surface percentages satisfy 0<=BC<=CAN and yield bare fraction 0.25. Positive correction
+      factors and conductivity allow direct decimal evaluation of Eq. (13).
+calc_ptf_rawls1989_conductivity_open:
+  cases:
+  - id: partly_covered_open
+    kind: calculated
+    inputs:
+      bare_in_open: 30
+      open_area: 60
+      crust_factor: 0.5
+      macroporosity_factor: 2
+      saturated_conductivity: 1
+    expected:
+      effective_conductivity: 1.25
+    source_location: Eq. (14), p. 289.
+    rationale: Expert-selected surface percentages satisfy 0<=BO<=OP and yield bare fraction 0.5; positive factors
+      and conductivity are evaluated with decimal arithmetic.
+calc_ptf_rawls1989_crust_factor:
+  cases:
+  - id: positive_crust
+    kind: calculated
+    inputs:
+      wetting_depth: 5
+      crust_thickness: 0.5
+      subcrust_factor: 0.82
+      crust_conductivity_factor: 0.07048
+    expected:
+      crust_factor: 0.3973925958523571
+    source_location: Eq. (15), pp. 289-290.
+    rationale: A wetting depth of 5 cm exceeds the recommended 0.5 cm crust thickness. SC=0.82 is the published
+      loam value and b=0.07048 is calculated for 40% sand from Eq. (10); decimal arithmetic follows Eq. (15).
+calc_ptf_rawls1989_conductivity_total_weighted:
+  cases:
+  - id: mixed_surface
+    kind: calculated
+    inputs:
+      canopy_area: 40
+      canopy_conductivity: 2.4375
+      open_area: 60
+      open_conductivity: 1.25
+    expected:
+      effective_conductivity: 1.725
+    source_location: Eq. (16), p. 290; area fractions confirmed in WEPP (1989), Eq. [4.3.5] and Section 4.6. https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/866.pdf
+    rationale: Surface percentages sum to 100. Conductivities 2.4375 and 1.25 cm/hr are calculated from Eqs. (13)-(14)
+      for the corresponding representative cases. Decimal weighted averaging gives 1.725 cm/hr.
+  - id: canopy_only_surface
+    kind: calculated
+    inputs:
+      canopy_area: 100
+      canopy_conductivity: 2
+      open_area: 0
+      open_conductivity: 1
+    expected:
+      effective_conductivity: 2.0
+    source_location: Eq. (16), p. 290; WEPP (1989), Eq. [4.3.5] and Section 4.6. https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/866.pdf
+    rationale: 'Complete canopy coverage is physically admissible for the total-area average: the zero-weight open
+      conductivity does not contribute, and the result equals canopy conductivity.'
+calc_ptf_rawls1989_conductivity_total_expanded:
+  cases:
+  - id: mixed_surface
+    kind: calculated
+    inputs:
+      canopy_factor: 1.5
+      macroporosity_factor: 2
+      canopy_area: 40
+      bare_under_canopy: 10
+      crust_factor: 0.5
+      saturated_conductivity: 1
+      open_area: 60
+      bare_in_open: 30
+    expected:
+      effective_conductivity: 1.725
+    source_location: Eq. (17), p. 290; area scale confirmed by WEPP (1989), Eq. [4.3.5] and Section 4.6. https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/866.pdf
+    rationale: Canopy and open percentages sum to 100, and bare percentages are within their parent areas. Direct
+      decimal evaluation of the expanded weighted sum gives 1.725 cm/hr, matching the corresponding Eq. (16) case.
+  - id: open_only_surface
+    kind: calculated
+    inputs:
+      canopy_factor: 1.5
+      macroporosity_factor: 2
+      canopy_area: 0
+      bare_under_canopy: 0
+      crust_factor: 0.5
+      saturated_conductivity: 1
+      open_area: 100
+      bare_in_open: 50
+    expected:
+      effective_conductivity: 1.25
+    source_location: Eq. (17), p. 290; WEPP (1989), Eq. [4.3.5] and Section 4.6. https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/866.pdf
+    rationale: A surface without canopy and with half its open area bare gives 1.25 cm/hr by decimal area weighting.
+      The expanded form has no division by canopy area.
+calc_ptf_rawls1989_tillage_porosity_ratio:
+  cases:
+  - id: chisel_published_row
+    kind: published
+    inputs:
+      tillage: chisel
+    expected:
+      porosity_ratio: 1.02
+    source_location: Table VII, p. 292, Chisel row.
+  - id: plow_disk_harrow_published_row
+    kind: published
+    inputs:
+      tillage: plow_disk_harrow
+    expected:
+      porosity_ratio: 0.97
+    source_location: Table VII, p. 292, Plow-disk-harrow row.
+  - id: rotary_published_row
+    kind: published
+    inputs:
+      tillage: rotary
+    expected:
+      porosity_ratio: 0.95
+    source_location: Table VII, p. 292, Rotary row.
+  - id: plow_and_pack_published_row
+    kind: published
+    inputs:
+      tillage: plow_and_pack
+    expected:
+      porosity_ratio: 0.82
+    source_location: Table VII, p. 292, Plow and pack row.
+calc_ptf_rawls1989_agricultural_wetting_depth:
+  cases:
+  - id: interior_loam
+    kind: calculated
+    inputs:
+      sand: 40
+      clay: 20
+      bulk_density: 1.3
+      crust_thickness: 0.5
+    expected:
+      wetting_depth: 4.5
+    source_location: Eq. (18) and the minimum-depth condition, p. 293.
+    rationale: Expert-selected loam inputs give a raw depth of 4.5 cm, above the recommended 0.5 cm crust thickness;
+      decimal arithmetic follows Eq. (18).
+  - id: crust_depth_floor
+    kind: calculated
+    inputs:
+      sand: 20
+      clay: 40
+      bulk_density: 1.5
+      crust_thickness: 0.5
+    expected:
+      wetting_depth: 0.5
+    source_location: Eq. (18) and the minimum-depth condition, p. 293.
+    rationale: An expert-selected 20% sand, 40% clay soil produces a raw depth below the crust thickness. The explicit
+      minimum-depth rule on p. 293 supplies 0.5 cm, without retaining an unphysical negative depth.
+calc_ptf_rawls1989_agricultural_canopy_factor:
+  cases:
+  - id: partial_canopy
+    kind: calculated
+    inputs:
+      canopy_cover: 50
+    expected:
+      canopy_factor: 1.5
+    source_location: Eq. (19), p. 293.
+    rationale: Expert-selected 50% eligible agricultural canopy cover lies inside the percentage range; decimal
+      arithmetic follows Eq. (19).
+calc_ptf_rawls1989_agricultural_macroporosity_factor:
+  cases:
+  - id: interior_loam
+    kind: calculated
+    inputs:
+      sand: 40
+      clay: 20
+      bulk_density: 1.3
+    expected:
+      macroporosity_factor: 1.5502248733674
+    source_location: Eq. (20), p. 293, and lower limit A>=0.2, p. 294.
+    rationale: Expert-selected loam texture and positive bulk density yield a factor above the published 0.2 minimum.
+      A separate direct Python exponential calculation fixes the expected value.
+  - id: sandy_soil_floor
+    kind: calculated
+    inputs:
+      sand: 90
+      clay: 5
+      bulk_density: 1.5
+    expected:
+      macroporosity_factor: 0.2
+    source_location: Eq. (20), p. 293, and lower limit A>=0.2, p. 294.
+    rationale: A physically plausible sandy soil gives exp(0.96−0.032*90+0.04*5−0.032*1.5)<0.2, so the explicitly
+      stated minimum factor controls.
+calc_ptf_rawls1989_rangeland_wetting_depth:
+  cases:
+  - id: interior_loam
+    kind: calculated
+    inputs:
+      sand: 40
+    expected:
+      wetting_depth: 1.2195121951219512
+    source_location: Eq. (21), p. 294.
+    rationale: Expert-selected 40% sand and the assumed 0.5 cm rangeland crust give a raw depth exceeding the crust
+      thickness; decimal division follows Eq. (21).
+calc_ptf_rawls1989_rangeland_canopy_factor:
+  cases:
+  - id: partial_canopy
+    kind: calculated
+    inputs:
+      canopy_cover: 50
+    expected:
+      canopy_factor: 1.48
+    source_location: Eq. (22), p. 295.
+    rationale: Expert-selected 50% eligible rangeland canopy cover is inside the percentage domain; decimal arithmetic
+      follows Eq. (22).
+calc_ptf_rawls1989_rangeland_macroporosity_factor:
+  cases:
+  - id: interior_loam
+    kind: calculated
+    inputs:
+      sand: 40
+      clay: 20
+    expected:
+      macroporosity_factor: 3.455613464762674
+    source_location: Eq. (23) and lower-bound statement, p. 295.
+    rationale: Expert-selected 40% sand and 20% clay leave a positive silt fraction. A separate direct Python exponential
+      calculation gives a factor above the stated 0.3 minimum.
+  - id: sandy_soil_floor
+    kind: calculated
+    inputs:
+      sand: 90
+      clay: 5
+    expected:
+      macroporosity_factor: 0.3
+    source_location: Eq. (23) and lower-bound statement, p. 295.
+    rationale: An expert-selected physically plausible sandy soil gives a factor below 0.3 before bounding; the
+      explicit minimum controls.

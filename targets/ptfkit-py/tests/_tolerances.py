@@ -35,6 +35,14 @@ BROOKS_COREY_ALPHA_INVERSE_CENTIMETER = Tolerance(
     source='registry',
 )
 
+BROOKS_COREY_LAMBDA_DIMENSIONLESS = Tolerance(
+    absolute=0.001,
+    relative=0.0,
+    quantity='brooks_corey_lambda',
+    unit='dimensionless',
+    source='registry',
+)
+
 BRUNSWICK_N_DIMENSIONLESS = Tolerance(
     absolute=0.001, relative=0.0, quantity='brunswick_n', unit='dimensionless', source='registry'
 )
@@ -205,6 +213,14 @@ GRAVEL_VOLUME_FRACTION_VOLUME_FRACTION = Tolerance(
     source='registry',
 )
 
+GRAVEL_VOLUME_FRACTION_VOLUME_PERCENT = Tolerance(
+    absolute=0.1,
+    relative=0.0,
+    quantity='gravel_volume_fraction',
+    unit='volume_percent',
+    source='registry',
+)
+
 GRAVIMETRIC_WATER_CONTENT_CUBIC_CENTIMETER_PER_GRAM = Tolerance(
     absolute=0.001,
     relative=0.0,
@@ -231,6 +247,14 @@ GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT = Tolerance(
 
 HUTSON_CASS_B_DIMENSIONLESS = Tolerance(
     absolute=0.001, relative=0.0, quantity='hutson_cass_b', unit='dimensionless', source='registry'
+)
+
+HYDRAULIC_CONDUCTIVITY_CORRECTION_FACTOR_DIMENSIONLESS = Tolerance(
+    absolute=0.001,
+    relative=0.0,
+    quantity='hydraulic_conductivity_correction_factor',
+    unit='dimensionless',
+    source='registry',
 )
 
 INFILTRATION_RATE_MILLIMETER_PER_HOUR = Tolerance(
@@ -353,6 +377,14 @@ SORPTIVITY_CENTIMETER_PER_SQUARE_ROOT_MINUTE = Tolerance(
     source='registry',
 )
 
+TILLAGE_POROSITY_RATIO_DIMENSIONLESS = Tolerance(
+    absolute=0.001,
+    relative=0.0,
+    quantity='tillage_porosity_ratio',
+    unit='dimensionless',
+    source='registry',
+)
+
 UNSATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR = Tolerance(
     absolute=0.0001,
     relative=0.01,
@@ -418,5 +450,13 @@ VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT = Tolerance(
     relative=0.0,
     quantity='volumetric_water_content',
     unit='volume_percent',
+    source='registry',
+)
+
+WETTING_FRONT_DEPTH_CENTIMETER = Tolerance(
+    absolute=0.01,
+    relative=0.0,
+    quantity='wetting_front_depth',
+    unit='centimeter',
     source='registry',
 )
