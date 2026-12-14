@@ -1,0 +1,268 @@
+source:
+  summary: Tomasella and Hodnett (1997), conductivity from Brazilian soil-water retention data.
+  citation_apa: >-
+    Tomasella, J., & Hodnett, M. G. (1997). Estimating unsaturated hydraulic
+    conductivity of Brazilian soils using soil-water retention data.
+    Soil Science, 162(10), 703-712.
+  doi:
+    identifier: 10.1097/00010694-199710000-00003
+    url: https://doi.org/10.1097/00010694-199710000-00003
+scope:
+  territory: Brazil
+  dataset: >-
+    Published instantaneous-profile measurements from 13 sites on seven
+    Brazilian soil types, comprising about 2650 field conductivity values.
+    Reprocessing produced 140 paired retention and conductivity curves;
+    16 belonged to the Amazonian LA(AM) soil and 124 to the other soils.
+$defs:
+  total_porosity:
+    name: total_porosity
+    symbol: phi
+    unit: m^3/m^3
+    domain: 0 < value <= 1
+    description: >-
+      Total porosity. The paper substitutes saturated water content when direct
+      porosity measurements are unavailable.
+  theta_33:
+    name: theta_33
+    symbol: theta_33
+    unit: m^3/m^3
+    domain: 0 <= value < total_porosity
+    description: Volumetric water content at -33 kPa matric potential.
+  theta:
+    name: theta
+    symbol: theta
+    unit: m^3/m^3
+    domain: theta_r <= value <= theta_s
+    description: Volumetric water content at which conductivity is required.
+  theta_s:
+    name: theta_s
+    symbol: theta_s
+    unit: m^3/m^3
+    domain: theta_r < value <= 1
+    description: Saturated volumetric water content from the fitted retention curve.
+  theta_r:
+    name: theta_r
+    symbol: theta_r
+    unit: m^3/m^3
+    domain: 0 <= value < theta_s
+    description: Residual volumetric water content from the fitted retention curve.
+  b:
+    name: b
+    symbol: b
+    unit: dimensionless
+    domain: value > 0
+    description: >-
+      Brooks-Corey retention exponent; the paper defines the pore-size
+      distribution index as 1/b. Supply b fitted to retention data.
+  Tomasella1997Conductivity:
+    type: record
+    name: Tomasella1997Conductivity
+    fields:
+      - name: k_sat
+        quantity: saturated_hydraulic_conductivity
+        symbol: K_sat
+        unit: millimeter_per_hour
+        reported_unit: mm h^-1
+        domain: value > 0
+        description: >-
+          Saturated conductivity parameter estimated from effective porosity;
+          it is the matching parameter for the unsaturated conductivity curve.
+      - name: eta
+        quantity: conductivity_shape_parameter
+        symbol: eta
+        unit: dimensionless
+        reported_unit: dimensionless
+        domain: value > 0
+        description: Exponent of effective saturation in the conductivity relation.
+      - name: k
+        quantity: unsaturated_hydraulic_conductivity
+        symbol: K
+        unit: millimeter_per_hour
+        reported_unit: mm h^-1
+        domain: 0 <= value <= k_sat
+        description: Hydraulic conductivity at the supplied volumetric water content.
+functions:
+  - name: calc_ptf_tomasella1997
+    status: implemented
+    public_api:
+      name: calc_ptf_tomasella1997
+      result_class: Tomasella1997Conductivity
+      summary: Estimate conductivity for the Brazilian soils excluding Amazonian LA(AM).
+    scope:
+      prediction_target: Saturated and unsaturated hydraulic conductivity and its exponent.
+      models:
+        h_theta: Brooks-Corey retention parameters supplied by the caller
+        k_h: Brooks-Corey conductivity with fitted effective-porosity and exponent relations
+    inputs:
+      - $ref: '#/$defs/total_porosity'
+      - $ref: '#/$defs/theta_33'
+      - $ref: '#/$defs/theta'
+      - $ref: '#/$defs/theta_s'
+      - $ref: '#/$defs/theta_r'
+      - $ref: '#/$defs/b'
+    outputs:
+      $ref: '#/$defs/Tomasella1997Conductivity'
+    edge_cases:
+      - id: saturated_state
+        inputs:
+          total_porosity: 0.5
+          theta_33: 0.3
+          theta: 0.5
+          theta_s: 0.5
+          theta_r: 0.05
+          b: 4.0
+        expected_behavior: Conductivity equals k_sat at effective saturation one.
+        notes: Direct consequence of equation (2).
+      - id: residual_state
+        inputs:
+          total_porosity: 0.5
+          theta_33: 0.3
+          theta: 0.05
+          theta_s: 0.5
+          theta_r: 0.05
+          b: 4.0
+        expected_behavior: Conductivity is zero at effective saturation zero.
+        notes: Equation (2) with the positive fitted exponent.
+    documentation:
+      notes:
+        - >-
+          Uses the Figure 1 fit to 124 curves excluding the Amazonian LA(AM)
+          soil, and the Figure 2 exponent fit to all 140 curves.
+        - >-
+          The caller supplies fitted retention parameters and water content at
+          -33 kPa. This function does not fit a retention curve to measurements.
+      warnings:
+        - >-
+          Excludes the kaolinitic Amazonian Latossolo Amarelo, LA(AM), for which
+          the paper reports a separate effective-porosity relation.
+        - >-
+          Near saturation, strong macropore flow can invalidate the conductivity
+          approximation. The fitted k_sat need not equal field-measured saturation conductivity.
+        - >-
+          Supply volume fractions, positive effective porosity, theta_s > theta_r,
+          and theta_r <= theta <= theta_s. Porosity and theta_s are distinct source quantities.
+    implementation:
+      variables:
+        - name: effective_porosity
+          expr: total_porosity - theta_33
+        - name: effective_saturation
+          expr: (theta - theta_r) / (theta_s - theta_r)
+        - name: k_sat
+          expr: 56540 * effective_porosity ^ 4.5359
+        - name: eta
+          expr: 1.843 * b + 3.701
+        - name: k
+          expr: k_sat * effective_saturation ^ eta
+  - name: calc_ptf_tomasella1997_la_am
+    status: implemented
+    public_api:
+      name: calc_ptf_tomasella1997_la_am
+      result_class: Tomasella1997Conductivity
+      summary: Estimate conductivity for the Amazonian Latossolo Amarelo LA(AM) soil.
+    scope:
+      territory: Manaus, Brazilian Amazonia; LA(AM) soil
+      prediction_target: Saturated and unsaturated hydraulic conductivity and its exponent.
+      models:
+        h_theta: Brooks-Corey retention parameters supplied by the caller
+        k_h: Brooks-Corey conductivity with the LA(AM) effective-porosity relation
+    inputs:
+      - $ref: '#/$defs/total_porosity'
+      - $ref: '#/$defs/theta_33'
+      - $ref: '#/$defs/theta'
+      - $ref: '#/$defs/theta_s'
+      - $ref: '#/$defs/theta_r'
+      - $ref: '#/$defs/b'
+    outputs:
+      $ref: '#/$defs/Tomasella1997Conductivity'
+    edge_cases: []
+    documentation:
+      notes:
+        - >-
+          Uses the Figure 1 fit to 16 LA(AM) curves and the Figure 2 exponent
+          relation fitted to all 140 curves.
+        - Supply retention parameters fitted to the soil being evaluated.
+      warnings:
+        - >-
+          Applicability is the kaolinitic LA(AM) soil studied at Manaus. The
+          paper explicitly leaves transfer to other Amazonian soils unresolved.
+        - >-
+          Strong macropore effects can limit near-saturated predictions; k_sat
+          is a fitted curve parameter rather than a direct field measurement.
+        - >-
+          Supply volume fractions, total_porosity > theta_33, theta_s > theta_r,
+          and theta_r <= theta <= theta_s.
+    implementation:
+      variables:
+        - name: effective_porosity
+          expr: total_porosity - theta_33
+        - name: effective_saturation
+          expr: (theta - theta_r) / (theta_s - theta_r)
+        - name: k_sat
+          expr: 29158 * effective_porosity ^ 2.4734
+        - name: eta
+          expr: 1.843 * b + 3.701
+        - name: k
+          expr: k_sat * effective_saturation ^ eta
+scientific_notes: |
+  ## Supported models
+
+  Locations refer to physical PDF pages, including the ResearchGate cover.
+  PDF page 3 defines effective saturation in the paragraph following equation
+  (1), the conductivity relation in equation (2), a fitted linear exponent
+  relation in equation (3), and effective porosity in the paragraph preceding
+  equation (4). Effective porosity is total porosity minus water content at
+  -33 kPa. Figure 1 (PDF page 5) supplies the two Brazilian coefficient sets;
+  Figure 2 (PDF page 6) supplies eta = 1.843 b + 3.701 for all 140 curves.
+  Conductivity is reported as mm h^-1 and effective porosity as m^3 m^-3;
+  ASCII exponent notation is retained in reported_unit. Eta is dimensionless
+  as the exponent of dimensionless effective saturation.
+
+  ## Review decisions
+
+  The published coefficients are 56540 and 4.5359 for the 124 non-LA(AM)
+  curves, and 29158 and 2.4734 for the 16 LA(AM) curves. They are read from
+  Figure 1 and checked against the surrounding discussion on PDF pages 5-6.
+  The figure's third relation, 10584 times effective porosity to 3.3545, is
+  attributed to Ahuja et al. (1989), and is not the Brazilian fit.
+
+  Figure 2 also shows the theoretical comparator eta = 2 b + 2.5. This is
+  not used in place of the fitted Brazilian relation. The common eta fit
+  includes LA(AM), as stated in the figure caption and accompanying text.
+
+  Two functions expose the two explicitly distinguished populations without
+  requiring callers to translate the paper's soil codes into a new category
+  system. Table 3 gives leave-one-site-out verification fits, not a recommended
+  table of coefficients selected by soil category; those fits are not exposed
+  as alternative predictive models. Table 2 contains soil physical properties,
+  but lacks the full retention predictors needed for verification cases.
+  No complete numerical input-output pairs are published: Figures 3 and 4
+  compare measured and predicted conductivities without full predictor rows.
+
+  Equation (1) is the retention model fitted in the study, not a new regression
+  predicting its parameters from texture. Fitting is outside these functions;
+  callers supply theta_s, theta_r and b. Total porosity remains distinct from
+  theta_s because the paper discusses the potential errors of substituting
+  saturated water content for porosity (PDF page 5). The functions accept theta
+  directly, as the paper's conductivity-water content formulation does.
+
+  Source symbols and descriptive names used as inputs, record fields and local
+  variables were checked against C11, C++23, Rust and Python reserved keywords;
+  none collides. No source-defined identifier required a replacement.
+
+  ## Documented limitations
+
+  The optimization used fitted k_sat as a matching parameter rather than a
+  field-measured saturation value (PDF page 4). Porosity was sometimes replaced
+  by water content at saturation, and theta_33 was sometimes extrapolated from
+  retention data reaching approximately -25 kPa (PDF page 5).
+  PDF pages 6-8 discuss scatter in low-permeability soils at high b, sensitivity
+  to residual water content, and macropore limitations near saturation. The
+  five-soil comparison overestimated some conductivities by factors of 2-10
+  between 0.0001 and 0.01 mm h^-1. These model-performance observations do not
+  define implementation verification tolerances.
+
+  ## Blockers
+
+  None for the two conductivity calculations with caller-supplied retention
+  parameters. Both functions remain drafts awaiting human review.
