@@ -30,6 +30,28 @@ pub enum NeuroFXTextureClass {
     SiltyClay,
     SiltyClayLoam,
 }
+#[doc = r"Parses an exact, case-sensitive name: `clay`, `clay_loam`, `loam`, `loamy_sand`, `sand`,
+`sandy_clay_loam`, `sandy_loam`, `silt`, `silt_loam`, `silty_clay`, `silty_clay_loam`. Unknown
+names return a string identifying the type and input."]
+impl std::str::FromStr for NeuroFXTextureClass {
+    type Err = String;
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        match value {
+            "clay" => Ok(Self::Clay),
+            "clay_loam" => Ok(Self::ClayLoam),
+            "loam" => Ok(Self::Loam),
+            "loamy_sand" => Ok(Self::LoamySand),
+            "sand" => Ok(Self::Sand),
+            "sandy_clay_loam" => Ok(Self::SandyClayLoam),
+            "sandy_loam" => Ok(Self::SandyLoam),
+            "silt" => Ok(Self::Silt),
+            "silt_loam" => Ok(Self::SiltLoam),
+            "silty_clay" => Ok(Self::SiltyClay),
+            "silty_clay_loam" => Ok(Self::SiltyClayLoam),
+            _ => Err(format!("unknown NeuroFXTextureClass value {value:?}")),
+        }
+    }
+}
 impl From<NeuroFXTextureClass> for Rudiyanto2021Parameters {
     fn from(value: NeuroFXTextureClass) -> Self {
         match value {

@@ -6,7 +6,8 @@
 
 Test (2026)."]
 
-# [doc = r"Test category."] # [derive (Clone , Copy , Debug , Eq , PartialEq)] pub enum Category { Coarse , Fine } # [inline] fn scalar_tree (category : Category , predictor : f64) -> f64 { if matches ! (category , Category :: Coarse) { if predictor < 2.0f64 { 1.0f64 } else { 2.0f64 } } else { 3.0f64 } } # [doc = r"Test named tree.
+# [doc = r"Test category."] # [derive (Clone , Copy , Debug , Eq , PartialEq)] pub enum Category { Coarse , Fine } # [doc = r"Parses an exact, case-sensitive name: `coarse`, `fine`. Unknown names return a string
+identifying the type and input."] impl std :: str :: FromStr for Category { type Err = String ; fn from_str (value : & str) -> Result < Self , Self :: Err > { match value { "coarse" => Ok (Self :: Coarse) , "fine" => Ok (Self :: Fine) , _ => Err (format ! ("unknown Category value {value:?}")) , } } } # [inline] fn scalar_tree (category : Category , predictor : f64) -> f64 { if matches ! (category , Category :: Coarse) { if predictor < 2.0f64 { 1.0f64 } else { 2.0f64 } } else { 3.0f64 } } # [doc = r"Test named tree.
 
 # Arguments
 

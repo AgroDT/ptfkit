@@ -89,7 +89,11 @@ pub(crate) fn render(entries: &[Entry], formula_sources: &BTreeSet<&str>) -> Res
     files.rust.push(file(
         "dense_models.rs",
         RS_HEADER,
-        include_str!("public_models.rs.in"),
+        format!(
+            "{}\n{}",
+            include_str!("public_models.rs.in"),
+            crate::targets::rust::enum_parser("ModelError", [("input", "Input")])
+        ),
     ));
     files.rust.push(file(
         "detail/neural.rs",
@@ -237,6 +241,14 @@ fn render_entry(entry: &Entry, mixed: bool, files: &mut Files) -> Result<()> {
     } else {
         slug.clone()
     };
+    let parser = crate::targets::rust::enum_parser(
+        "Estimate",
+        [
+            ("arithmetic", "Arithmetic"),
+            ("log10", "Log10"),
+            ("geometric", "Geometric"),
+        ],
+    );
     let mut rs = format!(
         "//! Bundled dense calculation methods.\n\n\
          use crate::dense_models::{{Model,engine}};\n\
@@ -245,6 +257,7 @@ fn render_entry(entry: &Entry, mixed: bool, files: &mut Files) -> Result<()> {
          #[derive(Clone,Copy,Debug)]\n\
          #[repr(usize)]\n\
          pub enum Estimate{{Arithmetic=0,Log10=1,Geometric=2}}\n\n\
+         {parser}\n\n\
          {rs_stats}\n\
          #[derive(Debug)]\n\
          pub struct {class}{{model:Model}}\n\n\

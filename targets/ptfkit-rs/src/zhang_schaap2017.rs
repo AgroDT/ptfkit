@@ -16,6 +16,20 @@ pub enum Estimate {
     Geometric = 2,
 }
 
+#[doc = r"Parses an exact, case-sensitive name: `arithmetic`, `log10`, `geometric`. Unknown names return a
+string identifying the type and input."]
+impl std::str::FromStr for Estimate {
+    type Err = String;
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        match value {
+            "arithmetic" => Ok(Self::Arithmetic),
+            "log10" => Ok(Self::Log10),
+            "geometric" => Ok(Self::Geometric),
+            _ => Err(format!("unknown Estimate value {value:?}")),
+        }
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct Rosetta3Statistics {
     /// Ensemble mean in the selected reporting scale. Residual volumetric water content.

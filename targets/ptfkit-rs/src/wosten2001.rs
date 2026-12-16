@@ -101,6 +101,54 @@ pub enum Wosten2001SoilClass {
     #[doc = r"Subsoil: organic interlayer with 15-35% organic matter."]
     O18,
 }
+#[doc = r"Parses an exact, case-sensitive name: `b1`, `b2`, `b3`, `b4`, `b5`, `b6`, `b7`, `b8`, `b9`,
+`b10`, `b11`, `b12`, `b13`, `b14`, `b15`, `b16`, `b17`, `b18`, `o1`, `o2`, `o3`, `o4`, `o5`,
+`o6`, `o7`, `o8`, `o9`, `o10`, `o11`, `o12`, `o13`, `o14`, `o15`, `o16`, `o17`, `o18`. Unknown
+names return a string identifying the type and input."]
+impl std::str::FromStr for Wosten2001SoilClass {
+    type Err = String;
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        match value {
+            "b1" => Ok(Self::B1),
+            "b2" => Ok(Self::B2),
+            "b3" => Ok(Self::B3),
+            "b4" => Ok(Self::B4),
+            "b5" => Ok(Self::B5),
+            "b6" => Ok(Self::B6),
+            "b7" => Ok(Self::B7),
+            "b8" => Ok(Self::B8),
+            "b9" => Ok(Self::B9),
+            "b10" => Ok(Self::B10),
+            "b11" => Ok(Self::B11),
+            "b12" => Ok(Self::B12),
+            "b13" => Ok(Self::B13),
+            "b14" => Ok(Self::B14),
+            "b15" => Ok(Self::B15),
+            "b16" => Ok(Self::B16),
+            "b17" => Ok(Self::B17),
+            "b18" => Ok(Self::B18),
+            "o1" => Ok(Self::O1),
+            "o2" => Ok(Self::O2),
+            "o3" => Ok(Self::O3),
+            "o4" => Ok(Self::O4),
+            "o5" => Ok(Self::O5),
+            "o6" => Ok(Self::O6),
+            "o7" => Ok(Self::O7),
+            "o8" => Ok(Self::O8),
+            "o9" => Ok(Self::O9),
+            "o10" => Ok(Self::O10),
+            "o11" => Ok(Self::O11),
+            "o12" => Ok(Self::O12),
+            "o13" => Ok(Self::O13),
+            "o14" => Ok(Self::O14),
+            "o15" => Ok(Self::O15),
+            "o16" => Ok(Self::O16),
+            "o17" => Ok(Self::O17),
+            "o18" => Ok(Self::O18),
+            _ => Err(format!("unknown Wosten2001SoilClass value {value:?}")),
+        }
+    }
+}
 impl From<Wosten2001SoilClass> for Wosten2001ClassParameters {
     fn from(value: Wosten2001SoilClass) -> Self {
         match value {
