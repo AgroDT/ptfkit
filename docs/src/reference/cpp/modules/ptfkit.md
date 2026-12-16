@@ -41,6 +41,7 @@ This umbrella module re-exports every public ptfkit module. Import an individual
 - [`ptfkit.petersen1968`](petersen1968.md) — Petersen et al. (1968), Pennsylvania retention and available-moisture estimates.
 - [`ptfkit.pidgeon1972`](pidgeon1972.md) — Pidgeon (1972), available-water regressions for ferrallitic soils in Uganda.
 - [`ptfkit.puckett1985`](puckett1985.md) — Puckett et al. (1985), Alabama Lower Coastal Plain Ultisols.
+- [`ptfkit.puhlmann2012`](puhlmann2012.md) — Puhlmann and von Wilpert (2012) hydraulic-parameter PTFs for forest soils.
 - [`ptfkit.rawls1982`](rawls1982.md) — Rawls et al. (1982), water-retention regressions for soils across the USA.
 - [`ptfkit.rawls1989`](rawls1989.md) — Rawls and Brakensiek (1989), soil water retention and hydraulic-property estimation.
 - [`ptfkit.rawls2003`](rawls2003.md) — Rawls et al. (2003), organic-carbon effects on soil water retention.

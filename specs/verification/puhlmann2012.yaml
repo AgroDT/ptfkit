@@ -1,0 +1,33 @@
+calc_ptf_puhlmann2012:
+  cases:
+  - id: representative_forest_loam
+    kind: calculated
+    inputs:
+      bulk_density: 1.2
+      organic_carbon: 2.0
+      sand: 40.0
+      silt: 40.0
+      clay: 20.0
+      medium_sand: 20.0
+      coarse_sand: 10.0
+      fine_silt: 10.0
+      medium_silt: 15.0
+      coarse_silt: 15.0
+      gsd25: 4.0
+      gsd50: 30.0
+      aggregate_size: 5.0
+    expected:
+      theta_s: 0.49083129726417807
+      theta_r: 0.069
+      alpha: 0.07822355958158343
+      n: 1.2629212650017583
+      k_s: 0.0010653203463063209
+      tau: -1.8078528304086003
+    rationale: No complete published input-output pair is given. This expert-selected loam has texture fractions
+      summing to 100%, silt subfractions summing to 40%, and medium plus coarse sand below total sand. Its 25th
+      percentile lies in fine silt (20-30% cumulative fraction), and its median lies in coarse silt (45-60% cumulative
+      fraction). Density and organic carbon are representative of the upper mineral-soil sampling depth described
+      in section 2.4. The aggregate diameter is a continuous example value, not a conversion from an aggregate class.
+      Expected values were calculated with a separate Python math script directly from Table 3, reversing the stated
+      natural-log and decimal-log transforms, and using the section 3.3 residual-water-content constant. They check
+      implementation arithmetic and do not assess predictive accuracy.

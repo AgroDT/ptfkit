@@ -27,6 +27,7 @@ mod ottoni2019;
 mod petersen1968;
 mod pidgeon1972;
 mod puckett1985;
+mod puhlmann2012;
 mod rawls1982;
 mod rawls1989;
 mod rawls2003;
@@ -387,6 +388,10 @@ pub(super) const SUITES: &[Suite] = &[
     Suite {
         file: "puckett1985.yaml",
         functions: &[function!(puckett1985::calc_ptf_puckett1985)],
+    },
+    Suite {
+        file: "puhlmann2012.yaml",
+        functions: &[function!(puhlmann2012::calc_ptf_puhlmann2012)],
     },
     Suite {
         file: "rawls1982.yaml",

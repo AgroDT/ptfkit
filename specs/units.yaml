@@ -26,6 +26,10 @@ meter_per_second:
   preferred_notation: "m/s"
   aliases: []
 
+centimeter_per_second:
+  preferred_notation: "cm/s"
+  aliases: ["cm s⁻¹"]
+
 centimeter_per_hour:
   preferred_notation: "cm/h"
   aliases: ["cm/hr"]
@@ -69,6 +73,10 @@ inverse_centimeter:
 inverse_kilopascal:
   preferred_notation: "kPa^-1"
   aliases: []
+
+inverse_hectopascal:
+  preferred_notation: "hPa^-1"
+  aliases: ["hPa⁻¹"]
 
 dimensionless:
   preferred_notation: "dimensionless"

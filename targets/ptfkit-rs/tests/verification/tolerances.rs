@@ -370,6 +370,14 @@ pub(crate) const SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_MINUTE: Toleran
     source: "registry",
 };
 
+pub(crate) const SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_SECOND: Tolerance = Tolerance {
+    absolute: 1e-8,
+    relative: 0.01,
+    quantity: "saturated_hydraulic_conductivity",
+    unit: "centimeter_per_second",
+    source: "registry",
+};
+
 pub(crate) const SATURATED_HYDRAULIC_CONDUCTIVITY_METER_PER_SECOND: Tolerance = Tolerance {
     absolute: 1e-10,
     relative: 0.01,
@@ -439,6 +447,14 @@ pub(crate) const VAN_GENUCHTEN_ALPHA_INVERSE_CENTIMETER: Tolerance = Tolerance {
     relative: 0.0,
     quantity: "van_genuchten_alpha",
     unit: "inverse_centimeter",
+    source: "registry",
+};
+
+pub(crate) const VAN_GENUCHTEN_ALPHA_INVERSE_HECTOPASCAL: Tolerance = Tolerance {
+    absolute: 1e-6,
+    relative: 0.0,
+    quantity: "van_genuchten_alpha",
+    unit: "inverse_hectopascal",
     source: "registry",
 };
 
