@@ -203,6 +203,7 @@ calc_ptf_pidgeon1972_pwp: ufunc
 calc_ptf_pidgeon1972_pwp_sand: ufunc
 calc_ptf_pidgeon1972_pwp_sand_organic_matter: ufunc
 calc_ptf_puckett1985: ufunc
+calc_ptf_puhlmann2012: ufunc
 calc_ptf_rawls1982_full_wrc: ufunc
 calc_ptf_rawls1982_theta_1500: ufunc
 calc_ptf_rawls1982_theta_33: ufunc

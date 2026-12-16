@@ -31,6 +31,7 @@
 #include "petersen1968.c"
 #include "pidgeon1972.c"
 #include "puckett1985.c"
+#include "puhlmann2012.c"
 #include "rawls1982.c"
 #include "rawls1989.c"
 #include "rawls2003.c"
@@ -158,6 +159,10 @@ PyMODINIT_FUNC PyInit__ptfkit(void) {
         return NULL;
     }
     if (ptfkit_register_puckett1985(module) < 0) {
+        Py_DECREF(module);
+        return NULL;
+    }
+    if (ptfkit_register_puhlmann2012(module) < 0) {
         Py_DECREF(module);
         return NULL;
     }

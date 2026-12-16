@@ -28,6 +28,7 @@ export import ptfkit.ottoni2019;
 export import ptfkit.petersen1968;
 export import ptfkit.pidgeon1972;
 export import ptfkit.puckett1985;
+export import ptfkit.puhlmann2012;
 export import ptfkit.rawls1982;
 export import ptfkit.rawls1989;
 export import ptfkit.rawls2003;

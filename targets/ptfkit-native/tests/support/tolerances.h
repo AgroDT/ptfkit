@@ -163,6 +163,9 @@ static const ptfkit_test_tolerance SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_P
 static const ptfkit_test_tolerance SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_MINUTE = {
     1e-5, 0.01, "saturated_hydraulic_conductivity", "centimeter_per_minute", "registry"};
 
+static const ptfkit_test_tolerance SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_SECOND = {
+    1e-8, 0.01, "saturated_hydraulic_conductivity", "centimeter_per_second", "registry"};
+
 static const ptfkit_test_tolerance SATURATED_HYDRAULIC_CONDUCTIVITY_METER_PER_SECOND = {
     1e-10, 0.01, "saturated_hydraulic_conductivity", "meter_per_second", "registry"};
 
@@ -189,6 +192,9 @@ static const ptfkit_test_tolerance UNSATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER
 
 static const ptfkit_test_tolerance VAN_GENUCHTEN_ALPHA_INVERSE_CENTIMETER = {
     1e-5, 0.0, "van_genuchten_alpha", "inverse_centimeter", "registry"};
+
+static const ptfkit_test_tolerance VAN_GENUCHTEN_ALPHA_INVERSE_HECTOPASCAL = {
+    1e-6, 0.0, "van_genuchten_alpha", "inverse_hectopascal", "registry"};
 
 static const ptfkit_test_tolerance VAN_GENUCHTEN_ALPHA_INVERSE_KILOPASCAL = {
     1e-5, 0.0, "van_genuchten_alpha", "inverse_kilopascal", "registry"};
