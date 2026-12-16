@@ -39,7 +39,7 @@ from ptfkit._ptfkit import (
     calc_ptf_williams1992_function_8 as _calc_ptf_williams1992_function_8,
     calc_ptf_williams1992_table5 as _calc_ptf_williams1992_table5,
 )
-from ptfkit.enums import EnumArray
+from ptfkit.enums import EnumArray, EnumParseError
 
 
 if TYPE_CHECKING:
@@ -66,6 +66,20 @@ class SoilStructure(Enum):
         """Encode members once as a reusable typed enum array."""
         return EnumArray._from_members(cls, values)  # noqa: SLF001
 
+    @classmethod
+    def from_string(cls, value: str) -> SoilStructure:
+        """Parse an exact, case-sensitive YAML name or raise EnumParseError."""
+        member = _SOIL_STRUCTURE_BY_NAME.get(value)
+        if member is not None:
+            return member
+        raise EnumParseError(cls, value)
+
+
+_SOIL_STRUCTURE_BY_NAME = {
+    'massive': SoilStructure.MASSIVE,
+    'structured': SoilStructure.STRUCTURED,
+}
+
 
 class Table5SoilGroup(Enum):
     """One published Table 5 combination of structure and field-texture group."""
@@ -87,6 +101,30 @@ class Table5SoilGroup(Enum):
     def array(cls, values: Iterable[Table5SoilGroup]) -> EnumArray[Table5SoilGroup]:
         """Encode members once as a reusable typed enum array."""
         return EnumArray._from_members(cls, values)  # noqa: SLF001
+
+    @classmethod
+    def from_string(cls, value: str) -> Table5SoilGroup:
+        """Parse an exact, case-sensitive YAML name or raise EnumParseError."""
+        member = _TABLE_5_SOIL_GROUP_BY_NAME.get(value)
+        if member is not None:
+            return member
+        raise EnumParseError(cls, value)
+
+
+_TABLE_5_SOIL_GROUP_BY_NAME = {
+    'massive_class_1': Table5SoilGroup.MASSIVE_CLASS_1,
+    'massive_class_2': Table5SoilGroup.MASSIVE_CLASS_2,
+    'massive_class_3': Table5SoilGroup.MASSIVE_CLASS_3,
+    'massive_class_4': Table5SoilGroup.MASSIVE_CLASS_4,
+    'massive_class_5': Table5SoilGroup.MASSIVE_CLASS_5,
+    'massive_class_6': Table5SoilGroup.MASSIVE_CLASS_6,
+    'structured_class_1': Table5SoilGroup.STRUCTURED_CLASS_1,
+    'structured_class_2': Table5SoilGroup.STRUCTURED_CLASS_2,
+    'structured_class_3': Table5SoilGroup.STRUCTURED_CLASS_3,
+    'structured_class_4': Table5SoilGroup.STRUCTURED_CLASS_4,
+    'structured_class_5': Table5SoilGroup.STRUCTURED_CLASS_5,
+    'structured_class_6': Table5SoilGroup.STRUCTURED_CLASS_6,
+}
 
 
 class TextureClass(Enum):
@@ -113,6 +151,24 @@ class TextureClass(Enum):
     def array(cls, values: Iterable[TextureClass]) -> EnumArray[TextureClass]:
         """Encode members once as a reusable typed enum array."""
         return EnumArray._from_members(cls, values)  # noqa: SLF001
+
+    @classmethod
+    def from_string(cls, value: str) -> TextureClass:
+        """Parse an exact, case-sensitive YAML name or raise EnumParseError."""
+        member = _TEXTURE_CLASS_BY_NAME.get(value)
+        if member is not None:
+            return member
+        raise EnumParseError(cls, value)
+
+
+_TEXTURE_CLASS_BY_NAME = {
+    'class_1': TextureClass.CLASS_1,
+    'class_2': TextureClass.CLASS_2,
+    'class_3': TextureClass.CLASS_3,
+    'class_4': TextureClass.CLASS_4,
+    'class_5': TextureClass.CLASS_5,
+    'class_6': TextureClass.CLASS_6,
+}
 
 
 def _encode_calc_ptf_williams1992_function_2_structure(

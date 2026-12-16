@@ -1,5 +1,7 @@
 use std::{collections::BTreeMap, path::PathBuf};
 
+use convert_case::{Case, Casing};
+
 use crate::targets::{GenerationError, Result};
 
 use crate::{
@@ -40,6 +42,7 @@ struct PythonEnum {
 
 #[derive(Clone)]
 struct PythonEnumMember {
+    yaml_name: String,
     name: String,
     value: String,
     description: Option<String>,
@@ -85,7 +88,7 @@ from __future__ import annotations
 from enum import Enum
 from typing import TYPE_CHECKING
 
-from ptfkit.enums import EnumArray
+from ptfkit.enums import EnumArray, EnumParseError
 
 
 if TYPE_CHECKING:"#,
@@ -265,7 +268,9 @@ fn module_source(
         },
         ")",
     );
-    if !enums.is_empty() || !shared_imports.is_empty() {
+    if !enums.is_empty() {
+        module.line("from ptfkit.enums import EnumArray, EnumParseError");
+    } else if !shared_imports.is_empty() {
         module.line("from ptfkit.enums import EnumArray");
     }
     module.line("\n\nif TYPE_CHECKING:");
@@ -481,6 +486,7 @@ fn python_enum(definition: &EnumDefinition) -> PythonEnum {
             .values
             .iter()
             .map(|member| PythonEnumMember {
+                yaml_name: member.name.clone(),
                 name: enum_member(&member.name),
                 value: member.value.clone(),
                 description: member.description.clone(),
@@ -539,6 +545,45 @@ fn render_enum(module: &mut Module, definition: &PythonEnum) {
             writer.line("return EnumArray._from_members(cls, values)  # noqa: SLF001")
         });
     });
+    module.blank_line();
+    module.write(enum_parser(
+        &definition.name,
+        definition
+            .members
+            .iter()
+            .map(|member| (member.yaml_name.as_str(), member.name.as_str())),
+    ));
+}
+
+pub(crate) fn enum_parser<'a>(
+    ty: &str,
+    members: impl IntoIterator<Item = (&'a str, impl AsRef<str>)>,
+) -> String {
+    let table = format!("_{}_BY_NAME", ty.to_case(Case::Snake).to_ascii_uppercase());
+    let mut writer = Writer::new();
+    writer.indented(|writer| {
+        writer.line("@classmethod");
+        writer.line(format_args!("def from_string(cls, value: str) -> {ty}:"));
+        writer.indented(|writer| {
+            writer.line(
+                "\"\"\"Parse an exact, case-sensitive YAML name or raise EnumParseError.\"\"\"",
+            );
+            writer.line(format_args!("member = {table}.get(value)"));
+            writer.line("if member is not None:");
+            writer.indented(|writer| writer.line("return member"));
+            writer.line("raise EnumParseError(cls, value)");
+        });
+    });
+    writer.blank_line();
+    writer.blank_line();
+    writer.line(format_args!("{table} = {{"));
+    writer.indented(|writer| {
+        for (name, member) in members {
+            writer.line(format_args!("{name:?}: {ty}.{},", member.as_ref()));
+        }
+    });
+    writer.line("}");
+    writer.into_string()
 }
 
 fn render_enum_encoder(module: &mut Module, function_name: &str, enum_input: &PythonEnumInput) {
@@ -879,6 +924,7 @@ mod tests {
             name: "TestCategory".into(),
             description: "Test category type.".into(),
             members: vec![PythonEnumMember {
+                yaml_name: "first".into(),
                 name: "FIRST".into(),
                 value: "first".into(),
                 description: Some("First test category.".into()),
@@ -901,6 +947,7 @@ mod tests {
             name: "TestCategory".into(),
             description: "A source-defined category with an intentionally long description that must wrap before the generated Python line exceeds the configured limit.".into(),
             members: vec![PythonEnumMember {
+                yaml_name: "a_long_member_name".into(),
                 name: "A_LONG_MEMBER_NAME".into(),
                 value: "first".into(),
                 description: Some("An intentionally long member description that must wrap without losing any of its source-defined words or punctuation.".into()),
@@ -915,9 +962,9 @@ mod tests {
             rendered.lines().all(|line| line.chars().count() <= 100),
             "generated enum contains a line longer than 100 characters:\n{rendered}"
         );
-        assert_eq!(
-            rendered.split_whitespace().collect::<Vec<_>>().join(" "),
-            "class TestCategory(Enum): \"\"\"Enumerated source categories. A source-defined category with an intentionally long description that must wrap before the generated Python line exceeds the configured limit. Attributes: A_LONG_MEMBER_NAME: An intentionally long member description that must wrap without losing any of its source-defined words or punctuation. \"\"\" A_LONG_MEMBER_NAME = \"first\" @classmethod def array(cls, values: Iterable[TestCategory]) -> EnumArray[TestCategory]: \"\"\"Encode members once as a reusable typed enum array.\"\"\" return EnumArray._from_members(cls, values) # noqa: SLF001"
+        snapbox::assert_data_eq!(
+            &rendered,
+            snapbox::file!["../../fixtures/expected/python/long_category_enum.py"]
         );
     }
 }

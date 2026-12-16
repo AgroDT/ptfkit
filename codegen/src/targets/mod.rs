@@ -3,7 +3,7 @@
 mod catalog;
 pub(crate) mod native;
 pub(crate) use native::c_result_name;
-mod python;
+pub(crate) mod python;
 mod qrf_mixed;
 mod reference;
 pub(crate) mod rust;

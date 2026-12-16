@@ -8,6 +8,7 @@ from numbers import Real
 from typing import TYPE_CHECKING, Generic, NamedTuple, TypeVar, cast, overload
 
 from ptfkit import _zhang_schaap2017 as _models
+from ptfkit.enums import EnumParseError
 
 
 if TYPE_CHECKING:
@@ -28,6 +29,21 @@ class Estimate(IntEnum):
     ARITHMETIC = 0
     LOG10 = 1
     GEOMETRIC = 2
+
+    @classmethod
+    def from_string(cls, value: str) -> Estimate:
+        """Parse an exact, case-sensitive YAML name or raise EnumParseError."""
+        member = _ESTIMATE_BY_NAME.get(value)
+        if member is not None:
+            return member
+        raise EnumParseError(cls, value)
+
+
+_ESTIMATE_BY_NAME = {
+    'arithmetic': Estimate.ARITHMETIC,
+    'log10': Estimate.LOG10,
+    'geometric': Estimate.GEOMETRIC,
+}
 
 
 class Rosetta3Statistics(NamedTuple, Generic[T_co]):

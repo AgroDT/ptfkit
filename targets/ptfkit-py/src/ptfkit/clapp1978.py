@@ -27,7 +27,7 @@ from ptfkit._dispatch import call as _call
 from ptfkit._ptfkit import (
     calc_ptf_clapp1978 as _calc_ptf_clapp1978,
 )
-from ptfkit.enums import EnumArray
+from ptfkit.enums import EnumArray, EnumParseError
 
 
 if TYPE_CHECKING:
@@ -71,6 +71,29 @@ class UsdaTextureClass(Enum):
     def array(cls, values: Iterable[UsdaTextureClass]) -> EnumArray[UsdaTextureClass]:
         """Encode members once as a reusable typed enum array."""
         return EnumArray._from_members(cls, values)  # noqa: SLF001
+
+    @classmethod
+    def from_string(cls, value: str) -> UsdaTextureClass:
+        """Parse an exact, case-sensitive YAML name or raise EnumParseError."""
+        member = _USDA_TEXTURE_CLASS_BY_NAME.get(value)
+        if member is not None:
+            return member
+        raise EnumParseError(cls, value)
+
+
+_USDA_TEXTURE_CLASS_BY_NAME = {
+    'sand': UsdaTextureClass.SAND,
+    'loamy_sand': UsdaTextureClass.LOAMY_SAND,
+    'sandy_loam': UsdaTextureClass.SANDY_LOAM,
+    'silt_loam': UsdaTextureClass.SILT_LOAM,
+    'loam': UsdaTextureClass.LOAM,
+    'sandy_clay_loam': UsdaTextureClass.SANDY_CLAY_LOAM,
+    'silty_clay_loam': UsdaTextureClass.SILTY_CLAY_LOAM,
+    'clay_loam': UsdaTextureClass.CLAY_LOAM,
+    'sandy_clay': UsdaTextureClass.SANDY_CLAY,
+    'silty_clay': UsdaTextureClass.SILTY_CLAY,
+    'clay': UsdaTextureClass.CLAY,
+}
 
 
 def _encode_calc_ptf_clapp1978_soil_texture(
