@@ -6,6 +6,9 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
+#include <stdbool.h>
+
+@ESTIMATE_PARSER@
 /* Private runtime storage: arrays are borrowed from immutable bundled data. */
 typedef struct {
     const ptfkit_detail_network *detail_networks;

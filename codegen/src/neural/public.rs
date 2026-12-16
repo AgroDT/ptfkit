@@ -80,6 +80,20 @@ pub(crate) fn file(
     )
 }
 
+const ESTIMATES: [(&str, &str); 3] = [
+    ("arithmetic", "Arithmetic"),
+    ("log10", "Log10"),
+    ("geometric", "Geometric"),
+];
+
+fn cpp_estimate() -> String {
+    let mut writer = crate::render::Writer::new();
+    writer.line("enum class Estimate : unsigned { Arithmetic=0,Log10=1,Geometric=2 };");
+    writer.blank_line();
+    crate::targets::native::render_cpp_parser(&mut writer, "Estimate", ESTIMATES);
+    writer.into_string()
+}
+
 pub(crate) fn render(entries: &[Entry], formula_sources: &BTreeSet<&str>) -> Result<Option<Files>> {
     validate(entries)?;
     if !entries.iter().any(has_model) {
@@ -108,22 +122,41 @@ pub(crate) fn render(entries: &[Entry], formula_sources: &BTreeSet<&str>) -> Res
     files.c.push(file(
         "ptfkit/detail/models.h",
         C_HEADER,
-        include_str!("public_models.h"),
+        include_str!("public_models.h.in").replace(
+            "@ESTIMATE_PARSER@",
+            &crate::targets::native::c_enum_parser(
+                "ptfkit_estimate",
+                ESTIMATES.map(|(name, _)| {
+                    (
+                        name,
+                        format!("PTFKIT_ESTIMATE_{}", name.to_ascii_uppercase()),
+                    )
+                }),
+            ),
+        ),
     ));
     files.cpp.push(file(
         "detail_neural.cppm",
         C_HEADER,
-        r#"module;
+        r#"
+module;
+#include <optional>
+#include <string_view>
 #include <stdexcept>
+
 export module ptfkit.detail.neural;
+
 export namespace ptfkit {
-enum class Estimate : unsigned { Arithmetic=0,Log10=1,Geometric=2 };
+
+@ESTIMATE@
 class ModelError : public std::runtime_error {
 public:
     ModelError() : std::runtime_error("invalid predictors or estimate mode") {}
 };
+
 }
-"#,
+"#
+        .replace("@ESTIMATE@", &cpp_estimate()),
     ));
     for entry in entries.iter().filter(|e| has_model(e)) {
         render_entry(
@@ -241,14 +274,7 @@ fn render_entry(entry: &Entry, mixed: bool, files: &mut Files) -> Result<()> {
     } else {
         slug.clone()
     };
-    let parser = crate::targets::rust::enum_parser(
-        "Estimate",
-        [
-            ("arithmetic", "Arithmetic"),
-            ("log10", "Log10"),
-            ("geometric", "Geometric"),
-        ],
-    );
+    let parser = crate::targets::rust::enum_parser("Estimate", ESTIMATES);
     let mut rs = format!(
         "//! Bundled dense calculation methods.\n\n\
          use crate::dense_models::{{Model,engine}};\n\

@@ -89,6 +89,49 @@ import ptfkit.jabro1992;
 double k_sat = ptfkit::jabro1992::calc_ptf_jabro1992(20.0, 30.0, 1.3);
 ```
 
+## Parsing enum names
+
+Use the exact, case-sensitive YAML member `name`. For example, only
+`loamy_sand` matches that member. Display labels, alternate spellings and
+surrounding whitespace are rejected. Parsing allocates no memory.
+
+In C11, append `_from_string` to the enum typedef. Pass a null-terminated
+string and a pointer to the result. The function returns `true` and writes
+the result on success. An unknown name or either pointer being null returns
+`false` and leaves any supplied result unchanged.
+
+```c
+#include <ptfkit/clapp1978.h>
+#include <ptfkit/soil.h>
+
+bool parse_texture(const char *name) {
+    clapp1978_usda_texture_class local;
+    ptfkit_soil_usda_texture_class shared;
+    return clapp1978_usda_texture_class_from_string(name, &local) &&
+           ptfkit_soil_usda_texture_class_from_string(name, &shared);
+}
+```
+
+In C++23, the parser lives in the enum's namespace. It accepts a
+`std::string_view` and returns a `std::optional` containing the enum on
+success or `std::nullopt` on failure. Each parser is `constexpr` and
+`noexcept`. Without modules, link against `ptfkit::c` and use the C headers
+and parsing functions shown above.
+
+```cpp
+#include <optional>
+#include <string_view>
+import ptfkit.clapp1978;
+import ptfkit.soil;
+
+static_assert(ptfkit::clapp1978::usda_texture_class_from_string("loamy_sand") ==
+              ptfkit::clapp1978::UsdaTextureClass::LoamySand);
+static_assert(ptfkit::soil::usda_texture_class_from_string("loamy sand") == std::nullopt);
+```
+
+The shared model estimate parsers `ptfkit_estimate_from_string` and
+`ptfkit::estimate_from_string` accept `arithmetic`, `log10` and `geometric`.
+
 ## EU-PTF v2 usage
 
 In C++ import `ptfkit.szabo_weynants_weber2021` and prepare a calculation

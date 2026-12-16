@@ -4,6 +4,8 @@
 #ifndef PTFKIT_RECORD_LOOKUP_EXPRESSION_H
 #define PTFKIT_RECORD_LOOKUP_EXPRESSION_H
 
+#include <stdbool.h>
+#include <string.h>
 #include <math.h>
 
 /**
@@ -17,6 +19,13 @@ typedef enum {
     record_lookup_expression_texture_sand,
     record_lookup_expression_texture_clay,
 } record_lookup_expression_texture;
+
+static inline bool record_lookup_expression_texture_from_string(const char *value, record_lookup_expression_texture *out) {
+    if (!value || !out) { return false; }
+    if (strcmp(value, "sand") == 0) { *out = record_lookup_expression_texture_sand; return true; }
+    if (strcmp(value, "clay") == 0) { *out = record_lookup_expression_texture_clay; return true; }
+    return false;
+}
 
 typedef struct {
     double factor;

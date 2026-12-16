@@ -3,6 +3,8 @@
 #ifndef PTFKIT_RUDIYANTO2021_H
 #define PTFKIT_RUDIYANTO2021_H
 
+#include <stdbool.h>
+#include <string.h>
 #include <math.h>
 
 /**
@@ -34,6 +36,59 @@ typedef enum {
     rudiyanto2021_neuro_fx_texture_class_silty_clay,
     rudiyanto2021_neuro_fx_texture_class_silty_clay_loam,
 } rudiyanto2021_neuro_fx_texture_class;
+
+static inline bool
+rudiyanto2021_neuro_fx_texture_class_from_string(const char *value,
+                                                 rudiyanto2021_neuro_fx_texture_class *out) {
+    if (!value || !out) {
+        return false;
+    }
+    if (strcmp(value, "clay") == 0) {
+        *out = rudiyanto2021_neuro_fx_texture_class_clay;
+        return true;
+    }
+    if (strcmp(value, "clay_loam") == 0) {
+        *out = rudiyanto2021_neuro_fx_texture_class_clay_loam;
+        return true;
+    }
+    if (strcmp(value, "loam") == 0) {
+        *out = rudiyanto2021_neuro_fx_texture_class_loam;
+        return true;
+    }
+    if (strcmp(value, "loamy_sand") == 0) {
+        *out = rudiyanto2021_neuro_fx_texture_class_loamy_sand;
+        return true;
+    }
+    if (strcmp(value, "sand") == 0) {
+        *out = rudiyanto2021_neuro_fx_texture_class_sand;
+        return true;
+    }
+    if (strcmp(value, "sandy_clay_loam") == 0) {
+        *out = rudiyanto2021_neuro_fx_texture_class_sandy_clay_loam;
+        return true;
+    }
+    if (strcmp(value, "sandy_loam") == 0) {
+        *out = rudiyanto2021_neuro_fx_texture_class_sandy_loam;
+        return true;
+    }
+    if (strcmp(value, "silt") == 0) {
+        *out = rudiyanto2021_neuro_fx_texture_class_silt;
+        return true;
+    }
+    if (strcmp(value, "silt_loam") == 0) {
+        *out = rudiyanto2021_neuro_fx_texture_class_silt_loam;
+        return true;
+    }
+    if (strcmp(value, "silty_clay") == 0) {
+        *out = rudiyanto2021_neuro_fx_texture_class_silty_clay;
+        return true;
+    }
+    if (strcmp(value, "silty_clay_loam") == 0) {
+        *out = rudiyanto2021_neuro_fx_texture_class_silty_clay_loam;
+        return true;
+    }
+    return false;
+}
 
 typedef struct {
     /**
