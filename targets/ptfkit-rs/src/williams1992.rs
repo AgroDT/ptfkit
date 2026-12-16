@@ -27,6 +27,18 @@ pub enum SoilStructure {
     #[doc = r"Structured soil, assigned STR = 2."]
     Structured,
 }
+#[doc = r"Parses an exact, case-sensitive name: `massive`, `structured`. Unknown names return a string
+identifying the type and input."]
+impl std::str::FromStr for SoilStructure {
+    type Err = String;
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        match value {
+            "massive" => Ok(Self::Massive),
+            "structured" => Ok(Self::Structured),
+            _ => Err(format!("unknown SoilStructure value {value:?}")),
+        }
+    }
+}
 #[doc = r"One of the six source-defined Northcote field-texture groups."]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum TextureClass {
@@ -43,6 +55,22 @@ pub enum TextureClass {
     #[doc = r"Northcote field-texture group 6."]
     Class6,
 }
+#[doc = r"Parses an exact, case-sensitive name: `class_1`, `class_2`, `class_3`, `class_4`, `class_5`,
+`class_6`. Unknown names return a string identifying the type and input."]
+impl std::str::FromStr for TextureClass {
+    type Err = String;
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        match value {
+            "class_1" => Ok(Self::Class1),
+            "class_2" => Ok(Self::Class2),
+            "class_3" => Ok(Self::Class3),
+            "class_4" => Ok(Self::Class4),
+            "class_5" => Ok(Self::Class5),
+            "class_6" => Ok(Self::Class6),
+            _ => Err(format!("unknown TextureClass value {value:?}")),
+        }
+    }
+}
 #[doc = r"One published Table 5 combination of structure and field-texture group."]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Table5SoilGroup {
@@ -58,6 +86,30 @@ pub enum Table5SoilGroup {
     StructuredClass4,
     StructuredClass5,
     StructuredClass6,
+}
+#[doc = r"Parses an exact, case-sensitive name: `massive_class_1`, `massive_class_2`, `massive_class_3`,
+`massive_class_4`, `massive_class_5`, `massive_class_6`, `structured_class_1`,
+`structured_class_2`, `structured_class_3`, `structured_class_4`, `structured_class_5`,
+`structured_class_6`. Unknown names return a string identifying the type and input."]
+impl std::str::FromStr for Table5SoilGroup {
+    type Err = String;
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        match value {
+            "massive_class_1" => Ok(Self::MassiveClass1),
+            "massive_class_2" => Ok(Self::MassiveClass2),
+            "massive_class_3" => Ok(Self::MassiveClass3),
+            "massive_class_4" => Ok(Self::MassiveClass4),
+            "massive_class_5" => Ok(Self::MassiveClass5),
+            "massive_class_6" => Ok(Self::MassiveClass6),
+            "structured_class_1" => Ok(Self::StructuredClass1),
+            "structured_class_2" => Ok(Self::StructuredClass2),
+            "structured_class_3" => Ok(Self::StructuredClass3),
+            "structured_class_4" => Ok(Self::StructuredClass4),
+            "structured_class_5" => Ok(Self::StructuredClass5),
+            "structured_class_6" => Ok(Self::StructuredClass6),
+            _ => Err(format!("unknown Table5SoilGroup value {value:?}")),
+        }
+    }
 }
 impl From<Table5SoilGroup> for Williams1992Table5Parameters {
     fn from(value: Table5SoilGroup) -> Self {

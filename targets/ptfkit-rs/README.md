@@ -19,6 +19,25 @@ use ptfkit::jabro1992::calc_ptf_jabro1992;
 let k_sat = calc_ptf_jabro1992(20.0, 30.0, 1.3);
 ```
 
+## Parsing enum values
+
+Shared and source-specific enums implement `std::str::FromStr`. Pass the exact
+YAML value name to `str::parse`. Matching is case-sensitive and preserves
+whitespace. An unknown name returns a `String` containing the enum type and
+the rejected input.
+
+```rust
+use ptfkit::soil::UsdaTextureClass;
+
+assert_eq!("loamy_sand".parse(), Ok(UsdaTextureClass::LoamySand));
+assert!("LoamySand".parse::<UsdaTextureClass>().is_err());
+assert!(" loamy_sand".parse::<UsdaTextureClass>().is_err());
+```
+
+QRF selectors accept the full YAML model name (such as `AWC_PTF01`) or
+`auto` for automatic selection. Estimate modes use `arithmetic`, `log10` and
+`geometric`. The generated `ModelError::Input` variant accepts `input`.
+
 ## Features
 
 The `inline` feature is enabled by default. It marks generated PTF functions

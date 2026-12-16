@@ -134,9 +134,18 @@ pub(super) fn render(collection: &Collection<'_>, plan: &Plan<'_>) -> anyhow::Re
                 variant.model.model.name, variant.name
             )?;
         }
+        let parser = crate::targets::rust::enum_parser(
+            ty,
+            std::iter::once(("auto", "Auto")).chain(
+                target
+                    .variants
+                    .iter()
+                    .map(|variant| (variant.model.model.name.as_str(), variant.name.as_str())),
+            ),
+        );
         writeln!(
             rust,
-            "}}\n\nimpl {ty} {{\nconst VARIANTS: &[(Self,QrfVariant)] = &["
+            "}}\n\n{parser}\n\nimpl {ty} {{\nconst VARIANTS: &[(Self,QrfVariant)] = &["
         )?;
         for variant in &target.variants {
             writeln!(

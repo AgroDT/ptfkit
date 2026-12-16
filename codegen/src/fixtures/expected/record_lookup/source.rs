@@ -6,7 +6,8 @@
 
 Test (2026)."]
 
-# [doc = r"Texture class."] # [derive (Clone , Copy , Debug , Eq , PartialEq)] pub enum Texture { Sand , Clay } # [derive (Clone , Copy , Debug , PartialEq)] struct Parameters { factor : f64 } impl From < Texture > for Parameters { fn from (value : Texture) -> Self { match value { Texture :: Sand => Self { factor : 2.0f64 } , Texture :: Clay => Self { factor : 3.0f64 } } } } # [doc = r"Test value.
+# [doc = r"Texture class."] # [derive (Clone , Copy , Debug , Eq , PartialEq)] pub enum Texture { Sand , Clay } # [doc = r"Parses an exact, case-sensitive name: `sand`, `clay`. Unknown names return a string identifying
+the type and input."] impl std :: str :: FromStr for Texture { type Err = String ; fn from_str (value : & str) -> Result < Self , Self :: Err > { match value { "sand" => Ok (Self :: Sand) , "clay" => Ok (Self :: Clay) , _ => Err (format ! ("unknown Texture value {value:?}")) , } } } # [derive (Clone , Copy , Debug , PartialEq)] struct Parameters { factor : f64 } impl From < Texture > for Parameters { fn from (value : Texture) -> Self { match value { Texture :: Sand => Self { factor : 2.0f64 } , Texture :: Clay => Self { factor : 3.0f64 } } } } # [doc = r"Test value.
 
 # Arguments
 

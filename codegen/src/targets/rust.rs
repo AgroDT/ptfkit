@@ -284,7 +284,50 @@ fn enum_tokens(definition: &EnumDefinition) -> TokenStream {
             .map(|description| doc_tokens([description.clone()]));
         quote!(#docs #member_name)
     });
-    quote!(#docs #[derive(Clone, Copy, Debug, Eq, PartialEq)] pub enum #name { #(#members),* })
+    let parser = enum_parser(
+        &definition.enum_type.name,
+        definition
+            .values
+            .iter()
+            .map(|member| (member.name.as_str(), member.name.to_case(Case::Pascal))),
+    );
+    quote! {
+        #docs
+        #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+        pub enum #name { #(#members),* }
+
+        #parser
+    }
+}
+
+pub(crate) fn enum_parser<'a>(
+    ty: &str,
+    variants: impl IntoIterator<Item = (&'a str, impl AsRef<str>)>,
+) -> TokenStream {
+    let name = format_ident!("{ty}");
+    let (values, members): (Vec<_>, Vec<_>) = variants
+        .into_iter()
+        .map(|(value, member)| (value, format_ident!("{}", member.as_ref())))
+        .unzip();
+    let error = format!("unknown {ty} value {{value:?}}");
+    let docs = doc_tokens([format!(
+        "Parses an exact, case-sensitive name: `{}`. Unknown names return a string identifying the type and input.",
+        values.join("`, `")
+    )]);
+
+    quote! {
+        #docs
+        impl std::str::FromStr for #name {
+            type Err = String;
+
+            fn from_str(value: &str) -> Result<Self, Self::Err> {
+                match value {
+                    #(#values => Ok(Self::#members),)*
+                    _ => Err(format!(#error)),
+                }
+            }
+        }
+    }
 }
 
 fn internal_record_tokens(name: &str, fields: &[String]) -> TokenStream {
@@ -1119,6 +1162,52 @@ mod tests {
     use crate::documentation::Returns;
     use crate::model::OutputField;
     use crate::semantic::{BinaryOp, Expr, MathFunction, Reference};
+
+    #[test]
+    fn enum_parser_uses_yaml_names_instead_of_labels_or_rust_identifiers() {
+        let mut definition: EnumDefinition = serde_yaml::from_str(
+            r#"
+type: enum
+description: Test soil groups.
+values:
+  - {name: fine_sand, value: Fine sand}
+  - {name: group_2, value: "2"}
+"#,
+        )
+        .unwrap();
+        definition.enum_type.name = "SoilGroup".into();
+
+        let generated = enum_tokens(&definition).to_string();
+        for arm in [
+            quote!("fine_sand" => Ok(Self::FineSand)),
+            quote!("group_2" => Ok(Self::Group2)),
+        ] {
+            assert!(generated.contains(&arm.to_string()), "missing {arm}");
+        }
+    }
+
+    #[test]
+    fn shared_and_local_enums_each_implement_from_str_in_their_own_module() {
+        let root = crate::test_support::fixture_root("enum-parsers");
+        crate::test_support::copy_shared_definition_fixture(&root);
+        let entries = crate::load_validated_specifications(&root).unwrap();
+        std::fs::remove_dir_all(root).unwrap();
+        let files = render(&crate::compile::functions(entries).unwrap()).unwrap();
+
+        // The local and shared types deliberately have the same Rust name.
+        let parser = quote!(impl std::str::FromStr for SharedCategory).to_string();
+        for (path, count) in [
+            ("soil.rs", 1),
+            ("first_source.rs", 1),
+            ("second_source.rs", 0),
+        ] {
+            let file = files
+                .iter()
+                .find(|file| file.path == std::path::Path::new(path))
+                .unwrap();
+            assert_eq!(file.contents.matches(&parser).count(), count, "{path}");
+        }
+    }
 
     #[test]
     fn crate_root_registers_every_source_once_without_shared_definitions() {

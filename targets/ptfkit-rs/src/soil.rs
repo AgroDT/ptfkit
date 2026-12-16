@@ -18,3 +18,26 @@ pub enum UsdaTextureClass {
     SiltyClay,
     Clay,
 }
+#[doc = r"Parses an exact, case-sensitive name: `sand`, `loamy_sand`, `sandy_loam`, `loam`, `silt_loam`,
+`silt`, `sandy_clay_loam`, `clay_loam`, `silty_clay_loam`, `sandy_clay`, `silty_clay`, `clay`.
+Unknown names return a string identifying the type and input."]
+impl std::str::FromStr for UsdaTextureClass {
+    type Err = String;
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        match value {
+            "sand" => Ok(Self::Sand),
+            "loamy_sand" => Ok(Self::LoamySand),
+            "sandy_loam" => Ok(Self::SandyLoam),
+            "loam" => Ok(Self::Loam),
+            "silt_loam" => Ok(Self::SiltLoam),
+            "silt" => Ok(Self::Silt),
+            "sandy_clay_loam" => Ok(Self::SandyClayLoam),
+            "clay_loam" => Ok(Self::ClayLoam),
+            "silty_clay_loam" => Ok(Self::SiltyClayLoam),
+            "sandy_clay" => Ok(Self::SandyClay),
+            "silty_clay" => Ok(Self::SiltyClay),
+            "clay" => Ok(Self::Clay),
+            _ => Err(format!("unknown UsdaTextureClass value {value:?}")),
+        }
+    }
+}
