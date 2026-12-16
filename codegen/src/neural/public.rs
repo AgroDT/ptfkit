@@ -411,6 +411,13 @@ fn render_entry(entry: &Entry, mixed: bool, files: &mut Files) -> Result<()> {
         // Aliases retain established public result names; calculations still use the YAML record.
     }
     let mut py = replace(include_str!("dense.py.in"))
+        .replace(
+            "@ESTIMATE_PARSER@",
+            &crate::targets::python::enum_parser(
+                "Estimate",
+                ESTIMATES.map(|(name, _)| (name, name.to_ascii_uppercase())),
+            ),
+        )
         .replace("@STATISTICS@", &py_stats)
         .replace("@METHODS@", &py_methods);
     for (alias, target) in &entry.spec.generation.result_aliases {

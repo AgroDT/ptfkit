@@ -5,6 +5,7 @@ mod test;
 mod wrapper;
 
 pub(super) use test::render as render_tests;
+pub(crate) use wrapper::enum_parser;
 
 use crate::model::CompiledFunction;
 use crate::specs::DefinitionDocument;

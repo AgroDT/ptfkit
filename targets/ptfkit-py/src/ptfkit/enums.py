@@ -15,6 +15,14 @@ if TYPE_CHECKING:
 E = TypeVar('E', bound=Enum)
 
 
+class EnumParseError(ValueError):
+    """Raised when an enum parser receives an unknown name."""
+
+    def __init__(self, enum_type: type[Enum], value: str) -> None:
+        """Identify the enum type and preserve the original input."""
+        super().__init__(f'unknown {enum_type.__name__} value {value!r}')
+
+
 class EnumArray(Generic[E]):
     """A typed wrapper around an encoded NumPy enum array."""
 

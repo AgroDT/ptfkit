@@ -33,7 +33,7 @@ from ptfkit._ptfkit import (
     calc_ptf_wosten2001_sand_subsoil_table5 as _calc_ptf_wosten2001_sand_subsoil_table5,
     calc_ptf_wosten2001_loam_clay_table5 as _calc_ptf_wosten2001_loam_clay_table5,
 )
-from ptfkit.enums import EnumArray
+from ptfkit.enums import EnumArray, EnumParseError
 
 
 if TYPE_CHECKING:
@@ -140,6 +140,54 @@ class Wosten2001SoilClass(Enum):
     def array(cls, values: Iterable[Wosten2001SoilClass]) -> EnumArray[Wosten2001SoilClass]:
         """Encode members once as a reusable typed enum array."""
         return EnumArray._from_members(cls, values)  # noqa: SLF001
+
+    @classmethod
+    def from_string(cls, value: str) -> Wosten2001SoilClass:
+        """Parse an exact, case-sensitive YAML name or raise EnumParseError."""
+        member = _WOSTEN_2001_SOIL_CLASS_BY_NAME.get(value)
+        if member is not None:
+            return member
+        raise EnumParseError(cls, value)
+
+
+_WOSTEN_2001_SOIL_CLASS_BY_NAME = {
+    'b1': Wosten2001SoilClass.B1,
+    'b2': Wosten2001SoilClass.B2,
+    'b3': Wosten2001SoilClass.B3,
+    'b4': Wosten2001SoilClass.B4,
+    'b5': Wosten2001SoilClass.B5,
+    'b6': Wosten2001SoilClass.B6,
+    'b7': Wosten2001SoilClass.B7,
+    'b8': Wosten2001SoilClass.B8,
+    'b9': Wosten2001SoilClass.B9,
+    'b10': Wosten2001SoilClass.B10,
+    'b11': Wosten2001SoilClass.B11,
+    'b12': Wosten2001SoilClass.B12,
+    'b13': Wosten2001SoilClass.B13,
+    'b14': Wosten2001SoilClass.B14,
+    'b15': Wosten2001SoilClass.B15,
+    'b16': Wosten2001SoilClass.B16,
+    'b17': Wosten2001SoilClass.B17,
+    'b18': Wosten2001SoilClass.B18,
+    'o1': Wosten2001SoilClass.O1,
+    'o2': Wosten2001SoilClass.O2,
+    'o3': Wosten2001SoilClass.O3,
+    'o4': Wosten2001SoilClass.O4,
+    'o5': Wosten2001SoilClass.O5,
+    'o6': Wosten2001SoilClass.O6,
+    'o7': Wosten2001SoilClass.O7,
+    'o8': Wosten2001SoilClass.O8,
+    'o9': Wosten2001SoilClass.O9,
+    'o10': Wosten2001SoilClass.O10,
+    'o11': Wosten2001SoilClass.O11,
+    'o12': Wosten2001SoilClass.O12,
+    'o13': Wosten2001SoilClass.O13,
+    'o14': Wosten2001SoilClass.O14,
+    'o15': Wosten2001SoilClass.O15,
+    'o16': Wosten2001SoilClass.O16,
+    'o17': Wosten2001SoilClass.O17,
+    'o18': Wosten2001SoilClass.O18,
+}
 
 
 def _encode_calc_ptf_wosten2001_class_parameters_soil_class(

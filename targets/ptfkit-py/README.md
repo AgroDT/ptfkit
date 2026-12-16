@@ -29,6 +29,28 @@ k_sat = calc_ptf_jabro1992(
 Inputs are keyword-only. Array inputs follow NumPy broadcasting rules, and an
 optional `out` array can be supplied for in-place calculation.
 
+## Parsing enum names
+
+Use `from_string()` to parse a member's exact YAML `name`. The match is
+case-sensitive and preserves whitespace. An unknown name raises
+`ptfkit.enums.EnumParseError`, a subclass of `ValueError`. The message includes
+the enum type and the original input.
+
+```python
+from ptfkit.soil import UsdaTextureClass
+from ptfkit.williams1992 import TextureClass
+from ptfkit.zhang_schaap2017 import Estimate
+
+assert UsdaTextureClass.from_string('loamy_sand') is UsdaTextureClass.LOAMY_SAND
+assert TextureClass.from_string('class_1') is TextureClass.CLASS_1
+assert Estimate.from_string('log10') is Estimate.LOG10
+```
+
+The standard Python enum lookups keep their usual meaning. For example,
+`TextureClass('1')` looks up the stored value and `TextureClass['CLASS_1']`
+looks up the Python member name. Both strings raise `EnumParseError` when passed
+to `TextureClass.from_string()`.
+
 ## EU-PTF v2
 
 Use `ptfkit.models.Euptf2.from_dir(path)` with a local directory of model files.

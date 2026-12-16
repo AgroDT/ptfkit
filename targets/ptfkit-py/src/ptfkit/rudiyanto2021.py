@@ -29,7 +29,7 @@ from ptfkit._ptfkit import (
     calc_ptf_rudiyanto2021_ssc as _calc_ptf_rudiyanto2021_ssc,
     calc_ptf_rudiyanto2021_texture as _calc_ptf_rudiyanto2021_texture,
 )
-from ptfkit.enums import EnumArray
+from ptfkit.enums import EnumArray, EnumParseError
 
 
 if TYPE_CHECKING:
@@ -58,6 +58,29 @@ class NeuroFXTextureClass(Enum):
     def array(cls, values: Iterable[NeuroFXTextureClass]) -> EnumArray[NeuroFXTextureClass]:
         """Encode members once as a reusable typed enum array."""
         return EnumArray._from_members(cls, values)  # noqa: SLF001
+
+    @classmethod
+    def from_string(cls, value: str) -> NeuroFXTextureClass:
+        """Parse an exact, case-sensitive YAML name or raise EnumParseError."""
+        member = _NEURO_FX_TEXTURE_CLASS_BY_NAME.get(value)
+        if member is not None:
+            return member
+        raise EnumParseError(cls, value)
+
+
+_NEURO_FX_TEXTURE_CLASS_BY_NAME = {
+    'clay': NeuroFXTextureClass.CLAY,
+    'clay_loam': NeuroFXTextureClass.CLAY_LOAM,
+    'loam': NeuroFXTextureClass.LOAM,
+    'loamy_sand': NeuroFXTextureClass.LOAMY_SAND,
+    'sand': NeuroFXTextureClass.SAND,
+    'sandy_clay_loam': NeuroFXTextureClass.SANDY_CLAY_LOAM,
+    'sandy_loam': NeuroFXTextureClass.SANDY_LOAM,
+    'silt': NeuroFXTextureClass.SILT,
+    'silt_loam': NeuroFXTextureClass.SILT_LOAM,
+    'silty_clay': NeuroFXTextureClass.SILTY_CLAY,
+    'silty_clay_loam': NeuroFXTextureClass.SILTY_CLAY_LOAM,
+}
 
 
 def _encode_calc_ptf_rudiyanto2021_texture_soil_texture(

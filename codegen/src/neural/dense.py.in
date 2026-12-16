@@ -6,6 +6,7 @@ from numbers import Real
 from typing import TYPE_CHECKING, Generic, NamedTuple, TypeVar, cast, overload
 
 from ptfkit import _@SLUG@ as _models
+from ptfkit.enums import EnumParseError
 
 
 if TYPE_CHECKING:
@@ -25,6 +26,7 @@ class Estimate(IntEnum):
     LOG10 = 1
     GEOMETRIC = 2
 
+@ESTIMATE_PARSER@
 @STATISTICS@
 
 
