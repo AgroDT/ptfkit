@@ -4,6 +4,8 @@
 #ifndef PTFKIT_TREE_VARIABLE_H
 #define PTFKIT_TREE_VARIABLE_H
 
+#include <stdbool.h>
+#include <string.h>
 #include <math.h>
 
 /**
@@ -17,6 +19,13 @@ typedef enum {
     tree_variable_category_coarse,
     tree_variable_category_fine,
 } tree_variable_category;
+
+static inline bool tree_variable_category_from_string(const char *value, tree_variable_category *out) {
+    if (!value || !out) { return false; }
+    if (strcmp(value, "coarse") == 0) { *out = tree_variable_category_coarse; return true; }
+    if (strcmp(value, "fine") == 0) { *out = tree_variable_category_fine; return true; }
+    return false;
+}
 
 static inline double tree_variable_scalar_tree(tree_variable_category category, double predictor) {
     if (category == tree_variable_category_coarse) {

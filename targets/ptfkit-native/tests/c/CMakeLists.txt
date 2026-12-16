@@ -1,7 +1,7 @@
 file(GLOB sources CONFIGURE_DEPENDS *.c)
 
 ptfkit_add_native_tests(c
-    SOURCES ${sources} ../support/umbrella.c
+    SOURCES ${sources} ../support/umbrella.c ../support/enum_parsing.c
     LIBRARIES ptfkit::c
 )
 

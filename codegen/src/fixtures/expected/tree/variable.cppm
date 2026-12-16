@@ -2,6 +2,8 @@
 
 
 module;
+#include <optional>
+#include <string_view>
 #include <cmath>
 
 export module ptfkit.tree_variable;
@@ -19,6 +21,12 @@ namespace ptfkit::tree_variable {
         Coarse,
         Fine,
     };
+
+    export [[nodiscard]] constexpr std::optional<Category> category_from_string(std::string_view value) noexcept {
+        if (value == "coarse") { return Category::Coarse; }
+        if (value == "fine") { return Category::Fine; }
+        return std::nullopt;
+    }
 
     [[nodiscard]] inline double tree_variable_scalar_tree(Category category, double predictor) {
         if (category == Category::Coarse) {

@@ -4,6 +4,8 @@
 #ifndef PTFKIT_TREE_BRANCH_H
 #define PTFKIT_TREE_BRANCH_H
 
+#include <stdbool.h>
+#include <string.h>
 #include <math.h>
 
 /**
@@ -17,6 +19,13 @@ typedef enum {
     tree_branch_category_coarse,
     tree_branch_category_fine,
 } tree_branch_category;
+
+static inline bool tree_branch_category_from_string(const char *value, tree_branch_category *out) {
+    if (!value || !out) { return false; }
+    if (strcmp(value, "coarse") == 0) { *out = tree_branch_category_coarse; return true; }
+    if (strcmp(value, "fine") == 0) { *out = tree_branch_category_fine; return true; }
+    return false;
+}
 
 static inline double tree_branch_scalar_tree(tree_branch_category category, double predictor) {
     if (category == tree_branch_category_coarse) {

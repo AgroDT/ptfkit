@@ -1,7 +1,7 @@
 //! Render concrete generated products from compiled specifications.
 
 mod catalog;
-mod native;
+pub(crate) mod native;
 pub(crate) use native::c_result_name;
 mod python;
 mod qrf_mixed;

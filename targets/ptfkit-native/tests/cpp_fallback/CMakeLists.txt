@@ -1,5 +1,6 @@
 file(GLOB sources CONFIGURE_DEPENDS ../c/*.c)
-list(APPEND sources "${CMAKE_CURRENT_SOURCE_DIR}/../support/umbrella.c")
+list(APPEND sources "${CMAKE_CURRENT_SOURCE_DIR}/../support/umbrella.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../support/enum_parsing.c")
 
 set_source_files_properties(
     ${sources}

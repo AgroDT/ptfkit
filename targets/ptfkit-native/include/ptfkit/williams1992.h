@@ -3,6 +3,8 @@
 #ifndef PTFKIT_WILLIAMS1992_H
 #define PTFKIT_WILLIAMS1992_H
 
+#include <stdbool.h>
+#include <string.h>
 #include <math.h>
 
 /**
@@ -35,6 +37,22 @@ typedef enum {
     williams1992_soil_structure_structured,
 } williams1992_soil_structure;
 
+static inline bool williams1992_soil_structure_from_string(const char *value,
+                                                           williams1992_soil_structure *out) {
+    if (!value || !out) {
+        return false;
+    }
+    if (strcmp(value, "massive") == 0) {
+        *out = williams1992_soil_structure_massive;
+        return true;
+    }
+    if (strcmp(value, "structured") == 0) {
+        *out = williams1992_soil_structure_structured;
+        return true;
+    }
+    return false;
+}
+
 typedef enum {
     /**
      * @brief Northcote field-texture group 1.
@@ -62,6 +80,38 @@ typedef enum {
     williams1992_texture_class_class_6,
 } williams1992_texture_class;
 
+static inline bool williams1992_texture_class_from_string(const char *value,
+                                                          williams1992_texture_class *out) {
+    if (!value || !out) {
+        return false;
+    }
+    if (strcmp(value, "class_1") == 0) {
+        *out = williams1992_texture_class_class_1;
+        return true;
+    }
+    if (strcmp(value, "class_2") == 0) {
+        *out = williams1992_texture_class_class_2;
+        return true;
+    }
+    if (strcmp(value, "class_3") == 0) {
+        *out = williams1992_texture_class_class_3;
+        return true;
+    }
+    if (strcmp(value, "class_4") == 0) {
+        *out = williams1992_texture_class_class_4;
+        return true;
+    }
+    if (strcmp(value, "class_5") == 0) {
+        *out = williams1992_texture_class_class_5;
+        return true;
+    }
+    if (strcmp(value, "class_6") == 0) {
+        *out = williams1992_texture_class_class_6;
+        return true;
+    }
+    return false;
+}
+
 typedef enum {
     williams1992_table_5_soil_group_massive_class_1,
     williams1992_table_5_soil_group_massive_class_2,
@@ -76,6 +126,63 @@ typedef enum {
     williams1992_table_5_soil_group_structured_class_5,
     williams1992_table_5_soil_group_structured_class_6,
 } williams1992_table_5_soil_group;
+
+static inline bool
+williams1992_table_5_soil_group_from_string(const char *value,
+                                            williams1992_table_5_soil_group *out) {
+    if (!value || !out) {
+        return false;
+    }
+    if (strcmp(value, "massive_class_1") == 0) {
+        *out = williams1992_table_5_soil_group_massive_class_1;
+        return true;
+    }
+    if (strcmp(value, "massive_class_2") == 0) {
+        *out = williams1992_table_5_soil_group_massive_class_2;
+        return true;
+    }
+    if (strcmp(value, "massive_class_3") == 0) {
+        *out = williams1992_table_5_soil_group_massive_class_3;
+        return true;
+    }
+    if (strcmp(value, "massive_class_4") == 0) {
+        *out = williams1992_table_5_soil_group_massive_class_4;
+        return true;
+    }
+    if (strcmp(value, "massive_class_5") == 0) {
+        *out = williams1992_table_5_soil_group_massive_class_5;
+        return true;
+    }
+    if (strcmp(value, "massive_class_6") == 0) {
+        *out = williams1992_table_5_soil_group_massive_class_6;
+        return true;
+    }
+    if (strcmp(value, "structured_class_1") == 0) {
+        *out = williams1992_table_5_soil_group_structured_class_1;
+        return true;
+    }
+    if (strcmp(value, "structured_class_2") == 0) {
+        *out = williams1992_table_5_soil_group_structured_class_2;
+        return true;
+    }
+    if (strcmp(value, "structured_class_3") == 0) {
+        *out = williams1992_table_5_soil_group_structured_class_3;
+        return true;
+    }
+    if (strcmp(value, "structured_class_4") == 0) {
+        *out = williams1992_table_5_soil_group_structured_class_4;
+        return true;
+    }
+    if (strcmp(value, "structured_class_5") == 0) {
+        *out = williams1992_table_5_soil_group_structured_class_5;
+        return true;
+    }
+    if (strcmp(value, "structured_class_6") == 0) {
+        *out = williams1992_table_5_soil_group_structured_class_6;
+        return true;
+    }
+    return false;
+}
 
 typedef struct {
     /**

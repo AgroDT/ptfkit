@@ -3,6 +3,8 @@
 #ifndef PTFKIT_WOSTEN2001_H
 #define PTFKIT_WOSTEN2001_H
 
+#include <stdbool.h>
+#include <string.h>
 #include <math.h>
 
 /**
@@ -178,6 +180,159 @@ typedef enum {
      */
     wosten2001_wosten_2001_soil_class_o18,
 } wosten2001_wosten_2001_soil_class;
+
+static inline bool
+wosten2001_wosten_2001_soil_class_from_string(const char *value,
+                                              wosten2001_wosten_2001_soil_class *out) {
+    if (!value || !out) {
+        return false;
+    }
+    if (strcmp(value, "b1") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_b1;
+        return true;
+    }
+    if (strcmp(value, "b2") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_b2;
+        return true;
+    }
+    if (strcmp(value, "b3") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_b3;
+        return true;
+    }
+    if (strcmp(value, "b4") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_b4;
+        return true;
+    }
+    if (strcmp(value, "b5") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_b5;
+        return true;
+    }
+    if (strcmp(value, "b6") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_b6;
+        return true;
+    }
+    if (strcmp(value, "b7") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_b7;
+        return true;
+    }
+    if (strcmp(value, "b8") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_b8;
+        return true;
+    }
+    if (strcmp(value, "b9") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_b9;
+        return true;
+    }
+    if (strcmp(value, "b10") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_b10;
+        return true;
+    }
+    if (strcmp(value, "b11") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_b11;
+        return true;
+    }
+    if (strcmp(value, "b12") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_b12;
+        return true;
+    }
+    if (strcmp(value, "b13") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_b13;
+        return true;
+    }
+    if (strcmp(value, "b14") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_b14;
+        return true;
+    }
+    if (strcmp(value, "b15") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_b15;
+        return true;
+    }
+    if (strcmp(value, "b16") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_b16;
+        return true;
+    }
+    if (strcmp(value, "b17") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_b17;
+        return true;
+    }
+    if (strcmp(value, "b18") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_b18;
+        return true;
+    }
+    if (strcmp(value, "o1") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_o1;
+        return true;
+    }
+    if (strcmp(value, "o2") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_o2;
+        return true;
+    }
+    if (strcmp(value, "o3") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_o3;
+        return true;
+    }
+    if (strcmp(value, "o4") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_o4;
+        return true;
+    }
+    if (strcmp(value, "o5") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_o5;
+        return true;
+    }
+    if (strcmp(value, "o6") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_o6;
+        return true;
+    }
+    if (strcmp(value, "o7") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_o7;
+        return true;
+    }
+    if (strcmp(value, "o8") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_o8;
+        return true;
+    }
+    if (strcmp(value, "o9") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_o9;
+        return true;
+    }
+    if (strcmp(value, "o10") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_o10;
+        return true;
+    }
+    if (strcmp(value, "o11") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_o11;
+        return true;
+    }
+    if (strcmp(value, "o12") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_o12;
+        return true;
+    }
+    if (strcmp(value, "o13") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_o13;
+        return true;
+    }
+    if (strcmp(value, "o14") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_o14;
+        return true;
+    }
+    if (strcmp(value, "o15") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_o15;
+        return true;
+    }
+    if (strcmp(value, "o16") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_o16;
+        return true;
+    }
+    if (strcmp(value, "o17") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_o17;
+        return true;
+    }
+    if (strcmp(value, "o18") == 0) {
+        *out = wosten2001_wosten_2001_soil_class_o18;
+        return true;
+    }
+    return false;
+}
 
 typedef struct {
     /**

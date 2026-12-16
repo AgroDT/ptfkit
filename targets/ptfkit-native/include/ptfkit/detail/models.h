@@ -7,6 +7,27 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
+#include <stdbool.h>
+
+static inline bool ptfkit_estimate_from_string(const char *value, ptfkit_estimate *out) {
+    if (!value || !out) {
+        return false;
+    }
+    if (strcmp(value, "arithmetic") == 0) {
+        *out = PTFKIT_ESTIMATE_ARITHMETIC;
+        return true;
+    }
+    if (strcmp(value, "log10") == 0) {
+        *out = PTFKIT_ESTIMATE_LOG10;
+        return true;
+    }
+    if (strcmp(value, "geometric") == 0) {
+        *out = PTFKIT_ESTIMATE_GEOMETRIC;
+        return true;
+    }
+    return false;
+}
+
 /* Private runtime storage: arrays are borrowed from immutable bundled data. */
 typedef struct {
     const ptfkit_detail_network *detail_networks;
