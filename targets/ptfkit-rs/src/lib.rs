@@ -33,6 +33,7 @@ pub mod ottoni2019;
 pub mod petersen1968;
 pub mod pidgeon1972;
 pub mod puckett1985;
+pub mod puhlmann2012;
 pub mod rawls1982;
 pub mod rawls1989;
 pub mod rawls2003;

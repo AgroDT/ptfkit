@@ -29,6 +29,7 @@
 #include <ptfkit/petersen1968.h>
 #include <ptfkit/pidgeon1972.h>
 #include <ptfkit/puckett1985.h>
+#include <ptfkit/puhlmann2012.h>
 #include <ptfkit/rawls1982.h>
 #include <ptfkit/rawls1989.h>
 #include <ptfkit/rawls2003.h>

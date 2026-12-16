@@ -43,6 +43,12 @@ available_water_capacity:
 saturated_hydraulic_conductivity:
   description: Saturated hydraulic conductivity, including pore-domain components.
   units:
+    centimeter_per_second:
+      absolute: 1.0e-8
+      relative: 0.01
+      rationale: >-
+        User-reviewed equivalent of the meter-per-second resolution in
+        centimeters per second, with one percent relative tolerance.
     meter_per_second:
       absolute: 1.0e-10
       relative: 0.01
@@ -115,6 +121,11 @@ osmotic_potential:
 van_genuchten_alpha:
   description: Inverse pressure-scale parameter of a van Genuchten retention model.
   units:
+    inverse_hectopascal:
+      absolute: 1.0e-6
+      rationale: >-
+        User-reviewed equivalent of the inverse-kilopascal resolution in
+        inverse hectopascals.
     inverse_centimeter:
       absolute: 1.0e-5
       rationale: Project-default meaningful resolution for an inverse-length parameter.

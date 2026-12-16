@@ -1,0 +1,315 @@
+source:
+  summary: Puhlmann and von Wilpert (2012) hydraulic-parameter PTFs for forest soils.
+  citation_apa: >-
+    Puhlmann, H., & von Wilpert, K. (2012). Pedotransfer functions for water
+    retention and unsaturated hydraulic conductivity of forest soils. Journal
+    of Plant Nutrition and Soil Science, 175, 221-235.
+  doi:
+    identifier: 10.1002/jpln.201100139
+    url: https://doi.org/10.1002/jpln.201100139
+scope:
+  territory: Forests of Baden-Wuerttemberg, southwestern Germany.
+  dataset: >-
+    Second German forest-soil survey, 2006-2009; 304 profiles on an 8 km by
+    8 km grid. Calibration used 795 multistep outflow experiments (245 loams,
+    365 clays and silts, 185 sands); validation used 261 experiments (37 loams,
+    134 silts and clays, 90 sands). Undisturbed mineral-soil samples were taken
+    at 10-14 and 30-34 cm depth. Only samples with total stone content below
+    10 vol% were included.
+functions:
+- name: calc_ptf_puhlmann2012
+  status: implemented
+  public_api:
+    name: calc_ptf_puhlmann2012
+    result_class: Puhlmann2012PTFResult
+    summary: Estimate Mualem-van Genuchten hydraulic parameters for forest soils.
+  scope:
+    prediction_target: >-
+      Saturated and residual volumetric water content, van Genuchten alpha
+      and n, saturated hydraulic conductivity, and Mualem tortuosity tau.
+    models:
+      h_theta: van Genuchten retention model modified by Vogel et al. (2001)
+      k_h: Mualem conductivity model modified by Vogel et al. (2001)
+  inputs:
+  - name: bulk_density
+    symbol: d_b
+    unit: g cm^-3
+    domain: value > 0
+    description: Bulk density measured on undisturbed soil samples.
+  - name: organic_carbon
+    symbol: C_org
+    unit: mass%
+    domain: value > 0
+    description: Organic carbon content in mass percent.
+  - name: sand
+    symbol: S
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Sand content, particle diameters 0.063 to less than 2 mm.
+  - name: silt
+    symbol: U
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Silt content, particle diameters 2 to less than 63 micrometers.
+  - name: clay
+    symbol: T
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Clay content, particle diameters less than 2 micrometers.
+  - name: medium_sand
+    symbol: mS
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Medium sand content, particle diameters 0.2 to less than 0.63 mm.
+  - name: coarse_sand
+    symbol: gS
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Coarse sand content, particle diameters 0.63 to less than 2 mm.
+  - name: fine_silt
+    symbol: fU
+    unit: '%'
+    domain: 0 <= value <= 100
+    description: Fine silt content, particle diameters 2 to less than 6.3 micrometers.
+  - name: medium_silt
+    symbol: mU
+    unit: '%'
+    domain: 0 < value <= 100
+    description: Medium silt content, particle diameters 6.3 to less than 20 micrometers.
+  - name: coarse_silt
+    symbol: gU
+    unit: '%'
+    domain: 0 < value <= 100
+    description: Coarse silt content, particle diameters 20 to less than 63 micrometers.
+  - name: gsd25
+    symbol: GSD25
+    unit: micrometers
+    domain: value > 0
+    description: Twenty-fifth percentile of the grain-size distribution.
+  - name: gsd50
+    symbol: GSD50
+    unit: micrometers
+    domain: value > 0
+    description: Fiftieth percentile of the grain-size distribution.
+  - name: aggregate_size
+    symbol: d_agr
+    unit: mm
+    domain: value >= 0
+    description: Mean aggregate size, used as a continuous diameter in Table 3.
+  outputs:
+    type: record
+    name: Puhlmann2012PTFResult
+    fields:
+    - name: theta_s
+      quantity: volumetric_water_content
+      symbol: theta_s
+      unit: volume_fraction
+      reported_unit: cm³ cm⁻³
+      domain: null
+      description: Saturated volumetric water content estimated by Table 3.
+    - name: theta_r
+      quantity: volumetric_water_content
+      symbol: theta_r
+      unit: volume_fraction
+      reported_unit: cm³ cm⁻³
+      domain: null
+      description: Residual volumetric water content fixed at 0.069 in section 3.3.
+    - name: alpha
+      quantity: van_genuchten_alpha
+      symbol: alpha
+      unit: inverse_hectopascal
+      reported_unit: hPa⁻¹
+      domain: value > 0
+      description: van Genuchten inverse matric-potential scale parameter.
+    - name: n
+      quantity: van_genuchten_n
+      symbol: n
+      unit: dimensionless
+      reported_unit: dimensionless
+      domain: value > 1
+      description: van Genuchten shape parameter, with m taken as 1 - 1/n.
+    - name: k_s
+      quantity: saturated_hydraulic_conductivity
+      symbol: K_s
+      unit: centimeter_per_second
+      reported_unit: cm s⁻¹
+      domain: value > 0
+      description: Saturated hydraulic conductivity.
+    - name: tau
+      quantity: conductivity_shape_parameter
+      symbol: tau
+      unit: dimensionless
+      reported_unit: dimensionless
+      domain: null
+      description: Mualem tortuosity factor controlling conductivity-curve shape.
+  verification_cases:
+  - id: representative_forest_loam
+    kind: calculated
+    inputs:
+      bulk_density: 1.2
+      organic_carbon: 2.0
+      sand: 40.0
+      silt: 40.0
+      clay: 20.0
+      medium_sand: 20.0
+      coarse_sand: 10.0
+      fine_silt: 10.0
+      medium_silt: 15.0
+      coarse_silt: 15.0
+      gsd25: 4.0
+      gsd50: 30.0
+      aggregate_size: 5.0
+    expected:
+      theta_s: 0.49083129726417807
+      theta_r: 0.069
+      alpha: 0.07822355958158343
+      n: 1.2629212650017583
+      k_s: 0.0010653203463063209
+      tau: -1.8078528304086003
+    rationale: >-
+      No complete published input-output pair is given. This expert-selected
+      loam has texture fractions summing to 100%, silt subfractions summing to
+      40%, and medium plus coarse sand below total sand. Its 25th percentile
+      lies in fine silt (20-30% cumulative fraction), and its median lies in
+      coarse silt (45-60% cumulative fraction). Density and organic carbon are
+      representative of the upper mineral-soil sampling depth described in
+      section 2.4. The aggregate diameter is a continuous example value, not
+      a conversion from an aggregate class. Expected values were calculated
+      with a separate Python math script directly from Table 3, reversing the
+      stated natural-log and decimal-log transforms, and using the section 3.3
+      residual-water-content constant. They check implementation arithmetic
+      and do not assess predictive accuracy.
+  edge_cases:
+  - id: zero_organic_carbon
+    inputs:
+      organic_carbon: 0.0
+    expected_behavior: Outside the mathematical domain of the published regressions.
+    notes: The n and log10(K_s) regressions divide by organic carbon.
+  - id: zero_silt_log_arguments
+    inputs:
+      medium_silt: 0.0
+      coarse_silt: 0.0
+    expected_behavior: Outside the mathematical domain of the published n regression.
+    notes: Table 3 takes natural logarithms of medium and coarse silt contents.
+  documentation:
+    notes:
+    - >-
+      Coefficients and predictor definitions are from Table 3 (p. 230).
+      Natural logarithms are used for alpha and n - 1; conductivity uses log10.
+    - >-
+      Particle-size subfractions are percentages of the soil texture, not
+      percentages within sand or silt. Maintain sand + silt + clay = 100 and
+      fine_silt + medium_silt + coarse_silt = silt. Grain-size percentiles
+      must be consistent with those fractions and with gsd25 <= gsd50.
+    - >-
+      Input domains express physical or mathematical constraints, rather than
+      numerical calibration bounds that the paper does not tabulate completely.
+    - >-
+      The source converted laser particle-size measurements to pipette
+      equivalents by regressions using 293 parallel measurements. Supply
+      compatible texture measurements; conversion coefficients are not given.
+    - >-
+      The function returns hydraulic parameters, not water-retention or
+      conductivity curves. The source sets the saturation matric potential to
+      -2 hPa for the modified hydraulic model.
+    warnings:
+    - >-
+      Calibration excludes samples with total stone content of 10 vol% or more.
+      Very clay-rich textures were absent; loose very sandy soils and dense
+      very silty soils were underrepresented.
+    - >-
+      MSO measurements extended only to approximately -500 hPa. Hydraulic
+      curves in the drier range are extrapolations with increased uncertainty.
+    - >-
+      Predictive relationships for alpha, saturated conductivity, and tau are
+      weak. The unimodal hydraulic model does not adequately describe all
+      structured forest soils; approximately 25% of MSO experiments could
+      not be fitted under the study's quality criteria.
+    - >-
+      Aggregate size was assessed in broad classes. The paper does not give
+      a rule for converting class labels to mean diameters; this function
+      accepts a diameter in mm and does not perform that conversion.
+  implementation:
+    variables:
+    - name: log_carbon_shifted
+      expr: ln(organic_carbon + 0.5)
+    - name: bulk_density_squared
+      expr: bulk_density ^ 2
+    - name: theta_s
+      expr: 0.019731 * log_carbon_shifted - 0.20336 * bulk_density - 0.057101 * clay ^ 0.5 - 0.000024098 * sand ^ 2 - 0.0032426 * coarse_silt - 0.0011116 * sand * bulk_density + 1.1127
+    - name: theta_r
+      expr: '0.069'
+    - name: alpha_star
+      expr: -1.3706 * bulk_density_squared - 4.6345 * (gsd50 + 0.5) ^ (-1) - 1.1897 * log_carbon_shifted + 0.016417 * clay * organic_carbon + 0.00099294 * medium_silt ^ 2 - 0.21255
+    - name: alpha
+      expr: exp(alpha_star)
+    - name: n_star
+      expr: -0.0075166 * clay * bulk_density + 0.00096345 * gsd50 + 0.34305 * ln(gsd25 + 2) - 0.0060111 * clay / organic_carbon + 0.41409 * ln(coarse_silt) - 0.48202 * ln(medium_silt) - 1.555
+    - name: n
+      expr: 1 + exp(n_star)
+    - name: log10_k_s
+      expr: -0.00057047 * silt / organic_carbon - 0.97281 * bulk_density_squared + 0.075419 * medium_sand ^ 0.5 - 0.00037562 * clay ^ 2 - 1.7473
+    - name: k_s
+      expr: 10 ^ log10_k_s
+    - name: tau
+      expr: -0.82319 * ln(sand + 0.5) - 0.65631 * fine_silt + 0.02306 * silt * organic_carbon + 0.48225 * aggregate_size ^ 0.5 + 1.0852 * ln(clay + 0.5) - 0.39151 * ln(coarse_sand + 0.5) + 2.5218
+scientific_notes: |
+  ## Supported models
+
+  Section 3.3 (p. 228) and Table 3 (p. 230) define five regression PTFs,
+  jointly exposed here as one record result. Section 3.3 fixes residual water
+  content at 0.069, the mean of the calibration and validation data. Section
+  2.1 (p. 223) defines the hydraulic parameter dimensions and takes
+  m = 1 - 1/n. Neither m nor the virtual water content is a separately fitted
+  PTF target in Table 3.
+
+  ## Review decisions
+
+  Table 3 explicitly defines alpha_star = ln(alpha) and n_star = ln(n - 1).
+  Section 3.3 explicitly identifies the conductivity transformation as the
+  decimal logarithm. Back-transformation therefore follows the stated bases.
+  No clamping, residual-water-content subtraction, or additional correction
+  is specified for the Table 3 parameter predictions.
+
+  Greek tau is the tortuosity parameter in the typeset source; text extraction
+  can misread it as s. Its quantity is conductivity_shape_parameter. The
+  normalized water-content notation uses the equivalent existing registry
+  alias cm³ cm⁻³. Dimensionless n and tau are identified by their roles in
+  equations (2) and (4); they are not assigned physical units.
+
+  User review approved inverse_hectopascal for van_genuchten_alpha and
+  centimeter_per_second for saturated_hydraulic_conductivity, together with
+  the corresponding quantity-unit tolerance policies. These retain source
+  numerical values. Registry tolerances are implementation-comparison policy,
+  not the paper's predictive errors. Table 3 partial R² values and the RMSR
+  values in section 3.3 are not implementation tolerances.
+
+  All input, output, and local implementation identifiers were checked against
+  Python, Rust, C11, and C++23 reserved keywords; none collides. Symbols are
+  preserved separately from descriptive API identifiers.
+
+  ## Documented limitations
+
+  Section 2.4 (p. 225) describes laser-to-pipette-equivalent preprocessing but
+  does not publish the conversion coefficients. The API accepts compatible
+  texture data directly and does not reconstruct that preprocessing.
+
+  Section 3.3 (p. 229) lists aggregate-size classes below 2, 2 to below 5,
+  5 to below 20, 20 to below 50, and at least 50 mm. Table 3 requires mean
+  aggregate diameter in mm, not a class code. No class-to-diameter conversion
+  is inferred.
+
+  Direct hydraulic-curve evaluation is deliberately outside this parameter
+  function. Section 2.1 refers to equation (12) of Vogel et al. (2001) for
+  virtual water content theta_m without reproducing that equation. The supplied
+  paper alone therefore does not provide the full modified-curve contract;
+  this does not prevent evaluation of the explicit Table 3 parameter PTFs.
+
+  ## Verification evidence
+
+  The paper gives no complete predictor row paired with parameter predictions.
+  Table 2 contains summaries of inverse-fitted parameters and Figures 4-5
+  contain aggregate performance and curve ranges, rather than worked PTF
+  examples. The verification case is calculated from Table 3 for physically
+  consistent selected inputs, with fixed expected values and no claim of
+  external validation or model accuracy.

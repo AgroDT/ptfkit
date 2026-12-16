@@ -209,6 +209,7 @@ title: C function index
 | [`calc_ptf_pidgeon1972_pwp_sand`](headers/pidgeon1972.md#function-calc_ptf_pidgeon1972_pwp_sand) | Estimate permanent wilting point from sand. | [`<ptfkit/pidgeon1972.h>`](headers/pidgeon1972.md) |
 | [`calc_ptf_pidgeon1972_pwp_sand_organic_matter`](headers/pidgeon1972.md#function-calc_ptf_pidgeon1972_pwp_sand_organic_matter) | Estimate permanent wilting point from sand and organic matter. | [`<ptfkit/pidgeon1972.h>`](headers/pidgeon1972.md) |
 | [`calc_ptf_puckett1985`](headers/puckett1985.md#function-calc_ptf_puckett1985) | Estimate a point water-retention curve and saturated hydraulic conductivity. | [`<ptfkit/puckett1985.h>`](headers/puckett1985.md) |
+| [`calc_ptf_puhlmann2012`](headers/puhlmann2012.md#function-calc_ptf_puhlmann2012) | Estimate Mualem-van Genuchten hydraulic parameters for forest soils. | [`<ptfkit/puhlmann2012.h>`](headers/puhlmann2012.md) |
 | [`calc_ptf_rawls1982_full_wrc`](headers/rawls1982.md#function-calc_ptf_rawls1982_full_wrc) | Estimate a twelve-point water-retention curve using theta_33 and theta_1500. | [`<ptfkit/rawls1982.h>`](headers/rawls1982.md) |
 | [`calc_ptf_rawls1982_theta_33`](headers/rawls1982.md#function-calc_ptf_rawls1982_theta_33) | Estimate volumetric water content at -33 kPa using measured or estimated theta_1500. | [`<ptfkit/rawls1982.h>`](headers/rawls1982.md) |
 | [`calc_ptf_rawls1982_theta_1500`](headers/rawls1982.md#function-calc_ptf_rawls1982_theta_1500) | Estimate volumetric water content at -1500 kPa. | [`<ptfkit/rawls1982.h>`](headers/rawls1982.md) |
