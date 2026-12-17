@@ -176,9 +176,15 @@ helpers and their comparator tests are maintained by hand in each target:
 - C and C++: `targets/ptfkit-native/tests/support/close_enough.h` and
   `tests/support/comparator.c` (compiled as C11 and C++23).
 
-Native test builds also require the libyaml development headers and library
-(`libyaml-dev` on Ubuntu). A native test executable accepts the function name
-and case ID to run a single external case.
+With `BUILD_TESTING=ON`, CMake looks for the libyaml headers and library
+(`libyaml-dev` on Ubuntu). If either is missing, CMake fetches libyaml 0.2.5,
+verifies the archive checksum, and builds it statically for the native tests.
+For offline builds without a system installation, set the CMake variable
+`FETCHCONTENT_SOURCE_DIR_LIBYAML` to an unpacked libyaml source directory.
+The installed SDK has no libyaml dependency.
+
+A native test executable accepts the function name and case ID to run a
+single external case.
 
 ```sh
 targets/ptfkit-native/build/tests/c/c_clapp1978 calc_ptf_clapp1978 table_2_sand
