@@ -61,6 +61,7 @@ hf = [
 dev = [
     "pytest~=9.2",
     "pytest-cov~=7.0",
+    "pyyaml>=6,<7",
 ]
 
 [[tool.dynamic-metadata]]
@@ -82,3 +83,4 @@ wheel.exclude = ["*.c", "*.h"]
 [tool.scikit-build.sdist.force-include]
 "../ptfkit-native/include" = "vendor/ptfkit-native/include"
 "../ptfkit-native/model_data" = "vendor/ptfkit-native/model_data"
+"../../specs/verification" = "tests/verification/data"

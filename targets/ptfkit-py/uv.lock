@@ -484,6 +484,7 @@ hf = [
 dev = [
     { name = "pytest" },
     { name = "pytest-cov" },
+    { name = "pyyaml" },
 ]
 
 [package.metadata]
@@ -497,6 +498,7 @@ provides-extras = ["hf"]
 dev = [
     { name = "pytest", specifier = "~=9.2" },
     { name = "pytest-cov", specifier = "~=7.0" },
+    { name = "pyyaml", specifier = ">=6,<7" },
 ]
 
 [[package]]

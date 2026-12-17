@@ -870,6 +870,7 @@ mod tests {
             documentation: Documentation::default(),
             implementation: None,
             verification_cases: Vec::new(),
+            verification_cases_file: None,
             edge_cases: Vec::new(),
         }
     }

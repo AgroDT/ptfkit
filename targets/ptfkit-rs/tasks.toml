@@ -26,3 +26,11 @@ depends = ["rust:format", "rust:lint", "rust:test"]
 description = "Remove Rust target Cargo build artifacts"
 dir = "targets/ptfkit-rs"
 run = "cargo clean"
+
+["rust:prepare-package-cases"]
+description = "Stage YAML fixtures inside the Rust package"
+dir = "targets/ptfkit-rs"
+run = [
+  "cmake -E rm -rf tests/verification/data",
+  "cmake -E copy_directory ../../specs/verification tests/verification/data",
+]

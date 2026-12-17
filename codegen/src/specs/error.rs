@@ -73,6 +73,8 @@ pub(crate) enum DocumentError {
     Metadata(#[source] serde_json::Error),
     #[error(transparent)]
     Reference(#[from] ReferenceError),
+    #[error(transparent)]
+    VerificationCases(#[from] super::verification::Error),
     #[error("could not locate formula expression `{expression}` in YAML source")]
     ExpressionNotFound { expression: String },
     #[error("random forest payload `{reference}` cannot be read from {path}: {source}", path = .path.display())]

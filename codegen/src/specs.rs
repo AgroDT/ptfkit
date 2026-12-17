@@ -1,5 +1,6 @@
 mod error;
 mod naming;
+mod verification;
 pub(crate) use error::{DocumentError, ReferenceError, SpecificationError};
 
 use std::{
@@ -120,6 +121,17 @@ pub(crate) fn load_all(root: &Path) -> Result<LoadedSpecifications> {
                 continue;
             }
         };
+        let case_file = format!("{slug}.yaml");
+        let external = match verification::resolve(
+            &root.join("specs/verification").join(&case_file),
+            &mut value,
+        ) {
+            Ok(indices) => indices,
+            Err(error) => {
+                errors.push(DocumentError::from(error).at(&path).into());
+                continue;
+            }
+        };
         errors.extend(
             validator
                 .iter_errors(&value)
@@ -133,6 +145,22 @@ pub(crate) fn load_all(root: &Path) -> Result<LoadedSpecifications> {
             }
         };
         spec.set_definition_origins(&path, &shared);
+        for index in external {
+            let file = case_file.clone();
+            let function = &mut spec.functions[index];
+            if crate::qrf::enabled(function) {
+                errors.push(
+                    DocumentError::from(verification::Error::Unsupported {
+                        function: function.name.clone(),
+                        file,
+                    })
+                    .at(&path)
+                    .into(),
+                );
+            } else {
+                function.verification_cases_file = Some(file);
+            }
+        }
         if let Err(error) = resolve_random_forest_payloads(&path, &mut spec) {
             errors.push(error.at(&path).into());
             continue;
@@ -2054,8 +2082,128 @@ functions:
     }
 
     #[test]
-    fn requires_verification_cases_for_code_generating_statuses() {
-        for status in ["ready-for-implementation", "implemented"] {
+    fn resolves_external_groups_by_source_and_function_with_inline_precedence() {
+        let root = fixture_root("mixed_verification");
+        let source = include_str!("fixtures/source.yaml");
+        let (mixed, _) = source.rsplit_once("    verification_cases:").unwrap();
+        fs::write(root.join("specs/functions/example.yaml"), mixed).unwrap();
+        fs::create_dir(root.join("specs/verification")).unwrap();
+        fs::write(
+            root.join("specs/verification/example.yaml"),
+            r#"shared: &inputs {x: 2.0}
+calc_ptf_example_scalar:
+  cases: []
+calc_ptf_example_record:
+  tolerances:
+    second: {absolute: 0.02, relative: 0.01, source_location: Table 1}
+  cases:
+    - id: external
+      kind: calculated
+      inputs: *inputs
+      expected: {first: 2.0, second: 4.0}
+      rationale: Double the input.
+"#,
+        )
+        .unwrap();
+
+        let functions =
+            crate::compile::functions(crate::load_validated_specifications(&root).unwrap())
+                .unwrap();
+        let [scalar, record] = functions.as_slice() else {
+            panic!("expected both functions");
+        };
+        let source = &scalar.entry.spec.functions;
+        assert!(source[0].verification_cases_file.is_none());
+        assert_eq!(scalar.verification_cases[0].id, "sum");
+        assert_eq!(
+            source[1].verification_cases_file.as_deref(),
+            Some("example.yaml")
+        );
+        let case = &record.verification_cases[0];
+        assert_eq!(case.id, "external");
+        assert!(matches!(
+            case.inputs.as_slice(),
+            [crate::model::CompiledInput::Number(2.0)]
+        ));
+        assert_eq!(case.expected, [2.0, 4.0]);
+        let [first, second] = record.output_tolerances.as_slice() else {
+            panic!("expected both output tolerances");
+        };
+        assert_eq!(first.absolute, 0.001);
+        assert!(matches!(
+            first.source,
+            crate::model::ToleranceSource::Registry
+        ));
+        assert_eq!((second.absolute, second.relative), (0.02, 0.01));
+        assert!(
+            matches!(&second.source, crate::model::ToleranceSource::SourceOverride(location) if location == "Table 1")
+        );
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn empty_inline_cases_do_not_fall_back_to_external_cases() {
+        let root = fixture_root("empty_inline");
+        let source = specification(
+            "example",
+            "    implementation:\n      variables: [{name: value, expr: x}]\n    verification_cases: []\n",
+            "",
+        );
+        fs::write(root.join("specs/functions/example.yaml"), source).unwrap();
+        fs::create_dir(root.join("specs/verification")).unwrap();
+        fs::write(
+            root.join("specs/verification/example.yaml"),
+            "calc_ptf_example:\n  cases:\n    - {id: external, kind: calculated, inputs: {x: 1.0}, expected: {value: 1.0}, rationale: Test fixture.}\n",
+        ).unwrap();
+        let error = load(&root).expect_err("explicit empty cases must fail for a ready function");
+        let report = error
+            .downcast_ref::<crate::diagnostics::ValidationReport>()
+            .unwrap();
+        let [crate::diagnostics::Diagnostic::Specification(error)] = report.diagnostics.as_slice()
+        else {
+            panic!("expected a schema error: {report:?}");
+        };
+        assert!(matches!(
+            error.as_ref(),
+            super::SpecificationError::Schema { location, source, .. }
+                if location == "functions.0.verification_cases"
+                    && matches!(source.kind(), jsonschema::error::ValidationErrorKind::MinItems { limit: 1 })
+        ));
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn rejects_inline_tolerances_for_external_cases() {
+        let root = fixture_root("mixed_tolerances");
+        let text = specification(
+            "example",
+            "    implementation:\n      variables: [{name: value, expr: x}]\n    verification_tolerances:\n      value: {absolute: 0.02, source_location: Table 1}\n",
+            "",
+        );
+        let (source, cases) = text.split_once("    verification_cases:\n").unwrap();
+        fs::write(root.join("specs/functions/example.yaml"), source).unwrap();
+        fs::create_dir(root.join("specs/verification")).unwrap();
+        fs::write(
+            root.join("specs/verification/example.yaml"),
+            format!("calc_ptf_example:\n  cases:\n{cases}"),
+        )
+        .unwrap();
+
+        let error = load(&root).expect_err("an inline override must not be silently lost");
+        let message = error.to_string();
+        assert!(message.contains("verification_tolerances"), "{message}");
+        assert!(message.contains("calc_ptf_example"), "{message}");
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn missing_verification_file_or_group_obeys_function_status() {
+        for status in [
+            "ready-for-implementation",
+            "implemented",
+            "draft",
+            "blocked",
+        ] {
             let slug = status.replace('-', "_");
             let root = fixture_root(&slug);
             let text = specification(
@@ -2064,33 +2212,35 @@ functions:
                 "",
             )
             .replace(
-                "    verification_cases:\n      - {id: reference, kind: calculated, inputs: {x: 1.0}, expected: {value: 1.0}, rationale: Test fixture.}\n",
-                "",
+                "status: ready-for-implementation",
+                &format!("status: {status}"),
+            );
+            let (source, cases) = text.split_once("    verification_cases:\n").unwrap();
+            fs::write(root.join(format!("specs/functions/{slug}.yaml")), source).unwrap();
+            let check_status = || {
+                let result = load(&root);
+                if matches!(status, "draft" | "blocked") {
+                    let entries = result.unwrap();
+                    let function = &entries[0].spec.functions[0];
+                    assert!(function.verification_cases.is_empty());
+                    assert!(function.verification_cases_file.is_none());
+                } else {
+                    let error = result
+                        .expect_err("code-generating status without cases must fail")
+                        .to_string();
+                    assert!(error.contains("verification_cases"), "{error}");
+                }
+            };
+            check_status();
+            fs::create_dir(root.join("specs/verification")).unwrap();
+            fs::write(
+                root.join(format!("specs/verification/{slug}.yaml")),
+                format!("calc_ptf_other:\n  cases:\n{cases}"),
             )
-            .replace("status: ready-for-implementation", &format!("status: {status}"));
-            fs::write(root.join(format!("specs/functions/{slug}.yaml")), text).unwrap();
-
-            let error = load(&root)
-                .expect_err("code-generating status without cases must fail")
-                .to_string();
-            assert!(error.contains("verification_cases"), "{error}");
+            .unwrap();
+            check_status();
             fs::remove_dir_all(root).unwrap();
         }
-    }
-
-    #[test]
-    fn permits_blocked_functions_without_verification_cases() {
-        let root = fixture_root("blocked_without_cases");
-        let text = specification("blocked_without_cases", "", "")
-            .replace("status: ready-for-implementation", "status: blocked");
-        fs::write(
-            root.join("specs/functions/blocked_without_cases.yaml"),
-            text,
-        )
-        .unwrap();
-
-        load(&root).expect("blocked function may omit cases");
-        fs::remove_dir_all(root).unwrap();
     }
 
     #[test]

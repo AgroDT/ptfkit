@@ -15,3 +15,6 @@ targets/ptfkit-native/model_data/
 targets/ptfkit-native/tests/prepared/
 targets/ptfkit-py/tests/prepared/
 targets/ptfkit-rs/src/model_cases/
+
+# Staged YAML fixtures for the Rust source package.
+targets/ptfkit-rs/tests/verification/data/

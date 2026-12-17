@@ -164,13 +164,29 @@ the YAML rather than adding them to generated files.
 
 ### Test infrastructure
 
-Codegen generates PTF verification tests from specification cases. Shared test
+Codegen reads inline cases from `specs/functions/<slug>.yaml` and looks up
+functions without an inline list in `specs/verification/<slug>.yaml`.
+See [external case files](verification.md#external-case-files) for the format
+and rules for missing cases. Shared test
 helpers and their comparator tests are maintained by hand in each target:
 
-- Rust: `targets/ptfkit-rs/src/test_support.rs`, included only under `cfg(test)`.
+- Rust: `targets/ptfkit-rs/src/test_support.rs` for unit tests and
+  `targets/ptfkit-rs/tests/verification/main.rs` for external YAML cases.
 - Python: `targets/ptfkit-py/tests/_helpers.py` and `tests/test_comparator.py`.
 - C and C++: `targets/ptfkit-native/tests/support/close_enough.h` and
   `tests/support/comparator.c` (compiled as C11 and C++23).
+
+Native test builds also require the libyaml development headers and library
+(`libyaml-dev` on Ubuntu). A native test executable accepts the function name
+and case ID to run a single external case.
+
+```sh
+targets/ptfkit-native/build/tests/c/c_clapp1978 calc_ptf_clapp1978 table_2_sand
+```
+
+Python source distributions include the YAML fixtures. When preparing a Rust
+source package, run `mise run rust:prepare-package-cases` from the checkout
+before `cargo package`. Both packages use `tests/verification/data/` for fixtures.
 
 Native comparator rejection cases use names such as `reject relative` and
 `reject nan`. `tests/support/check_rejection.cmake` requires exit code 1 and an

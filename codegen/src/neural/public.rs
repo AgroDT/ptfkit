@@ -3,6 +3,7 @@
 use crate::{
     model::{Entry, Function, ImplementationVariable},
     output::GeneratedFile,
+    targets::Tolerances,
 };
 use anyhow::Result;
 use convert_case::{Case, Casing};
@@ -94,7 +95,11 @@ fn cpp_estimate() -> String {
     writer.into_string()
 }
 
-pub(crate) fn render(entries: &[Entry], formula_sources: &BTreeSet<&str>) -> Result<Option<Files>> {
+pub(crate) fn render(
+    entries: &[Entry],
+    formula_sources: &BTreeSet<&str>,
+    tolerances: &Tolerances,
+) -> Result<Option<Files>> {
     validate(entries)?;
     if !entries.iter().any(has_model) {
         return Ok(None);
@@ -162,6 +167,7 @@ public:
         render_entry(
             entry,
             formula_sources.contains(entry.slug.as_str()),
+            tolerances,
             &mut files,
         )?;
     }
@@ -192,7 +198,12 @@ pub(crate) fn model_class(entry: &Entry) -> String {
         .unwrap_or_else(|| entry.slug.to_case(Case::Pascal))
 }
 
-fn render_entry(entry: &Entry, mixed: bool, files: &mut Files) -> Result<()> {
+fn render_entry(
+    entry: &Entry,
+    mixed: bool,
+    tolerances: &Tolerances,
+    files: &mut Files,
+) -> Result<()> {
     let slug = &entry.slug;
     let class_name = model_class(entry);
     let class = class_name.as_str();
@@ -431,7 +442,7 @@ fn render_entry(entry: &Entry, mixed: bool, files: &mut Files) -> Result<()> {
         slug.clone()
     };
     rs.push_str(&super::verification::render(
-        entry, class, &prefix, &stem, files,
+        entry, class, &prefix, &stem, tolerances, files,
     )?);
     files.rust.push(file(format!("{header}.rs"), RS_HEADER, rs));
     files

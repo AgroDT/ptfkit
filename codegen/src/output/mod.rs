@@ -145,7 +145,15 @@ layout!(
     Formatter::Cpp
 );
 
-pub(crate) const LAYOUTS: [&Layout; 15] = [
+layout!(
+    NATIVE_TEST_SUPPORT,
+    "targets/ptfkit-native/tests/support",
+    "targets/ptfkit-native/tests/support",
+    C_HEADER,
+    Formatter::C
+);
+
+pub(crate) const LAYOUTS: [&Layout; 16] = [
     &CATALOG,
     &CATALOG_DEFINITIONS,
     &REFERENCE_C,
@@ -161,6 +169,7 @@ pub(crate) const LAYOUTS: [&Layout; 15] = [
     &NATIVE_CPP_MODULE,
     &NATIVE_C_TEST,
     &NATIVE_CPP_TEST,
+    &NATIVE_TEST_SUPPORT,
 ];
 
 pub(crate) struct Output {
