@@ -3,17 +3,28 @@
 import ptfkit.myeni2021;
 
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 
-int main() {
-    {
-        const auto result = ptfkit::myeni2021::calc_ptf_myeni2021_fc(27.65, 16.34, 0.75);
-        assert_close(result, 0.19168, 0.001, 0.0, "gravimetric_water_content", "mass_fraction",
-                     "registry", "development_predictor_means");
-    }
-    {
-        const auto result = ptfkit::myeni2021::calc_ptf_myeni2021_pwp(27.65, 16.34, 0.75);
-        assert_close(result, 0.10454, 0.001, 0.0, "gravimetric_water_content", "mass_fraction",
-                     "registry", "development_predictor_means");
-    }
-    return 0;
+static int test_calc_ptf_myeni2021_fc(ptfkit_test_case sample) {
+    const auto result = ptfkit::myeni2021::calc_ptf_myeni2021_fc(
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "silt"),
+        ptfkit_test_case_input(sample, "soc"));
+
+    return check_expected(sample, "fc", result, GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+}
+
+static int test_calc_ptf_myeni2021_pwp(ptfkit_test_case sample) {
+    const auto result = ptfkit::myeni2021::calc_ptf_myeni2021_pwp(
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "silt"),
+        ptfkit_test_case_input(sample, "soc"));
+
+    return check_expected(sample, "pwp", result, GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("myeni2021.yaml", calc_ptf_myeni2021_fc, NULL);
+    PTFKIT_TEST_CASES("myeni2021.yaml", calc_ptf_myeni2021_pwp, NULL);
+    return ptfkit_test_cases_finish();
 }

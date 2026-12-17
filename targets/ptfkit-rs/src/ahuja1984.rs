@@ -70,20 +70,3 @@ pub fn calc_ptf_ahuja1984(
     let effective_porosity = total_porosity - theta_33;
     coefficient_b * effective_porosity.powf(exponent_n)
 }
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_exponent_four ((0.45f64 , 0.25f64 , 100f64 , 4f64 ,) , [0.16f64])]
-    # [case :: yaml_exponent_five ((0.5f64 , 0.2f64 , 100f64 , 5f64 ,) , [0.243f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ahuja1984(inputs.0, inputs.1, inputs.2, inputs.3);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.00001f64, 0.01f64)
-        );
-    }
-}

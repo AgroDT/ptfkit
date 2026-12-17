@@ -3,67 +3,29 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.ahuja1984 import calc_ptf_ahuja1984
 
 
-CASES_CALC_PTF_AHUJA1984 = [
-    (
-        {'coefficient_b': 100.0, 'exponent_n': 4.0, 'theta_33': 0.25, 'total_porosity': 0.45},
-        {'k_sat': 0.16},
-    ),
-    (
-        {'coefficient_b': 100.0, 'exponent_n': 5.0, 'theta_33': 0.2, 'total_porosity': 0.5},
-        {'k_sat': 0.243},
-    ),
-]
-CASES_CALC_PTF_AHUJA1984_IDS = [
-    'exponent_four',
-    'exponent_five',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_AHUJA1984, ids=CASES_CALC_PTF_AHUJA1984_IDS
+CASES_CALC_PTF_AHUJA1984 = VerificationCases(
+    'ahuja1984.yaml',
+    'calc_ptf_ahuja1984',
+    tolerances={'k_sat': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_HOUR},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_AHUJA1984.params())
 def test_calc_ptf_ahuja1984_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_ahuja1984(**inputs)
 
-    assert_close(
-        result,
-        expected['k_sat'],
-        absolute=1e-5,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_hour',
-        source='registry',
-    )
+    CASES_CALC_PTF_AHUJA1984.assert_result(result, expected)
 
 
-def test_calc_ptf_ahuja1984_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_AHUJA1984)
-    result = calc_ptf_ahuja1984(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['k_sat'],
-        absolute=1e-5,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_hour',
-        source='registry',
-    )
-
-
-def test_calc_ptf_ahuja1984_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_AHUJA1984)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_ahuja1984_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_AHUJA1984.vector(use_out=use_out)
     result = calc_ptf_ahuja1984(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['k_sat'],
-        absolute=1e-5,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_hour',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_AHUJA1984.assert_vector_result(result, expected, out)

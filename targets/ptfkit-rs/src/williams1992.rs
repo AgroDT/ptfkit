@@ -230,23 +230,6 @@ pub fn calc_ptf_williams1992_function_1(
         -0.403f64 + 0.0871f64 * ln_clay + 0.0014f64 * coarse_sand - 0.00077f64 * fine_sand;
     (coefficient_a + coefficient_b * water_potential.ln()).exp()
 }
-#[cfg(test)]
-mod calc_ptf_williams1992_function_1_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_interior_texture_at_point_33_bar ((20f64 , 30f64 , 20f64 , 2f64 , 0.33f64 ,) , [28.2755655845185f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result =
-            calc_ptf_williams1992_function_1(inputs.0, inputs.1, inputs.2, inputs.3, inputs.4);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Predict volumetric water content with Williams et al. Function 2.
 
 # Arguments
@@ -292,23 +275,6 @@ pub fn calc_ptf_williams1992_function_2(
         - 0.00003f64 * fine_sand_squared;
     (coefficient_a + coefficient_b * water_potential.ln()).exp()
 }
-#[cfg(test)]
-mod calc_ptf_williams1992_function_2_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, SoilStructure, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_massive_interior_texture_at_point_33_bar ((20f64 , SoilStructure :: Massive , 30f64 , 1.4f64 , 0.33f64 ,) , [20.9768341600005f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result =
-            calc_ptf_williams1992_function_2(inputs.0, inputs.1, inputs.2, inputs.3, inputs.4);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Predict volumetric water content with Williams et al. Function 3.
 
 # Arguments
@@ -350,22 +316,6 @@ pub fn calc_ptf_williams1992_function_3(
         2.2f64 + 0.541f64 * ln_texture_code + 0.355f64 * structure_code - 0.19f64 * bulk_density;
     let coefficient_b = -0.268f64 + 0.1213f64 * ln_texture_code;
     (coefficient_a + coefficient_b * water_potential.ln()).exp()
-}
-#[cfg(test)]
-mod calc_ptf_williams1992_function_3_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (TextureClass, SoilStructure, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_massive_class_3_at_point_33_bar ((TextureClass :: Class3 , SoilStructure :: Massive , 1.4f64 , 0.33f64 ,) , [20.7537841359773f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_williams1992_function_3(inputs.0, inputs.1, inputs.2, inputs.3);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
 }
 #[doc = r"Predict volumetric water content with Williams et al. Function 4.
 
@@ -411,23 +361,6 @@ pub fn calc_ptf_williams1992_function_4(
         + 0.382f64 * ln_texture_code;
     let coefficient_b = -0.192f64 + 0.0946f64 * ln_texture_code - 0.00151f64 * fine_sand;
     (coefficient_a + coefficient_b * water_potential.ln()).exp()
-}
-#[cfg(test)]
-mod calc_ptf_williams1992_function_4_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64, TextureClass, f64);
-    #[rstest::rstest]
-    # [case :: yaml_class_3_interior_texture_at_point_33_bar ((20f64 , 30f64 , 30f64 , TextureClass :: Class3 , 0.33f64 ,) , [29.9978842554146f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result =
-            calc_ptf_williams1992_function_4(inputs.0, inputs.1, inputs.2, inputs.3, inputs.4);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
 }
 #[doc = r"Predict volumetric water content with Williams et al. Function 5.
 
@@ -476,24 +409,6 @@ pub fn calc_ptf_williams1992_function_5(
         + 0.00406f64 * fine_sand;
     let coefficient_b = -0.2177f64 + 0.083f64 * ln_texture_code;
     (coefficient_a + coefficient_b * water_potential.ln()).exp()
-}
-#[cfg(test)]
-mod calc_ptf_williams1992_function_5_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (TextureClass, f64, f64, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_class_3_interior_texture_at_point_33_bar ((TextureClass :: Class3 , 1.4f64 , 30f64 , 20f64 , 30f64 , 0.33f64 ,) , [27.8098108084288f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_williams1992_function_5(
-            inputs.0, inputs.1, inputs.2, inputs.3, inputs.4, inputs.5,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
 }
 #[doc = r"Predict volumetric water content with Williams et al. Function 6.
 
@@ -548,24 +463,6 @@ pub fn calc_ptf_williams1992_function_6(
         - 0.00002f64 * clay_squared;
     (coefficient_a + coefficient_b * water_potential.ln()).exp()
 }
-#[cfg(test)]
-mod calc_ptf_williams1992_function_6_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, TextureClass, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_class_3_interior_texture_at_point_33_bar ((20f64 , 30f64 , TextureClass :: Class3 , 2f64 , 30f64 , 0.33f64 ,) , [20.1550007697425f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_williams1992_function_6(
-            inputs.0, inputs.1, inputs.2, inputs.3, inputs.4, inputs.5,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Predict volumetric water content with Williams et al. Function 7.
 
 # Arguments
@@ -615,22 +512,6 @@ pub fn calc_ptf_williams1992_function_7(
         - 0.0278f64 * bulk_density;
     (coefficient_a + coefficient_b * water_potential.ln()).exp()
 }
-#[cfg(test)]
-mod calc_ptf_williams1992_function_7_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (TextureClass, SoilStructure, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_massive_class_3_at_point_33_bar ((TextureClass :: Class3 , SoilStructure :: Massive , 1.4f64 , 0.33f64 ,) , [22.095370643213f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_williams1992_function_7(inputs.0, inputs.1, inputs.2, inputs.3);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Predict volumetric water content with Williams et al. Function 8.
 
 # Arguments
@@ -675,23 +556,6 @@ pub fn calc_ptf_williams1992_function_8(
         + 0.216f64 * ln_texture_code;
     let coefficient_b = -0.181f64 + 0.0786f64 * ln_texture_code - 0.00114f64 * fine_sand;
     (coefficient_a + coefficient_b * water_potential.ln()).exp()
-}
-#[cfg(test)]
-mod calc_ptf_williams1992_function_8_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64, TextureClass, f64);
-    #[rstest::rstest]
-    # [case :: yaml_class_3_interior_texture_at_point_33_bar ((20f64 , 30f64 , 30f64 , TextureClass :: Class3 , 0.33f64 ,) , [26.867913402677f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result =
-            calc_ptf_williams1992_function_8(inputs.0, inputs.1, inputs.2, inputs.3, inputs.4);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
 }
 #[doc = r"Results returned by `calc_ptf_williams1992_table5`."]
 #[derive(Clone, Copy, Debug, PartialEq)]

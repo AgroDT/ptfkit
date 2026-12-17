@@ -46,16 +46,6 @@ functions:
     reported_unit: m/s
     domain: null
     description: Saturated hydraulic conductivity converted from mm/h.
-  verification_cases:
-  - id: igp_saturated_conductivity_case
-    kind: calculated
-    inputs:
-      sand: 37.3
-      bulk_density: 1.674
-      esp: 4.6
-    expected:
-      k_sat: 5.103578e-07
-    rationale: Calculated directly from equation 11.
   edge_cases: []
   documentation:
     notes:

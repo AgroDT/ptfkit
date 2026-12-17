@@ -157,13 +157,6 @@ functions:
       - {name: water_potential, symbol: h, unit: bar, domain: "value > 0", description: Water-potential magnitude.}
     outputs:
       $ref: "#/$defs/predicted_water_content"
-    verification_cases:
-      - id: interior_texture_at_point_33_bar
-        kind: calculated
-        inputs: {clay: 20.0, fine_sand: 30.0, coarse_sand: 20.0, organic_matter: 2.0, water_potential: 0.33}
-        expected: {water_content: 28.2755655845185}
-        source_location: "Table 3, Function 1; Equation 8"
-        rationale: Uses positive interior percentages from a physically valid texture and a measured-range suction.
     edge_cases: []
     documentation:
       notes: [Natural logarithms are used.]
@@ -196,13 +189,6 @@ functions:
       - {name: bulk_density, symbol: BD, unit: g/cm^3, domain: "value > 0", description: Soil bulk density.}
       - {name: water_potential, symbol: h, unit: bar, domain: "value > 0", description: Water-potential magnitude.}
     outputs: {$ref: "#/$defs/predicted_water_content"}
-    verification_cases:
-      - id: massive_interior_texture_at_point_33_bar
-        kind: calculated
-        inputs: {clay: 20.0, structure: massive, fine_sand: 30.0, bulk_density: 1.4, water_potential: 0.33}
-        expected: {water_content: 20.9768341600005}
-        source_location: "Table 3, Function 2; Equation 8"
-        rationale: Uses a source-defined structure level, typical positive bulk density, and an interior texture at measured-range suction.
     edge_cases: []
     documentation:
       notes: [Natural logarithms are used.]
@@ -236,13 +222,6 @@ functions:
       - {name: bulk_density, symbol: BD, unit: g/cm^3, domain: "value > 0", description: Soil bulk density.}
       - {name: water_potential, symbol: h, unit: bar, domain: "value > 0", description: Water-potential magnitude.}
     outputs: {$ref: "#/$defs/predicted_water_content"}
-    verification_cases:
-      - id: massive_class_3_at_point_33_bar
-        kind: calculated
-        inputs: {texture_class: class_3, structure: massive, bulk_density: 1.4, water_potential: 0.33}
-        expected: {water_content: 20.7537841359773}
-        source_location: "Table 3, Function 3; Equation 8"
-        rationale: Uses source-defined interior texture and structure classes with typical bulk density at measured-range suction.
     edge_cases: []
     documentation:
       notes: [Natural logarithms are used.]
@@ -276,13 +255,6 @@ functions:
         $ref: "#/$defs/TextureClass"
       - {name: water_potential, symbol: h, unit: bar, domain: "value > 0", description: Water-potential magnitude.}
     outputs: {$ref: "#/$defs/predicted_water_content"}
-    verification_cases:
-      - id: class_3_interior_texture_at_point_33_bar
-        kind: calculated
-        inputs: {clay: 20.0, fine_sand: 30.0, silt: 30.0, texture_class: class_3, water_potential: 0.33}
-        expected: {water_content: 29.9978842554146}
-        source_location: "Table 3, Function 4; Equation 8"
-        rationale: Uses a positive interior particle-size composition and source-defined interior texture class at measured-range suction.
     edge_cases: []
     documentation:
       notes: [Natural logarithms are used.]
@@ -316,13 +288,6 @@ functions:
       - {name: fine_sand, symbol: FS, unit: "%", domain: "0 <= value <= 100", description: "Fine sand from 0.02 to 0.20 mm, as a mass percentage."}
       - {name: water_potential, symbol: h, unit: bar, domain: "value > 0", description: Water-potential magnitude.}
     outputs: {$ref: "#/$defs/predicted_water_content"}
-    verification_cases:
-      - id: class_3_interior_texture_at_point_33_bar
-        kind: calculated
-        inputs: {texture_class: class_3, bulk_density: 1.4, silt: 30.0, clay: 20.0, fine_sand: 30.0, water_potential: 0.33}
-        expected: {water_content: 27.8098108084288}
-        source_location: "Table 3, Function 5; Equation 8"
-        rationale: Uses a positive interior particle-size composition, typical bulk density, and an interior texture class at measured-range suction.
     edge_cases: []
     documentation:
       notes: [Natural logarithms are used.]
@@ -355,13 +320,6 @@ functions:
       - {name: silt, symbol: SI, unit: "%", domain: "0 <= value <= 100", description: "Silt from 0.002 to 0.02 mm, as a mass percentage."}
       - {name: water_potential, symbol: h, unit: bar, domain: "value > 0", description: Water-potential magnitude.}
     outputs: {$ref: "#/$defs/predicted_water_content"}
-    verification_cases:
-      - id: class_3_interior_texture_at_point_33_bar
-        kind: calculated
-        inputs: {clay: 20.0, fine_sand: 30.0, texture_class: class_3, organic_matter: 2.0, silt: 30.0, water_potential: 0.33}
-        expected: {water_content: 20.1550007697425}
-        source_location: "Table 3, Function 6; Equation 8"
-        rationale: Uses a positive interior particle-size composition and moderate organic matter at measured-range suction.
     edge_cases: []
     documentation:
       notes: [The printed ln(C^2) term is evaluated literally as the natural logarithm of clay squared.]
@@ -397,13 +355,6 @@ functions:
       - {name: bulk_density, symbol: BD, unit: g/cm^3, domain: "value > 0", description: Soil bulk density.}
       - {name: water_potential, symbol: h, unit: bar, domain: "value > 0", description: Water-potential magnitude.}
     outputs: {$ref: "#/$defs/predicted_water_content"}
-    verification_cases:
-      - id: massive_class_3_at_point_33_bar
-        kind: calculated
-        inputs: {texture_class: class_3, structure: massive, bulk_density: 1.4, water_potential: 0.33}
-        expected: {water_content: 22.095370643213}
-        source_location: "Table 3, Function 7; Equation 8; Table 5 predictor combination"
-        rationale: Uses the massive class-3 and 1.4 g/cm^3 predictor combination explicitly evaluated in Table 5, at measured-range suction.
     edge_cases: []
     documentation:
       notes: [Natural logarithms are used.]
@@ -438,13 +389,6 @@ functions:
         $ref: "#/$defs/TextureClass"
       - {name: water_potential, symbol: h, unit: bar, domain: "value > 0", description: Water-potential magnitude.}
     outputs: {$ref: "#/$defs/predicted_water_content"}
-    verification_cases:
-      - id: class_3_interior_texture_at_point_33_bar
-        kind: calculated
-        inputs: {clay: 20.0, fine_sand: 30.0, silt: 30.0, texture_class: class_3, water_potential: 0.33}
-        expected: {water_content: 26.867913402677}
-        source_location: "Table 3, Function 8; Equation 8"
-        rationale: Uses a positive interior particle-size composition and source-defined interior texture class at measured-range suction.
     edge_cases: []
     documentation:
       notes: [Natural logarithms are used.]

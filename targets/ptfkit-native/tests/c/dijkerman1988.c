@@ -2,66 +2,96 @@
 
 #include <ptfkit/dijkerman1988.h>
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 
-int main() {
-    {
+static int test_calc_ptf_dijkerman1988_available_water(ptfkit_test_case sample) {
+    const double result = calc_ptf_dijkerman1988_available_water(
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "silt"));
+
+    return check_expected(sample, "available_water", result,
+                          GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT);
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    if (ptfkit_test_case_selected("calc_ptf_dijkerman1988", "veeneklaas_table_2_2_a")) {
         const dijkerman1988_water_content result = calc_ptf_dijkerman1988(5.0, 92.5);
-        assert_close(result.water_content_15_bar, 2.7, 0.1, 0.0, "gravimetric_water_content",
-                     "mass_percent", "registry", "veeneklaas_table_2_2_a");
-        assert_close(result.water_content_one_third_bar, 4.6, 0.1, 0.0, "gravimetric_water_content",
-                     "mass_percent", "registry", "veeneklaas_table_2_2_a");
+        int passed = 1;
+        passed &=
+            check_close(result.water_content_15_bar, 2.7, 0.1, 0.0, "gravimetric_water_content",
+                        "mass_percent", "registry", "veeneklaas_table_2_2_a");
+        passed &= check_close(result.water_content_one_third_bar, 4.6, 0.1, 0.0,
+                              "gravimetric_water_content", "mass_percent", "registry",
+                              "veeneklaas_table_2_2_a");
+        ptfkit_test_report("calc_ptf_dijkerman1988", "veeneklaas_table_2_2_a", passed);
     }
-    {
+    if (ptfkit_test_case_selected("calc_ptf_dijkerman1988", "veeneklaas_table_2_2_b")) {
         const dijkerman1988_water_content result = calc_ptf_dijkerman1988(12.5, 77.5);
-        assert_close(result.water_content_15_bar, 5.6, 0.1, 0.0, "gravimetric_water_content",
-                     "mass_percent", "registry", "veeneklaas_table_2_2_b");
-        assert_close(result.water_content_one_third_bar, 9.8, 0.1, 0.0, "gravimetric_water_content",
-                     "mass_percent", "registry", "veeneklaas_table_2_2_b");
+        int passed = 1;
+        passed &=
+            check_close(result.water_content_15_bar, 5.6, 0.1, 0.0, "gravimetric_water_content",
+                        "mass_percent", "registry", "veeneklaas_table_2_2_b");
+        passed &= check_close(result.water_content_one_third_bar, 9.8, 0.1, 0.0,
+                              "gravimetric_water_content", "mass_percent", "registry",
+                              "veeneklaas_table_2_2_b");
+        ptfkit_test_report("calc_ptf_dijkerman1988", "veeneklaas_table_2_2_b", passed);
     }
-    {
+    if (ptfkit_test_case_selected("calc_ptf_dijkerman1988", "veeneklaas_table_2_2_c")) {
         const dijkerman1988_water_content result = calc_ptf_dijkerman1988(10.0, 60.0);
-        assert_close(result.water_content_15_bar, 4.6, 0.1, 0.0, "gravimetric_water_content",
-                     "mass_percent", "registry", "veeneklaas_table_2_2_c");
-        assert_close(result.water_content_one_third_bar, 16.0, 0.1, 0.0,
-                     "gravimetric_water_content", "mass_percent", "registry",
-                     "veeneklaas_table_2_2_c");
+        int passed = 1;
+        passed &=
+            check_close(result.water_content_15_bar, 4.6, 0.1, 0.0, "gravimetric_water_content",
+                        "mass_percent", "registry", "veeneklaas_table_2_2_c");
+        passed &= check_close(result.water_content_one_third_bar, 16.0, 0.1, 0.0,
+                              "gravimetric_water_content", "mass_percent", "registry",
+                              "veeneklaas_table_2_2_c");
+        ptfkit_test_report("calc_ptf_dijkerman1988", "veeneklaas_table_2_2_c", passed);
     }
-    {
+    if (ptfkit_test_case_selected("calc_ptf_dijkerman1988", "veeneklaas_table_2_2_d")) {
         const dijkerman1988_water_content result = calc_ptf_dijkerman1988(27.5, 62.5);
-        assert_close(result.water_content_15_bar, 11.5, 0.1, 0.0, "gravimetric_water_content",
-                     "mass_percent", "registry", "veeneklaas_table_2_2_d");
-        assert_close(result.water_content_one_third_bar, 15.1, 0.1, 0.0,
-                     "gravimetric_water_content", "mass_percent", "registry",
-                     "veeneklaas_table_2_2_d");
+        int passed = 1;
+        passed &=
+            check_close(result.water_content_15_bar, 11.5, 0.1, 0.0, "gravimetric_water_content",
+                        "mass_percent", "registry", "veeneklaas_table_2_2_d");
+        passed &= check_close(result.water_content_one_third_bar, 15.1, 0.1, 0.0,
+                              "gravimetric_water_content", "mass_percent", "registry",
+                              "veeneklaas_table_2_2_d");
+        ptfkit_test_report("calc_ptf_dijkerman1988", "veeneklaas_table_2_2_d", passed);
     }
-    {
+    if (ptfkit_test_case_selected("calc_ptf_dijkerman1988", "veeneklaas_table_2_2_e")) {
         const dijkerman1988_water_content result = calc_ptf_dijkerman1988(42.5, 10.0);
-        assert_close(result.water_content_15_bar, 17.3, 0.1, 0.0, "gravimetric_water_content",
-                     "mass_percent", "registry", "veeneklaas_table_2_2_e");
-        assert_close(result.water_content_one_third_bar, 33.5, 0.1, 0.0,
-                     "gravimetric_water_content", "mass_percent", "registry",
-                     "veeneklaas_table_2_2_e");
+        int passed = 1;
+        passed &=
+            check_close(result.water_content_15_bar, 17.3, 0.1, 0.0, "gravimetric_water_content",
+                        "mass_percent", "registry", "veeneklaas_table_2_2_e");
+        passed &= check_close(result.water_content_one_third_bar, 33.5, 0.1, 0.0,
+                              "gravimetric_water_content", "mass_percent", "registry",
+                              "veeneklaas_table_2_2_e");
+        ptfkit_test_report("calc_ptf_dijkerman1988", "veeneklaas_table_2_2_e", passed);
     }
-    {
+    if (ptfkit_test_case_selected("calc_ptf_dijkerman1988", "veeneklaas_table_2_2_f")) {
         const dijkerman1988_water_content result = calc_ptf_dijkerman1988(32.5, 32.5);
-        assert_close(result.water_content_15_bar, 13.4, 0.1, 0.0, "gravimetric_water_content",
-                     "mass_percent", "registry", "veeneklaas_table_2_2_f");
-        assert_close(result.water_content_one_third_bar, 25.6, 0.1, 0.0,
-                     "gravimetric_water_content", "mass_percent", "registry",
-                     "veeneklaas_table_2_2_f");
+        int passed = 1;
+        passed &=
+            check_close(result.water_content_15_bar, 13.4, 0.1, 0.0, "gravimetric_water_content",
+                        "mass_percent", "registry", "veeneklaas_table_2_2_f");
+        passed &= check_close(result.water_content_one_third_bar, 25.6, 0.1, 0.0,
+                              "gravimetric_water_content", "mass_percent", "registry",
+                              "veeneklaas_table_2_2_f");
+        ptfkit_test_report("calc_ptf_dijkerman1988", "veeneklaas_table_2_2_f", passed);
     }
-    {
+    if (ptfkit_test_case_selected("calc_ptf_dijkerman1988", "veeneklaas_table_2_2_g")) {
         const dijkerman1988_water_content result = calc_ptf_dijkerman1988(17.5, 38.5);
-        assert_close(result.water_content_15_bar, 7.6, 0.1, 0.0, "gravimetric_water_content",
-                     "mass_percent", "registry", "veeneklaas_table_2_2_g");
-        assert_close(result.water_content_one_third_bar, 23.5, 0.1, 0.0,
-                     "gravimetric_water_content", "mass_percent", "registry",
-                     "veeneklaas_table_2_2_g");
+        int passed = 1;
+        passed &=
+            check_close(result.water_content_15_bar, 7.6, 0.1, 0.0, "gravimetric_water_content",
+                        "mass_percent", "registry", "veeneklaas_table_2_2_g");
+        passed &= check_close(result.water_content_one_third_bar, 23.5, 0.1, 0.0,
+                              "gravimetric_water_content", "mass_percent", "registry",
+                              "veeneklaas_table_2_2_g");
+        ptfkit_test_report("calc_ptf_dijkerman1988", "veeneklaas_table_2_2_g", passed);
     }
-    {
-        const double result = calc_ptf_dijkerman1988_available_water(10.0, 30.0);
-        assert_close(result, 11.33, 0.1, 0.0, "gravimetric_water_content", "mass_percent",
-                     "registry", "veeneklaas_c_texture_calculated");
-    }
-    return 0;
+    PTFKIT_TEST_CASES("dijkerman1988.yaml", calc_ptf_dijkerman1988_available_water, NULL);
+    return ptfkit_test_cases_finish();
 }

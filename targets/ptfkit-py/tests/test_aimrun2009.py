@@ -3,77 +3,29 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.aimrun2009 import calc_ptf_aimrun2009
 
 
-CASES_CALC_PTF_AIMRUN2009 = [
-    (
-        {'bulk_density': 0.94, 'clay': 43.88, 'gmd': 0.01, 'organic_matter': 12.07},
-        {'k_sat': 7.358406556179513e-8},
-    ),
-    (
-        {'bulk_density': 1.19, 'clay': 50.21, 'gmd': 0.007, 'organic_matter': 8.55},
-        {'k_sat': 3.07872446717209e-8},
-    ),
-    (
-        {'bulk_density': 1.13, 'clay': 58.81, 'gmd': 0.005, 'organic_matter': 5.12},
-        {'k_sat': 2.3343051908963327e-8},
-    ),
-    (
-        {'bulk_density': 1.08, 'clay': 47.5, 'gmd': 0.008, 'organic_matter': 1.43},
-        {'k_sat': 3.831168764444974e-8},
-    ),
-]
-CASES_CALC_PTF_AIMRUN2009_IDS = [
-    'mean_topsoil_layer',
-    'mean_hardpan_layer',
-    'mean_subsoil_layer',
-    'min_organic_matter',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_AIMRUN2009, ids=CASES_CALC_PTF_AIMRUN2009_IDS
+CASES_CALC_PTF_AIMRUN2009 = VerificationCases(
+    'aimrun2009.yaml',
+    'calc_ptf_aimrun2009',
+    tolerances={'k_sat': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_METER_PER_SECOND},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_AIMRUN2009.params())
 def test_calc_ptf_aimrun2009_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_aimrun2009(**inputs)
 
-    assert_close(
-        result,
-        expected['k_sat'],
-        absolute=1e-10,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='meter_per_second',
-        source='registry',
-    )
+    CASES_CALC_PTF_AIMRUN2009.assert_result(result, expected)
 
 
-def test_calc_ptf_aimrun2009_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_AIMRUN2009)
-    result = calc_ptf_aimrun2009(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['k_sat'],
-        absolute=1e-10,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='meter_per_second',
-        source='registry',
-    )
-
-
-def test_calc_ptf_aimrun2009_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_AIMRUN2009)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_aimrun2009_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_AIMRUN2009.vector(use_out=use_out)
     result = calc_ptf_aimrun2009(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['k_sat'],
-        absolute=1e-10,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='meter_per_second',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_AIMRUN2009.assert_vector_result(result, expected, out)

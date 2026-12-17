@@ -66,34 +66,6 @@ functions:
       - $ref: '#/$defs/clay'
     outputs:
       $ref: '#/$defs/conductivity'
-    verification_cases:
-      - id: published_predictor_means
-        kind: calculated
-        inputs:
-          bulk_density: 1.32
-          silt: 63.33
-          clay: 17.41
-        expected:
-          ks: 0.3780
-        rationale: >-
-          Uses Table 1 predictor means, within the observed marginal ranges.
-          Silt and clay leave 19.26 percent sand. All standardized predictors
-          equal 0.5. Expected conductivity was calculated with decimal arithmetic
-          from Table 4 and the reviewed scaling reconstruction.
-      - id: interior_soil
-        kind: calculated
-        inputs:
-          bulk_density: 1.2
-          silt: 60
-          clay: 20
-        expected:
-          ks: 0.5615765333953871
-        rationale: >-
-          Interior soil with 60 percent silt, 20 percent clay and a residual
-          20 percent sand, at bulk density 1.2 g/cm^3. All inputs are within
-          Table 1 ranges and differ from the scaling means. Expected output
-          was fixed from decimal reference calculations of Jia Equation 3,
-          Table 4 and the reviewed inverse response transformation.
     edge_cases: []
     documentation:
       notes:
@@ -136,34 +108,6 @@ functions:
       - $ref: '#/$defs/clay'
     outputs:
       $ref: '#/$defs/conductivity'
-    verification_cases:
-      - id: published_predictor_means
-        kind: calculated
-        inputs:
-          bulk_density: 1.32
-          silt: 63.33
-          clay: 17.41
-        expected:
-          ks: 0.3710
-        rationale: >-
-          Uses Table 1 predictor means, within the observed marginal ranges.
-          Silt and clay leave 19.26 percent sand. All standardized predictors
-          equal 0.5. Expected conductivity was calculated with decimal arithmetic
-          from Table 4 and the reviewed scaling reconstruction.
-      - id: interior_soil
-        kind: calculated
-        inputs:
-          bulk_density: 1.2
-          silt: 60
-          clay: 20
-        expected:
-          ks: 0.5567321826328834
-        rationale: >-
-          Interior soil with 60 percent silt, 20 percent clay and a residual
-          20 percent sand, at bulk density 1.2 g/cm^3. All inputs are within
-          Table 1 ranges and differ from the scaling means. Expected output
-          was fixed from decimal reference calculations of Jia Equation 3,
-          Table 4 and the reviewed inverse response transformation.
     edge_cases: []
     documentation:
       notes:
@@ -206,34 +150,6 @@ functions:
       - $ref: '#/$defs/clay'
     outputs:
       $ref: '#/$defs/conductivity'
-    verification_cases:
-      - id: published_predictor_means
-        kind: calculated
-        inputs:
-          bulk_density: 1.32
-          silt: 63.33
-          clay: 17.41
-        expected:
-          ks: 0.3710
-        rationale: >-
-          Uses Table 1 predictor means, within the observed marginal ranges.
-          Silt and clay leave 19.26 percent sand. All standardized predictors
-          equal 0.5. Expected conductivity was calculated with decimal arithmetic
-          from Table 4 and the reviewed scaling reconstruction.
-      - id: interior_soil
-        kind: calculated
-        inputs:
-          bulk_density: 1.2
-          silt: 60
-          clay: 20
-        expected:
-          ks: 0.5595593556871192
-        rationale: >-
-          Interior soil with 60 percent silt, 20 percent clay and a residual
-          20 percent sand, at bulk density 1.2 g/cm^3. All inputs are within
-          Table 1 ranges and differ from the scaling means. Expected output
-          was fixed from decimal reference calculations of Jia Equation 3,
-          Table 4 and the reviewed inverse response transformation.
     edge_cases: []
     documentation:
       notes:
@@ -276,34 +192,6 @@ functions:
       - $ref: '#/$defs/clay'
     outputs:
       $ref: '#/$defs/conductivity'
-    verification_cases:
-      - id: published_predictor_means
-        kind: calculated
-        inputs:
-          bulk_density: 1.32
-          silt: 63.33
-          clay: 17.41
-        expected:
-          ks: 0.3710
-        rationale: >-
-          Uses Table 1 predictor means, within the observed marginal ranges.
-          Silt and clay leave 19.26 percent sand. All standardized predictors
-          equal 0.5. Expected conductivity was calculated with decimal arithmetic
-          from Table 4 and the reviewed scaling reconstruction.
-      - id: interior_soil
-        kind: calculated
-        inputs:
-          bulk_density: 1.2
-          silt: 60
-          clay: 20
-        expected:
-          ks: 0.5615354864546015
-        rationale: >-
-          Interior soil with 60 percent silt, 20 percent clay and a residual
-          20 percent sand, at bulk density 1.2 g/cm^3. All inputs are within
-          Table 1 ranges and differ from the scaling means. Expected output
-          was fixed from decimal reference calculations of Jia Equation 3,
-          Table 4 and the reviewed inverse response transformation.
     edge_cases: []
     documentation:
       notes:
@@ -346,34 +234,6 @@ functions:
       - $ref: '#/$defs/clay'
     outputs:
       $ref: '#/$defs/conductivity'
-    verification_cases:
-      - id: published_predictor_means
-        kind: calculated
-        inputs:
-          bulk_density: 1.32
-          silt: 63.33
-          clay: 17.41
-        expected:
-          ks: 0.3705
-        rationale: >-
-          Uses Table 1 predictor means, within the observed marginal ranges.
-          Silt and clay leave 19.26 percent sand. All standardized predictors
-          equal 0.5. Expected conductivity was calculated with decimal arithmetic
-          from Table 4 and the reviewed scaling reconstruction.
-      - id: interior_soil
-        kind: calculated
-        inputs:
-          bulk_density: 1.2
-          silt: 60
-          clay: 20
-        expected:
-          ks: 0.5638008258201379
-        rationale: >-
-          Interior soil with 60 percent silt, 20 percent clay and a residual
-          20 percent sand, at bulk density 1.2 g/cm^3. All inputs are within
-          Table 1 ranges and differ from the scaling means. Expected output
-          was fixed from decimal reference calculations of Jia Equation 3,
-          Table 4 and the reviewed inverse response transformation.
     edge_cases: []
     documentation:
       notes:
@@ -416,34 +276,6 @@ functions:
       - $ref: '#/$defs/clay'
     outputs:
       $ref: '#/$defs/conductivity'
-    verification_cases:
-      - id: published_predictor_means
-        kind: calculated
-        inputs:
-          bulk_density: 1.32
-          silt: 63.33
-          clay: 17.41
-        expected:
-          ks: 0.3655
-        rationale: >-
-          Uses Table 1 predictor means, within the observed marginal ranges.
-          Silt and clay leave 19.26 percent sand. All standardized predictors
-          equal 0.5. Expected conductivity was calculated with decimal arithmetic
-          from Table 4 and the reviewed scaling reconstruction.
-      - id: interior_soil
-        kind: calculated
-        inputs:
-          bulk_density: 1.2
-          silt: 60
-          clay: 20
-        expected:
-          ks: 0.5853502159254489
-        rationale: >-
-          Interior soil with 60 percent silt, 20 percent clay and a residual
-          20 percent sand, at bulk density 1.2 g/cm^3. All inputs are within
-          Table 1 ranges and differ from the scaling means. Expected output
-          was fixed from decimal reference calculations of Jia Equation 3,
-          Table 4 and the reviewed inverse response transformation.
     edge_cases: []
     documentation:
       notes:

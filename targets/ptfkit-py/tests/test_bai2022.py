@@ -3,66 +3,34 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases, assert_close, prepare_vector_case
 from ptfkit.bai2022 import Bai2022PTFResult, calc_ptf_bai2022, calc_ptf_bai2022_bulk_density
 
 
-CASES_CALC_PTF_BAI2022_BULK_DENSITY = [
-    ({'clay': 17.2, 'sand': 18.13, 'slope': 0.9}, {'bulk_density': 1.13782}),
-]
-CASES_CALC_PTF_BAI2022_BULK_DENSITY_IDS = [
-    'mean_texture_interior_slope',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_BAI2022_BULK_DENSITY,
-    ids=CASES_CALC_PTF_BAI2022_BULK_DENSITY_IDS,
+CASES_CALC_PTF_BAI2022_BULK_DENSITY = VerificationCases(
+    'bai2022.yaml',
+    'calc_ptf_bai2022_bulk_density',
+    tolerances={'bulk_density': tol.DRY_BULK_DENSITY_GRAM_PER_CUBIC_CENTIMETER},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_BAI2022_BULK_DENSITY.params())
 def test_calc_ptf_bai2022_bulk_density_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_bai2022_bulk_density(**inputs)
 
-    assert_close(
-        result,
-        expected['bulk_density'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='dry_bulk_density',
-        unit='gram_per_cubic_centimeter',
-        source='registry',
-    )
+    CASES_CALC_PTF_BAI2022_BULK_DENSITY.assert_result(result, expected)
 
 
-def test_calc_ptf_bai2022_bulk_density_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_BAI2022_BULK_DENSITY)
-    result = calc_ptf_bai2022_bulk_density(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['bulk_density'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='dry_bulk_density',
-        unit='gram_per_cubic_centimeter',
-        source='registry',
-    )
-
-
-def test_calc_ptf_bai2022_bulk_density_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_BAI2022_BULK_DENSITY)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_bai2022_bulk_density_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_BAI2022_BULK_DENSITY.vector(use_out=use_out)
     result = calc_ptf_bai2022_bulk_density(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['bulk_density'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='dry_bulk_density',
-        unit='gram_per_cubic_centimeter',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_BAI2022_BULK_DENSITY.assert_vector_result(result, expected, out)
 
 
 CASES_CALC_PTF_BAI2022 = [

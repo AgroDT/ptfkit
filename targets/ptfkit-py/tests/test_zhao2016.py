@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.zhao2016 import (
     calc_ptf_zhao2016_m2_1,
     calc_ptf_zhao2016_m2_2,
@@ -14,337 +15,139 @@ from ptfkit.zhao2016 import (
 )
 
 
-CASES_CALC_PTF_ZHAO2016_M2_1 = [
-    ({'bulk_density': 1.32, 'clay': 17.41, 'silt': 63.33}, {'ks': 0.378}),
-    ({'bulk_density': 1.2, 'clay': 20.0, 'silt': 60.0}, {'ks': 0.561576533395387}),
-]
-CASES_CALC_PTF_ZHAO2016_M2_1_IDS = [
-    'published_predictor_means',
-    'interior_soil',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_ZHAO2016_M2_1, ids=CASES_CALC_PTF_ZHAO2016_M2_1_IDS
+CASES_CALC_PTF_ZHAO2016_M2_1 = VerificationCases(
+    'zhao2016.yaml',
+    'calc_ptf_zhao2016_m2_1',
+    tolerances={'ks': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_MINUTE},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_ZHAO2016_M2_1.params())
 def test_calc_ptf_zhao2016_m2_1_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_zhao2016_m2_1(**inputs)
 
-    assert_close(
-        result,
-        expected['ks'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_minute',
-        source='registry',
-    )
+    CASES_CALC_PTF_ZHAO2016_M2_1.assert_result(result, expected)
 
 
-def test_calc_ptf_zhao2016_m2_1_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_ZHAO2016_M2_1)
-    result = calc_ptf_zhao2016_m2_1(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['ks'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_minute',
-        source='registry',
-    )
-
-
-def test_calc_ptf_zhao2016_m2_1_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_ZHAO2016_M2_1)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_zhao2016_m2_1_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_ZHAO2016_M2_1.vector(use_out=use_out)
     result = calc_ptf_zhao2016_m2_1(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['ks'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_minute',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_ZHAO2016_M2_1.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_ZHAO2016_M2_2 = [
-    ({'bulk_density': 1.32, 'clay': 17.41, 'silt': 63.33}, {'ks': 0.371}),
-    ({'bulk_density': 1.2, 'clay': 20.0, 'silt': 60.0}, {'ks': 0.5567321826328834}),
-]
-CASES_CALC_PTF_ZHAO2016_M2_2_IDS = [
-    'published_predictor_means',
-    'interior_soil',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_ZHAO2016_M2_2, ids=CASES_CALC_PTF_ZHAO2016_M2_2_IDS
+CASES_CALC_PTF_ZHAO2016_M2_2 = VerificationCases(
+    'zhao2016.yaml',
+    'calc_ptf_zhao2016_m2_2',
+    tolerances={'ks': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_MINUTE},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_ZHAO2016_M2_2.params())
 def test_calc_ptf_zhao2016_m2_2_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_zhao2016_m2_2(**inputs)
 
-    assert_close(
-        result,
-        expected['ks'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_minute',
-        source='registry',
-    )
+    CASES_CALC_PTF_ZHAO2016_M2_2.assert_result(result, expected)
 
 
-def test_calc_ptf_zhao2016_m2_2_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_ZHAO2016_M2_2)
-    result = calc_ptf_zhao2016_m2_2(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['ks'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_minute',
-        source='registry',
-    )
-
-
-def test_calc_ptf_zhao2016_m2_2_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_ZHAO2016_M2_2)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_zhao2016_m2_2_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_ZHAO2016_M2_2.vector(use_out=use_out)
     result = calc_ptf_zhao2016_m2_2(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['ks'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_minute',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_ZHAO2016_M2_2.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_ZHAO2016_M2_3 = [
-    ({'bulk_density': 1.32, 'clay': 17.41, 'silt': 63.33}, {'ks': 0.371}),
-    ({'bulk_density': 1.2, 'clay': 20.0, 'silt': 60.0}, {'ks': 0.5595593556871192}),
-]
-CASES_CALC_PTF_ZHAO2016_M2_3_IDS = [
-    'published_predictor_means',
-    'interior_soil',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_ZHAO2016_M2_3, ids=CASES_CALC_PTF_ZHAO2016_M2_3_IDS
+CASES_CALC_PTF_ZHAO2016_M2_3 = VerificationCases(
+    'zhao2016.yaml',
+    'calc_ptf_zhao2016_m2_3',
+    tolerances={'ks': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_MINUTE},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_ZHAO2016_M2_3.params())
 def test_calc_ptf_zhao2016_m2_3_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_zhao2016_m2_3(**inputs)
 
-    assert_close(
-        result,
-        expected['ks'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_minute',
-        source='registry',
-    )
+    CASES_CALC_PTF_ZHAO2016_M2_3.assert_result(result, expected)
 
 
-def test_calc_ptf_zhao2016_m2_3_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_ZHAO2016_M2_3)
-    result = calc_ptf_zhao2016_m2_3(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['ks'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_minute',
-        source='registry',
-    )
-
-
-def test_calc_ptf_zhao2016_m2_3_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_ZHAO2016_M2_3)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_zhao2016_m2_3_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_ZHAO2016_M2_3.vector(use_out=use_out)
     result = calc_ptf_zhao2016_m2_3(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['ks'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_minute',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_ZHAO2016_M2_3.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_ZHAO2016_M2_4 = [
-    ({'bulk_density': 1.32, 'clay': 17.41, 'silt': 63.33}, {'ks': 0.371}),
-    ({'bulk_density': 1.2, 'clay': 20.0, 'silt': 60.0}, {'ks': 0.5615354864546015}),
-]
-CASES_CALC_PTF_ZHAO2016_M2_4_IDS = [
-    'published_predictor_means',
-    'interior_soil',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_ZHAO2016_M2_4, ids=CASES_CALC_PTF_ZHAO2016_M2_4_IDS
+CASES_CALC_PTF_ZHAO2016_M2_4 = VerificationCases(
+    'zhao2016.yaml',
+    'calc_ptf_zhao2016_m2_4',
+    tolerances={'ks': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_MINUTE},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_ZHAO2016_M2_4.params())
 def test_calc_ptf_zhao2016_m2_4_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_zhao2016_m2_4(**inputs)
 
-    assert_close(
-        result,
-        expected['ks'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_minute',
-        source='registry',
-    )
+    CASES_CALC_PTF_ZHAO2016_M2_4.assert_result(result, expected)
 
 
-def test_calc_ptf_zhao2016_m2_4_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_ZHAO2016_M2_4)
-    result = calc_ptf_zhao2016_m2_4(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['ks'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_minute',
-        source='registry',
-    )
-
-
-def test_calc_ptf_zhao2016_m2_4_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_ZHAO2016_M2_4)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_zhao2016_m2_4_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_ZHAO2016_M2_4.vector(use_out=use_out)
     result = calc_ptf_zhao2016_m2_4(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['ks'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_minute',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_ZHAO2016_M2_4.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_ZHAO2016_M2_5 = [
-    ({'bulk_density': 1.32, 'clay': 17.41, 'silt': 63.33}, {'ks': 0.3705}),
-    ({'bulk_density': 1.2, 'clay': 20.0, 'silt': 60.0}, {'ks': 0.5638008258201379}),
-]
-CASES_CALC_PTF_ZHAO2016_M2_5_IDS = [
-    'published_predictor_means',
-    'interior_soil',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_ZHAO2016_M2_5, ids=CASES_CALC_PTF_ZHAO2016_M2_5_IDS
+CASES_CALC_PTF_ZHAO2016_M2_5 = VerificationCases(
+    'zhao2016.yaml',
+    'calc_ptf_zhao2016_m2_5',
+    tolerances={'ks': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_MINUTE},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_ZHAO2016_M2_5.params())
 def test_calc_ptf_zhao2016_m2_5_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_zhao2016_m2_5(**inputs)
 
-    assert_close(
-        result,
-        expected['ks'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_minute',
-        source='registry',
-    )
+    CASES_CALC_PTF_ZHAO2016_M2_5.assert_result(result, expected)
 
 
-def test_calc_ptf_zhao2016_m2_5_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_ZHAO2016_M2_5)
-    result = calc_ptf_zhao2016_m2_5(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['ks'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_minute',
-        source='registry',
-    )
-
-
-def test_calc_ptf_zhao2016_m2_5_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_ZHAO2016_M2_5)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_zhao2016_m2_5_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_ZHAO2016_M2_5.vector(use_out=use_out)
     result = calc_ptf_zhao2016_m2_5(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['ks'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_minute',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_ZHAO2016_M2_5.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_ZHAO2016_M2_6 = [
-    ({'bulk_density': 1.32, 'clay': 17.41, 'silt': 63.33}, {'ks': 0.3655}),
-    ({'bulk_density': 1.2, 'clay': 20.0, 'silt': 60.0}, {'ks': 0.5853502159254489}),
-]
-CASES_CALC_PTF_ZHAO2016_M2_6_IDS = [
-    'published_predictor_means',
-    'interior_soil',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_ZHAO2016_M2_6, ids=CASES_CALC_PTF_ZHAO2016_M2_6_IDS
+CASES_CALC_PTF_ZHAO2016_M2_6 = VerificationCases(
+    'zhao2016.yaml',
+    'calc_ptf_zhao2016_m2_6',
+    tolerances={'ks': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_MINUTE},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_ZHAO2016_M2_6.params())
 def test_calc_ptf_zhao2016_m2_6_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_zhao2016_m2_6(**inputs)
 
-    assert_close(
-        result,
-        expected['ks'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_minute',
-        source='registry',
-    )
+    CASES_CALC_PTF_ZHAO2016_M2_6.assert_result(result, expected)
 
 
-def test_calc_ptf_zhao2016_m2_6_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_ZHAO2016_M2_6)
-    result = calc_ptf_zhao2016_m2_6(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['ks'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_minute',
-        source='registry',
-    )
-
-
-def test_calc_ptf_zhao2016_m2_6_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_ZHAO2016_M2_6)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_zhao2016_m2_6_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_ZHAO2016_M2_6.vector(use_out=use_out)
     result = calc_ptf_zhao2016_m2_6(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['ks'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_minute',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_ZHAO2016_M2_6.assert_vector_result(result, expected, out)

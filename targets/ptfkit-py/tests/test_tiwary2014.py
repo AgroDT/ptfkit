@@ -3,62 +3,32 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases, assert_close, prepare_vector_case
 from ptfkit.tiwary2014 import Tiwary2014PTFResult, calc_ptf_tiwary2014_bsr, calc_ptf_tiwary2014_igp
 
 
-CASES_CALC_PTF_TIWARY2014_IGP = [
-    ({'bulk_density': 1.674, 'esp': 4.6, 'sand': 37.3}, {'k_sat': 5.103578e-7}),
-]
-CASES_CALC_PTF_TIWARY2014_IGP_IDS = [
-    'igp_saturated_conductivity_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_TIWARY2014_IGP, ids=CASES_CALC_PTF_TIWARY2014_IGP_IDS
+CASES_CALC_PTF_TIWARY2014_IGP = VerificationCases(
+    'tiwary2014.yaml',
+    'calc_ptf_tiwary2014_igp',
+    tolerances={'k_sat': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_METER_PER_SECOND},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_TIWARY2014_IGP.params())
 def test_calc_ptf_tiwary2014_igp_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_tiwary2014_igp(**inputs)
 
-    assert_close(
-        result,
-        expected['k_sat'],
-        absolute=1e-10,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='meter_per_second',
-        source='registry',
-    )
+    CASES_CALC_PTF_TIWARY2014_IGP.assert_result(result, expected)
 
 
-def test_calc_ptf_tiwary2014_igp_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_TIWARY2014_IGP)
-    result = calc_ptf_tiwary2014_igp(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['k_sat'],
-        absolute=1e-10,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='meter_per_second',
-        source='registry',
-    )
-
-
-def test_calc_ptf_tiwary2014_igp_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_TIWARY2014_IGP)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_tiwary2014_igp_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_TIWARY2014_IGP.vector(use_out=use_out)
     result = calc_ptf_tiwary2014_igp(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['k_sat'],
-        absolute=1e-10,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='meter_per_second',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_TIWARY2014_IGP.assert_vector_result(result, expected, out)
 
 
 CASES_CALC_PTF_TIWARY2014_BSR = [

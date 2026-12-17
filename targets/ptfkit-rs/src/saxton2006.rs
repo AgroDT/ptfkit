@@ -132,67 +132,6 @@ pub fn calc_ptf_saxton2006(sand: f64, clay: f64, organic_matter: f64) -> Saxton2
         normal_density,
     }
 }
-#[cfg(test)]
-mod calc_ptf_saxton2006_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_table_3_sand ((0.88f64 , 0.05f64 , 2.5f64 ,) , [0.05022058f64 , 0.10282792364858702f64 , 0.46172240764858724f64 , 0.05260734364858702f64 , 0.5986789729513293f64 , 0.00018076452552206025f64 , 5.325903100453899f64 , 0.18776158355467926f64 , 108.1478278507403f64 , 1.4264356197312436f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 10]) {
-        let result = calc_ptf_saxton2006(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result.theta_1500,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.theta_33,
-            expected[1],
-            resolved_tolerance(expected[1], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.theta_s,
-            expected[2],
-            resolved_tolerance(expected[2], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.plant_available_water,
-            expected[3],
-            resolved_tolerance(expected[3], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.air_entry_tension,
-            expected[4],
-            resolved_tolerance(expected[4], 0.01f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.retention_a,
-            expected[5],
-            resolved_tolerance(expected[5], 0.000000001f64, 0.01f64)
-        );
-        assertables::assert_in_delta!(
-            result.retention_b,
-            expected[6],
-            resolved_tolerance(expected[6], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.conductivity_lambda,
-            expected[7],
-            resolved_tolerance(expected[7], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.saturated_conductivity,
-            expected[8],
-            resolved_tolerance(expected[8], 0.0001f64, 0.01f64)
-        );
-        assertables::assert_in_delta!(
-            result.normal_density,
-            expected[9],
-            resolved_tolerance(expected[9], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Results returned by `calc_ptf_saxton2006_density`."]
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Saxton2006DensityResult {
@@ -249,37 +188,6 @@ pub fn calc_ptf_saxton2006_density(
         adjusted_theta_s_minus_33,
     }
 }
-#[cfg(test)]
-mod calc_ptf_saxton2006_density_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_table_3_sand_compacted ((1.4264356197312436f64 , 0.46172240764858724f64 , 0.10282792364858702f64 , 1.1f64 ,) , [1.569079181704368f64 , 0.407894648413446f64 , 0.09206237180155877f64 , 0.3158322766118873f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
-        let result = calc_ptf_saxton2006_density(inputs.0, inputs.1, inputs.2, inputs.3);
-        assertables::assert_in_delta!(
-            result.adjusted_density,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.adjusted_theta_s,
-            expected[1],
-            resolved_tolerance(expected[1], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.adjusted_theta_33,
-            expected[2],
-            resolved_tolerance(expected[2], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.adjusted_theta_s_minus_33,
-            expected[3],
-            resolved_tolerance(expected[3], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate matric tension in the 1500 to 33 kPa segment.
 
 # Arguments
@@ -311,22 +219,6 @@ pub fn calc_ptf_saxton2006_tension_dry(theta: f64, theta_1500: f64, theta_33: f6
     let retention_b = (1500.0f64.ln() - ln_33) / (ln_theta_33 - theta_1500.ln());
     let retention_a = (ln_33 + retention_b * ln_theta_33).exp();
     retention_a * theta.powf(-retention_b)
-}
-#[cfg(test)]
-mod calc_ptf_saxton2006_tension_dry_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_table_3_sand_midpoint ((0.07652425182429351f64 , 0.05022058f64 , 0.10282792364858702f64 ,) , [159.18094591362183f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_saxton2006_tension_dry(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.01f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate matric tension in the 33 kPa to air-entry segment.
 
@@ -363,22 +255,6 @@ pub fn calc_ptf_saxton2006_tension_wet(
 ) -> f64 {
     33.0f64 - (theta - theta_33) * (33.0f64 - air_entry_tension) / (theta_s - theta_33)
 }
-#[cfg(test)]
-mod calc_ptf_saxton2006_tension_wet_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_table_3_sand_theta_0_2 ((0.2f64 , 0.10282792364858702f64 , 0.46172240764858724f64 , 0.5986789729513293f64 ,) , [24.227216407352152f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_saxton2006_tension_wet(inputs.0, inputs.1, inputs.2, inputs.3);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.01f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate unsaturated hydraulic conductivity from water content.
 
 # Arguments
@@ -412,22 +288,6 @@ pub fn calc_ptf_saxton2006_conductivity(
     conductivity_lambda: f64,
 ) -> f64 {
     saturated_conductivity * (theta / theta_s).powf(3.0f64 + 2.0f64 / conductivity_lambda)
-}
-#[cfg(test)]
-mod calc_ptf_saxton2006_conductivity_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_table_3_sand_theta_0_3 ((0.3f64 , 0.46172240764858724f64 , 108.1478278507403f64 , 0.18776158355467926f64 ,) , [0.3003203142764693f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_saxton2006_conductivity(inputs.0, inputs.1, inputs.2, inputs.3);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Results returned by `calc_ptf_saxton2006_gravel`."]
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -492,37 +352,6 @@ pub fn calc_ptf_saxton2006_gravel(
         bulk_saturated_conductivity,
     }
 }
-#[cfg(test)]
-mod calc_ptf_saxton2006_gravel_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_table_3_sand_twenty_percent_gravel ((0.2f64 , 1.4264356197312436f64 , 0.05260734364858702f64 , 108.1478278507403f64 ,) , [0.11860834455314037f64 , 1.5715605653291098f64 , 0.04636767370708995f64 , 97.54880510583706f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
-        let result = calc_ptf_saxton2006_gravel(inputs.0, inputs.1, inputs.2, inputs.3);
-        assertables::assert_in_delta!(
-            result.gravel_volume_fraction,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.bulk_density,
-            expected[1],
-            resolved_tolerance(expected[1], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.bulk_plant_available_water,
-            expected[2],
-            resolved_tolerance(expected[2], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.bulk_saturated_conductivity,
-            expected[3],
-            resolved_tolerance(expected[3], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Results returned by `calc_ptf_saxton2006_salinity`."]
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Saxton2006SalinityResult {
@@ -568,6 +397,129 @@ pub fn calc_ptf_saxton2006_salinity(
     Saxton2006SalinityResult {
         saturated_osmotic_potential,
         osmotic_potential,
+    }
+}
+#[cfg(test)]
+mod calc_ptf_saxton2006_tests {
+    use super::*;
+    use crate::test_support::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_table_3_sand ((0.88f64 , 0.05f64 , 2.5f64 ,) , [0.05022058f64 , 0.10282792364858702f64 , 0.46172240764858724f64 , 0.05260734364858702f64 , 0.5986789729513293f64 , 0.00018076452552206025f64 , 5.325903100453899f64 , 0.18776158355467926f64 , 108.1478278507403f64 , 1.4264356197312436f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 10]) {
+        let result = calc_ptf_saxton2006(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
+            result.theta_1500,
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.theta_33,
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.theta_s,
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.plant_available_water,
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.air_entry_tension,
+            expected[4],
+            resolved_tolerance(expected[4], 0.01f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.retention_a,
+            expected[5],
+            resolved_tolerance(expected[5], 0.000000001f64, 0.01f64)
+        );
+        assertables::assert_in_delta!(
+            result.retention_b,
+            expected[6],
+            resolved_tolerance(expected[6], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.conductivity_lambda,
+            expected[7],
+            resolved_tolerance(expected[7], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.saturated_conductivity,
+            expected[8],
+            resolved_tolerance(expected[8], 0.0001f64, 0.01f64)
+        );
+        assertables::assert_in_delta!(
+            result.normal_density,
+            expected[9],
+            resolved_tolerance(expected[9], 0.001f64, 0f64)
+        );
+    }
+}
+#[cfg(test)]
+mod calc_ptf_saxton2006_density_tests {
+    use super::*;
+    use crate::test_support::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_table_3_sand_compacted ((1.4264356197312436f64 , 0.46172240764858724f64 , 0.10282792364858702f64 , 1.1f64 ,) , [1.569079181704368f64 , 0.407894648413446f64 , 0.09206237180155877f64 , 0.3158322766118873f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
+        let result = calc_ptf_saxton2006_density(inputs.0, inputs.1, inputs.2, inputs.3);
+        assertables::assert_in_delta!(
+            result.adjusted_density,
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.adjusted_theta_s,
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.adjusted_theta_33,
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.adjusted_theta_s_minus_33,
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
+        );
+    }
+}
+#[cfg(test)]
+mod calc_ptf_saxton2006_gravel_tests {
+    use super::*;
+    use crate::test_support::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_table_3_sand_twenty_percent_gravel ((0.2f64 , 1.4264356197312436f64 , 0.05260734364858702f64 , 108.1478278507403f64 ,) , [0.11860834455314037f64 , 1.5715605653291098f64 , 0.04636767370708995f64 , 97.54880510583706f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
+        let result = calc_ptf_saxton2006_gravel(inputs.0, inputs.1, inputs.2, inputs.3);
+        assertables::assert_in_delta!(
+            result.gravel_volume_fraction,
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.bulk_density,
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.bulk_plant_available_water,
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.bulk_saturated_conductivity,
+            expected[3],
+            resolved_tolerance(expected[3], 0.0001f64, 0.01f64)
+        );
     }
 }
 #[cfg(test)]

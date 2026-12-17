@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases, assert_close, prepare_vector_case
 from ptfkit.bruand1994 import (
     Bruand1994BulkVolumeWaterContents,
     Bruand1994ClayWaterContents,
@@ -197,121 +198,59 @@ def test_calc_ptf_bruand1994_bulk_volume_water_retention_out():
     )
 
 
-CASES_CALC_PTF_BRUAND1994_CLAY_AVAILABLE_WATER = [
-    ({'clay_content': 62.1}, {'available_water_capacity': 0.07641232610560551}),
-]
-CASES_CALC_PTF_BRUAND1994_CLAY_AVAILABLE_WATER_IDS = [
-    'table_1_oxfordian_horizon_1',
-]
+CASES_CALC_PTF_BRUAND1994_CLAY_AVAILABLE_WATER = VerificationCases(
+    'bruand1994.yaml',
+    'calc_ptf_bruand1994_clay_available_water',
+    tolerances={'available_water_capacity': tol.AVAILABLE_WATER_CAPACITY_VOLUME_FRACTION},
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_BRUAND1994_CLAY_AVAILABLE_WATER,
-    ids=CASES_CALC_PTF_BRUAND1994_CLAY_AVAILABLE_WATER_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_BRUAND1994_CLAY_AVAILABLE_WATER.params()
 )
 def test_calc_ptf_bruand1994_clay_available_water_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_bruand1994_clay_available_water(**inputs)
 
-    assert_close(
-        result,
-        expected['available_water_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_BRUAND1994_CLAY_AVAILABLE_WATER.assert_result(result, expected)
 
 
-def test_calc_ptf_bruand1994_clay_available_water_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_BRUAND1994_CLAY_AVAILABLE_WATER)
-    result = calc_ptf_bruand1994_clay_available_water(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['available_water_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_bruand1994_clay_available_water_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_BRUAND1994_CLAY_AVAILABLE_WATER)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_bruand1994_clay_available_water_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_BRUAND1994_CLAY_AVAILABLE_WATER.vector(use_out=use_out)
     result = calc_ptf_bruand1994_clay_available_water(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['available_water_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_BRUAND1994_CLAY_AVAILABLE_WATER.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_BRUAND1994_BULK_VOLUME_AVAILABLE_WATER = [
-    ({'bulk_volume': 0.695}, {'available_water_capacity': 0.07585611510791367}),
-]
-CASES_CALC_PTF_BRUAND1994_BULK_VOLUME_AVAILABLE_WATER_IDS = [
-    'table_1_oxfordian_horizon_1',
-]
+CASES_CALC_PTF_BRUAND1994_BULK_VOLUME_AVAILABLE_WATER = VerificationCases(
+    'bruand1994.yaml',
+    'calc_ptf_bruand1994_bulk_volume_available_water',
+    tolerances={'available_water_capacity': tol.AVAILABLE_WATER_CAPACITY_VOLUME_FRACTION},
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_BRUAND1994_BULK_VOLUME_AVAILABLE_WATER,
-    ids=CASES_CALC_PTF_BRUAND1994_BULK_VOLUME_AVAILABLE_WATER_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_BRUAND1994_BULK_VOLUME_AVAILABLE_WATER.params()
 )
 def test_calc_ptf_bruand1994_bulk_volume_available_water_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_bruand1994_bulk_volume_available_water(**inputs)
 
-    assert_close(
-        result,
-        expected['available_water_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_BRUAND1994_BULK_VOLUME_AVAILABLE_WATER.assert_result(result, expected)
 
 
-def test_calc_ptf_bruand1994_bulk_volume_available_water_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_BRUAND1994_BULK_VOLUME_AVAILABLE_WATER
-    )
-    result = calc_ptf_bruand1994_bulk_volume_available_water(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['available_water_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_bruand1994_bulk_volume_available_water_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_BRUAND1994_BULK_VOLUME_AVAILABLE_WATER
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_bruand1994_bulk_volume_available_water_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_BRUAND1994_BULK_VOLUME_AVAILABLE_WATER.vector(
+        use_out=use_out
     )
     result = calc_ptf_bruand1994_bulk_volume_available_water(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['available_water_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='volume_fraction',
-        source='registry',
+
+    CASES_CALC_PTF_BRUAND1994_BULK_VOLUME_AVAILABLE_WATER.assert_vector_result(
+        result, expected, out
     )

@@ -149,19 +149,6 @@ functions:
       reported_unit: '%'
       domain: null
       description: Difference in gravimetric moisture contents, in weight percentage points.
-    verification_cases:
-      - id: veeneklaas_c_texture_calculated
-        kind: calculated
-        inputs: {clay: 10.0, silt: 30.0}
-        expected: {available_water: 11.33}
-        rationale: >-
-          Use the complete texture of Veeneklaas et al. (1991), Table 2.2,
-          row C, as transcribed in the supplied notes: sand 60%, clay 10%,
-          and the remaining 30% silt. This lies inside the reported calibration
-          envelope and gives positive, ordered moisture contents. Reference
-          arithmetic from the paper's combined equation gives
-          1.23 - 0.04 * 10 + 0.35 * 30 = 11.33. This is a calculated value,
-          not a published difference of the rounded table outputs.
     edge_cases: []
     documentation:
       notes:

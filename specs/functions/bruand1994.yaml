@@ -185,19 +185,6 @@ functions:
       description: >-
         Difference between calculated volumetric water contents at -30 and
         -1500 kPa matric potential.
-    verification_cases:
-      - id: table_1_oxfordian_horizon_1
-        kind: calculated
-        inputs: {clay_content: 62.1}
-        expected: {available_water_capacity: 0.07641232610560552}
-        source_location: >-
-          Table 1, Oxfordian horizon 1 clay content; expected value calculated
-          from equation 16.
-        rationale: >-
-          The published 62.1% clay predictor is an interior observation from the
-          validation dataset. Independent decimal evaluation of equation 16 gives
-          0.07641232610560552. This is a calculated expectation, not the measured
-          Table 1 difference or evidence of model accuracy.
     edge_cases: []
     documentation:
       notes:
@@ -247,19 +234,6 @@ functions:
       description: >-
         Difference between calculated volumetric water contents at -30 and
         -1500 kPa matric potential.
-    verification_cases:
-      - id: table_1_oxfordian_horizon_1
-        kind: calculated
-        inputs: {bulk_volume: 0.695}
-        expected: {available_water_capacity: 0.07585611510791367}
-        source_location: >-
-          Table 1, Oxfordian horizon 1 bulk volume; expected value calculated
-          from equation 19.
-        rationale: >-
-          The published 0.695 cm^3/g bulk volume is an interior observation from
-          the validation dataset. Independent decimal evaluation of equation 19
-          gives 0.07585611510791367. This is a calculated expectation, not the
-          measured Table 1 difference or evidence of model accuracy.
     edge_cases: []
     documentation:
       notes:

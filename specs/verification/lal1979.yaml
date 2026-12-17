@@ -1,0 +1,163 @@
+calc_ptf_lal1979_group_i_water_0bar_from_clay:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 19}, "expected": {"water_0bar": 0.365}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_i_water_0bar_from_sand:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 66}, "expected": {"water_0bar": 0.381}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_ii_water_0bar_from_clay:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 38}, "expected": {"water_0bar": 0.448}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_ii_water_0bar_from_sand:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 57}, "expected": {"water_0bar": 0.417}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_i_water_01bar_from_clay:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 19}, "expected": {"water_01bar": 0.159}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_i_water_03bar_from_clay:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 19}, "expected": {"water_03bar": 0.141}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_i_water_01bar_from_sand:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 66}, "expected": {"water_01bar": 0.166}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_i_water_03bar_from_sand:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 66}, "expected": {"water_03bar": 0.136}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_ii_water_01bar_from_clay:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 38}, "expected": {"water_01bar": 0.194}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_ii_water_03bar_from_clay:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 38}, "expected": {"water_03bar": 0.161}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_ii_water_01bar_from_sand:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 57}, "expected": {"water_01bar": 0.2065}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_ii_water_03bar_from_sand:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 57}, "expected": {"water_03bar": 0.178}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_i_water_15bar_from_clay:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 19}, "expected": {"water_15bar": 0.063}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_i_water_15bar_from_sand:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 66}, "expected": {"water_15bar": 0.049}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_i_water_15bar_from_silt:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"silt": 15}, "expected": {"water_15bar": 0.128}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_ii_water_15bar_from_clay:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 38}, "expected": {"water_15bar": 0.1086}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_ii_water_15bar_from_sand:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 57}, "expected": {"water_15bar": 0.1472}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_i_moisture_equivalent_from_clay:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 19}, "expected": {"moisture_equivalent": 0.128}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_i_moisture_equivalent_from_sand:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 66}, "expected": {"moisture_equivalent": 0.141}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_ii_moisture_equivalent_from_clay:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 38}, "expected": {"moisture_equivalent": 0.152}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_ii_moisture_equivalent_from_sand:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 57}, "expected": {"moisture_equivalent": 0.17}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_ii_moisture_equivalent_from_silt:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"silt": 5}, "expected": {"moisture_equivalent": 0.15}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_ii_water_03bar_from_water_01bar:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"water_01bar": 0.17}, "expected": {"water_03bar": 0.1322}, "rationale": "Table III Group II surface-horizon mean at 0.1 bar suction. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_ii_water_15bar_from_water_01bar:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"water_01bar": 0.17}, "expected": {"water_15bar": 0.0868}, "rationale": "Table III Group II surface-horizon mean at 0.1 bar suction. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_i_upper_plastic_limit_from_organic_carbon:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"organic_carbon": 1.5}, "expected": {"upper_plastic_limit": 23.63}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_i_lower_plastic_limit_from_organic_carbon:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"organic_carbon": 1.5}, "expected": {"lower_plastic_limit": 18.37}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_i_plasticity_index_from_organic_carbon:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"organic_carbon": 1.5}, "expected": {"plasticity_index": 5.56}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_i_upper_plastic_limit_from_clay:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 19}, "expected": {"upper_plastic_limit": 20.22}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_i_lower_plastic_limit_from_clay:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 19}, "expected": {"lower_plastic_limit": 15.96}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_i_plasticity_index_from_clay:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 19}, "expected": {"plasticity_index": 4.57}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_i_lower_plastic_limit_from_sand:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 66}, "expected": {"lower_plastic_limit": 15.7}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_i_plasticity_index_from_sand:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 66}, "expected": {"plasticity_index": 4.4}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_ii_upper_plastic_limit_from_organic_carbon:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"organic_carbon": 0.42}, "expected": {"upper_plastic_limit": 30.9358}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_ii_plasticity_index_from_organic_carbon:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"organic_carbon": 0.42}, "expected": {"plasticity_index": 11.3476}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_ii_upper_plastic_limit_from_clay:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 38}, "expected": {"upper_plastic_limit": 30.67}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_ii_lower_plastic_limit_from_clay:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 38}, "expected": {"lower_plastic_limit": 19.96}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_ii_upper_plastic_limit_from_sand:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 57}, "expected": {"upper_plastic_limit": 30.72}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_ii_lower_plastic_limit_from_sand:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 57}, "expected": {"lower_plastic_limit": 20.19}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_ii_upper_plastic_limit_from_silt:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"silt": 5}, "expected": {"upper_plastic_limit": 29.99}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_ii_lower_plastic_limit_from_silt:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"silt": 5}, "expected": {"lower_plastic_limit": 19.51}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
+
+calc_ptf_lal1979_group_ii_plasticity_index_from_silt:
+  cases:
+    - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"silt": 5}, "expected": {"plasticity_index": 10.48}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}

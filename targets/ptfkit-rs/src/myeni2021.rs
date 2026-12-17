@@ -48,22 +48,6 @@ Disturbed samples were used; soil structure is not explicitly represented."]
 pub fn calc_ptf_myeni2021_fc(clay: f64, silt: f64, soc: f64) -> f64 {
     0.014f64 + 0.005f64 * clay + 0.009f64 * soc + 0.002f64 * silt
 }
-#[cfg(test)]
-mod calc_ptf_myeni2021_fc_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_development_predictor_means ((27.65f64 , 16.34f64 , 0.75f64 ,) , [0.19168f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_myeni2021_fc(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate gravimetric permanent wilting point from clay, silt and soil organic carbon.
 
 # Arguments
@@ -90,20 +74,4 @@ Disturbed samples were used; soil structure is not explicitly represented."]
 #[must_use]
 pub fn calc_ptf_myeni2021_pwp(clay: f64, silt: f64, soc: f64) -> f64 {
     0.003f64 * clay + 0.001f64 * silt + 0.007f64 * soc
-}
-#[cfg(test)]
-mod calc_ptf_myeni2021_pwp_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_development_predictor_means ((27.65f64 , 16.34f64 , 0.75f64 ,) , [0.10454f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_myeni2021_pwp(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
 }

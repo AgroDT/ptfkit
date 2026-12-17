@@ -55,22 +55,3 @@ pub fn calc_ptf_aimrun2009(clay: f64, bulk_density: f64, organic_matter: f64, gm
     let k_sat_m_per_day = ln_k_sat_m_per_day.exp();
     k_sat_m_per_day * (1.0f64 / 86400.0f64)
 }
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_mean_topsoil_layer ((43.88f64 , 0.94f64 , 12.07f64 , 0.01f64 ,) , [0.00000007358406556179513f64])]
-    # [case :: yaml_mean_hardpan_layer ((50.21f64 , 1.19f64 , 8.55f64 , 0.007f64 ,) , [0.0000000307872446717209f64])]
-    # [case :: yaml_mean_subsoil_layer ((58.81f64 , 1.13f64 , 5.12f64 , 0.005f64 ,) , [0.000000023343051908963327f64])]
-    # [case :: yaml_min_organic_matter ((47.5f64 , 1.08f64 , 1.43f64 , 0.008f64 ,) , [0.00000003831168764444974f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_aimrun2009(inputs.0, inputs.1, inputs.2, inputs.3);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0000000001f64, 0.01f64)
-        );
-    }
-}

@@ -1,0 +1,14 @@
+calc_ptf_bai2022_bulk_density:
+  cases:
+    - id: mean_texture_interior_slope
+      kind: calculated
+      inputs:
+        sand: 18.13
+        slope: 0.9
+        clay: 17.20
+      expected:
+        bulk_density: 1.13782
+      rationale: >-
+        Calculated from Equation 7 using the Table 3 mean sand and clay
+        contents and an interior slope-cosine value. The resulting bulk
+        density lies within the observed Table 3 range.

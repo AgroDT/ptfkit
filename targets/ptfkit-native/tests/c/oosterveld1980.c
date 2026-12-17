@@ -2,32 +2,58 @@
 
 #include <ptfkit/oosterveld1980.h>
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 
-int main() {
-    {
-        const double result = calc_ptf_oosterveld1980_field_capacity_tension(6.6);
-        assert_close(result, 11.8540994164288, 0.01, 0.0, "matric_potential", "kilopascal",
-                     "registry", "table_1_loamy_sand");
-    }
-    {
-        const double result = calc_ptf_oosterveld1980_retention(6.6, 86.3, 105.0, 11.8);
-        assert_close(result, 8.2782468100413, 0.1, 0.0, "gravimetric_water_content", "mass_percent",
-                     "registry", "table_1_loamy_sand_inputs");
-    }
-    {
-        const double result = calc_ptf_oosterveld1980_field_capacity(6.6, 86.3, 105.0);
-        assert_close(result, 8.14707947394088, 0.1, 0.0, "gravimetric_water_content",
-                     "mass_percent", "registry", "table_1_loamy_sand");
-    }
-    {
-        const double result = calc_ptf_oosterveld1980_wilting_point(6.6, 86.3, 105.0);
-        assert_close(result, 1.3942, 0.1, 0.0, "gravimetric_water_content", "mass_percent",
-                     "registry", "table_1_loamy_sand");
-    }
-    {
-        const double result = calc_ptf_oosterveld1980_available_water(6.6, 86.3, 105.0);
-        assert_close(result, 6.75287947394088, 0.1, 0.0, "gravimetric_water_content",
-                     "mass_percent", "registry", "table_1_loamy_sand");
-    }
-    return 0;
+static int test_calc_ptf_oosterveld1980_field_capacity_tension(ptfkit_test_case sample) {
+    const double result =
+        calc_ptf_oosterveld1980_field_capacity_tension(ptfkit_test_case_input(sample, "clay"));
+
+    return check_expected(sample, "field_capacity_tension", result, MATRIC_POTENTIAL_KILOPASCAL);
+}
+
+static int test_calc_ptf_oosterveld1980_retention(ptfkit_test_case sample) {
+    const double result = calc_ptf_oosterveld1980_retention(
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "sand"),
+        ptfkit_test_case_input(sample, "mean_depth"), ptfkit_test_case_input(sample, "tension"));
+
+    return check_expected(sample, "moisture_content", result,
+                          GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT);
+}
+
+static int test_calc_ptf_oosterveld1980_field_capacity(ptfkit_test_case sample) {
+    const double result = calc_ptf_oosterveld1980_field_capacity(
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "sand"),
+        ptfkit_test_case_input(sample, "mean_depth"));
+
+    return check_expected(sample, "field_capacity_moisture", result,
+                          GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT);
+}
+
+static int test_calc_ptf_oosterveld1980_wilting_point(ptfkit_test_case sample) {
+    const double result = calc_ptf_oosterveld1980_wilting_point(
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "sand"),
+        ptfkit_test_case_input(sample, "mean_depth"));
+
+    return check_expected(sample, "wilting_point_moisture", result,
+                          GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT);
+}
+
+static int test_calc_ptf_oosterveld1980_available_water(ptfkit_test_case sample) {
+    const double result = calc_ptf_oosterveld1980_available_water(
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "sand"),
+        ptfkit_test_case_input(sample, "mean_depth"));
+
+    return check_expected(sample, "available_moisture", result,
+                          GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT);
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("oosterveld1980.yaml", calc_ptf_oosterveld1980_field_capacity_tension, NULL);
+    PTFKIT_TEST_CASES("oosterveld1980.yaml", calc_ptf_oosterveld1980_retention, NULL);
+    PTFKIT_TEST_CASES("oosterveld1980.yaml", calc_ptf_oosterveld1980_field_capacity, NULL);
+    PTFKIT_TEST_CASES("oosterveld1980.yaml", calc_ptf_oosterveld1980_wilting_point, NULL);
+    PTFKIT_TEST_CASES("oosterveld1980.yaml", calc_ptf_oosterveld1980_available_water, NULL);
+    return ptfkit_test_cases_finish();
 }

@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases, assert_close, prepare_vector_case
 from ptfkit.williams1992 import (
     SoilStructure,
     Table5SoilGroup,
@@ -21,540 +22,204 @@ from ptfkit.williams1992 import (
 )
 
 
-CASES_CALC_PTF_WILLIAMS1992_FUNCTION_1 = [
-    (
-        {
-            'clay': 20.0,
-            'coarse_sand': 20.0,
-            'fine_sand': 30.0,
-            'organic_matter': 2.0,
-            'water_potential': 0.33,
-        },
-        {'water_content': 28.2755655845185},
-    ),
-]
-CASES_CALC_PTF_WILLIAMS1992_FUNCTION_1_IDS = [
-    'interior_texture_at_point_33_bar',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_1,
-    ids=CASES_CALC_PTF_WILLIAMS1992_FUNCTION_1_IDS,
+CASES_CALC_PTF_WILLIAMS1992_FUNCTION_1 = VerificationCases(
+    'williams1992.yaml',
+    'calc_ptf_williams1992_function_1',
+    tolerances={'water_content': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_WILLIAMS1992_FUNCTION_1.params())
 def test_calc_ptf_williams1992_function_1_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_williams1992_function_1(**inputs)
 
-    assert_close(
-        result,
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_1.assert_result(result, expected)
 
 
-def test_calc_ptf_williams1992_function_1_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_WILLIAMS1992_FUNCTION_1)
-    result = calc_ptf_williams1992_function_1(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_williams1992_function_1_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_WILLIAMS1992_FUNCTION_1)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_williams1992_function_1_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_WILLIAMS1992_FUNCTION_1.vector(use_out=use_out)
     result = calc_ptf_williams1992_function_1(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_1.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_WILLIAMS1992_FUNCTION_2 = [
-    (
-        {
-            'bulk_density': 1.4,
-            'clay': 20.0,
-            'fine_sand': 30.0,
-            'structure': SoilStructure.MASSIVE,
-            'water_potential': 0.33,
-        },
-        {'water_content': 20.9768341600005},
-    ),
-]
-CASES_CALC_PTF_WILLIAMS1992_FUNCTION_2_IDS = [
-    'massive_interior_texture_at_point_33_bar',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_2,
-    ids=CASES_CALC_PTF_WILLIAMS1992_FUNCTION_2_IDS,
+CASES_CALC_PTF_WILLIAMS1992_FUNCTION_2 = VerificationCases(
+    'williams1992.yaml',
+    'calc_ptf_williams1992_function_2',
+    tolerances={'water_content': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT},
+    parsers={'structure': SoilStructure.from_string},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_WILLIAMS1992_FUNCTION_2.params())
 def test_calc_ptf_williams1992_function_2_verification(
     inputs: dict[str, object], expected: dict[str, float]
 ):
     result = calc_ptf_williams1992_function_2(**inputs)  # ty: ignore[no-matching-overload]
 
-    assert_close(
-        result,
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_2.assert_result(result, expected)
 
 
-def test_calc_ptf_williams1992_function_2_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_WILLIAMS1992_FUNCTION_2)
-    result = calc_ptf_williams1992_function_2(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_williams1992_function_2_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_WILLIAMS1992_FUNCTION_2)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_williams1992_function_2_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_WILLIAMS1992_FUNCTION_2.vector(use_out=use_out)
     result = calc_ptf_williams1992_function_2(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_2.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_WILLIAMS1992_FUNCTION_3 = [
-    (
-        {
-            'bulk_density': 1.4,
-            'structure': SoilStructure.MASSIVE,
-            'texture_class': TextureClass.CLASS_3,
-            'water_potential': 0.33,
-        },
-        {'water_content': 20.7537841359773},
-    ),
-]
-CASES_CALC_PTF_WILLIAMS1992_FUNCTION_3_IDS = [
-    'massive_class_3_at_point_33_bar',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_3,
-    ids=CASES_CALC_PTF_WILLIAMS1992_FUNCTION_3_IDS,
+CASES_CALC_PTF_WILLIAMS1992_FUNCTION_3 = VerificationCases(
+    'williams1992.yaml',
+    'calc_ptf_williams1992_function_3',
+    tolerances={'water_content': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT},
+    parsers={'texture_class': TextureClass.from_string, 'structure': SoilStructure.from_string},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_WILLIAMS1992_FUNCTION_3.params())
 def test_calc_ptf_williams1992_function_3_verification(
     inputs: dict[str, object], expected: dict[str, float]
 ):
     result = calc_ptf_williams1992_function_3(**inputs)  # ty: ignore[no-matching-overload]
 
-    assert_close(
-        result,
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_3.assert_result(result, expected)
 
 
-def test_calc_ptf_williams1992_function_3_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_WILLIAMS1992_FUNCTION_3)
-    result = calc_ptf_williams1992_function_3(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_williams1992_function_3_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_WILLIAMS1992_FUNCTION_3)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_williams1992_function_3_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_WILLIAMS1992_FUNCTION_3.vector(use_out=use_out)
     result = calc_ptf_williams1992_function_3(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_3.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_WILLIAMS1992_FUNCTION_4 = [
-    (
-        {
-            'clay': 20.0,
-            'fine_sand': 30.0,
-            'silt': 30.0,
-            'texture_class': TextureClass.CLASS_3,
-            'water_potential': 0.33,
-        },
-        {'water_content': 29.9978842554146},
-    ),
-]
-CASES_CALC_PTF_WILLIAMS1992_FUNCTION_4_IDS = [
-    'class_3_interior_texture_at_point_33_bar',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_4,
-    ids=CASES_CALC_PTF_WILLIAMS1992_FUNCTION_4_IDS,
+CASES_CALC_PTF_WILLIAMS1992_FUNCTION_4 = VerificationCases(
+    'williams1992.yaml',
+    'calc_ptf_williams1992_function_4',
+    tolerances={'water_content': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT},
+    parsers={'texture_class': TextureClass.from_string},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_WILLIAMS1992_FUNCTION_4.params())
 def test_calc_ptf_williams1992_function_4_verification(
     inputs: dict[str, object], expected: dict[str, float]
 ):
     result = calc_ptf_williams1992_function_4(**inputs)  # ty: ignore[no-matching-overload]
 
-    assert_close(
-        result,
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_4.assert_result(result, expected)
 
 
-def test_calc_ptf_williams1992_function_4_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_WILLIAMS1992_FUNCTION_4)
-    result = calc_ptf_williams1992_function_4(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_williams1992_function_4_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_WILLIAMS1992_FUNCTION_4)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_williams1992_function_4_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_WILLIAMS1992_FUNCTION_4.vector(use_out=use_out)
     result = calc_ptf_williams1992_function_4(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_4.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_WILLIAMS1992_FUNCTION_5 = [
-    (
-        {
-            'bulk_density': 1.4,
-            'clay': 20.0,
-            'fine_sand': 30.0,
-            'silt': 30.0,
-            'texture_class': TextureClass.CLASS_3,
-            'water_potential': 0.33,
-        },
-        {'water_content': 27.8098108084288},
-    ),
-]
-CASES_CALC_PTF_WILLIAMS1992_FUNCTION_5_IDS = [
-    'class_3_interior_texture_at_point_33_bar',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_5,
-    ids=CASES_CALC_PTF_WILLIAMS1992_FUNCTION_5_IDS,
+CASES_CALC_PTF_WILLIAMS1992_FUNCTION_5 = VerificationCases(
+    'williams1992.yaml',
+    'calc_ptf_williams1992_function_5',
+    tolerances={'water_content': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT},
+    parsers={'texture_class': TextureClass.from_string},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_WILLIAMS1992_FUNCTION_5.params())
 def test_calc_ptf_williams1992_function_5_verification(
     inputs: dict[str, object], expected: dict[str, float]
 ):
     result = calc_ptf_williams1992_function_5(**inputs)  # ty: ignore[no-matching-overload]
 
-    assert_close(
-        result,
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_5.assert_result(result, expected)
 
 
-def test_calc_ptf_williams1992_function_5_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_WILLIAMS1992_FUNCTION_5)
-    result = calc_ptf_williams1992_function_5(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_williams1992_function_5_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_WILLIAMS1992_FUNCTION_5)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_williams1992_function_5_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_WILLIAMS1992_FUNCTION_5.vector(use_out=use_out)
     result = calc_ptf_williams1992_function_5(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_5.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_WILLIAMS1992_FUNCTION_6 = [
-    (
-        {
-            'clay': 20.0,
-            'fine_sand': 30.0,
-            'organic_matter': 2.0,
-            'silt': 30.0,
-            'texture_class': TextureClass.CLASS_3,
-            'water_potential': 0.33,
-        },
-        {'water_content': 20.1550007697425},
-    ),
-]
-CASES_CALC_PTF_WILLIAMS1992_FUNCTION_6_IDS = [
-    'class_3_interior_texture_at_point_33_bar',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_6,
-    ids=CASES_CALC_PTF_WILLIAMS1992_FUNCTION_6_IDS,
+CASES_CALC_PTF_WILLIAMS1992_FUNCTION_6 = VerificationCases(
+    'williams1992.yaml',
+    'calc_ptf_williams1992_function_6',
+    tolerances={'water_content': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT},
+    parsers={'texture_class': TextureClass.from_string},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_WILLIAMS1992_FUNCTION_6.params())
 def test_calc_ptf_williams1992_function_6_verification(
     inputs: dict[str, object], expected: dict[str, float]
 ):
     result = calc_ptf_williams1992_function_6(**inputs)  # ty: ignore[no-matching-overload]
 
-    assert_close(
-        result,
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_6.assert_result(result, expected)
 
 
-def test_calc_ptf_williams1992_function_6_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_WILLIAMS1992_FUNCTION_6)
-    result = calc_ptf_williams1992_function_6(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_williams1992_function_6_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_WILLIAMS1992_FUNCTION_6)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_williams1992_function_6_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_WILLIAMS1992_FUNCTION_6.vector(use_out=use_out)
     result = calc_ptf_williams1992_function_6(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_6.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_WILLIAMS1992_FUNCTION_7 = [
-    (
-        {
-            'bulk_density': 1.4,
-            'structure': SoilStructure.MASSIVE,
-            'texture_class': TextureClass.CLASS_3,
-            'water_potential': 0.33,
-        },
-        {'water_content': 22.095370643213},
-    ),
-]
-CASES_CALC_PTF_WILLIAMS1992_FUNCTION_7_IDS = [
-    'massive_class_3_at_point_33_bar',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_7,
-    ids=CASES_CALC_PTF_WILLIAMS1992_FUNCTION_7_IDS,
+CASES_CALC_PTF_WILLIAMS1992_FUNCTION_7 = VerificationCases(
+    'williams1992.yaml',
+    'calc_ptf_williams1992_function_7',
+    tolerances={'water_content': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT},
+    parsers={'texture_class': TextureClass.from_string, 'structure': SoilStructure.from_string},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_WILLIAMS1992_FUNCTION_7.params())
 def test_calc_ptf_williams1992_function_7_verification(
     inputs: dict[str, object], expected: dict[str, float]
 ):
     result = calc_ptf_williams1992_function_7(**inputs)  # ty: ignore[no-matching-overload]
 
-    assert_close(
-        result,
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_7.assert_result(result, expected)
 
 
-def test_calc_ptf_williams1992_function_7_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_WILLIAMS1992_FUNCTION_7)
-    result = calc_ptf_williams1992_function_7(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_williams1992_function_7_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_WILLIAMS1992_FUNCTION_7)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_williams1992_function_7_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_WILLIAMS1992_FUNCTION_7.vector(use_out=use_out)
     result = calc_ptf_williams1992_function_7(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_7.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_WILLIAMS1992_FUNCTION_8 = [
-    (
-        {
-            'clay': 20.0,
-            'fine_sand': 30.0,
-            'silt': 30.0,
-            'texture_class': TextureClass.CLASS_3,
-            'water_potential': 0.33,
-        },
-        {'water_content': 26.867913402677},
-    ),
-]
-CASES_CALC_PTF_WILLIAMS1992_FUNCTION_8_IDS = [
-    'class_3_interior_texture_at_point_33_bar',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_8,
-    ids=CASES_CALC_PTF_WILLIAMS1992_FUNCTION_8_IDS,
+CASES_CALC_PTF_WILLIAMS1992_FUNCTION_8 = VerificationCases(
+    'williams1992.yaml',
+    'calc_ptf_williams1992_function_8',
+    tolerances={'water_content': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT},
+    parsers={'texture_class': TextureClass.from_string},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_WILLIAMS1992_FUNCTION_8.params())
 def test_calc_ptf_williams1992_function_8_verification(
     inputs: dict[str, object], expected: dict[str, float]
 ):
     result = calc_ptf_williams1992_function_8(**inputs)  # ty: ignore[no-matching-overload]
 
-    assert_close(
-        result,
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_8.assert_result(result, expected)
 
 
-def test_calc_ptf_williams1992_function_8_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_WILLIAMS1992_FUNCTION_8)
-    result = calc_ptf_williams1992_function_8(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_williams1992_function_8_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_WILLIAMS1992_FUNCTION_8)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_williams1992_function_8_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_WILLIAMS1992_FUNCTION_8.vector(use_out=use_out)
     result = calc_ptf_williams1992_function_8(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['water_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_WILLIAMS1992_FUNCTION_8.assert_vector_result(result, expected, out)
 
 
 CASES_CALC_PTF_WILLIAMS1992_TABLE5 = [

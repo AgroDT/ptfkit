@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases, assert_close, prepare_vector_case
 from ptfkit.dijkerman1988 import (
     Dijkerman1988WaterContent,
     calc_ptf_dijkerman1988,
@@ -130,59 +131,28 @@ def test_calc_ptf_dijkerman1988_out():
     )
 
 
-CASES_CALC_PTF_DIJKERMAN1988_AVAILABLE_WATER = [
-    ({'clay': 10.0, 'silt': 30.0}, {'available_water': 11.33}),
-]
-CASES_CALC_PTF_DIJKERMAN1988_AVAILABLE_WATER_IDS = [
-    'veeneklaas_c_texture_calculated',
-]
+CASES_CALC_PTF_DIJKERMAN1988_AVAILABLE_WATER = VerificationCases(
+    'dijkerman1988.yaml',
+    'calc_ptf_dijkerman1988_available_water',
+    tolerances={'available_water': tol.GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT},
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_DIJKERMAN1988_AVAILABLE_WATER,
-    ids=CASES_CALC_PTF_DIJKERMAN1988_AVAILABLE_WATER_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_DIJKERMAN1988_AVAILABLE_WATER.params()
 )
 def test_calc_ptf_dijkerman1988_available_water_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_dijkerman1988_available_water(**inputs)
 
-    assert_close(
-        result,
-        expected['available_water'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_DIJKERMAN1988_AVAILABLE_WATER.assert_result(result, expected)
 
 
-def test_calc_ptf_dijkerman1988_available_water_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_DIJKERMAN1988_AVAILABLE_WATER)
-    result = calc_ptf_dijkerman1988_available_water(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['available_water'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_dijkerman1988_available_water_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_DIJKERMAN1988_AVAILABLE_WATER)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_dijkerman1988_available_water_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_DIJKERMAN1988_AVAILABLE_WATER.vector(use_out=use_out)
     result = calc_ptf_dijkerman1988_available_water(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['available_water'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_DIJKERMAN1988_AVAILABLE_WATER.assert_vector_result(result, expected, out)

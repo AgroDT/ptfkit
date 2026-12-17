@@ -2,62 +2,102 @@
 
 #include <ptfkit/gunarathna2019.h>
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 
-int main() {
-    {
-        const double result = calc_ptf_gunarathna2019_vwc10_set1(65.1);
-        assert_close(result, 0.23933, 0.001, 0.0, "volumetric_water_content", "volume_fraction",
-                     "registry", "published_predictor_means");
-    }
-    {
-        const double result = calc_ptf_gunarathna2019_vwc10_set2(65.1, 13.1);
-        assert_close(result, 0.24066, 0.001, 0.0, "volumetric_water_content", "volume_fraction",
-                     "registry", "published_predictor_means");
-    }
-    {
-        const double result = calc_ptf_gunarathna2019_vwc10_set3(65.1, 13.1, 1.49);
-        assert_close(result, 0.2421, 0.001, 0.0, "volumetric_water_content", "volume_fraction",
-                     "registry", "published_predictor_means");
-    }
-    {
-        const double result = calc_ptf_gunarathna2019_vwc10_set4(65.1, 13.1, 0.6);
-        assert_close(result, 0.238312, 0.001, 0.0, "volumetric_water_content", "volume_fraction",
-                     "registry", "published_predictor_means");
-    }
-    {
-        const double result = calc_ptf_gunarathna2019_vwc33_set1(65.1);
-        assert_close(result, 0.20785, 0.001, 0.0, "volumetric_water_content", "volume_fraction",
-                     "registry", "published_predictor_means");
-    }
-    {
-        const double result = calc_ptf_gunarathna2019_vwc33_set2(65.1, 13.1);
-        assert_close(result, 0.20751, 0.001, 0.0, "volumetric_water_content", "volume_fraction",
-                     "registry", "published_predictor_means");
-    }
-    {
-        const double result = calc_ptf_gunarathna2019_vwc33_set3(65.1, 13.1, 1.49);
-        assert_close(result, 0.207088, 0.001, 0.0, "volumetric_water_content", "volume_fraction",
-                     "registry", "published_predictor_means");
-    }
-    {
-        const double result = calc_ptf_gunarathna2019_vwc33_set4(65.1, 13.1, 0.6);
-        assert_close(result, 0.205046, 0.001, 0.0, "volumetric_water_content", "volume_fraction",
-                     "registry", "published_predictor_means");
-    }
-    {
-        const double result = calc_ptf_gunarathna2019_vwc1500_set1(65.1);
-        assert_close(result, 0.1473, 0.001, 0.0, "volumetric_water_content", "volume_fraction",
-                     "registry", "published_predictor_means");
-    }
-    {
-        const double result = calc_ptf_gunarathna2019_vwc1500_set3(65.1, 1.49);
-        assert_close(result, 0.14329969, 0.001, 0.0, "volumetric_water_content", "volume_fraction",
-                     "registry", "published_predictor_means");
-    }
-    {
-        const double result = calc_ptf_gunarathna2019_vwc1500_set4(65.1, 0.6);
-        assert_close(result, 0.148472, 0.001, 0.0, "volumetric_water_content", "volume_fraction",
-                     "registry", "published_predictor_means");
-    }
-    return 0;
+static int test_calc_ptf_gunarathna2019_vwc10_set1(ptfkit_test_case sample) {
+    const double result =
+        calc_ptf_gunarathna2019_vwc10_set1(ptfkit_test_case_input(sample, "sand"));
+
+    return check_expected(sample, "theta_10", result, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+}
+
+static int test_calc_ptf_gunarathna2019_vwc10_set2(ptfkit_test_case sample) {
+    const double result = calc_ptf_gunarathna2019_vwc10_set2(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "silt"));
+
+    return check_expected(sample, "theta_10", result, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+}
+
+static int test_calc_ptf_gunarathna2019_vwc10_set3(ptfkit_test_case sample) {
+    const double result = calc_ptf_gunarathna2019_vwc10_set3(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "silt"),
+        ptfkit_test_case_input(sample, "bulk_density"));
+
+    return check_expected(sample, "theta_10", result, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+}
+
+static int test_calc_ptf_gunarathna2019_vwc10_set4(ptfkit_test_case sample) {
+    const double result = calc_ptf_gunarathna2019_vwc10_set4(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "silt"),
+        ptfkit_test_case_input(sample, "organic_carbon"));
+
+    return check_expected(sample, "theta_10", result, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+}
+
+static int test_calc_ptf_gunarathna2019_vwc33_set1(ptfkit_test_case sample) {
+    const double result =
+        calc_ptf_gunarathna2019_vwc33_set1(ptfkit_test_case_input(sample, "sand"));
+
+    return check_expected(sample, "theta_33", result, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+}
+
+static int test_calc_ptf_gunarathna2019_vwc33_set2(ptfkit_test_case sample) {
+    const double result = calc_ptf_gunarathna2019_vwc33_set2(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "silt"));
+
+    return check_expected(sample, "theta_33", result, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+}
+
+static int test_calc_ptf_gunarathna2019_vwc33_set3(ptfkit_test_case sample) {
+    const double result = calc_ptf_gunarathna2019_vwc33_set3(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "silt"),
+        ptfkit_test_case_input(sample, "bulk_density"));
+
+    return check_expected(sample, "theta_33", result, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+}
+
+static int test_calc_ptf_gunarathna2019_vwc33_set4(ptfkit_test_case sample) {
+    const double result = calc_ptf_gunarathna2019_vwc33_set4(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "silt"),
+        ptfkit_test_case_input(sample, "organic_carbon"));
+
+    return check_expected(sample, "theta_33", result, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+}
+
+static int test_calc_ptf_gunarathna2019_vwc1500_set1(ptfkit_test_case sample) {
+    const double result =
+        calc_ptf_gunarathna2019_vwc1500_set1(ptfkit_test_case_input(sample, "sand"));
+
+    return check_expected(sample, "theta_1500", result, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+}
+
+static int test_calc_ptf_gunarathna2019_vwc1500_set3(ptfkit_test_case sample) {
+    const double result = calc_ptf_gunarathna2019_vwc1500_set3(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "bulk_density"));
+
+    return check_expected(sample, "theta_1500", result, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+}
+
+static int test_calc_ptf_gunarathna2019_vwc1500_set4(ptfkit_test_case sample) {
+    const double result = calc_ptf_gunarathna2019_vwc1500_set4(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "organic_carbon"));
+
+    return check_expected(sample, "theta_1500", result, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("gunarathna2019.yaml", calc_ptf_gunarathna2019_vwc10_set1, NULL);
+    PTFKIT_TEST_CASES("gunarathna2019.yaml", calc_ptf_gunarathna2019_vwc10_set2, NULL);
+    PTFKIT_TEST_CASES("gunarathna2019.yaml", calc_ptf_gunarathna2019_vwc10_set3, NULL);
+    PTFKIT_TEST_CASES("gunarathna2019.yaml", calc_ptf_gunarathna2019_vwc10_set4, NULL);
+    PTFKIT_TEST_CASES("gunarathna2019.yaml", calc_ptf_gunarathna2019_vwc33_set1, NULL);
+    PTFKIT_TEST_CASES("gunarathna2019.yaml", calc_ptf_gunarathna2019_vwc33_set2, NULL);
+    PTFKIT_TEST_CASES("gunarathna2019.yaml", calc_ptf_gunarathna2019_vwc33_set3, NULL);
+    PTFKIT_TEST_CASES("gunarathna2019.yaml", calc_ptf_gunarathna2019_vwc33_set4, NULL);
+    PTFKIT_TEST_CASES("gunarathna2019.yaml", calc_ptf_gunarathna2019_vwc1500_set1, NULL);
+    PTFKIT_TEST_CASES("gunarathna2019.yaml", calc_ptf_gunarathna2019_vwc1500_set3, NULL);
+    PTFKIT_TEST_CASES("gunarathna2019.yaml", calc_ptf_gunarathna2019_vwc1500_set4, NULL);
+    return ptfkit_test_cases_finish();
 }

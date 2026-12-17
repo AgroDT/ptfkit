@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.ottoni2019 import (
     calc_ptf_ottoni2019_wm330,
     calc_ptf_ottoni2019_wmssc,
@@ -11,171 +12,76 @@ from ptfkit.ottoni2019 import (
 )
 
 
-CASES_CALC_PTF_OTTONI2019_WM330 = [
-    ({'effective_porosity': 0.2}, {'k_sat': 83.98248196067098}),
-]
-CASES_CALC_PTF_OTTONI2019_WM330_IDS = [
-    'representative_effective_porosity',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_OTTONI2019_WM330, ids=CASES_CALC_PTF_OTTONI2019_WM330_IDS
+CASES_CALC_PTF_OTTONI2019_WM330 = VerificationCases(
+    'ottoni2019.yaml',
+    'calc_ptf_ottoni2019_wm330',
+    tolerances={'k_sat': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_OTTONI2019_WM330.params())
 def test_calc_ptf_ottoni2019_wm330_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_ottoni2019_wm330(**inputs)
 
-    assert_close(
-        result,
-        expected['k_sat'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_day',
-        source='registry',
-    )
+    CASES_CALC_PTF_OTTONI2019_WM330.assert_result(result, expected)
 
 
-def test_calc_ptf_ottoni2019_wm330_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_OTTONI2019_WM330)
-    result = calc_ptf_ottoni2019_wm330(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['k_sat'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_day',
-        source='registry',
-    )
-
-
-def test_calc_ptf_ottoni2019_wm330_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_OTTONI2019_WM330)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_ottoni2019_wm330_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_OTTONI2019_WM330.vector(use_out=use_out)
     result = calc_ptf_ottoni2019_wm330(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['k_sat'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_day',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_OTTONI2019_WM330.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_OTTONI2019_WMSSC = [
-    ({'clay': 20.0, 'silt': 30.0}, {'k_sat': 42.874591973376624}),
-]
-CASES_CALC_PTF_OTTONI2019_WMSSC_IDS = [
-    'representative_loam_texture',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_OTTONI2019_WMSSC, ids=CASES_CALC_PTF_OTTONI2019_WMSSC_IDS
+CASES_CALC_PTF_OTTONI2019_WMSSC = VerificationCases(
+    'ottoni2019.yaml',
+    'calc_ptf_ottoni2019_wmssc',
+    tolerances={'k_sat': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_OTTONI2019_WMSSC.params())
 def test_calc_ptf_ottoni2019_wmssc_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_ottoni2019_wmssc(**inputs)
 
-    assert_close(
-        result,
-        expected['k_sat'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_day',
-        source='registry',
-    )
+    CASES_CALC_PTF_OTTONI2019_WMSSC.assert_result(result, expected)
 
 
-def test_calc_ptf_ottoni2019_wmssc_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_OTTONI2019_WMSSC)
-    result = calc_ptf_ottoni2019_wmssc(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['k_sat'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_day',
-        source='registry',
-    )
-
-
-def test_calc_ptf_ottoni2019_wmssc_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_OTTONI2019_WMSSC)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_ottoni2019_wmssc_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_OTTONI2019_WMSSC.vector(use_out=use_out)
     result = calc_ptf_ottoni2019_wmssc(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['k_sat'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_day',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_OTTONI2019_WMSSC.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_OTTONI2019_WMSSCBD = [
-    ({'bulk_density': 1.3, 'clay': 20.0, 'silt': 30.0}, {'k_sat': 75.7007182299966}),
-]
-CASES_CALC_PTF_OTTONI2019_WMSSCBD_IDS = [
-    'representative_loam_texture',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_OTTONI2019_WMSSCBD,
-    ids=CASES_CALC_PTF_OTTONI2019_WMSSCBD_IDS,
+CASES_CALC_PTF_OTTONI2019_WMSSCBD = VerificationCases(
+    'ottoni2019.yaml',
+    'calc_ptf_ottoni2019_wmsscbd',
+    tolerances={'k_sat': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_OTTONI2019_WMSSCBD.params())
 def test_calc_ptf_ottoni2019_wmsscbd_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_ottoni2019_wmsscbd(**inputs)
 
-    assert_close(
-        result,
-        expected['k_sat'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_day',
-        source='registry',
-    )
+    CASES_CALC_PTF_OTTONI2019_WMSSCBD.assert_result(result, expected)
 
 
-def test_calc_ptf_ottoni2019_wmsscbd_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_OTTONI2019_WMSSCBD)
-    result = calc_ptf_ottoni2019_wmsscbd(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['k_sat'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_day',
-        source='registry',
-    )
-
-
-def test_calc_ptf_ottoni2019_wmsscbd_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_OTTONI2019_WMSSCBD)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_ottoni2019_wmsscbd_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_OTTONI2019_WMSSCBD.vector(use_out=use_out)
     result = calc_ptf_ottoni2019_wmsscbd(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['k_sat'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_day',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_OTTONI2019_WMSSCBD.assert_vector_result(result, expected, out)

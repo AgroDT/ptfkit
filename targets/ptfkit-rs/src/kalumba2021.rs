@@ -67,24 +67,6 @@ pub fn calc_ptf_kalumba2021_mlr_pf00(
         - 0.003f64 * ph
         - 0.319f64 * bulk_density
 }
-#[cfg(test)]
-mod calc_ptf_kalumba2021_mlr_pf00_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64, f64, f64, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_table1_mean_pf00 ((1179f64 , 0.508f64 , 0.219f64 , 0.062f64 , 0.04f64 , 0.016f64 , 5.97f64 , 1.53f64 ,) , [0.397597f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_kalumba2021_mlr_pf00(
-            inputs.0, inputs.1, inputs.2, inputs.3, inputs.4, inputs.5, inputs.6, inputs.7,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate volumetric water content at pf 1.0 with the Kalumba et al. MLR PTF.
 
 # Arguments
@@ -133,24 +115,6 @@ pub fn calc_ptf_kalumba2021_mlr_pf10(
         - 0.340f64 * electrical_conductivity
         - 0.005f64 * ph
         - 0.273f64 * bulk_density
-}
-#[cfg(test)]
-mod calc_ptf_kalumba2021_mlr_pf10_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64, f64, f64, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_table1_mean_pf10 ((1179f64 , 0.508f64 , 0.219f64 , 0.062f64 , 0.04f64 , 0.016f64 , 5.97f64 , 1.53f64 ,) , [0.3771963f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_kalumba2021_mlr_pf10(
-            inputs.0, inputs.1, inputs.2, inputs.3, inputs.4, inputs.5, inputs.6, inputs.7,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate volumetric water content at pf 2.0 with the Kalumba et al. MLR PTF.
 
@@ -208,25 +172,6 @@ pub fn calc_ptf_kalumba2021_mlr_pf20(
         + 0.317f64 * electrical_conductivity
         - 0.010f64 * ph
         - 0.056f64 * bulk_density
-}
-#[cfg(test)]
-mod calc_ptf_kalumba2021_mlr_pf20_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64, f64, f64, f64, f64, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_table1_mean_pf20 ((75f64 , 1179f64 , 0.508f64 , 0.273f64 , 0.219f64 , 0.062f64 , 0.04f64 , 0.016f64 , 5.97f64 , 1.53f64 ,) , [0.247092f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_kalumba2021_mlr_pf20(
-            inputs.0, inputs.1, inputs.2, inputs.3, inputs.4, inputs.5, inputs.6, inputs.7,
-            inputs.8, inputs.9,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate volumetric water content at pf 2.8 with the Kalumba et al. MLR PTF.
 
@@ -286,25 +231,6 @@ pub fn calc_ptf_kalumba2021_mlr_pf28(
         + 0.595f64 * electrical_conductivity
         + 0.029f64 * bulk_density
 }
-#[cfg(test)]
-mod calc_ptf_kalumba2021_mlr_pf28_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64, f64, f64, f64, f64, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_table1_mean_pf28 ((75f64 , 1179f64 , 0.508f64 , 0.273f64 , 0.219f64 , 0.062f64 , 0.337f64 , 0.04f64 , 0.016f64 , 1.53f64 ,) , [0.166616f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_kalumba2021_mlr_pf28(
-            inputs.0, inputs.1, inputs.2, inputs.3, inputs.4, inputs.5, inputs.6, inputs.7,
-            inputs.8, inputs.9,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate volumetric water content at pf 3.4 with the Kalumba et al. MLR PTF.
 
 # Arguments
@@ -363,25 +289,6 @@ pub fn calc_ptf_kalumba2021_mlr_pf34(
         + 0.703f64 * electrical_conductivity
         + 0.027f64 * bulk_density
 }
-#[cfg(test)]
-mod calc_ptf_kalumba2021_mlr_pf34_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64, f64, f64, f64, f64, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_table1_mean_pf34 ((75f64 , 1179f64 , 0.508f64 , 0.273f64 , 0.219f64 , 0.062f64 , 0.337f64 , 0.04f64 , 0.016f64 , 1.53f64 ,) , [0.152364f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_kalumba2021_mlr_pf34(
-            inputs.0, inputs.1, inputs.2, inputs.3, inputs.4, inputs.5, inputs.6, inputs.7,
-            inputs.8, inputs.9,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate volumetric water content at pf 4.2 with the Kalumba et al. MLR PTF.
 
 # Arguments
@@ -436,25 +343,6 @@ pub fn calc_ptf_kalumba2021_mlr_pf42(
         + 0.623f64 * nitrogen
         + 0.754f64 * electrical_conductivity
 }
-#[cfg(test)]
-mod calc_ptf_kalumba2021_mlr_pf42_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64, f64, f64, f64, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_table1_mean_pf42 ((75f64 , 1179f64 , 0.508f64 , 0.273f64 , 0.219f64 , 0.062f64 , 0.337f64 , 0.04f64 , 0.016f64 ,) , [0.13411f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_kalumba2021_mlr_pf42(
-            inputs.0, inputs.1, inputs.2, inputs.3, inputs.4, inputs.5, inputs.6, inputs.7,
-            inputs.8,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated hydraulic conductivity with the Kalumba et al. MLR PTF.
 
 # Arguments
@@ -493,20 +381,4 @@ pub fn calc_ptf_kalumba2021_mlr_ksat(
     3.86e2f64 + 1.70e2f64 * sand + 4.83e2f64 * stoniness
         - 4.26e2f64 * nitrogen
         - 2.37e2f64 * bulk_density
-}
-#[cfg(test)]
-mod calc_ptf_kalumba2021_mlr_ksat_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_table1_mean_ksat ((0.508f64 , 0.062f64 , 0.04f64 , 1.53f64 ,) , [122.656f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_kalumba2021_mlr_ksat(inputs.0, inputs.1, inputs.2, inputs.3);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }

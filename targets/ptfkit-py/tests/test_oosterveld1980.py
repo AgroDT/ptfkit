@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.oosterveld1980 import (
     calc_ptf_oosterveld1980_available_water,
     calc_ptf_oosterveld1980_field_capacity,
@@ -13,301 +14,136 @@ from ptfkit.oosterveld1980 import (
 )
 
 
-CASES_CALC_PTF_OOSTERVELD1980_FIELD_CAPACITY_TENSION = [
-    ({'clay': 6.6}, {'field_capacity_tension': 11.8540994164288}),
-]
-CASES_CALC_PTF_OOSTERVELD1980_FIELD_CAPACITY_TENSION_IDS = [
-    'table_1_loamy_sand',
-]
+CASES_CALC_PTF_OOSTERVELD1980_FIELD_CAPACITY_TENSION = VerificationCases(
+    'oosterveld1980.yaml',
+    'calc_ptf_oosterveld1980_field_capacity_tension',
+    tolerances={'field_capacity_tension': tol.MATRIC_POTENTIAL_KILOPASCAL},
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_OOSTERVELD1980_FIELD_CAPACITY_TENSION,
-    ids=CASES_CALC_PTF_OOSTERVELD1980_FIELD_CAPACITY_TENSION_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_OOSTERVELD1980_FIELD_CAPACITY_TENSION.params()
 )
 def test_calc_ptf_oosterveld1980_field_capacity_tension_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_oosterveld1980_field_capacity_tension(**inputs)
 
-    assert_close(
-        result,
-        expected['field_capacity_tension'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='kilopascal',
-        source='registry',
-    )
+    CASES_CALC_PTF_OOSTERVELD1980_FIELD_CAPACITY_TENSION.assert_result(result, expected)
 
 
-def test_calc_ptf_oosterveld1980_field_capacity_tension_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_OOSTERVELD1980_FIELD_CAPACITY_TENSION
-    )
-    result = calc_ptf_oosterveld1980_field_capacity_tension(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['field_capacity_tension'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='kilopascal',
-        source='registry',
-    )
-
-
-def test_calc_ptf_oosterveld1980_field_capacity_tension_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_OOSTERVELD1980_FIELD_CAPACITY_TENSION
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_oosterveld1980_field_capacity_tension_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_OOSTERVELD1980_FIELD_CAPACITY_TENSION.vector(
+        use_out=use_out
     )
     result = calc_ptf_oosterveld1980_field_capacity_tension(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['field_capacity_tension'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='kilopascal',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_OOSTERVELD1980_FIELD_CAPACITY_TENSION.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_OOSTERVELD1980_RETENTION = [
-    (
-        {'clay': 6.6, 'mean_depth': 105.0, 'sand': 86.3, 'tension': 11.8},
-        {'moisture_content': 8.2782468100413},
-    ),
-]
-CASES_CALC_PTF_OOSTERVELD1980_RETENTION_IDS = [
-    'table_1_loamy_sand_inputs',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_OOSTERVELD1980_RETENTION,
-    ids=CASES_CALC_PTF_OOSTERVELD1980_RETENTION_IDS,
+CASES_CALC_PTF_OOSTERVELD1980_RETENTION = VerificationCases(
+    'oosterveld1980.yaml',
+    'calc_ptf_oosterveld1980_retention',
+    tolerances={'moisture_content': tol.GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_OOSTERVELD1980_RETENTION.params())
 def test_calc_ptf_oosterveld1980_retention_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_oosterveld1980_retention(**inputs)
 
-    assert_close(
-        result,
-        expected['moisture_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_OOSTERVELD1980_RETENTION.assert_result(result, expected)
 
 
-def test_calc_ptf_oosterveld1980_retention_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_OOSTERVELD1980_RETENTION)
-    result = calc_ptf_oosterveld1980_retention(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['moisture_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_oosterveld1980_retention_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_OOSTERVELD1980_RETENTION)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_oosterveld1980_retention_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_OOSTERVELD1980_RETENTION.vector(use_out=use_out)
     result = calc_ptf_oosterveld1980_retention(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['moisture_content'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_OOSTERVELD1980_RETENTION.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_OOSTERVELD1980_FIELD_CAPACITY = [
-    (
-        {'clay': 6.6, 'mean_depth': 105.0, 'sand': 86.3},
-        {'field_capacity_moisture': 8.14707947394088},
-    ),
-]
-CASES_CALC_PTF_OOSTERVELD1980_FIELD_CAPACITY_IDS = [
-    'table_1_loamy_sand',
-]
+CASES_CALC_PTF_OOSTERVELD1980_FIELD_CAPACITY = VerificationCases(
+    'oosterveld1980.yaml',
+    'calc_ptf_oosterveld1980_field_capacity',
+    tolerances={'field_capacity_moisture': tol.GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT},
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_OOSTERVELD1980_FIELD_CAPACITY,
-    ids=CASES_CALC_PTF_OOSTERVELD1980_FIELD_CAPACITY_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_OOSTERVELD1980_FIELD_CAPACITY.params()
 )
 def test_calc_ptf_oosterveld1980_field_capacity_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_oosterveld1980_field_capacity(**inputs)
 
-    assert_close(
-        result,
-        expected['field_capacity_moisture'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_OOSTERVELD1980_FIELD_CAPACITY.assert_result(result, expected)
 
 
-def test_calc_ptf_oosterveld1980_field_capacity_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_OOSTERVELD1980_FIELD_CAPACITY)
-    result = calc_ptf_oosterveld1980_field_capacity(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['field_capacity_moisture'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_oosterveld1980_field_capacity_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_OOSTERVELD1980_FIELD_CAPACITY)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_oosterveld1980_field_capacity_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_OOSTERVELD1980_FIELD_CAPACITY.vector(use_out=use_out)
     result = calc_ptf_oosterveld1980_field_capacity(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['field_capacity_moisture'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_OOSTERVELD1980_FIELD_CAPACITY.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_OOSTERVELD1980_WILTING_POINT = [
-    ({'clay': 6.6, 'mean_depth': 105.0, 'sand': 86.3}, {'wilting_point_moisture': 1.3942}),
-]
-CASES_CALC_PTF_OOSTERVELD1980_WILTING_POINT_IDS = [
-    'table_1_loamy_sand',
-]
+CASES_CALC_PTF_OOSTERVELD1980_WILTING_POINT = VerificationCases(
+    'oosterveld1980.yaml',
+    'calc_ptf_oosterveld1980_wilting_point',
+    tolerances={'wilting_point_moisture': tol.GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT},
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_OOSTERVELD1980_WILTING_POINT,
-    ids=CASES_CALC_PTF_OOSTERVELD1980_WILTING_POINT_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_OOSTERVELD1980_WILTING_POINT.params()
 )
 def test_calc_ptf_oosterveld1980_wilting_point_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_oosterveld1980_wilting_point(**inputs)
 
-    assert_close(
-        result,
-        expected['wilting_point_moisture'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_OOSTERVELD1980_WILTING_POINT.assert_result(result, expected)
 
 
-def test_calc_ptf_oosterveld1980_wilting_point_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_OOSTERVELD1980_WILTING_POINT)
-    result = calc_ptf_oosterveld1980_wilting_point(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['wilting_point_moisture'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_oosterveld1980_wilting_point_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_OOSTERVELD1980_WILTING_POINT)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_oosterveld1980_wilting_point_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_OOSTERVELD1980_WILTING_POINT.vector(use_out=use_out)
     result = calc_ptf_oosterveld1980_wilting_point(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['wilting_point_moisture'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_OOSTERVELD1980_WILTING_POINT.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_OOSTERVELD1980_AVAILABLE_WATER = [
-    ({'clay': 6.6, 'mean_depth': 105.0, 'sand': 86.3}, {'available_moisture': 6.75287947394088}),
-]
-CASES_CALC_PTF_OOSTERVELD1980_AVAILABLE_WATER_IDS = [
-    'table_1_loamy_sand',
-]
+CASES_CALC_PTF_OOSTERVELD1980_AVAILABLE_WATER = VerificationCases(
+    'oosterveld1980.yaml',
+    'calc_ptf_oosterveld1980_available_water',
+    tolerances={'available_moisture': tol.GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT},
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_OOSTERVELD1980_AVAILABLE_WATER,
-    ids=CASES_CALC_PTF_OOSTERVELD1980_AVAILABLE_WATER_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_OOSTERVELD1980_AVAILABLE_WATER.params()
 )
 def test_calc_ptf_oosterveld1980_available_water_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_oosterveld1980_available_water(**inputs)
 
-    assert_close(
-        result,
-        expected['available_moisture'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_OOSTERVELD1980_AVAILABLE_WATER.assert_result(result, expected)
 
 
-def test_calc_ptf_oosterveld1980_available_water_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_OOSTERVELD1980_AVAILABLE_WATER)
-    result = calc_ptf_oosterveld1980_available_water(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['available_moisture'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_oosterveld1980_available_water_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_OOSTERVELD1980_AVAILABLE_WATER)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_oosterveld1980_available_water_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_OOSTERVELD1980_AVAILABLE_WATER.vector(use_out=use_out)
     result = calc_ptf_oosterveld1980_available_water(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['available_moisture'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_OOSTERVELD1980_AVAILABLE_WATER.assert_vector_result(result, expected, out)

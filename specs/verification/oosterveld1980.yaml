@@ -1,0 +1,69 @@
+calc_ptf_oosterveld1980_field_capacity_tension:
+  cases:
+    - id: table_1_loamy_sand
+      kind: calculated
+      inputs:
+        clay: 6.6
+      expected:
+        field_capacity_tension: 11.8540994164288
+      rationale: >-
+        Direct evaluation of Equation 1; Table I reports the value rounded to
+        11.8 kPa.
+
+calc_ptf_oosterveld1980_retention:
+  cases:
+    - id: table_1_loamy_sand_inputs
+      kind: calculated
+      inputs:
+        clay: 6.6
+        sand: 86.3
+        mean_depth: 105
+        tension: 11.8
+      expected:
+        moisture_content: 8.2782468100413
+      rationale: >-
+        Direct evaluation of the corrected Equation 2 at the Table I loamy-sand
+        inputs and its rounded field-capacity tension. Table I instead reports
+        the separate Equation 3 field-capacity prediction.
+
+calc_ptf_oosterveld1980_field_capacity:
+  cases:
+    - id: table_1_loamy_sand
+      kind: calculated
+      inputs:
+        clay: 6.6
+        sand: 86.3
+        mean_depth: 105
+      expected:
+        field_capacity_moisture: 8.14707947394088
+      rationale: >-
+        Direct evaluation of corrected Equation 3; Table I reports the value
+        rounded to 8.1%.
+
+calc_ptf_oosterveld1980_wilting_point:
+  cases:
+    - id: table_1_loamy_sand
+      kind: calculated
+      inputs:
+        clay: 6.6
+        sand: 86.3
+        mean_depth: 105
+      expected:
+        wilting_point_moisture: 1.3942
+      rationale: >-
+        Direct evaluation of Equation 4; Table I reports the value rounded to
+        1.4%.
+
+calc_ptf_oosterveld1980_available_water:
+  cases:
+    - id: table_1_loamy_sand
+      kind: calculated
+      inputs:
+        clay: 6.6
+        sand: 86.3
+        mean_depth: 105
+      expected:
+        available_moisture: 6.75287947394088
+      rationale: >-
+        Direct evaluation of Equations 3 and 4 followed by subtraction; Table I
+        reports the value rounded to 6.7%.

@@ -79,32 +79,6 @@ pub fn calc_ptf_varallyai1982_meadow(
         pf_star,
     }
 }
-#[cfg(test)]
-mod calc_ptf_varallyai1982_meadow_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_representative_review_case ((1.4f64 , 0.3f64 , 0.25f64 ,) , [46.54495f64 , 0.10029f64 , 3.62445f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 3]) {
-        let result = calc_ptf_varallyai1982_meadow(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result.theta_0,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.m,
-            expected[1],
-            resolved_tolerance(expected[1], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.pf_star,
-            expected[2],
-            resolved_tolerance(expected[2], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate equation (9) water-retention parameters for chernozem A horizons.
 
 # Arguments
@@ -150,32 +124,6 @@ pub fn calc_ptf_varallyai1982_chernozem_a(
         theta_0,
         m,
         pf_star,
-    }
-}
-#[cfg(test)]
-mod calc_ptf_varallyai1982_chernozem_a_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_representative_review_case ((1.4f64 , 0.35f64 ,) , [52.005f64 , 0.4174f64 , 4.00469f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 3]) {
-        let result = calc_ptf_varallyai1982_chernozem_a(inputs.0, inputs.1);
-        assertables::assert_in_delta!(
-            result.theta_0,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.m,
-            expected[1],
-            resolved_tolerance(expected[1], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.pf_star,
-            expected[2],
-            resolved_tolerance(expected[2], 0.001f64, 0f64)
-        );
     }
 }
 #[doc = r"Estimate equation (9) water-retention parameters for chernozem B horizons.
@@ -225,32 +173,6 @@ pub fn calc_ptf_varallyai1982_chernozem_b(
         pf_star,
     }
 }
-#[cfg(test)]
-mod calc_ptf_varallyai1982_chernozem_b_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_representative_review_case ((1.4f64 , 0.35f64 ,) , [47.60035f64 , 0.407f64 , 3.9299f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 3]) {
-        let result = calc_ptf_varallyai1982_chernozem_b(inputs.0, inputs.1);
-        assertables::assert_in_delta!(
-            result.theta_0,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.m,
-            expected[1],
-            resolved_tolerance(expected[1], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.pf_star,
-            expected[2],
-            resolved_tolerance(expected[2], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate equation (9) water-retention parameters for chernozem C horizons.
 
 # Arguments
@@ -297,6 +219,84 @@ pub fn calc_ptf_varallyai1982_chernozem_c(
         theta_0,
         m,
         pf_star,
+    }
+}
+#[cfg(test)]
+mod calc_ptf_varallyai1982_meadow_tests {
+    use super::*;
+    use crate::test_support::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_review_case ((1.4f64 , 0.3f64 , 0.25f64 ,) , [46.54495f64 , 0.10029f64 , 3.62445f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 3]) {
+        let result = calc_ptf_varallyai1982_meadow(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
+            result.theta_0,
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.m,
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.pf_star,
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
+        );
+    }
+}
+#[cfg(test)]
+mod calc_ptf_varallyai1982_chernozem_a_tests {
+    use super::*;
+    use crate::test_support::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_review_case ((1.4f64 , 0.35f64 ,) , [52.005f64 , 0.4174f64 , 4.00469f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 3]) {
+        let result = calc_ptf_varallyai1982_chernozem_a(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
+            result.theta_0,
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.m,
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.pf_star,
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
+        );
+    }
+}
+#[cfg(test)]
+mod calc_ptf_varallyai1982_chernozem_b_tests {
+    use super::*;
+    use crate::test_support::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_review_case ((1.4f64 , 0.35f64 ,) , [47.60035f64 , 0.407f64 , 3.9299f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 3]) {
+        let result = calc_ptf_varallyai1982_chernozem_b(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
+            result.theta_0,
+            expected[0],
+            resolved_tolerance(expected[0], 0.1f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.m,
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.pf_star,
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
+        );
     }
 }
 #[cfg(test)]

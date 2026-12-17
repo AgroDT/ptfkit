@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.gunarathna2019 import (
     calc_ptf_gunarathna2019_vwc10_set1,
     calc_ptf_gunarathna2019_vwc10_set2,
@@ -19,639 +20,282 @@ from ptfkit.gunarathna2019 import (
 )
 
 
-CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET1 = [
-    ({'sand': 65.1}, {'theta_10': 0.23933}),
-]
-CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET1_IDS = [
-    'published_predictor_means',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET1,
-    ids=CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET1_IDS,
+CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET1 = VerificationCases(
+    'gunarathna2019.yaml',
+    'calc_ptf_gunarathna2019_vwc10_set1',
+    tolerances={'theta_10': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET1.params())
 def test_calc_ptf_gunarathna2019_vwc10_set1_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_gunarathna2019_vwc10_set1(**inputs)
 
-    assert_close(
-        result,
-        expected['theta_10'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET1.assert_result(result, expected)
 
 
-def test_calc_ptf_gunarathna2019_vwc10_set1_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET1)
-    result = calc_ptf_gunarathna2019_vwc10_set1(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['theta_10'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_gunarathna2019_vwc10_set1_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET1)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_gunarathna2019_vwc10_set1_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET1.vector(use_out=use_out)
     result = calc_ptf_gunarathna2019_vwc10_set1(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['theta_10'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET1.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET2 = [
-    ({'sand': 65.1, 'silt': 13.1}, {'theta_10': 0.24066}),
-]
-CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET2_IDS = [
-    'published_predictor_means',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET2,
-    ids=CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET2_IDS,
+CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET2 = VerificationCases(
+    'gunarathna2019.yaml',
+    'calc_ptf_gunarathna2019_vwc10_set2',
+    tolerances={'theta_10': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET2.params())
 def test_calc_ptf_gunarathna2019_vwc10_set2_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_gunarathna2019_vwc10_set2(**inputs)
 
-    assert_close(
-        result,
-        expected['theta_10'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET2.assert_result(result, expected)
 
 
-def test_calc_ptf_gunarathna2019_vwc10_set2_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET2)
-    result = calc_ptf_gunarathna2019_vwc10_set2(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['theta_10'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_gunarathna2019_vwc10_set2_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET2)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_gunarathna2019_vwc10_set2_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET2.vector(use_out=use_out)
     result = calc_ptf_gunarathna2019_vwc10_set2(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['theta_10'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET2.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET3 = [
-    ({'bulk_density': 1.49, 'sand': 65.1, 'silt': 13.1}, {'theta_10': 0.2421}),
-]
-CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET3_IDS = [
-    'published_predictor_means',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET3,
-    ids=CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET3_IDS,
+CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET3 = VerificationCases(
+    'gunarathna2019.yaml',
+    'calc_ptf_gunarathna2019_vwc10_set3',
+    tolerances={'theta_10': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET3.params())
 def test_calc_ptf_gunarathna2019_vwc10_set3_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_gunarathna2019_vwc10_set3(**inputs)
 
-    assert_close(
-        result,
-        expected['theta_10'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET3.assert_result(result, expected)
 
 
-def test_calc_ptf_gunarathna2019_vwc10_set3_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET3)
-    result = calc_ptf_gunarathna2019_vwc10_set3(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['theta_10'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_gunarathna2019_vwc10_set3_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET3)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_gunarathna2019_vwc10_set3_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET3.vector(use_out=use_out)
     result = calc_ptf_gunarathna2019_vwc10_set3(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['theta_10'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET3.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET4 = [
-    ({'organic_carbon': 0.6, 'sand': 65.1, 'silt': 13.1}, {'theta_10': 0.238312}),
-]
-CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET4_IDS = [
-    'published_predictor_means',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET4,
-    ids=CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET4_IDS,
+CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET4 = VerificationCases(
+    'gunarathna2019.yaml',
+    'calc_ptf_gunarathna2019_vwc10_set4',
+    tolerances={'theta_10': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET4.params())
 def test_calc_ptf_gunarathna2019_vwc10_set4_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_gunarathna2019_vwc10_set4(**inputs)
 
-    assert_close(
-        result,
-        expected['theta_10'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET4.assert_result(result, expected)
 
 
-def test_calc_ptf_gunarathna2019_vwc10_set4_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET4)
-    result = calc_ptf_gunarathna2019_vwc10_set4(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['theta_10'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_gunarathna2019_vwc10_set4_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET4)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_gunarathna2019_vwc10_set4_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET4.vector(use_out=use_out)
     result = calc_ptf_gunarathna2019_vwc10_set4(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['theta_10'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_GUNARATHNA2019_VWC10_SET4.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET1 = [
-    ({'sand': 65.1}, {'theta_33': 0.20785}),
-]
-CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET1_IDS = [
-    'published_predictor_means',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET1,
-    ids=CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET1_IDS,
+CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET1 = VerificationCases(
+    'gunarathna2019.yaml',
+    'calc_ptf_gunarathna2019_vwc33_set1',
+    tolerances={'theta_33': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET1.params())
 def test_calc_ptf_gunarathna2019_vwc33_set1_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_gunarathna2019_vwc33_set1(**inputs)
 
-    assert_close(
-        result,
-        expected['theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET1.assert_result(result, expected)
 
 
-def test_calc_ptf_gunarathna2019_vwc33_set1_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET1)
-    result = calc_ptf_gunarathna2019_vwc33_set1(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_gunarathna2019_vwc33_set1_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET1)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_gunarathna2019_vwc33_set1_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET1.vector(use_out=use_out)
     result = calc_ptf_gunarathna2019_vwc33_set1(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET1.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET2 = [
-    ({'sand': 65.1, 'silt': 13.1}, {'theta_33': 0.20751}),
-]
-CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET2_IDS = [
-    'published_predictor_means',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET2,
-    ids=CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET2_IDS,
+CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET2 = VerificationCases(
+    'gunarathna2019.yaml',
+    'calc_ptf_gunarathna2019_vwc33_set2',
+    tolerances={'theta_33': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET2.params())
 def test_calc_ptf_gunarathna2019_vwc33_set2_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_gunarathna2019_vwc33_set2(**inputs)
 
-    assert_close(
-        result,
-        expected['theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET2.assert_result(result, expected)
 
 
-def test_calc_ptf_gunarathna2019_vwc33_set2_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET2)
-    result = calc_ptf_gunarathna2019_vwc33_set2(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_gunarathna2019_vwc33_set2_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET2)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_gunarathna2019_vwc33_set2_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET2.vector(use_out=use_out)
     result = calc_ptf_gunarathna2019_vwc33_set2(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET2.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET3 = [
-    ({'bulk_density': 1.49, 'sand': 65.1, 'silt': 13.1}, {'theta_33': 0.207088}),
-]
-CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET3_IDS = [
-    'published_predictor_means',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET3,
-    ids=CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET3_IDS,
+CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET3 = VerificationCases(
+    'gunarathna2019.yaml',
+    'calc_ptf_gunarathna2019_vwc33_set3',
+    tolerances={'theta_33': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET3.params())
 def test_calc_ptf_gunarathna2019_vwc33_set3_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_gunarathna2019_vwc33_set3(**inputs)
 
-    assert_close(
-        result,
-        expected['theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET3.assert_result(result, expected)
 
 
-def test_calc_ptf_gunarathna2019_vwc33_set3_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET3)
-    result = calc_ptf_gunarathna2019_vwc33_set3(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_gunarathna2019_vwc33_set3_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET3)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_gunarathna2019_vwc33_set3_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET3.vector(use_out=use_out)
     result = calc_ptf_gunarathna2019_vwc33_set3(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET3.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET4 = [
-    ({'organic_carbon': 0.6, 'sand': 65.1, 'silt': 13.1}, {'theta_33': 0.205046}),
-]
-CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET4_IDS = [
-    'published_predictor_means',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET4,
-    ids=CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET4_IDS,
+CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET4 = VerificationCases(
+    'gunarathna2019.yaml',
+    'calc_ptf_gunarathna2019_vwc33_set4',
+    tolerances={'theta_33': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET4.params())
 def test_calc_ptf_gunarathna2019_vwc33_set4_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_gunarathna2019_vwc33_set4(**inputs)
 
-    assert_close(
-        result,
-        expected['theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET4.assert_result(result, expected)
 
 
-def test_calc_ptf_gunarathna2019_vwc33_set4_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET4)
-    result = calc_ptf_gunarathna2019_vwc33_set4(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_gunarathna2019_vwc33_set4_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET4)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_gunarathna2019_vwc33_set4_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET4.vector(use_out=use_out)
     result = calc_ptf_gunarathna2019_vwc33_set4(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_GUNARATHNA2019_VWC33_SET4.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET1 = [
-    ({'sand': 65.1}, {'theta_1500': 0.1473}),
-]
-CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET1_IDS = [
-    'published_predictor_means',
-]
+CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET1 = VerificationCases(
+    'gunarathna2019.yaml',
+    'calc_ptf_gunarathna2019_vwc1500_set1',
+    tolerances={'theta_1500': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION},
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET1,
-    ids=CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET1_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET1.params()
 )
 def test_calc_ptf_gunarathna2019_vwc1500_set1_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_gunarathna2019_vwc1500_set1(**inputs)
 
-    assert_close(
-        result,
-        expected['theta_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET1.assert_result(result, expected)
 
 
-def test_calc_ptf_gunarathna2019_vwc1500_set1_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET1)
-    result = calc_ptf_gunarathna2019_vwc1500_set1(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['theta_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_gunarathna2019_vwc1500_set1_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET1)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_gunarathna2019_vwc1500_set1_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET1.vector(use_out=use_out)
     result = calc_ptf_gunarathna2019_vwc1500_set1(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['theta_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET1.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET3 = [
-    ({'bulk_density': 1.49, 'sand': 65.1}, {'theta_1500': 0.14329969}),
-]
-CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET3_IDS = [
-    'published_predictor_means',
-]
+CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET3 = VerificationCases(
+    'gunarathna2019.yaml',
+    'calc_ptf_gunarathna2019_vwc1500_set3',
+    tolerances={'theta_1500': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION},
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET3,
-    ids=CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET3_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET3.params()
 )
 def test_calc_ptf_gunarathna2019_vwc1500_set3_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_gunarathna2019_vwc1500_set3(**inputs)
 
-    assert_close(
-        result,
-        expected['theta_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET3.assert_result(result, expected)
 
 
-def test_calc_ptf_gunarathna2019_vwc1500_set3_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET3)
-    result = calc_ptf_gunarathna2019_vwc1500_set3(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['theta_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_gunarathna2019_vwc1500_set3_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET3)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_gunarathna2019_vwc1500_set3_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET3.vector(use_out=use_out)
     result = calc_ptf_gunarathna2019_vwc1500_set3(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['theta_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET3.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET4 = [
-    ({'organic_carbon': 0.6, 'sand': 65.1}, {'theta_1500': 0.148472}),
-]
-CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET4_IDS = [
-    'published_predictor_means',
-]
+CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET4 = VerificationCases(
+    'gunarathna2019.yaml',
+    'calc_ptf_gunarathna2019_vwc1500_set4',
+    tolerances={'theta_1500': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION},
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET4,
-    ids=CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET4_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET4.params()
 )
 def test_calc_ptf_gunarathna2019_vwc1500_set4_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_gunarathna2019_vwc1500_set4(**inputs)
 
-    assert_close(
-        result,
-        expected['theta_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET4.assert_result(result, expected)
 
 
-def test_calc_ptf_gunarathna2019_vwc1500_set4_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET4)
-    result = calc_ptf_gunarathna2019_vwc1500_set4(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['theta_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_gunarathna2019_vwc1500_set4_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET4)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_gunarathna2019_vwc1500_set4_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET4.vector(use_out=use_out)
     result = calc_ptf_gunarathna2019_vwc1500_set4(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['theta_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_GUNARATHNA2019_VWC1500_SET4.assert_vector_result(result, expected, out)

@@ -3,8 +3,56 @@
 from _helpers import Tolerance
 
 
+AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER = Tolerance(
+    absolute=0.1,
+    relative=0.0,
+    quantity='available_water_capacity',
+    unit='millimeter_per_meter',
+    source='registry',
+)
+
+AVAILABLE_WATER_CAPACITY_VOLUME_FRACTION = Tolerance(
+    absolute=0.001,
+    relative=0.0,
+    quantity='available_water_capacity',
+    unit='volume_fraction',
+    source='registry',
+)
+
 CAMPBELL_B_DIMENSIONLESS = Tolerance(
     absolute=0.001, relative=0.0, quantity='campbell_b', unit='dimensionless', source='registry'
+)
+
+DRY_BULK_DENSITY_GRAM_PER_CUBIC_CENTIMETER = Tolerance(
+    absolute=0.001,
+    relative=0.0,
+    quantity='dry_bulk_density',
+    unit='gram_per_cubic_centimeter',
+    source='registry',
+)
+
+GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION = Tolerance(
+    absolute=0.001,
+    relative=0.0,
+    quantity='gravimetric_water_content',
+    unit='mass_fraction',
+    source='registry',
+)
+
+GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT = Tolerance(
+    absolute=0.1,
+    relative=0.0,
+    quantity='gravimetric_water_content',
+    unit='mass_percent',
+    source='registry',
+)
+
+INFILTRATION_RATE_MILLIMETER_PER_HOUR = Tolerance(
+    absolute=0.0001,
+    relative=0.01,
+    quantity='infiltration_rate',
+    unit='millimeter_per_hour',
+    source='registry',
 )
 
 MATRIC_POTENTIAL_CENTIMETER_WATER_HEAD = Tolerance(
@@ -12,6 +60,26 @@ MATRIC_POTENTIAL_CENTIMETER_WATER_HEAD = Tolerance(
     relative=0.0,
     quantity='matric_potential',
     unit='centimeter_water_head',
+    source='registry',
+)
+
+MATRIC_POTENTIAL_KILOPASCAL = Tolerance(
+    absolute=0.01, relative=0.0, quantity='matric_potential', unit='kilopascal', source='registry'
+)
+
+SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY = Tolerance(
+    absolute=0.0001,
+    relative=0.01,
+    quantity='saturated_hydraulic_conductivity',
+    unit='centimeter_per_day',
+    source='registry',
+)
+
+SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_HOUR = Tolerance(
+    absolute=1e-5,
+    relative=0.01,
+    quantity='saturated_hydraulic_conductivity',
+    unit='centimeter_per_hour',
     source='registry',
 )
 
@@ -31,6 +99,22 @@ SATURATED_HYDRAULIC_CONDUCTIVITY_METER_PER_SECOND = Tolerance(
     source='registry',
 )
 
+SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR = Tolerance(
+    absolute=0.0001,
+    relative=0.01,
+    quantity='saturated_hydraulic_conductivity',
+    unit='millimeter_per_hour',
+    source='registry',
+)
+
+SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_MINUTE = Tolerance(
+    absolute=0.0001,
+    relative=0.01,
+    quantity='saturated_hydraulic_conductivity',
+    unit='millimeter_per_minute',
+    source='registry',
+)
+
 SORPTIVITY_CENTIMETER_PER_SQUARE_ROOT_MINUTE = Tolerance(
     absolute=0.0001,
     relative=0.01,
@@ -39,10 +123,26 @@ SORPTIVITY_CENTIMETER_PER_SQUARE_ROOT_MINUTE = Tolerance(
     source='registry',
 )
 
+UNSATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR = Tolerance(
+    absolute=0.0001,
+    relative=0.01,
+    quantity='unsaturated_hydraulic_conductivity',
+    unit='millimeter_per_hour',
+    source='registry',
+)
+
 VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION = Tolerance(
     absolute=0.001,
     relative=0.0,
     quantity='volumetric_water_content',
     unit='volume_fraction',
+    source='registry',
+)
+
+VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT = Tolerance(
+    absolute=0.1,
+    relative=0.0,
+    quantity='volumetric_water_content',
+    unit='volume_percent',
     source='registry',
 )

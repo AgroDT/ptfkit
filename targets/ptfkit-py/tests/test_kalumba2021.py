@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.kalumba2021 import (
     calc_ptf_kalumba2021_mlr_ksat,
     calc_ptf_kalumba2021_mlr_pf00,
@@ -15,489 +16,178 @@ from ptfkit.kalumba2021 import (
 )
 
 
-CASES_CALC_PTF_KALUMBA2021_MLR_PF00 = [
-    (
-        {
-            'bulk_density': 1.53,
-            'electrical_conductivity': 0.016,
-            'elevation': 1179.0,
-            'nitrogen': 0.04,
-            'ph': 5.97,
-            'sand': 0.508,
-            'silt': 0.219,
-            'stoniness': 0.062,
-        },
-        {'water_content_pf00': 0.397597},
-    ),
-]
-CASES_CALC_PTF_KALUMBA2021_MLR_PF00_IDS = [
-    'table1_mean_pf00',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_KALUMBA2021_MLR_PF00,
-    ids=CASES_CALC_PTF_KALUMBA2021_MLR_PF00_IDS,
+CASES_CALC_PTF_KALUMBA2021_MLR_PF00 = VerificationCases(
+    'kalumba2021.yaml',
+    'calc_ptf_kalumba2021_mlr_pf00',
+    tolerances={'water_content_pf00': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_KALUMBA2021_MLR_PF00.params())
 def test_calc_ptf_kalumba2021_mlr_pf00_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_kalumba2021_mlr_pf00(**inputs)
 
-    assert_close(
-        result,
-        expected['water_content_pf00'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_KALUMBA2021_MLR_PF00.assert_result(result, expected)
 
 
-def test_calc_ptf_kalumba2021_mlr_pf00_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_KALUMBA2021_MLR_PF00)
-    result = calc_ptf_kalumba2021_mlr_pf00(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['water_content_pf00'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_kalumba2021_mlr_pf00_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_KALUMBA2021_MLR_PF00)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_kalumba2021_mlr_pf00_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_KALUMBA2021_MLR_PF00.vector(use_out=use_out)
     result = calc_ptf_kalumba2021_mlr_pf00(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['water_content_pf00'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_KALUMBA2021_MLR_PF00.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_KALUMBA2021_MLR_PF10 = [
-    (
-        {
-            'bulk_density': 1.53,
-            'electrical_conductivity': 0.016,
-            'elevation': 1179.0,
-            'nitrogen': 0.04,
-            'ph': 5.97,
-            'sand': 0.508,
-            'silt': 0.219,
-            'stoniness': 0.062,
-        },
-        {'water_content_pf10': 0.3771963},
-    ),
-]
-CASES_CALC_PTF_KALUMBA2021_MLR_PF10_IDS = [
-    'table1_mean_pf10',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_KALUMBA2021_MLR_PF10,
-    ids=CASES_CALC_PTF_KALUMBA2021_MLR_PF10_IDS,
+CASES_CALC_PTF_KALUMBA2021_MLR_PF10 = VerificationCases(
+    'kalumba2021.yaml',
+    'calc_ptf_kalumba2021_mlr_pf10',
+    tolerances={'water_content_pf10': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_KALUMBA2021_MLR_PF10.params())
 def test_calc_ptf_kalumba2021_mlr_pf10_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_kalumba2021_mlr_pf10(**inputs)
 
-    assert_close(
-        result,
-        expected['water_content_pf10'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_KALUMBA2021_MLR_PF10.assert_result(result, expected)
 
 
-def test_calc_ptf_kalumba2021_mlr_pf10_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_KALUMBA2021_MLR_PF10)
-    result = calc_ptf_kalumba2021_mlr_pf10(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['water_content_pf10'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_kalumba2021_mlr_pf10_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_KALUMBA2021_MLR_PF10)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_kalumba2021_mlr_pf10_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_KALUMBA2021_MLR_PF10.vector(use_out=use_out)
     result = calc_ptf_kalumba2021_mlr_pf10(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['water_content_pf10'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_KALUMBA2021_MLR_PF10.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_KALUMBA2021_MLR_PF20 = [
-    (
-        {
-            'bulk_density': 1.53,
-            'clay': 0.273,
-            'depth': 75.0,
-            'electrical_conductivity': 0.016,
-            'elevation': 1179.0,
-            'nitrogen': 0.04,
-            'ph': 5.97,
-            'sand': 0.508,
-            'silt': 0.219,
-            'stoniness': 0.062,
-        },
-        {'water_content_pf20': 0.247092},
-    ),
-]
-CASES_CALC_PTF_KALUMBA2021_MLR_PF20_IDS = [
-    'table1_mean_pf20',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_KALUMBA2021_MLR_PF20,
-    ids=CASES_CALC_PTF_KALUMBA2021_MLR_PF20_IDS,
+CASES_CALC_PTF_KALUMBA2021_MLR_PF20 = VerificationCases(
+    'kalumba2021.yaml',
+    'calc_ptf_kalumba2021_mlr_pf20',
+    tolerances={'water_content_pf20': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_KALUMBA2021_MLR_PF20.params())
 def test_calc_ptf_kalumba2021_mlr_pf20_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_kalumba2021_mlr_pf20(**inputs)
 
-    assert_close(
-        result,
-        expected['water_content_pf20'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_KALUMBA2021_MLR_PF20.assert_result(result, expected)
 
 
-def test_calc_ptf_kalumba2021_mlr_pf20_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_KALUMBA2021_MLR_PF20)
-    result = calc_ptf_kalumba2021_mlr_pf20(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['water_content_pf20'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_kalumba2021_mlr_pf20_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_KALUMBA2021_MLR_PF20)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_kalumba2021_mlr_pf20_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_KALUMBA2021_MLR_PF20.vector(use_out=use_out)
     result = calc_ptf_kalumba2021_mlr_pf20(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['water_content_pf20'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_KALUMBA2021_MLR_PF20.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_KALUMBA2021_MLR_PF28 = [
-    (
-        {
-            'bulk_density': 1.53,
-            'clay': 0.273,
-            'depth': 75.0,
-            'electrical_conductivity': 0.016,
-            'elevation': 1179.0,
-            'nitrogen': 0.04,
-            'organic_matter': 0.337,
-            'sand': 0.508,
-            'silt': 0.219,
-            'stoniness': 0.062,
-        },
-        {'water_content_pf28': 0.166616},
-    ),
-]
-CASES_CALC_PTF_KALUMBA2021_MLR_PF28_IDS = [
-    'table1_mean_pf28',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_KALUMBA2021_MLR_PF28,
-    ids=CASES_CALC_PTF_KALUMBA2021_MLR_PF28_IDS,
+CASES_CALC_PTF_KALUMBA2021_MLR_PF28 = VerificationCases(
+    'kalumba2021.yaml',
+    'calc_ptf_kalumba2021_mlr_pf28',
+    tolerances={'water_content_pf28': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_KALUMBA2021_MLR_PF28.params())
 def test_calc_ptf_kalumba2021_mlr_pf28_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_kalumba2021_mlr_pf28(**inputs)
 
-    assert_close(
-        result,
-        expected['water_content_pf28'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_KALUMBA2021_MLR_PF28.assert_result(result, expected)
 
 
-def test_calc_ptf_kalumba2021_mlr_pf28_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_KALUMBA2021_MLR_PF28)
-    result = calc_ptf_kalumba2021_mlr_pf28(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['water_content_pf28'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_kalumba2021_mlr_pf28_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_KALUMBA2021_MLR_PF28)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_kalumba2021_mlr_pf28_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_KALUMBA2021_MLR_PF28.vector(use_out=use_out)
     result = calc_ptf_kalumba2021_mlr_pf28(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['water_content_pf28'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_KALUMBA2021_MLR_PF28.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_KALUMBA2021_MLR_PF34 = [
-    (
-        {
-            'bulk_density': 1.53,
-            'clay': 0.273,
-            'depth': 75.0,
-            'electrical_conductivity': 0.016,
-            'elevation': 1179.0,
-            'nitrogen': 0.04,
-            'organic_matter': 0.337,
-            'sand': 0.508,
-            'silt': 0.219,
-            'stoniness': 0.062,
-        },
-        {'water_content_pf34': 0.152364},
-    ),
-]
-CASES_CALC_PTF_KALUMBA2021_MLR_PF34_IDS = [
-    'table1_mean_pf34',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_KALUMBA2021_MLR_PF34,
-    ids=CASES_CALC_PTF_KALUMBA2021_MLR_PF34_IDS,
+CASES_CALC_PTF_KALUMBA2021_MLR_PF34 = VerificationCases(
+    'kalumba2021.yaml',
+    'calc_ptf_kalumba2021_mlr_pf34',
+    tolerances={'water_content_pf34': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_KALUMBA2021_MLR_PF34.params())
 def test_calc_ptf_kalumba2021_mlr_pf34_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_kalumba2021_mlr_pf34(**inputs)
 
-    assert_close(
-        result,
-        expected['water_content_pf34'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_KALUMBA2021_MLR_PF34.assert_result(result, expected)
 
 
-def test_calc_ptf_kalumba2021_mlr_pf34_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_KALUMBA2021_MLR_PF34)
-    result = calc_ptf_kalumba2021_mlr_pf34(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['water_content_pf34'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_kalumba2021_mlr_pf34_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_KALUMBA2021_MLR_PF34)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_kalumba2021_mlr_pf34_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_KALUMBA2021_MLR_PF34.vector(use_out=use_out)
     result = calc_ptf_kalumba2021_mlr_pf34(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['water_content_pf34'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_KALUMBA2021_MLR_PF34.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_KALUMBA2021_MLR_PF42 = [
-    (
-        {
-            'clay': 0.273,
-            'depth': 75.0,
-            'electrical_conductivity': 0.016,
-            'elevation': 1179.0,
-            'nitrogen': 0.04,
-            'organic_matter': 0.337,
-            'sand': 0.508,
-            'silt': 0.219,
-            'stoniness': 0.062,
-        },
-        {'water_content_pf42': 0.13411},
-    ),
-]
-CASES_CALC_PTF_KALUMBA2021_MLR_PF42_IDS = [
-    'table1_mean_pf42',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_KALUMBA2021_MLR_PF42,
-    ids=CASES_CALC_PTF_KALUMBA2021_MLR_PF42_IDS,
+CASES_CALC_PTF_KALUMBA2021_MLR_PF42 = VerificationCases(
+    'kalumba2021.yaml',
+    'calc_ptf_kalumba2021_mlr_pf42',
+    tolerances={'water_content_pf42': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_KALUMBA2021_MLR_PF42.params())
 def test_calc_ptf_kalumba2021_mlr_pf42_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_kalumba2021_mlr_pf42(**inputs)
 
-    assert_close(
-        result,
-        expected['water_content_pf42'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_KALUMBA2021_MLR_PF42.assert_result(result, expected)
 
 
-def test_calc_ptf_kalumba2021_mlr_pf42_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_KALUMBA2021_MLR_PF42)
-    result = calc_ptf_kalumba2021_mlr_pf42(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['water_content_pf42'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_kalumba2021_mlr_pf42_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_KALUMBA2021_MLR_PF42)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_kalumba2021_mlr_pf42_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_KALUMBA2021_MLR_PF42.vector(use_out=use_out)
     result = calc_ptf_kalumba2021_mlr_pf42(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['water_content_pf42'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_KALUMBA2021_MLR_PF42.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_KALUMBA2021_MLR_KSAT = [
-    (
-        {'bulk_density': 1.53, 'nitrogen': 0.04, 'sand': 0.508, 'stoniness': 0.062},
-        {'saturated_hydraulic_conductivity': 122.656},
-    ),
-]
-CASES_CALC_PTF_KALUMBA2021_MLR_KSAT_IDS = [
-    'table1_mean_ksat',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_KALUMBA2021_MLR_KSAT,
-    ids=CASES_CALC_PTF_KALUMBA2021_MLR_KSAT_IDS,
+CASES_CALC_PTF_KALUMBA2021_MLR_KSAT = VerificationCases(
+    'kalumba2021.yaml',
+    'calc_ptf_kalumba2021_mlr_ksat',
+    tolerances={
+        'saturated_hydraulic_conductivity': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR
+    },
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_KALUMBA2021_MLR_KSAT.params())
 def test_calc_ptf_kalumba2021_mlr_ksat_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_kalumba2021_mlr_ksat(**inputs)
 
-    assert_close(
-        result,
-        expected['saturated_hydraulic_conductivity'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_hour',
-        source='registry',
-    )
+    CASES_CALC_PTF_KALUMBA2021_MLR_KSAT.assert_result(result, expected)
 
 
-def test_calc_ptf_kalumba2021_mlr_ksat_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_KALUMBA2021_MLR_KSAT)
-    result = calc_ptf_kalumba2021_mlr_ksat(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['saturated_hydraulic_conductivity'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_hour',
-        source='registry',
-    )
-
-
-def test_calc_ptf_kalumba2021_mlr_ksat_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_KALUMBA2021_MLR_KSAT)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_kalumba2021_mlr_ksat_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_KALUMBA2021_MLR_KSAT.vector(use_out=use_out)
     result = calc_ptf_kalumba2021_mlr_ksat(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['saturated_hydraulic_conductivity'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_hour',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_KALUMBA2021_MLR_KSAT.assert_vector_result(result, expected, out)

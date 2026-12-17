@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases, assert_close, prepare_vector_case
 from ptfkit.saxton2006 import (
     Saxton2006DensityResult,
     Saxton2006GravelResult,
@@ -488,197 +489,79 @@ def test_calc_density_adjustment_saxton2006_out():
     )
 
 
-CASES_CALC_TENSION_DRY_SAXTON2006 = [
-    (
-        {'theta': 0.07652425182429351, 'theta_1500': 0.05022058, 'theta_33': 0.10282792364858702},
-        {'tension': 159.18094591362183},
-    ),
-]
-CASES_CALC_TENSION_DRY_SAXTON2006_IDS = [
-    'table_3_sand_midpoint',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_TENSION_DRY_SAXTON2006,
-    ids=CASES_CALC_TENSION_DRY_SAXTON2006_IDS,
+CASES_CALC_TENSION_DRY_SAXTON2006 = VerificationCases(
+    'saxton2006.yaml',
+    'calc_ptf_saxton2006_tension_dry',
+    tolerances={'tension': tol.MATRIC_POTENTIAL_KILOPASCAL},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_TENSION_DRY_SAXTON2006.params())
 def test_calc_tension_dry_saxton2006_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_tension_dry_saxton2006(**inputs)
 
-    assert_close(
-        result,
-        expected['tension'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='kilopascal',
-        source='registry',
-    )
+    CASES_CALC_TENSION_DRY_SAXTON2006.assert_result(result, expected)
 
 
-def test_calc_tension_dry_saxton2006_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_TENSION_DRY_SAXTON2006)
-    result = calc_tension_dry_saxton2006(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['tension'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='kilopascal',
-        source='registry',
-    )
-
-
-def test_calc_tension_dry_saxton2006_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_TENSION_DRY_SAXTON2006)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_tension_dry_saxton2006_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_TENSION_DRY_SAXTON2006.vector(use_out=use_out)
     result = calc_tension_dry_saxton2006(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['tension'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='kilopascal',
-        source='registry',
-    )
+
+    CASES_CALC_TENSION_DRY_SAXTON2006.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_TENSION_WET_SAXTON2006 = [
-    (
-        {
-            'air_entry_tension': 0.5986789729513293,
-            'theta': 0.2,
-            'theta_33': 0.10282792364858702,
-            'theta_s': 0.46172240764858724,
-        },
-        {'tension': 24.227216407352152},
-    ),
-]
-CASES_CALC_TENSION_WET_SAXTON2006_IDS = [
-    'table_3_sand_theta_0_2',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_TENSION_WET_SAXTON2006,
-    ids=CASES_CALC_TENSION_WET_SAXTON2006_IDS,
+CASES_CALC_TENSION_WET_SAXTON2006 = VerificationCases(
+    'saxton2006.yaml',
+    'calc_ptf_saxton2006_tension_wet',
+    tolerances={'tension': tol.MATRIC_POTENTIAL_KILOPASCAL},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_TENSION_WET_SAXTON2006.params())
 def test_calc_tension_wet_saxton2006_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_tension_wet_saxton2006(**inputs)
 
-    assert_close(
-        result,
-        expected['tension'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='kilopascal',
-        source='registry',
-    )
+    CASES_CALC_TENSION_WET_SAXTON2006.assert_result(result, expected)
 
 
-def test_calc_tension_wet_saxton2006_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_TENSION_WET_SAXTON2006)
-    result = calc_tension_wet_saxton2006(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['tension'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='kilopascal',
-        source='registry',
-    )
-
-
-def test_calc_tension_wet_saxton2006_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_TENSION_WET_SAXTON2006)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_tension_wet_saxton2006_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_TENSION_WET_SAXTON2006.vector(use_out=use_out)
     result = calc_tension_wet_saxton2006(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['tension'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='kilopascal',
-        source='registry',
-    )
+
+    CASES_CALC_TENSION_WET_SAXTON2006.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_CONDUCTIVITY_SAXTON2006 = [
-    (
-        {
-            'conductivity_lambda': 0.18776158355467926,
-            'saturated_conductivity': 108.1478278507403,
-            'theta': 0.3,
-            'theta_s': 0.46172240764858724,
-        },
-        {'conductivity': 0.3003203142764693},
-    ),
-]
-CASES_CALC_CONDUCTIVITY_SAXTON2006_IDS = [
-    'table_3_sand_theta_0_3',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_CONDUCTIVITY_SAXTON2006,
-    ids=CASES_CALC_CONDUCTIVITY_SAXTON2006_IDS,
+CASES_CALC_CONDUCTIVITY_SAXTON2006 = VerificationCases(
+    'saxton2006.yaml',
+    'calc_ptf_saxton2006_conductivity',
+    tolerances={'conductivity': tol.UNSATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_CONDUCTIVITY_SAXTON2006.params())
 def test_calc_conductivity_saxton2006_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_conductivity_saxton2006(**inputs)
 
-    assert_close(
-        result,
-        expected['conductivity'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='unsaturated_hydraulic_conductivity',
-        unit='millimeter_per_hour',
-        source='registry',
-    )
+    CASES_CALC_CONDUCTIVITY_SAXTON2006.assert_result(result, expected)
 
 
-def test_calc_conductivity_saxton2006_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_CONDUCTIVITY_SAXTON2006)
-    result = calc_conductivity_saxton2006(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['conductivity'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='unsaturated_hydraulic_conductivity',
-        unit='millimeter_per_hour',
-        source='registry',
-    )
-
-
-def test_calc_conductivity_saxton2006_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_CONDUCTIVITY_SAXTON2006)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_conductivity_saxton2006_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_CONDUCTIVITY_SAXTON2006.vector(use_out=use_out)
     result = calc_conductivity_saxton2006(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['conductivity'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='unsaturated_hydraulic_conductivity',
-        unit='millimeter_per_hour',
-        source='registry',
-    )
+
+    CASES_CALC_CONDUCTIVITY_SAXTON2006.assert_vector_result(result, expected, out)
 
 
 CASES_CALC_GRAVEL_ADJUSTMENT_SAXTON2006 = [

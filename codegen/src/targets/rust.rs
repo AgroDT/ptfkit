@@ -110,7 +110,7 @@ pub(crate) fn render_with_definitions(
                 .map(forest_definition_tokens)
                 .collect::<Vec<_>>();
             let mut defined_result_classes = BTreeSet::new();
-            let definitions = functions
+            let (definitions, tests) = functions
                 .into_iter()
                 .map(|resolved| {
                     let function = &resolved.entry.spec.functions[resolved.function_index];
@@ -119,12 +119,12 @@ pub(crate) fn render_with_definitions(
                         .is_some_and(|name| defined_result_classes.insert(name));
                     module_tokens(resolved, &resolved.ir, unique_test_modules, define_output)
                 })
-                .collect::<Result<Vec<_>>>()?;
+                .collect::<Result<(TokenStream, TokenStream)>>()?;
             Ok(GeneratedFile::new(
                 PathBuf::from(format!("{slug}.rs")),
                 render_tokens(
                     module_docs,
-                    quote!(#neural #(#enum_definitions)* #(#internal_record_definitions)* #(#lookup_conversions)* #(#tree_definitions)* #(#forest_definitions)* #(#definitions)*),
+                    quote!(#neural #(#enum_definitions)* #(#internal_record_definitions)* #(#lookup_conversions)* #(#tree_definitions)* #(#forest_definitions)* #definitions #tests),
                 ),
             ))
         })
@@ -168,7 +168,7 @@ fn module_tokens(
     ir: &semantic::Function,
     unique_test_module: bool,
     define_output: bool,
-) -> Result<TokenStream> {
+) -> Result<(TokenStream, TokenStream)> {
     let function = &resolved.core;
     let specification = &resolved.entry.spec.functions[resolved.function_index];
     let function_docs = function_doc_tokens(docs::for_function(specification));
@@ -259,7 +259,7 @@ fn module_tokens(
         define_output,
     )?;
     let tests = verification_test_tokens(resolved, unique_test_module, &input_types);
-    Ok(quote! {
+    let items = quote! {
         #definition
 
         #function_docs
@@ -270,9 +270,8 @@ fn module_tokens(
             #separates_result
             #expression
         }
-
-        #tests
-    })
+    };
+    Ok((items, tests))
 }
 
 fn enum_tokens(definition: &EnumDefinition) -> TokenStream {

@@ -2,22 +2,38 @@
 
 #include <ptfkit/ottoni2019.h>
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 
-int main() {
-    {
-        const double result = calc_ptf_ottoni2019_wm330(0.2);
-        assert_close(result, 83.98248196067098, 0.0001, 0.01, "saturated_hydraulic_conductivity",
-                     "centimeter_per_day", "registry", "representative_effective_porosity");
-    }
-    {
-        const double result = calc_ptf_ottoni2019_wmssc(30.0, 20.0);
-        assert_close(result, 42.874591973376624, 0.0001, 0.01, "saturated_hydraulic_conductivity",
-                     "centimeter_per_day", "registry", "representative_loam_texture");
-    }
-    {
-        const double result = calc_ptf_ottoni2019_wmsscbd(30.0, 20.0, 1.3);
-        assert_close(result, 75.7007182299966, 0.0001, 0.01, "saturated_hydraulic_conductivity",
-                     "centimeter_per_day", "registry", "representative_loam_texture");
-    }
-    return 0;
+static int test_calc_ptf_ottoni2019_wm330(ptfkit_test_case sample) {
+    const double result =
+        calc_ptf_ottoni2019_wm330(ptfkit_test_case_input(sample, "effective_porosity"));
+
+    return check_expected(sample, "k_sat", result,
+                          SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY);
+}
+
+static int test_calc_ptf_ottoni2019_wmssc(ptfkit_test_case sample) {
+    const double result = calc_ptf_ottoni2019_wmssc(ptfkit_test_case_input(sample, "silt"),
+                                                    ptfkit_test_case_input(sample, "clay"));
+
+    return check_expected(sample, "k_sat", result,
+                          SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY);
+}
+
+static int test_calc_ptf_ottoni2019_wmsscbd(ptfkit_test_case sample) {
+    const double result = calc_ptf_ottoni2019_wmsscbd(
+        ptfkit_test_case_input(sample, "silt"), ptfkit_test_case_input(sample, "clay"),
+        ptfkit_test_case_input(sample, "bulk_density"));
+
+    return check_expected(sample, "k_sat", result,
+                          SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY);
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("ottoni2019.yaml", calc_ptf_ottoni2019_wm330, NULL);
+    PTFKIT_TEST_CASES("ottoni2019.yaml", calc_ptf_ottoni2019_wmssc, NULL);
+    PTFKIT_TEST_CASES("ottoni2019.yaml", calc_ptf_ottoni2019_wmsscbd, NULL);
+    return ptfkit_test_cases_finish();
 }

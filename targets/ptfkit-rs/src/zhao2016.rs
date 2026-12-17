@@ -54,23 +54,6 @@ pub fn calc_ptf_zhao2016_m2_1(bulk_density: f64, silt: f64, clay: f64) -> f64 {
         0.873f64 - 0.555f64 * bd_scaled - 0.399f64 * silt_scaled + 0.224f64 * clay_scaled;
     4.0f64 * 0.25f64 * response_scaled + 0.37f64 - 2.0f64 * 0.25f64
 }
-#[cfg(test)]
-mod calc_ptf_zhao2016_m2_1_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_means ((1.32f64 , 63.33f64 , 17.41f64 ,) , [0.378f64])]
-    # [case :: yaml_interior_soil ((1.2f64 , 60f64 , 20f64 ,) , [0.561576533395387f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_zhao2016_m2_1(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated hydraulic conductivity using reconstructed M2-2.
 
 # Arguments
@@ -105,23 +88,6 @@ pub fn calc_ptf_zhao2016_m2_2(bulk_density: f64, silt: f64, clay: f64) -> f64 {
     let response_scaled =
         0.868f64 - 0.557f64 * bd_scaled - 0.408f64 * silt_scaled + 0.231f64 * clay_scaled;
     4.0f64 * 0.25f64 * response_scaled + 0.37f64 - 2.0f64 * 0.25f64
-}
-#[cfg(test)]
-mod calc_ptf_zhao2016_m2_2_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_means ((1.32f64 , 63.33f64 , 17.41f64 ,) , [0.371f64])]
-    # [case :: yaml_interior_soil ((1.2f64 , 60f64 , 20f64 ,) , [0.5567321826328834f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_zhao2016_m2_2(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Estimate saturated hydraulic conductivity using reconstructed M2-3.
 
@@ -158,23 +124,6 @@ pub fn calc_ptf_zhao2016_m2_3(bulk_density: f64, silt: f64, clay: f64) -> f64 {
         0.872f64 - 0.565f64 * bd_scaled - 0.413f64 * silt_scaled + 0.236f64 * clay_scaled;
     4.0f64 * 0.25f64 * response_scaled + 0.37f64 - 2.0f64 * 0.25f64
 }
-#[cfg(test)]
-mod calc_ptf_zhao2016_m2_3_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_means ((1.32f64 , 63.33f64 , 17.41f64 ,) , [0.371f64])]
-    # [case :: yaml_interior_soil ((1.2f64 , 60f64 , 20f64 ,) , [0.5595593556871192f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_zhao2016_m2_3(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated hydraulic conductivity using reconstructed M2-4.
 
 # Arguments
@@ -209,23 +158,6 @@ pub fn calc_ptf_zhao2016_m2_4(bulk_density: f64, silt: f64, clay: f64) -> f64 {
     let response_scaled =
         0.877f64 - 0.572f64 * bd_scaled - 0.417f64 * silt_scaled + 0.237f64 * clay_scaled;
     4.0f64 * 0.25f64 * response_scaled + 0.37f64 - 2.0f64 * 0.25f64
-}
-#[cfg(test)]
-mod calc_ptf_zhao2016_m2_4_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_means ((1.32f64 , 63.33f64 , 17.41f64 ,) , [0.371f64])]
-    # [case :: yaml_interior_soil ((1.2f64 , 60f64 , 20f64 ,) , [0.5615354864546015f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_zhao2016_m2_4(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Estimate saturated hydraulic conductivity using reconstructed M2-5.
 
@@ -262,23 +194,6 @@ pub fn calc_ptf_zhao2016_m2_5(bulk_density: f64, silt: f64, clay: f64) -> f64 {
         0.882f64 - 0.581f64 * bd_scaled - 0.422f64 * silt_scaled + 0.240f64 * clay_scaled;
     4.0f64 * 0.25f64 * response_scaled + 0.37f64 - 2.0f64 * 0.25f64
 }
-#[cfg(test)]
-mod calc_ptf_zhao2016_m2_5_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_means ((1.32f64 , 63.33f64 , 17.41f64 ,) , [0.3705f64])]
-    # [case :: yaml_interior_soil ((1.2f64 , 60f64 , 20f64 ,) , [0.5638008258201379f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_zhao2016_m2_5(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated hydraulic conductivity using reconstructed M2-6.
 
 # Arguments
@@ -313,21 +228,4 @@ pub fn calc_ptf_zhao2016_m2_6(bulk_density: f64, silt: f64, clay: f64) -> f64 {
     let response_scaled =
         0.891f64 - 0.637f64 * bd_scaled - 0.470f64 * silt_scaled + 0.316f64 * clay_scaled;
     4.0f64 * 0.25f64 * response_scaled + 0.37f64 - 2.0f64 * 0.25f64
-}
-#[cfg(test)]
-mod calc_ptf_zhao2016_m2_6_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_means ((1.32f64 , 63.33f64 , 17.41f64 ,) , [0.3655f64])]
-    # [case :: yaml_interior_soil ((1.2f64 , 60f64 , 20f64 ,) , [0.5853502159254489f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_zhao2016_m2_6(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }

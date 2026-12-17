@@ -3,48 +3,60 @@
 import ptfkit.rawls1982;
 
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 #include <type_traits>
 
-int main() {
-    {
-        const auto result = ptfkit::rawls1982::calc_ptf_rawls1982_theta_1500(5.12, 0.1);
-        assert_close(result, 0.05318, 0.001, 0.0, "volumetric_water_content", "volume_fraction",
-                     "registry", "loamy_sand");
-    }
-    {
-        const auto result = ptfkit::rawls1982::calc_ptf_rawls1982_theta_33(85.0, 0.1, 0.05318);
-        assert_close(result, 0.1179896, 0.001, 0.0, "volumetric_water_content", "volume_fraction",
-                     "registry", "loamy_sand_with_estimated_theta_1500");
-    }
-    {
+static int test_calc_ptf_rawls1982_theta_1500(ptfkit_test_case sample) {
+    const auto result = ptfkit::rawls1982::calc_ptf_rawls1982_theta_1500(
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "organic_matter"));
+
+    return check_expected(sample, "theta_1500", result, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+}
+
+static int test_calc_ptf_rawls1982_theta_33(ptfkit_test_case sample) {
+    const auto result = ptfkit::rawls1982::calc_ptf_rawls1982_theta_33(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "organic_matter"),
+        ptfkit_test_case_input(sample, "theta_1500"));
+
+    return check_expected(sample, "theta_33", result, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("rawls1982.yaml", calc_ptf_rawls1982_theta_1500, NULL);
+    PTFKIT_TEST_CASES("rawls1982.yaml", calc_ptf_rawls1982_theta_33, NULL);
+    if (ptfkit_test_case_selected("calc_ptf_rawls1982_full_wrc", "loamy_sand")) {
         const auto result =
             ptfkit::rawls1982::calc_ptf_rawls1982_full_wrc(85.0, 0.66, 1.22, 0.091, 0.033);
         static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
                                      ptfkit::rawls1982::Rawls1982PTFResult>);
-        assert_close(result.theta_4, 0.247242, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "loamy_sand");
-        assert_close(result.theta_7, 0.968738, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "loamy_sand");
-        assert_close(result.theta_10, 0.145588, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "loamy_sand");
-        assert_close(result.theta_20, 0.10483, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "loamy_sand");
-        assert_close(result.theta_33, 0.091, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "loamy_sand");
-        assert_close(result.theta_60, 0.075428, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "loamy_sand");
-        assert_close(result.theta_100, 0.063192, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "loamy_sand");
-        assert_close(result.theta_200, 0.052946, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "loamy_sand");
-        assert_close(result.theta_400, 0.045826, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "loamy_sand");
-        assert_close(result.theta_700, 0.041824, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "loamy_sand");
-        assert_close(result.theta_1000, 0.038932, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "loamy_sand");
-        assert_close(result.theta_1500, 0.033, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "loamy_sand");
+        int passed = 1;
+        passed &= check_close(result.theta_4, 0.247242, 0.001, 0.0, "volumetric_water_content",
+                              "volume_fraction", "registry", "loamy_sand");
+        passed &= check_close(result.theta_7, 0.968738, 0.001, 0.0, "volumetric_water_content",
+                              "volume_fraction", "registry", "loamy_sand");
+        passed &= check_close(result.theta_10, 0.145588, 0.001, 0.0, "volumetric_water_content",
+                              "volume_fraction", "registry", "loamy_sand");
+        passed &= check_close(result.theta_20, 0.10483, 0.001, 0.0, "volumetric_water_content",
+                              "volume_fraction", "registry", "loamy_sand");
+        passed &= check_close(result.theta_33, 0.091, 0.001, 0.0, "volumetric_water_content",
+                              "volume_fraction", "registry", "loamy_sand");
+        passed &= check_close(result.theta_60, 0.075428, 0.001, 0.0, "volumetric_water_content",
+                              "volume_fraction", "registry", "loamy_sand");
+        passed &= check_close(result.theta_100, 0.063192, 0.001, 0.0, "volumetric_water_content",
+                              "volume_fraction", "registry", "loamy_sand");
+        passed &= check_close(result.theta_200, 0.052946, 0.001, 0.0, "volumetric_water_content",
+                              "volume_fraction", "registry", "loamy_sand");
+        passed &= check_close(result.theta_400, 0.045826, 0.001, 0.0, "volumetric_water_content",
+                              "volume_fraction", "registry", "loamy_sand");
+        passed &= check_close(result.theta_700, 0.041824, 0.001, 0.0, "volumetric_water_content",
+                              "volume_fraction", "registry", "loamy_sand");
+        passed &= check_close(result.theta_1000, 0.038932, 0.001, 0.0, "volumetric_water_content",
+                              "volume_fraction", "registry", "loamy_sand");
+        passed &= check_close(result.theta_1500, 0.033, 0.001, 0.0, "volumetric_water_content",
+                              "volume_fraction", "registry", "loamy_sand");
+        ptfkit_test_report("calc_ptf_rawls1982_full_wrc", "loamy_sand", passed);
     }
-    return 0;
+    return ptfkit_test_cases_finish();
 }

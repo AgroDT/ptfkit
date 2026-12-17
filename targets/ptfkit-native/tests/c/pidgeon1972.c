@@ -2,92 +2,163 @@
 
 #include <ptfkit/pidgeon1972.h>
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 
-int main() {
-    {
-        const double result = calc_ptf_pidgeon1972_fc(30.0, 20.0, 2.0);
-        assert_close(result, 21.26, 0.1, 0.0, "gravimetric_water_content", "mass_percent",
-                     "registry", "regression_case");
-    }
-    {
-        const double result = calc_ptf_pidgeon1972_fc_sand(50.0);
-        assert_close(result, 23.66, 0.1, 0.0, "gravimetric_water_content", "mass_percent",
-                     "registry", "regression_case");
-    }
-    {
-        const double result = calc_ptf_pidgeon1972_fc_sand_organic_matter(50.0, 2.0);
-        assert_close(result, 23.27, 0.1, 0.0, "gravimetric_water_content", "mass_percent",
-                     "registry", "regression_case");
-    }
-    {
-        const double result = calc_ptf_pidgeon1972_fc_vol_sand_organic_matter(50.0, 2.0);
-        assert_close(result, 31.19, 0.1, 0.0, "volumetric_water_content", "volume_percent",
-                     "registry", "regression_case");
-    }
-    {
-        const double result = calc_ptf_pidgeon1972_pwp(30.0, 20.0, 2.0);
-        assert_close(result, 11.11, 0.1, 0.0, "gravimetric_water_content", "mass_percent",
-                     "registry", "regression_case");
-    }
-    {
-        const double result = calc_ptf_pidgeon1972_pwp_sand(50.0);
-        assert_close(result, 13.91, 0.1, 0.0, "gravimetric_water_content", "mass_percent",
-                     "registry", "regression_case");
-    }
-    {
-        const double result = calc_ptf_pidgeon1972_pwp_sand_organic_matter(50.0, 2.0);
-        assert_close(result, 15.28, 0.1, 0.0, "gravimetric_water_content", "mass_percent",
-                     "registry", "regression_case");
-    }
-    {
-        const double result = calc_ptf_pidgeon1972_awc(20.0, 2.0);
-        assert_close(result, 151.48, 0.1, 0.0, "available_water_capacity", "millimeter_per_meter",
-                     "registry", "regression_case");
-    }
-    {
-        const double result = calc_ptf_pidgeon1972_awc_sand_organic_matter(50.0, 2.0);
-        assert_close(result, 109.24, 0.1, 0.0, "available_water_capacity", "millimeter_per_meter",
-                     "registry", "regression_case");
-    }
-    {
-        const double result = calc_ptf_pidgeon1972_awc_coarse_sand(20.0);
-        assert_close(result, 115.1, 0.1, 0.0, "available_water_capacity", "millimeter_per_meter",
-                     "registry", "regression_case");
-    }
-    {
-        const double result = calc_ptf_pidgeon1972_awc_fine_sand(20.0);
-        assert_close(result, 119.9, 0.1, 0.0, "available_water_capacity", "millimeter_per_meter",
-                     "registry", "regression_case");
-    }
-    {
-        const double result = calc_ptf_pidgeon1972_awc_very_fine_sand(10.0);
-        assert_close(result, 112.7, 0.1, 0.0, "available_water_capacity", "millimeter_per_meter",
-                     "registry", "regression_case");
-    }
-    {
-        const double result = calc_ptf_pidgeon1972_eawc(30.0, 20.0, 2.0);
-        assert_close(result, 16.12, 0.1, 0.0, "available_water_capacity", "millimeter_per_meter",
-                     "registry", "regression_case");
-    }
-    {
-        const double result = calc_ptf_pidgeon1972_eawc_sand(50.0);
-        assert_close(result, 51.7, 0.1, 0.0, "available_water_capacity", "millimeter_per_meter",
-                     "registry", "regression_case");
-    }
-    {
-        const double result = calc_ptf_pidgeon1972_eawc_sand_organic_matter(50.0, 2.0);
-        assert_close(result, 56.26, 0.1, 0.0, "available_water_capacity", "millimeter_per_meter",
-                     "registry", "regression_case");
-    }
-    {
-        const double result = calc_ptf_pidgeon1972_eawc_coarse_sand_organic_matter(20.0, 2.0);
-        assert_close(result, 53.72, 0.1, 0.0, "available_water_capacity", "millimeter_per_meter",
-                     "registry", "regression_case");
-    }
-    {
-        const double result = calc_ptf_pidgeon1972_eawc_fine_sand_organic_matter(20.0, 2.0);
-        assert_close(result, 59.58, 0.1, 0.0, "available_water_capacity", "millimeter_per_meter",
-                     "registry", "regression_case");
-    }
-    return 0;
+static int test_calc_ptf_pidgeon1972_fc(ptfkit_test_case sample) {
+    const double result = calc_ptf_pidgeon1972_fc(ptfkit_test_case_input(sample, "silt"),
+                                                  ptfkit_test_case_input(sample, "clay"),
+                                                  ptfkit_test_case_input(sample, "organic_matter"));
+
+    return check_expected(sample, "field_capacity", result, GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT);
+}
+
+static int test_calc_ptf_pidgeon1972_fc_sand(ptfkit_test_case sample) {
+    const double result = calc_ptf_pidgeon1972_fc_sand(ptfkit_test_case_input(sample, "sand"));
+
+    return check_expected(sample, "field_capacity", result, GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT);
+}
+
+static int test_calc_ptf_pidgeon1972_fc_sand_organic_matter(ptfkit_test_case sample) {
+    const double result = calc_ptf_pidgeon1972_fc_sand_organic_matter(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "organic_matter"));
+
+    return check_expected(sample, "field_capacity", result, GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT);
+}
+
+static int test_calc_ptf_pidgeon1972_fc_vol_sand_organic_matter(ptfkit_test_case sample) {
+    const double result = calc_ptf_pidgeon1972_fc_vol_sand_organic_matter(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "organic_matter"));
+
+    return check_expected(sample, "field_capacity", result,
+                          VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT);
+}
+
+static int test_calc_ptf_pidgeon1972_pwp(ptfkit_test_case sample) {
+    const double result = calc_ptf_pidgeon1972_pwp(
+        ptfkit_test_case_input(sample, "silt"), ptfkit_test_case_input(sample, "clay"),
+        ptfkit_test_case_input(sample, "organic_matter"));
+
+    return check_expected(sample, "permanent_wilting_point", result,
+                          GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT);
+}
+
+static int test_calc_ptf_pidgeon1972_pwp_sand(ptfkit_test_case sample) {
+    const double result = calc_ptf_pidgeon1972_pwp_sand(ptfkit_test_case_input(sample, "sand"));
+
+    return check_expected(sample, "permanent_wilting_point", result,
+                          GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT);
+}
+
+static int test_calc_ptf_pidgeon1972_pwp_sand_organic_matter(ptfkit_test_case sample) {
+    const double result = calc_ptf_pidgeon1972_pwp_sand_organic_matter(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "organic_matter"));
+
+    return check_expected(sample, "permanent_wilting_point", result,
+                          GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT);
+}
+
+static int test_calc_ptf_pidgeon1972_awc(ptfkit_test_case sample) {
+    const double result = calc_ptf_pidgeon1972_awc(
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "organic_matter"));
+
+    return check_expected(sample, "available_water_capacity", result,
+                          AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER);
+}
+
+static int test_calc_ptf_pidgeon1972_awc_sand_organic_matter(ptfkit_test_case sample) {
+    const double result = calc_ptf_pidgeon1972_awc_sand_organic_matter(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "organic_matter"));
+
+    return check_expected(sample, "available_water_capacity", result,
+                          AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER);
+}
+
+static int test_calc_ptf_pidgeon1972_awc_coarse_sand(ptfkit_test_case sample) {
+    const double result =
+        calc_ptf_pidgeon1972_awc_coarse_sand(ptfkit_test_case_input(sample, "coarse_sand"));
+
+    return check_expected(sample, "available_water_capacity", result,
+                          AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER);
+}
+
+static int test_calc_ptf_pidgeon1972_awc_fine_sand(ptfkit_test_case sample) {
+    const double result =
+        calc_ptf_pidgeon1972_awc_fine_sand(ptfkit_test_case_input(sample, "fine_sand"));
+
+    return check_expected(sample, "available_water_capacity", result,
+                          AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER);
+}
+
+static int test_calc_ptf_pidgeon1972_awc_very_fine_sand(ptfkit_test_case sample) {
+    const double result =
+        calc_ptf_pidgeon1972_awc_very_fine_sand(ptfkit_test_case_input(sample, "very_fine_sand"));
+
+    return check_expected(sample, "available_water_capacity", result,
+                          AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER);
+}
+
+static int test_calc_ptf_pidgeon1972_eawc(ptfkit_test_case sample) {
+    const double result = calc_ptf_pidgeon1972_eawc(
+        ptfkit_test_case_input(sample, "silt"), ptfkit_test_case_input(sample, "clay"),
+        ptfkit_test_case_input(sample, "organic_matter"));
+
+    return check_expected(sample, "extended_available_water_capacity", result,
+                          AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER);
+}
+
+static int test_calc_ptf_pidgeon1972_eawc_sand(ptfkit_test_case sample) {
+    const double result = calc_ptf_pidgeon1972_eawc_sand(ptfkit_test_case_input(sample, "sand"));
+
+    return check_expected(sample, "extended_available_water_capacity", result,
+                          AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER);
+}
+
+static int test_calc_ptf_pidgeon1972_eawc_sand_organic_matter(ptfkit_test_case sample) {
+    const double result = calc_ptf_pidgeon1972_eawc_sand_organic_matter(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "organic_matter"));
+
+    return check_expected(sample, "extended_available_water_capacity", result,
+                          AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER);
+}
+
+static int test_calc_ptf_pidgeon1972_eawc_coarse_sand_organic_matter(ptfkit_test_case sample) {
+    const double result = calc_ptf_pidgeon1972_eawc_coarse_sand_organic_matter(
+        ptfkit_test_case_input(sample, "coarse_sand"),
+        ptfkit_test_case_input(sample, "organic_matter"));
+
+    return check_expected(sample, "extended_available_water_capacity", result,
+                          AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER);
+}
+
+static int test_calc_ptf_pidgeon1972_eawc_fine_sand_organic_matter(ptfkit_test_case sample) {
+    const double result = calc_ptf_pidgeon1972_eawc_fine_sand_organic_matter(
+        ptfkit_test_case_input(sample, "fine_sand"),
+        ptfkit_test_case_input(sample, "organic_matter"));
+
+    return check_expected(sample, "extended_available_water_capacity", result,
+                          AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER);
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("pidgeon1972.yaml", calc_ptf_pidgeon1972_fc, NULL);
+    PTFKIT_TEST_CASES("pidgeon1972.yaml", calc_ptf_pidgeon1972_fc_sand, NULL);
+    PTFKIT_TEST_CASES("pidgeon1972.yaml", calc_ptf_pidgeon1972_fc_sand_organic_matter, NULL);
+    PTFKIT_TEST_CASES("pidgeon1972.yaml", calc_ptf_pidgeon1972_fc_vol_sand_organic_matter, NULL);
+    PTFKIT_TEST_CASES("pidgeon1972.yaml", calc_ptf_pidgeon1972_pwp, NULL);
+    PTFKIT_TEST_CASES("pidgeon1972.yaml", calc_ptf_pidgeon1972_pwp_sand, NULL);
+    PTFKIT_TEST_CASES("pidgeon1972.yaml", calc_ptf_pidgeon1972_pwp_sand_organic_matter, NULL);
+    PTFKIT_TEST_CASES("pidgeon1972.yaml", calc_ptf_pidgeon1972_awc, NULL);
+    PTFKIT_TEST_CASES("pidgeon1972.yaml", calc_ptf_pidgeon1972_awc_sand_organic_matter, NULL);
+    PTFKIT_TEST_CASES("pidgeon1972.yaml", calc_ptf_pidgeon1972_awc_coarse_sand, NULL);
+    PTFKIT_TEST_CASES("pidgeon1972.yaml", calc_ptf_pidgeon1972_awc_fine_sand, NULL);
+    PTFKIT_TEST_CASES("pidgeon1972.yaml", calc_ptf_pidgeon1972_awc_very_fine_sand, NULL);
+    PTFKIT_TEST_CASES("pidgeon1972.yaml", calc_ptf_pidgeon1972_eawc, NULL);
+    PTFKIT_TEST_CASES("pidgeon1972.yaml", calc_ptf_pidgeon1972_eawc_sand, NULL);
+    PTFKIT_TEST_CASES("pidgeon1972.yaml", calc_ptf_pidgeon1972_eawc_sand_organic_matter, NULL);
+    PTFKIT_TEST_CASES("pidgeon1972.yaml", calc_ptf_pidgeon1972_eawc_coarse_sand_organic_matter,
+                      NULL);
+    PTFKIT_TEST_CASES("pidgeon1972.yaml", calc_ptf_pidgeon1972_eawc_fine_sand_organic_matter, NULL);
+    return ptfkit_test_cases_finish();
 }

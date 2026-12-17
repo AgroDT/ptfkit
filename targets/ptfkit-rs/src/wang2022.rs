@@ -327901,47 +327901,6 @@ pub fn calc_ptf_wang2022_h2(sand: f64, silt: f64, clay: f64) -> Wang2022PTFResul
         sl,
     }
 }
-#[cfg(test)]
-mod calc_ptf_wang2022_h2_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_official_workbook_row_1 ((91.5f64 , 4.5f64 , 4f64 ,) , [0.04672305218475889f64 , 2.9739608834375892f64 , 0.8442846059214891f64 , 0.3527198426004445f64 , 130.13546772434788f64 , 99.9538753671727f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 6]) {
-        let result = calc_ptf_wang2022_h2(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result.alpha,
-            expected[0],
-            resolved_tolerance(expected[0], 0.00001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.n,
-            expected[1],
-            resolved_tolerance(expected[1], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.m,
-            expected[2],
-            resolved_tolerance(expected[2], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.theta_s,
-            expected[3],
-            resolved_tolerance(expected[3], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.k_sat,
-            expected[4],
-            resolved_tolerance(expected[4], 0.0001f64, 0.01f64)
-        );
-        assertables::assert_in_delta!(
-            result.sl,
-            expected[5],
-            resolved_tolerance(expected[5], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate six soil hydraulic-model parameters from texture and bulk density with the published H3
 random forests.
 
@@ -328003,6 +327962,47 @@ pub fn calc_ptf_wang2022_h3(
         theta_s,
         k_sat,
         sl,
+    }
+}
+#[cfg(test)]
+mod calc_ptf_wang2022_h2_tests {
+    use super::*;
+    use crate::test_support::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_official_workbook_row_1 ((91.5f64 , 4.5f64 , 4f64 ,) , [0.04672305218475889f64 , 2.9739608834375892f64 , 0.8442846059214891f64 , 0.3527198426004445f64 , 130.13546772434788f64 , 99.9538753671727f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 6]) {
+        let result = calc_ptf_wang2022_h2(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
+            result.alpha,
+            expected[0],
+            resolved_tolerance(expected[0], 0.00001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.n,
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.m,
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.theta_s,
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.k_sat,
+            expected[4],
+            resolved_tolerance(expected[4], 0.0001f64, 0.01f64)
+        );
+        assertables::assert_in_delta!(
+            result.sl,
+            expected[5],
+            resolved_tolerance(expected[5], 0.001f64, 0f64)
+        );
     }
 }
 #[cfg(test)]

@@ -42,22 +42,6 @@ Table IV, Group I, clay predictor, water_0bar response."]
 pub fn calc_ptf_lal1979_group_i_water_0bar_from_clay(clay: f64) -> f64 {
     0.004f64 * clay + 0.289f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_i_water_0bar_from_clay_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((19f64 ,) , [0.365f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_i_water_0bar_from_clay(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate gravimetric moisture retention at saturation for Group I.
 
 # Arguments
@@ -83,22 +67,6 @@ Table IV, Group I, sand predictor, water_0bar response."]
 #[must_use]
 pub fn calc_ptf_lal1979_group_i_water_0bar_from_sand(sand: f64) -> f64 {
     -0.003f64 * sand + 0.579f64
-}
-#[cfg(test)]
-mod calc_ptf_lal1979_group_i_water_0bar_from_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((66f64 ,) , [0.381f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_i_water_0bar_from_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate gravimetric moisture retention at saturation for Group II.
 
@@ -126,22 +94,6 @@ Table IV, Group II, clay predictor, water_0bar response."]
 pub fn calc_ptf_lal1979_group_ii_water_0bar_from_clay(clay: f64) -> f64 {
     0.004f64 * clay + 0.296f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_ii_water_0bar_from_clay_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((38f64 ,) , [0.448f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_ii_water_0bar_from_clay(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate gravimetric moisture retention at saturation for Group II.
 
 # Arguments
@@ -167,22 +119,6 @@ Table IV, Group II, sand predictor, water_0bar response."]
 #[must_use]
 pub fn calc_ptf_lal1979_group_ii_water_0bar_from_sand(sand: f64) -> f64 {
     -0.004f64 * sand + 0.645f64
-}
-#[cfg(test)]
-mod calc_ptf_lal1979_group_ii_water_0bar_from_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((57f64 ,) , [0.417f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_ii_water_0bar_from_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate gravimetric moisture retention at 0.1 bar suction for Group I.
 
@@ -210,22 +146,6 @@ Table V, Group I, clay predictor, water_01bar response."]
 pub fn calc_ptf_lal1979_group_i_water_01bar_from_clay(clay: f64) -> f64 {
     0.003f64 * clay + 0.102f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_i_water_01bar_from_clay_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((19f64 ,) , [0.159f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_i_water_01bar_from_clay(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate gravimetric moisture retention at 0.3 bar suction for Group I.
 
 # Arguments
@@ -251,22 +171,6 @@ Table V, Group I, clay predictor, water_03bar response."]
 #[must_use]
 pub fn calc_ptf_lal1979_group_i_water_03bar_from_clay(clay: f64) -> f64 {
     0.004f64 * clay + 0.065f64
-}
-#[cfg(test)]
-mod calc_ptf_lal1979_group_i_water_03bar_from_clay_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((19f64 ,) , [0.141f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_i_water_03bar_from_clay(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate gravimetric moisture retention at 0.1 bar suction for Group I.
 
@@ -294,22 +198,6 @@ Table V, Group I, sand predictor, water_01bar response."]
 pub fn calc_ptf_lal1979_group_i_water_01bar_from_sand(sand: f64) -> f64 {
     -0.003f64 * sand + 0.364f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_i_water_01bar_from_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((66f64 ,) , [0.166f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_i_water_01bar_from_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate gravimetric moisture retention at 0.3 bar suction for Group I.
 
 # Arguments
@@ -335,22 +223,6 @@ Table V, Group I, sand predictor, water_03bar response."]
 #[must_use]
 pub fn calc_ptf_lal1979_group_i_water_03bar_from_sand(sand: f64) -> f64 {
     -0.003f64 * sand + 0.334f64
-}
-#[cfg(test)]
-mod calc_ptf_lal1979_group_i_water_03bar_from_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((66f64 ,) , [0.136f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_i_water_03bar_from_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate gravimetric moisture retention at 0.1 bar suction for Group II.
 
@@ -378,22 +250,6 @@ Table V, Group II, clay predictor, water_01bar response."]
 pub fn calc_ptf_lal1979_group_ii_water_01bar_from_clay(clay: f64) -> f64 {
     0.003f64 * clay + 0.080f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_ii_water_01bar_from_clay_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((38f64 ,) , [0.194f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_ii_water_01bar_from_clay(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate gravimetric moisture retention at 0.3 bar suction for Group II.
 
 # Arguments
@@ -419,22 +275,6 @@ Table V, Group II, clay predictor, water_03bar response."]
 #[must_use]
 pub fn calc_ptf_lal1979_group_ii_water_03bar_from_clay(clay: f64) -> f64 {
     0.003f64 * clay + 0.047f64
-}
-#[cfg(test)]
-mod calc_ptf_lal1979_group_ii_water_03bar_from_clay_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((38f64 ,) , [0.161f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_ii_water_03bar_from_clay(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate gravimetric moisture retention at 0.1 bar suction for Group II.
 
@@ -462,22 +302,6 @@ Table V, Group II, sand predictor, water_01bar response."]
 pub fn calc_ptf_lal1979_group_ii_water_01bar_from_sand(sand: f64) -> f64 {
     -0.0035f64 * sand + 0.406f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_ii_water_01bar_from_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((57f64 ,) , [0.2065f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_ii_water_01bar_from_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate gravimetric moisture retention at 0.3 bar suction for Group II.
 
 # Arguments
@@ -503,22 +327,6 @@ Table V, Group II, sand predictor, water_03bar response."]
 #[must_use]
 pub fn calc_ptf_lal1979_group_ii_water_03bar_from_sand(sand: f64) -> f64 {
     -0.003f64 * sand + 0.349f64
-}
-#[cfg(test)]
-mod calc_ptf_lal1979_group_ii_water_03bar_from_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((57f64 ,) , [0.178f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_ii_water_03bar_from_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate gravimetric moisture retention at 15 bar suction for Group I.
 
@@ -546,22 +354,6 @@ Table VI, Group I, clay predictor, water_15bar response."]
 pub fn calc_ptf_lal1979_group_i_water_15bar_from_clay(clay: f64) -> f64 {
     0.003f64 * clay + 0.006f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_i_water_15bar_from_clay_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((19f64 ,) , [0.063f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_i_water_15bar_from_clay(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate gravimetric moisture retention at 15 bar suction for Group I.
 
 # Arguments
@@ -587,22 +379,6 @@ Table VI, Group I, sand predictor, water_15bar response."]
 #[must_use]
 pub fn calc_ptf_lal1979_group_i_water_15bar_from_sand(sand: f64) -> f64 {
     -0.003f64 * sand + 0.247f64
-}
-#[cfg(test)]
-mod calc_ptf_lal1979_group_i_water_15bar_from_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((66f64 ,) , [0.049f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_i_water_15bar_from_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate gravimetric moisture retention at 15 bar suction for Group I.
 
@@ -630,22 +406,6 @@ Table VI, Group I, silt predictor, water_15bar response."]
 pub fn calc_ptf_lal1979_group_i_water_15bar_from_silt(silt: f64) -> f64 {
     0.005f64 * silt + 0.053f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_i_water_15bar_from_silt_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((15f64 ,) , [0.128f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_i_water_15bar_from_silt(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate gravimetric moisture retention at 15 bar suction for Group II.
 
 # Arguments
@@ -671,22 +431,6 @@ Table VI, Group II, clay predictor, water_15bar response."]
 #[must_use]
 pub fn calc_ptf_lal1979_group_ii_water_15bar_from_clay(clay: f64) -> f64 {
     0.0022f64 * clay + 0.025f64
-}
-#[cfg(test)]
-mod calc_ptf_lal1979_group_ii_water_15bar_from_clay_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((38f64 ,) , [0.1086f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_ii_water_15bar_from_clay(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate gravimetric moisture retention at 15 bar suction for Group II.
 
@@ -714,22 +458,6 @@ Table VI, Group II, sand predictor, water_15bar response."]
 pub fn calc_ptf_lal1979_group_ii_water_15bar_from_sand(sand: f64) -> f64 {
     -0.0024f64 * sand + 0.284f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_ii_water_15bar_from_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((57f64 ,) , [0.1472f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_ii_water_15bar_from_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate gravimetric moisture equivalent measured at 1000 times gravity for Group I.
 
 # Arguments
@@ -755,22 +483,6 @@ Table VII, Group I, clay predictor, moisture_equivalent response."]
 #[must_use]
 pub fn calc_ptf_lal1979_group_i_moisture_equivalent_from_clay(clay: f64) -> f64 {
     0.004f64 * clay + 0.052f64
-}
-#[cfg(test)]
-mod calc_ptf_lal1979_group_i_moisture_equivalent_from_clay_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((19f64 ,) , [0.128f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_i_moisture_equivalent_from_clay(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate gravimetric moisture equivalent measured at 1000 times gravity for Group I.
 
@@ -798,22 +510,6 @@ Table VII, Group I, sand predictor, moisture_equivalent response."]
 pub fn calc_ptf_lal1979_group_i_moisture_equivalent_from_sand(sand: f64) -> f64 {
     -0.003f64 * sand + 0.339f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_i_moisture_equivalent_from_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((66f64 ,) , [0.141f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_i_moisture_equivalent_from_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate gravimetric moisture equivalent measured at 1000 times gravity for Group II.
 
 # Arguments
@@ -839,22 +535,6 @@ Table VII, Group II, clay predictor, moisture_equivalent response."]
 #[must_use]
 pub fn calc_ptf_lal1979_group_ii_moisture_equivalent_from_clay(clay: f64) -> f64 {
     0.0025f64 * clay + 0.057f64
-}
-#[cfg(test)]
-mod calc_ptf_lal1979_group_ii_moisture_equivalent_from_clay_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((38f64 ,) , [0.152f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_ii_moisture_equivalent_from_clay(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate gravimetric moisture equivalent measured at 1000 times gravity for Group II.
 
@@ -882,22 +562,6 @@ Table VII, Group II, sand predictor, moisture_equivalent response."]
 pub fn calc_ptf_lal1979_group_ii_moisture_equivalent_from_sand(sand: f64) -> f64 {
     -0.002f64 * sand + 0.284f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_ii_moisture_equivalent_from_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((57f64 ,) , [0.17f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_ii_moisture_equivalent_from_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate gravimetric moisture equivalent measured at 1000 times gravity for Group II.
 
 # Arguments
@@ -924,22 +588,6 @@ Table VII, Group II, silt predictor, moisture_equivalent response."]
 pub fn calc_ptf_lal1979_group_ii_moisture_equivalent_from_silt(silt: f64) -> f64 {
     -0.005f64 * silt + 0.175f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_ii_moisture_equivalent_from_silt_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((5f64 ,) , [0.15f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_ii_moisture_equivalent_from_silt(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate gravimetric moisture retention at 0.3 bar suction for Group II.
 
 # Arguments
@@ -965,22 +613,6 @@ Table VIII, Group II, water_01bar predictor, water_03bar response."]
 pub fn calc_ptf_lal1979_group_ii_water_03bar_from_water_01bar(water_01bar: f64) -> f64 {
     0.86f64 * water_01bar + -0.014f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_ii_water_03bar_from_water_01bar_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((0.17f64 ,) , [0.1322f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_ii_water_03bar_from_water_01bar(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate gravimetric moisture retention at 15 bar suction for Group II.
 
 # Arguments
@@ -1005,22 +637,6 @@ Table VIII, Group II, water_01bar predictor, water_15bar response."]
 #[must_use]
 pub fn calc_ptf_lal1979_group_ii_water_15bar_from_water_01bar(water_01bar: f64) -> f64 {
     0.54f64 * water_01bar + -0.005f64
-}
-#[cfg(test)]
-mod calc_ptf_lal1979_group_ii_water_15bar_from_water_01bar_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((0.17f64 ,) , [0.0868f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_ii_water_15bar_from_water_01bar(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate upper plastic limit for Group I.
 
@@ -1049,22 +665,6 @@ pub fn calc_ptf_lal1979_group_i_upper_plastic_limit_from_organic_carbon(
 ) -> f64 {
     -5.40f64 * organic_carbon + 31.73f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_i_upper_plastic_limit_from_organic_carbon_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((1.5f64 ,) , [23.63f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_i_upper_plastic_limit_from_organic_carbon(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate lower plastic limit for Group I.
 
 # Arguments
@@ -1092,22 +692,6 @@ pub fn calc_ptf_lal1979_group_i_lower_plastic_limit_from_organic_carbon(
 ) -> f64 {
     -4.24f64 * organic_carbon + 24.73f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_i_lower_plastic_limit_from_organic_carbon_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((1.5f64 ,) , [18.37f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_i_lower_plastic_limit_from_organic_carbon(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate plasticity index (upper minus lower plastic limit) for Group I.
 
 # Arguments
@@ -1134,22 +718,6 @@ Table IX, Group I, organic_carbon predictor, plasticity_index response."]
 pub fn calc_ptf_lal1979_group_i_plasticity_index_from_organic_carbon(organic_carbon: f64) -> f64 {
     -1.24f64 * organic_carbon + 7.42f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_i_plasticity_index_from_organic_carbon_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((1.5f64 ,) , [5.56f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_i_plasticity_index_from_organic_carbon(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate upper plastic limit for Group I.
 
 # Arguments
@@ -1175,22 +743,6 @@ Table IX, Group I, clay predictor, upper_plastic_limit response."]
 pub fn calc_ptf_lal1979_group_i_upper_plastic_limit_from_clay(clay: f64) -> f64 {
     0.46f64 * clay + 11.48f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_i_upper_plastic_limit_from_clay_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((19f64 ,) , [20.22f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_i_upper_plastic_limit_from_clay(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate lower plastic limit for Group I.
 
 # Arguments
@@ -1215,22 +767,6 @@ Table IX, Group I, clay predictor, lower_plastic_limit response."]
 #[must_use]
 pub fn calc_ptf_lal1979_group_i_lower_plastic_limit_from_clay(clay: f64) -> f64 {
     0.34f64 * clay + 9.50f64
-}
-#[cfg(test)]
-mod calc_ptf_lal1979_group_i_lower_plastic_limit_from_clay_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((19f64 ,) , [15.96f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_i_lower_plastic_limit_from_clay(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate plasticity index (upper minus lower plastic limit) for Group I.
 
@@ -1258,22 +794,6 @@ Table IX, Group I, clay predictor, plasticity_index response."]
 pub fn calc_ptf_lal1979_group_i_plasticity_index_from_clay(clay: f64) -> f64 {
     0.11f64 * clay + 2.48f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_i_plasticity_index_from_clay_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((19f64 ,) , [4.57f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_i_plasticity_index_from_clay(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate lower plastic limit for Group I.
 
 # Arguments
@@ -1298,22 +818,6 @@ Table IX, Group I, sand predictor, lower_plastic_limit response."]
 #[must_use]
 pub fn calc_ptf_lal1979_group_i_lower_plastic_limit_from_sand(sand: f64) -> f64 {
     -0.30f64 * sand + 35.50f64
-}
-#[cfg(test)]
-mod calc_ptf_lal1979_group_i_lower_plastic_limit_from_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((66f64 ,) , [15.7f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_i_lower_plastic_limit_from_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate plasticity index (upper minus lower plastic limit) for Group I.
 
@@ -1340,22 +844,6 @@ Table IX, Group I, sand predictor, plasticity_index response."]
 #[must_use]
 pub fn calc_ptf_lal1979_group_i_plasticity_index_from_sand(sand: f64) -> f64 {
     -0.10f64 * sand + 11.00f64
-}
-#[cfg(test)]
-mod calc_ptf_lal1979_group_i_plasticity_index_from_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((66f64 ,) , [4.4f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_i_plasticity_index_from_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate upper plastic limit for Group II.
 
@@ -1384,22 +872,6 @@ pub fn calc_ptf_lal1979_group_ii_upper_plastic_limit_from_organic_carbon(
 ) -> f64 {
     -3.01f64 * organic_carbon + 32.20f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_ii_upper_plastic_limit_from_organic_carbon_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((0.42f64 ,) , [30.9358f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_ii_upper_plastic_limit_from_organic_carbon(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate plasticity index (upper minus lower plastic limit) for Group II.
 
 # Arguments
@@ -1426,22 +898,6 @@ Table IX, Group II, organic_carbon predictor, plasticity_index response."]
 pub fn calc_ptf_lal1979_group_ii_plasticity_index_from_organic_carbon(organic_carbon: f64) -> f64 {
     -3.22f64 * organic_carbon + 12.70f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_ii_plasticity_index_from_organic_carbon_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((0.42f64 ,) , [11.3476f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_ii_plasticity_index_from_organic_carbon(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate upper plastic limit for Group II.
 
 # Arguments
@@ -1466,22 +922,6 @@ Table IX, Group II, clay predictor, upper_plastic_limit response."]
 #[must_use]
 pub fn calc_ptf_lal1979_group_ii_upper_plastic_limit_from_clay(clay: f64) -> f64 {
     0.16f64 * clay + 24.59f64
-}
-#[cfg(test)]
-mod calc_ptf_lal1979_group_ii_upper_plastic_limit_from_clay_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((38f64 ,) , [30.67f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_ii_upper_plastic_limit_from_clay(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate lower plastic limit for Group II.
 
@@ -1508,22 +948,6 @@ Table IX, Group II, clay predictor, lower_plastic_limit response."]
 pub fn calc_ptf_lal1979_group_ii_lower_plastic_limit_from_clay(clay: f64) -> f64 {
     0.14f64 * clay + 14.64f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_ii_lower_plastic_limit_from_clay_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((38f64 ,) , [19.96f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_ii_lower_plastic_limit_from_clay(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate upper plastic limit for Group II.
 
 # Arguments
@@ -1548,22 +972,6 @@ Table IX, Group II, sand predictor, upper_plastic_limit response."]
 #[must_use]
 pub fn calc_ptf_lal1979_group_ii_upper_plastic_limit_from_sand(sand: f64) -> f64 {
     -0.17f64 * sand + 40.41f64
-}
-#[cfg(test)]
-mod calc_ptf_lal1979_group_ii_upper_plastic_limit_from_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((57f64 ,) , [30.72f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_ii_upper_plastic_limit_from_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate lower plastic limit for Group II.
 
@@ -1590,22 +998,6 @@ Table IX, Group II, sand predictor, lower_plastic_limit response."]
 pub fn calc_ptf_lal1979_group_ii_lower_plastic_limit_from_sand(sand: f64) -> f64 {
     -0.17f64 * sand + 29.88f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_ii_lower_plastic_limit_from_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((57f64 ,) , [20.19f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_ii_lower_plastic_limit_from_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate upper plastic limit for Group II.
 
 # Arguments
@@ -1630,22 +1022,6 @@ Table IX, Group II, silt predictor, upper_plastic_limit response."]
 #[must_use]
 pub fn calc_ptf_lal1979_group_ii_upper_plastic_limit_from_silt(silt: f64) -> f64 {
     0.35f64 * silt + 28.24f64
-}
-#[cfg(test)]
-mod calc_ptf_lal1979_group_ii_upper_plastic_limit_from_silt_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((5f64 ,) , [29.99f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_ii_upper_plastic_limit_from_silt(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate lower plastic limit for Group II.
 
@@ -1672,22 +1048,6 @@ Table IX, Group II, silt predictor, lower_plastic_limit response."]
 pub fn calc_ptf_lal1979_group_ii_lower_plastic_limit_from_silt(silt: f64) -> f64 {
     0.67f64 * silt + 16.16f64
 }
-#[cfg(test)]
-mod calc_ptf_lal1979_group_ii_lower_plastic_limit_from_silt_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((5f64 ,) , [19.51f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_ii_lower_plastic_limit_from_silt(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate plasticity index (upper minus lower plastic limit) for Group II.
 
 # Arguments
@@ -1713,20 +1073,4 @@ Table IX, Group II, silt predictor, plasticity_index response."]
 #[must_use]
 pub fn calc_ptf_lal1979_group_ii_plasticity_index_from_silt(silt: f64) -> f64 {
     -0.32f64 * silt + 12.08f64
-}
-#[cfg(test)]
-mod calc_ptf_lal1979_group_ii_plasticity_index_from_silt_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_mean ((5f64 ,) , [10.48f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_lal1979_group_ii_plasticity_index_from_silt(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
 }

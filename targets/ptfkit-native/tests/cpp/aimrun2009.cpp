@@ -3,31 +3,20 @@
 import ptfkit.aimrun2009;
 
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 
-int main() {
-    {
-        const auto result = ptfkit::aimrun2009::calc_ptf_aimrun2009(43.88, 0.94, 12.07, 0.01);
-        assert_close(result, 0.00000007358406556179513, 0.0000000001, 0.01,
-                     "saturated_hydraulic_conductivity", "meter_per_second", "registry",
-                     "mean_topsoil_layer");
-    }
-    {
-        const auto result = ptfkit::aimrun2009::calc_ptf_aimrun2009(50.21, 1.19, 8.55, 0.007);
-        assert_close(result, 0.0000000307872446717209, 0.0000000001, 0.01,
-                     "saturated_hydraulic_conductivity", "meter_per_second", "registry",
-                     "mean_hardpan_layer");
-    }
-    {
-        const auto result = ptfkit::aimrun2009::calc_ptf_aimrun2009(58.81, 1.13, 5.12, 0.005);
-        assert_close(result, 0.000000023343051908963327, 0.0000000001, 0.01,
-                     "saturated_hydraulic_conductivity", "meter_per_second", "registry",
-                     "mean_subsoil_layer");
-    }
-    {
-        const auto result = ptfkit::aimrun2009::calc_ptf_aimrun2009(47.5, 1.08, 1.43, 0.008);
-        assert_close(result, 0.00000003831168764444974, 0.0000000001, 0.01,
-                     "saturated_hydraulic_conductivity", "meter_per_second", "registry",
-                     "min_organic_matter");
-    }
-    return 0;
+static int test_calc_ptf_aimrun2009(ptfkit_test_case sample) {
+    const auto result = ptfkit::aimrun2009::calc_ptf_aimrun2009(
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "bulk_density"),
+        ptfkit_test_case_input(sample, "organic_matter"), ptfkit_test_case_input(sample, "gmd"));
+
+    return check_expected(sample, "k_sat", result,
+                          SATURATED_HYDRAULIC_CONDUCTIVITY_METER_PER_SECOND);
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("aimrun2009.yaml", calc_ptf_aimrun2009, NULL);
+    return ptfkit_test_cases_finish();
 }

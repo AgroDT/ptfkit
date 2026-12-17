@@ -42,22 +42,6 @@ Reproduced in Section 4.2 for comparison with the new Spanish-soil PTFs."]
 pub fn calc_ptf_ferrerjulia2004_campbell_shiozawa(sand: f64, clay: f64) -> f64 {
     54.0f64 * (-0.07f64 * sand - 0.167f64 * clay).exp()
 }
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_campbell_shiozawa_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 ,) , [0.025071690110308933f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_campbell_shiozawa(inputs.0, inputs.1);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Evaluate the Saxton et al. saturated-conductivity PTF.
 
 # Arguments
@@ -91,22 +75,6 @@ pub fn calc_ptf_ferrerjulia2004_saxton(sand: f64, clay: f64) -> f64 {
                 / (0.33f64 - 0.000751f64 * sand + 0.176f64 * clay.log10()))
         .exp()
 }
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_saxton_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 ,) , [0.00022673430784327228f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_saxton(inputs.0, inputs.1);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Evaluate the Dane and Puckett saturated-conductivity PTF.
 
 # Arguments
@@ -130,22 +98,6 @@ Reproduced in Section 4.2 for comparison with the new Spanish-soil PTFs."]
 pub fn calc_ptf_ferrerjulia2004_dane_puckett(clay: f64) -> f64 {
     303.84f64 * (-0.144f64 * clay).exp()
 }
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_dane_puckett_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((25f64 ,) , [8.302039828385373f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_dane_puckett(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Evaluate the Puckett et al. saturated-conductivity PTF.
 
 # Arguments
@@ -168,22 +120,6 @@ Reproduced in Section 4.2 for comparison with the new Spanish-soil PTFs."]
 #[must_use]
 pub fn calc_ptf_ferrerjulia2004_puckett(clay: f64) -> f64 {
     156.96f64 * (-0.1975f64 * clay).exp()
-}
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_puckett_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((25f64 ,) , [1.1257967371765654f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_puckett(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Evaluate the Cosby et al. saturated-conductivity PTF.
 
@@ -209,22 +145,6 @@ Reproduced in Section 4.2 for comparison with the new Spanish-soil PTFs."]
 pub fn calc_ptf_ferrerjulia2004_cosby(sand: f64, clay: f64) -> f64 {
     25.4f64 + 10.0f64.powf(-0.6f64 + 0.012f64 * sand - 0.0064f64 * clay)
 }
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_cosby_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 ,) , [26.091830970918934f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_cosby(inputs.0, inputs.1);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated conductivity for Humic Acrisol from sand content.
 
 # Arguments
@@ -247,22 +167,6 @@ Table 3; R^2 = 0.723."]
 #[must_use]
 pub fn calc_ptf_ferrerjulia2004_humic_acrisol_sand(sand: f64) -> f64 {
     1.5162f64 * (0.0452f64 * sand).exp()
-}
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_humic_acrisol_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [14.529879794648146f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_humic_acrisol_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Estimate saturated conductivity for Humic Acrisol from texture and organic matter.
 
@@ -293,24 +197,6 @@ pub fn calc_ptf_ferrerjulia2004_humic_acrisol_texture_organic_matter(
 ) -> f64 {
     16.019f64 + 0.345f64 * sand - 0.548f64 * clay - 0.00221f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_humic_acrisol_texture_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [19.563475f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_humic_acrisol_texture_organic_matter(
-            inputs.0, inputs.1, inputs.2,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated conductivity for Calcic Cambisol from sand content.
 
 # Arguments
@@ -333,22 +219,6 @@ Table 3; R^2 = 0.521."]
 #[must_use]
 pub fn calc_ptf_ferrerjulia2004_calcic_cambisol_sand(sand: f64) -> f64 {
     1.043f64 * (0.0452f64 * sand).exp()
-}
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_calcic_cambisol_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [9.995162000935244f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_calcic_cambisol_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Estimate saturated conductivity for Calcic Cambisol from texture and organic matter.
 
@@ -379,24 +249,6 @@ pub fn calc_ptf_ferrerjulia2004_calcic_cambisol_texture_organic_matter(
 ) -> f64 {
     -7.878f64 + 0.51f64 * sand - 0.00183f64 * clay - 0.424f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_calcic_cambisol_texture_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [16.51625f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_calcic_cambisol_texture_organic_matter(
-            inputs.0, inputs.1, inputs.2,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated conductivity for Dystric Cambisol from sand content.
 
 # Arguments
@@ -419,22 +271,6 @@ Table 3; R^2 = 0.750."]
 #[must_use]
 pub fn calc_ptf_ferrerjulia2004_dystric_cambisol_sand(sand: f64) -> f64 {
     1.3182f64 * (0.0464f64 * sand).exp()
-}
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_dystric_cambisol_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [13.413573870265868f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_dystric_cambisol_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Estimate saturated conductivity for Dystric Cambisol from texture and organic matter.
 
@@ -465,24 +301,6 @@ pub fn calc_ptf_ferrerjulia2004_dystric_cambisol_texture_organic_matter(
 ) -> f64 {
     -5.125f64 + 0.631f64 * sand - 0.165f64 * clay - 0.604f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_dystric_cambisol_texture_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [20.79f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_dystric_cambisol_texture_organic_matter(
-            inputs.0, inputs.1, inputs.2,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated conductivity for Eutric Cambisol from sand content.
 
 # Arguments
@@ -505,22 +323,6 @@ Table 3; R^2 = 0.734."]
 #[must_use]
 pub fn calc_ptf_ferrerjulia2004_eutric_cambisol_sand(sand: f64) -> f64 {
     0.9356f64 * (0.0503f64 * sand).exp()
-}
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_eutric_cambisol_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [11.570199173737363f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_eutric_cambisol_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Estimate saturated conductivity for Eutric Cambisol from texture and organic matter.
 
@@ -551,24 +353,6 @@ pub fn calc_ptf_ferrerjulia2004_eutric_cambisol_texture_organic_matter(
 ) -> f64 {
     -0.399f64 + 0.541f64 * sand - 0.243f64 * clay - 0.421f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_eutric_cambisol_texture_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [19.5235f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_eutric_cambisol_texture_organic_matter(
-            inputs.0, inputs.1, inputs.2,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated conductivity for Gleyic Cambisol from sand content.
 
 # Arguments
@@ -591,22 +375,6 @@ Table 3; R^2 = 0.807."]
 #[must_use]
 pub fn calc_ptf_ferrerjulia2004_gleyic_cambisol_sand(sand: f64) -> f64 {
     0.2336f64 * (0.0667f64 * sand).exp()
-}
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_gleyic_cambisol_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [6.559110321079926f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_gleyic_cambisol_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Estimate saturated conductivity for Gleyic Cambisol from texture and organic matter.
 
@@ -637,24 +405,6 @@ pub fn calc_ptf_ferrerjulia2004_gleyic_cambisol_texture_organic_matter(
 ) -> f64 {
     -12.986f64 + 0.638f64 * sand - 0.244f64 * clay - 0.52f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_gleyic_cambisol_texture_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [11.514f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_gleyic_cambisol_texture_organic_matter(
-            inputs.0, inputs.1, inputs.2,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated conductivity for Humic Cambisol from sand content.
 
 # Arguments
@@ -677,22 +427,6 @@ Table 3; R^2 = 0.592."]
 #[must_use]
 pub fn calc_ptf_ferrerjulia2004_humic_cambisol_sand(sand: f64) -> f64 {
     2.1622f64 * (0.0371f64 * sand).exp()
-}
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_humic_cambisol_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [13.820129957492508f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_humic_cambisol_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Estimate saturated conductivity for Humic Cambisol from texture and organic matter.
 
@@ -723,24 +457,6 @@ pub fn calc_ptf_ferrerjulia2004_humic_cambisol_texture_organic_matter(
 ) -> f64 {
     6.4429f64 + 0.475f64 * sand - 0.331f64 * clay - 0.406f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_humic_cambisol_texture_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [20.9029f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_humic_cambisol_texture_organic_matter(
-            inputs.0, inputs.1, inputs.2,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated conductivity for Calcaric Fluvisol from sand content.
 
 # Arguments
@@ -763,22 +479,6 @@ Table 3; R^2 = 0.772."]
 #[must_use]
 pub fn calc_ptf_ferrerjulia2004_calcaric_fluvisol_sand(sand: f64) -> f64 {
     0.814f64 * (0.052f64 * sand).exp()
-}
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_calcaric_fluvisol_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [10.959482760491376f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_calcaric_fluvisol_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Estimate saturated conductivity for Calcaric Fluvisol from texture and organic matter.
 
@@ -809,24 +509,6 @@ pub fn calc_ptf_ferrerjulia2004_calcaric_fluvisol_texture_organic_matter(
 ) -> f64 {
     -15.779f64 + 0.657f64 * sand - 0.134f64 * clay - 0.248f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_calcaric_fluvisol_texture_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [13.101f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_calcaric_fluvisol_texture_organic_matter(
-            inputs.0, inputs.1, inputs.2,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated conductivity for Calcic Luvisol from sand content.
 
 # Arguments
@@ -853,22 +535,6 @@ The paper reports weak fit and suggests missing clay-mineralogy information."]
 #[must_use]
 pub fn calc_ptf_ferrerjulia2004_calcic_luvisol_sand(sand: f64) -> f64 {
     0.671f64 * (0.0467f64 * sand).exp()
-}
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_calcic_luvisol_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [6.931067612606957f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_calcic_luvisol_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Estimate saturated conductivity for Calcic Luvisol from texture and organic matter.
 
@@ -903,24 +569,6 @@ pub fn calc_ptf_ferrerjulia2004_calcic_luvisol_texture_organic_matter(
 ) -> f64 {
     5.379f64 + 0.138f64 * sand - 0.131f64 * clay - 0.02832f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_calcic_luvisol_texture_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [8.9332f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_calcic_luvisol_texture_organic_matter(
-            inputs.0, inputs.1, inputs.2,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated conductivity for Chromic Luvisol from sand content.
 
 # Arguments
@@ -943,22 +591,6 @@ Table 3; R^2 = 0.534."]
 #[must_use]
 pub fn calc_ptf_ferrerjulia2004_chromic_luvisol_sand(sand: f64) -> f64 {
     0.898f64 * (0.0494f64 * sand).exp()
-}
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_chromic_luvisol_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [10.61655727277843f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_chromic_luvisol_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Estimate saturated conductivity for Chromic Luvisol from texture and organic matter.
 
@@ -989,24 +621,6 @@ pub fn calc_ptf_ferrerjulia2004_chromic_luvisol_texture_organic_matter(
 ) -> f64 {
     -10.171f64 + 0.576f64 * sand - 0.0075f64 * clay - 0.518f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_chromic_luvisol_texture_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [17.1465f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_chromic_luvisol_texture_organic_matter(
-            inputs.0, inputs.1, inputs.2,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated conductivity for Gleyic Luvisol from sand content.
 
 # Arguments
@@ -1029,22 +643,6 @@ Table 3; R^2 = 0.876."]
 #[must_use]
 pub fn calc_ptf_ferrerjulia2004_gleyic_luvisol_sand(sand: f64) -> f64 {
     0.5395f64 * (0.0514f64 * sand).exp()
-}
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_gleyic_luvisol_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [7.049012285884197f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_gleyic_luvisol_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Estimate saturated conductivity for Gleyic Luvisol from texture and organic matter.
 
@@ -1075,24 +673,6 @@ pub fn calc_ptf_ferrerjulia2004_gleyic_luvisol_texture_organic_matter(
 ) -> f64 {
     10.28f64 + 0.449f64 * sand - 0.507f64 * clay - 0.202f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_gleyic_luvisol_texture_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [19.55f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_gleyic_luvisol_texture_organic_matter(
-            inputs.0, inputs.1, inputs.2,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated conductivity for Orthic Luvisol from sand content.
 
 # Arguments
@@ -1115,22 +695,6 @@ Table 3; R^2 = 0.676."]
 #[must_use]
 pub fn calc_ptf_ferrerjulia2004_orthic_luvisol_sand(sand: f64) -> f64 {
     1.3958f64 * (0.0431f64 * sand).exp()
-}
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_orthic_luvisol_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [12.04280911180458f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_orthic_luvisol_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Estimate saturated conductivity for Orthic Luvisol from texture and organic matter.
 
@@ -1161,24 +725,6 @@ pub fn calc_ptf_ferrerjulia2004_orthic_luvisol_texture_organic_matter(
 ) -> f64 {
     4.829f64 + 0.499f64 * sand - 0.332f64 * clay - 0.0299f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_orthic_luvisol_texture_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [21.40425f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_orthic_luvisol_texture_organic_matter(
-            inputs.0, inputs.1, inputs.2,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated conductivity for Ranker from sand content.
 
 # Arguments
@@ -1201,22 +747,6 @@ Table 3; R^2 = 0.726."]
 #[must_use]
 pub fn calc_ptf_ferrerjulia2004_ranker_sand(sand: f64) -> f64 {
     0.9847f64 * (0.0507f64 * sand).exp()
-}
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_ranker_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [12.423399456061938f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_ranker_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Estimate saturated conductivity for Ranker from texture and organic matter.
 
@@ -1247,23 +777,6 @@ pub fn calc_ptf_ferrerjulia2004_ranker_texture_organic_matter(
 ) -> f64 {
     -8.621f64 + 0.682f64 * sand - 0.0771f64 * clay - 0.44f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_ranker_texture_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [22.4515f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result =
-            calc_ptf_ferrerjulia2004_ranker_texture_organic_matter(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated conductivity for Calcaric Regosol from sand content.
 
 # Arguments
@@ -1286,22 +799,6 @@ Table 3; R^2 = 0.655."]
 #[must_use]
 pub fn calc_ptf_ferrerjulia2004_calcaric_regosol_sand(sand: f64) -> f64 {
     0.8931f64 * (0.0524f64 * sand).exp()
-}
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_calcaric_regosol_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [12.267374733833096f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_calcaric_regosol_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Estimate saturated conductivity for Calcaric Regosol from texture and organic matter.
 
@@ -1332,24 +829,6 @@ pub fn calc_ptf_ferrerjulia2004_calcaric_regosol_texture_organic_matter(
 ) -> f64 {
     1.522f64 + 0.537f64 * sand - 0.284f64 * clay - 0.296f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_calcaric_regosol_texture_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [20.532f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_calcaric_regosol_texture_organic_matter(
-            inputs.0, inputs.1, inputs.2,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated conductivity for Dystric Regosol from sand content.
 
 # Arguments
@@ -1372,22 +851,6 @@ Table 3; R^2 = 0.834."]
 #[must_use]
 pub fn calc_ptf_ferrerjulia2004_dystric_regosol_sand(sand: f64) -> f64 {
     1.096f64 * (0.048f64 * sand).exp()
-}
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_dystric_regosol_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [12.081401313183196f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_dystric_regosol_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Estimate saturated conductivity for Dystric Regosol from texture and organic matter.
 
@@ -1418,24 +881,6 @@ pub fn calc_ptf_ferrerjulia2004_dystric_regosol_texture_organic_matter(
 ) -> f64 {
     -0.784f64 + 0.596f64 * sand - 0.431f64 * clay - 0.443f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_dystric_regosol_texture_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [17.1335f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_dystric_regosol_texture_organic_matter(
-            inputs.0, inputs.1, inputs.2,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated conductivity for Eutric Regosol from sand content.
 
 # Arguments
@@ -1458,22 +903,6 @@ Table 3; R^2 = 0.824."]
 #[must_use]
 pub fn calc_ptf_ferrerjulia2004_eutric_regosol_sand(sand: f64) -> f64 {
     1.0005f64 * (0.0523f64 * sand).exp()
-}
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_eutric_regosol_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [13.674049986082728f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_eutric_regosol_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Estimate saturated conductivity for Eutric Regosol from texture and organic matter.
 
@@ -1504,24 +933,6 @@ pub fn calc_ptf_ferrerjulia2004_eutric_regosol_texture_organic_matter(
 ) -> f64 {
     -5.5f64 + 0.647f64 * sand - 0.00325f64 * clay - 1.082f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_eutric_regosol_texture_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [24.06375f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_eutric_regosol_texture_organic_matter(
-            inputs.0, inputs.1, inputs.2,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated conductivity for Rendzina from sand content.
 
 # Arguments
@@ -1550,22 +961,6 @@ values."]
 #[must_use]
 pub fn calc_ptf_ferrerjulia2004_rendzina_sand(sand: f64) -> f64 {
     2.4645f64 * (0.0325f64 * sand).exp()
-}
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_rendzina_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [12.515763717130312f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_rendzina_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Estimate saturated conductivity for Rendzina from texture and organic matter.
 
@@ -1600,23 +995,6 @@ pub fn calc_ptf_ferrerjulia2004_rendzina_texture_organic_matter(
 ) -> f64 {
     23.288f64 + 0.175f64 * sand - 0.602f64 * clay - 0.279f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_rendzina_texture_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [16.2905f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result =
-            calc_ptf_ferrerjulia2004_rendzina_texture_organic_matter(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated conductivity for Gleyic Solonchak from sand content.
 
 # Arguments
@@ -1643,22 +1021,6 @@ The source gives inconsistent R^2 values for this regression."]
 #[must_use]
 pub fn calc_ptf_ferrerjulia2004_gleyic_solonchak_sand(sand: f64) -> f64 {
     0.7602f64 * (0.0372f64 * sand).exp()
-}
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_gleyic_solonchak_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [4.883324693640427f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_gleyic_solonchak_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Estimate saturated conductivity for Gleyic Solonchak from texture and organic matter.
 
@@ -1695,24 +1057,6 @@ pub fn calc_ptf_ferrerjulia2004_gleyic_solonchak_texture_organic_matter(
 ) -> f64 {
     -0.90917f64 + 0.328f64 * sand - 0.173f64 * clay - 0.252f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_gleyic_solonchak_texture_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [10.53583f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_gleyic_solonchak_texture_organic_matter(
-            inputs.0, inputs.1, inputs.2,
-        );
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated conductivity for Spanish soils from sand content.
 
 # Arguments
@@ -1740,22 +1084,6 @@ data."]
 #[must_use]
 pub fn calc_ptf_ferrerjulia2004_general_sand(sand: f64) -> f64 {
     0.920f64 * (0.0491f64 * sand).exp()
-}
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_general_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 ,) , [10.714718864969111f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ferrerjulia2004_general_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Estimate saturated conductivity for Spanish soils from texture and organic matter.
 
@@ -1790,21 +1118,4 @@ pub fn calc_ptf_ferrerjulia2004_general_texture_organic_matter(
     organic_matter: f64,
 ) -> f64 {
     -4.994f64 + 0.56728f64 * sand - 0.131f64 * clay - 0.0127f64 * organic_matter
-}
-#[cfg(test)]
-mod calc_ptf_ferrerjulia2004_general_texture_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_reviewer_reference_vector ((50f64 , 25f64 , 2.5f64 ,) , [20.06325f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result =
-            calc_ptf_ferrerjulia2004_general_texture_organic_matter(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }

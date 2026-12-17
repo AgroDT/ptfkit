@@ -19,8 +19,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Gravimetric moisture retention at saturation", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/clay"}]
     outputs: {"type": "scalar", "name": "water_0bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at saturation expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 19}, "expected": {"water_0bar": 0.365}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table IV, Group I, clay predictor, water_0bar response."], "warnings": []}
     implementation:
@@ -33,8 +31,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Gravimetric moisture retention at saturation", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/sand"}]
     outputs: {"type": "scalar", "name": "water_0bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at saturation expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 66}, "expected": {"water_0bar": 0.381}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table IV, Group I, sand predictor, water_0bar response."], "warnings": []}
     implementation:
@@ -47,8 +43,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Gravimetric moisture retention at saturation", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/clay"}]
     outputs: {"type": "scalar", "name": "water_0bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at saturation expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 38}, "expected": {"water_0bar": 0.448}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table IV, Group II, clay predictor, water_0bar response."], "warnings": []}
     implementation:
@@ -61,8 +55,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Gravimetric moisture retention at saturation", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/sand"}]
     outputs: {"type": "scalar", "name": "water_0bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at saturation expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 57}, "expected": {"water_0bar": 0.417}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table IV, Group II, sand predictor, water_0bar response."], "warnings": []}
     implementation:
@@ -75,8 +67,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Gravimetric moisture retention at 0.1 bar suction", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/clay"}]
     outputs: {"type": "scalar", "name": "water_01bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at 0.1 bar suction expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 19}, "expected": {"water_01bar": 0.159}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table V, Group I, clay predictor, water_01bar response."], "warnings": []}
     implementation:
@@ -89,8 +79,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Gravimetric moisture retention at 0.3 bar suction", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/clay"}]
     outputs: {"type": "scalar", "name": "water_03bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at 0.3 bar suction expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 19}, "expected": {"water_03bar": 0.141}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table V, Group I, clay predictor, water_03bar response."], "warnings": []}
     implementation:
@@ -103,8 +91,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Gravimetric moisture retention at 0.1 bar suction", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/sand"}]
     outputs: {"type": "scalar", "name": "water_01bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at 0.1 bar suction expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 66}, "expected": {"water_01bar": 0.166}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table V, Group I, sand predictor, water_01bar response."], "warnings": []}
     implementation:
@@ -117,8 +103,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Gravimetric moisture retention at 0.3 bar suction", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/sand"}]
     outputs: {"type": "scalar", "name": "water_03bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at 0.3 bar suction expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 66}, "expected": {"water_03bar": 0.136}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table V, Group I, sand predictor, water_03bar response."], "warnings": []}
     implementation:
@@ -131,8 +115,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Gravimetric moisture retention at 0.1 bar suction", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/clay"}]
     outputs: {"type": "scalar", "name": "water_01bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at 0.1 bar suction expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 38}, "expected": {"water_01bar": 0.194}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table V, Group II, clay predictor, water_01bar response."], "warnings": []}
     implementation:
@@ -145,8 +127,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Gravimetric moisture retention at 0.3 bar suction", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/clay"}]
     outputs: {"type": "scalar", "name": "water_03bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at 0.3 bar suction expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 38}, "expected": {"water_03bar": 0.161}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table V, Group II, clay predictor, water_03bar response."], "warnings": []}
     implementation:
@@ -159,8 +139,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Gravimetric moisture retention at 0.1 bar suction", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/sand"}]
     outputs: {"type": "scalar", "name": "water_01bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at 0.1 bar suction expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 57}, "expected": {"water_01bar": 0.2065}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table V, Group II, sand predictor, water_01bar response."], "warnings": []}
     implementation:
@@ -173,8 +151,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Gravimetric moisture retention at 0.3 bar suction", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/sand"}]
     outputs: {"type": "scalar", "name": "water_03bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at 0.3 bar suction expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 57}, "expected": {"water_03bar": 0.178}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table V, Group II, sand predictor, water_03bar response."], "warnings": []}
     implementation:
@@ -187,8 +163,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Gravimetric moisture retention at 15 bar suction", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/clay"}]
     outputs: {"type": "scalar", "name": "water_15bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at 15 bar suction expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 19}, "expected": {"water_15bar": 0.063}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table VI, Group I, clay predictor, water_15bar response."], "warnings": []}
     implementation:
@@ -201,8 +175,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Gravimetric moisture retention at 15 bar suction", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/sand"}]
     outputs: {"type": "scalar", "name": "water_15bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at 15 bar suction expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 66}, "expected": {"water_15bar": 0.049}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table VI, Group I, sand predictor, water_15bar response."], "warnings": []}
     implementation:
@@ -215,8 +187,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Gravimetric moisture retention at 15 bar suction", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/silt"}]
     outputs: {"type": "scalar", "name": "water_15bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at 15 bar suction expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"silt": 15}, "expected": {"water_15bar": 0.128}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table VI, Group I, silt predictor, water_15bar response."], "warnings": []}
     implementation:
@@ -229,8 +199,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Gravimetric moisture retention at 15 bar suction", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/clay"}]
     outputs: {"type": "scalar", "name": "water_15bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at 15 bar suction expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 38}, "expected": {"water_15bar": 0.1086}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table VI, Group II, clay predictor, water_15bar response."], "warnings": []}
     implementation:
@@ -243,8 +211,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Gravimetric moisture retention at 15 bar suction", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/sand"}]
     outputs: {"type": "scalar", "name": "water_15bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at 15 bar suction expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 57}, "expected": {"water_15bar": 0.1472}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table VI, Group II, sand predictor, water_15bar response."], "warnings": []}
     implementation:
@@ -257,8 +223,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Gravimetric moisture equivalent measured at 1000 times gravity", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/clay"}]
     outputs: {"type": "scalar", "name": "moisture_equivalent", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture equivalent measured at 1000 times gravity expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 19}, "expected": {"moisture_equivalent": 0.128}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table VII, Group I, clay predictor, moisture_equivalent response."], "warnings": []}
     implementation:
@@ -271,8 +235,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Gravimetric moisture equivalent measured at 1000 times gravity", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/sand"}]
     outputs: {"type": "scalar", "name": "moisture_equivalent", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture equivalent measured at 1000 times gravity expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 66}, "expected": {"moisture_equivalent": 0.141}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table VII, Group I, sand predictor, moisture_equivalent response."], "warnings": []}
     implementation:
@@ -285,8 +247,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Gravimetric moisture equivalent measured at 1000 times gravity", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/clay"}]
     outputs: {"type": "scalar", "name": "moisture_equivalent", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture equivalent measured at 1000 times gravity expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 38}, "expected": {"moisture_equivalent": 0.152}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table VII, Group II, clay predictor, moisture_equivalent response."], "warnings": []}
     implementation:
@@ -299,8 +259,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Gravimetric moisture equivalent measured at 1000 times gravity", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/sand"}]
     outputs: {"type": "scalar", "name": "moisture_equivalent", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture equivalent measured at 1000 times gravity expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 57}, "expected": {"moisture_equivalent": 0.17}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table VII, Group II, sand predictor, moisture_equivalent response."], "warnings": []}
     implementation:
@@ -313,8 +271,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Gravimetric moisture equivalent measured at 1000 times gravity", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/silt"}]
     outputs: {"type": "scalar", "name": "moisture_equivalent", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture equivalent measured at 1000 times gravity expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"silt": 5}, "expected": {"moisture_equivalent": 0.15}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table VII, Group II, silt predictor, moisture_equivalent response."], "warnings": []}
     implementation:
@@ -390,8 +346,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Gravimetric moisture retention at 0.3 bar suction", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/water_01bar"}]
     outputs: {"type": "scalar", "name": "water_03bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at 0.3 bar suction expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"water_01bar": 0.17}, "expected": {"water_03bar": 0.1322}, "rationale": "Table III Group II surface-horizon mean at 0.1 bar suction. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table VIII, Group II, water_01bar predictor, water_03bar response."], "warnings": []}
     implementation:
@@ -404,8 +358,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Gravimetric moisture retention at 15 bar suction", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/water_01bar"}]
     outputs: {"type": "scalar", "name": "water_15bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at 15 bar suction expressed per unit dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"water_01bar": 0.17}, "expected": {"water_15bar": 0.0868}, "rationale": "Table III Group II surface-horizon mean at 0.1 bar suction. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table VIII, Group II, water_01bar predictor, water_15bar response."], "warnings": []}
     implementation:
@@ -418,8 +370,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Upper plastic limit", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/organic_carbon"}]
     outputs: {"type": "scalar", "name": "upper_plastic_limit", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_percent", "reported_unit": "%", "domain": null, "description": "Upper plastic limit expressed as percentage of oven-dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"organic_carbon": 1.5}, "expected": {"upper_plastic_limit": 23.63}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table IX, Group I, organic_carbon predictor, upper_plastic_limit response."], "warnings": []}
     implementation:
@@ -432,8 +382,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Lower plastic limit", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/organic_carbon"}]
     outputs: {"type": "scalar", "name": "lower_plastic_limit", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_percent", "reported_unit": "%", "domain": null, "description": "Lower plastic limit expressed as percentage of oven-dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"organic_carbon": 1.5}, "expected": {"lower_plastic_limit": 18.37}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table IX, Group I, organic_carbon predictor, lower_plastic_limit response."], "warnings": []}
     implementation:
@@ -446,8 +394,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Plasticity index (upper minus lower plastic limit)", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/organic_carbon"}]
     outputs: {"type": "scalar", "name": "plasticity_index", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_percent", "reported_unit": "%", "domain": null, "description": "Plasticity index (upper minus lower plastic limit) expressed as percentage of oven-dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"organic_carbon": 1.5}, "expected": {"plasticity_index": 5.56}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table IX, Group I, organic_carbon predictor, plasticity_index response."], "warnings": []}
     implementation:
@@ -460,8 +406,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Upper plastic limit", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/clay"}]
     outputs: {"type": "scalar", "name": "upper_plastic_limit", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_percent", "reported_unit": "%", "domain": null, "description": "Upper plastic limit expressed as percentage of oven-dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 19}, "expected": {"upper_plastic_limit": 20.22}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table IX, Group I, clay predictor, upper_plastic_limit response."], "warnings": []}
     implementation:
@@ -474,8 +418,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Lower plastic limit", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/clay"}]
     outputs: {"type": "scalar", "name": "lower_plastic_limit", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_percent", "reported_unit": "%", "domain": null, "description": "Lower plastic limit expressed as percentage of oven-dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 19}, "expected": {"lower_plastic_limit": 15.96}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table IX, Group I, clay predictor, lower_plastic_limit response."], "warnings": []}
     implementation:
@@ -488,8 +430,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Plasticity index (upper minus lower plastic limit)", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/clay"}]
     outputs: {"type": "scalar", "name": "plasticity_index", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_percent", "reported_unit": "%", "domain": null, "description": "Plasticity index (upper minus lower plastic limit) expressed as percentage of oven-dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 19}, "expected": {"plasticity_index": 4.57}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table IX, Group I, clay predictor, plasticity_index response."], "warnings": []}
     implementation:
@@ -511,8 +451,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Lower plastic limit", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/sand"}]
     outputs: {"type": "scalar", "name": "lower_plastic_limit", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_percent", "reported_unit": "%", "domain": null, "description": "Lower plastic limit expressed as percentage of oven-dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 66}, "expected": {"lower_plastic_limit": 15.7}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table IX, Group I, sand predictor, lower_plastic_limit response."], "warnings": []}
     implementation:
@@ -525,8 +463,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Plasticity index (upper minus lower plastic limit)", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/sand"}]
     outputs: {"type": "scalar", "name": "plasticity_index", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_percent", "reported_unit": "%", "domain": null, "description": "Plasticity index (upper minus lower plastic limit) expressed as percentage of oven-dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 66}, "expected": {"plasticity_index": 4.4}, "rationale": "Table II surface horizon mean for Group I; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table IX, Group I, sand predictor, plasticity_index response."], "warnings": []}
     implementation:
@@ -539,8 +475,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Upper plastic limit", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/organic_carbon"}]
     outputs: {"type": "scalar", "name": "upper_plastic_limit", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_percent", "reported_unit": "%", "domain": null, "description": "Upper plastic limit expressed as percentage of oven-dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"organic_carbon": 0.42}, "expected": {"upper_plastic_limit": 30.9358}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table IX, Group II, organic_carbon predictor, upper_plastic_limit response."], "warnings": []}
     implementation:
@@ -553,8 +487,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Plasticity index (upper minus lower plastic limit)", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/organic_carbon"}]
     outputs: {"type": "scalar", "name": "plasticity_index", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_percent", "reported_unit": "%", "domain": null, "description": "Plasticity index (upper minus lower plastic limit) expressed as percentage of oven-dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"organic_carbon": 0.42}, "expected": {"plasticity_index": 11.3476}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table IX, Group II, organic_carbon predictor, plasticity_index response."], "warnings": []}
     implementation:
@@ -567,8 +499,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Upper plastic limit", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/clay"}]
     outputs: {"type": "scalar", "name": "upper_plastic_limit", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_percent", "reported_unit": "%", "domain": null, "description": "Upper plastic limit expressed as percentage of oven-dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 38}, "expected": {"upper_plastic_limit": 30.67}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table IX, Group II, clay predictor, upper_plastic_limit response."], "warnings": []}
     implementation:
@@ -581,8 +511,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Lower plastic limit", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/clay"}]
     outputs: {"type": "scalar", "name": "lower_plastic_limit", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_percent", "reported_unit": "%", "domain": null, "description": "Lower plastic limit expressed as percentage of oven-dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"clay": 38}, "expected": {"lower_plastic_limit": 19.96}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table IX, Group II, clay predictor, lower_plastic_limit response."], "warnings": []}
     implementation:
@@ -595,8 +523,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Upper plastic limit", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/sand"}]
     outputs: {"type": "scalar", "name": "upper_plastic_limit", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_percent", "reported_unit": "%", "domain": null, "description": "Upper plastic limit expressed as percentage of oven-dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 57}, "expected": {"upper_plastic_limit": 30.72}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table IX, Group II, sand predictor, upper_plastic_limit response."], "warnings": []}
     implementation:
@@ -609,8 +535,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Lower plastic limit", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/sand"}]
     outputs: {"type": "scalar", "name": "lower_plastic_limit", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_percent", "reported_unit": "%", "domain": null, "description": "Lower plastic limit expressed as percentage of oven-dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"sand": 57}, "expected": {"lower_plastic_limit": 20.19}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table IX, Group II, sand predictor, lower_plastic_limit response."], "warnings": []}
     implementation:
@@ -623,8 +547,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Upper plastic limit", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/silt"}]
     outputs: {"type": "scalar", "name": "upper_plastic_limit", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_percent", "reported_unit": "%", "domain": null, "description": "Upper plastic limit expressed as percentage of oven-dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"silt": 5}, "expected": {"upper_plastic_limit": 29.99}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table IX, Group II, silt predictor, upper_plastic_limit response."], "warnings": []}
     implementation:
@@ -637,8 +559,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Lower plastic limit", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/silt"}]
     outputs: {"type": "scalar", "name": "lower_plastic_limit", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_percent", "reported_unit": "%", "domain": null, "description": "Lower plastic limit expressed as percentage of oven-dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"silt": 5}, "expected": {"lower_plastic_limit": 19.51}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table IX, Group II, silt predictor, lower_plastic_limit response."], "warnings": []}
     implementation:
@@ -651,8 +571,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Plasticity index (upper minus lower plastic limit)", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/silt"}]
     outputs: {"type": "scalar", "name": "plasticity_index", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_percent", "reported_unit": "%", "domain": null, "description": "Plasticity index (upper minus lower plastic limit) expressed as percentage of oven-dry soil mass."}
-    verification_cases:
-      - {"id": "published_predictor_mean", "kind": "calculated", "inputs": {"silt": 5}, "expected": {"plasticity_index": 10.48}, "rationale": "Table II B2t horizon mean for Group II; the accompanying sand, silt and clay means sum to 100%. Only the stated predictor is used. Expected value calculated with Python decimal arithmetic from the printed slope and intercept; not an observed prediction or evidence of model accuracy."}
     edge_cases: []
     documentation: {"notes": ["Table IX, Group II, silt predictor, plasticity_index response."], "warnings": []}
     implementation:

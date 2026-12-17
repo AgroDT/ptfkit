@@ -64,20 +64,6 @@ functions:
       variables:
         - name: fc
           expr: 0.014 + (0.005 * clay) + (0.009 * soc) + (0.002 * silt)
-    verification_cases:
-      - id: development_predictor_means
-        kind: calculated
-        inputs: {clay: 27.65, silt: 16.34, soc: 0.75}
-        expected: {fc: 0.19168}
-        source_location: Table 3 development predictor means; Table 5 FC equation.
-        rationale: >-
-          Use the published development predictor means, which lie inside
-          their marginal ranges. Together with the published sand mean of
-          54.72%, texture sums to 98.71%, within the source's 95-105% quality
-          criterion. Direct decimal arithmetic from Table 5 gives 0.19168
-          kg/kg, above the calculated PWP of 0.10454 kg/kg. This is a
-          calculated formula check, not a published input-output pair or
-          evidence of model accuracy.
     documentation:
       notes:
         - Table 5 gives the stepwise multiple linear regression for FC.
@@ -112,20 +98,6 @@ functions:
       variables:
         - name: pwp
           expr: (0.003 * clay) + (0.001 * silt) + (0.007 * soc)
-    verification_cases:
-      - id: development_predictor_means
-        kind: calculated
-        inputs: {clay: 27.65, silt: 16.34, soc: 0.75}
-        expected: {pwp: 0.10454}
-        source_location: Table 3 development predictor means; Table 5 PWP equation.
-        rationale: >-
-          Use the published development predictor means, which lie inside
-          their marginal ranges. Together with the published sand mean of
-          54.72%, texture sums to 98.71%, within the source's 95-105% quality
-          criterion. Direct decimal arithmetic from Table 5 gives 0.10454
-          kg/kg, below the calculated FC of 0.19168 kg/kg. This is a
-          calculated formula check, not a published input-output pair or
-          evidence of model accuracy.
     documentation:
       notes:
         - Table 5 gives the stepwise multiple linear regression for PWP without an additive constant.

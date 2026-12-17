@@ -50,22 +50,6 @@ not perform those data-dependent substitutions."]
 pub fn calc_ptf_ottoni2019_wm330(effective_porosity: f64) -> f64 {
     1931.0f64 * effective_porosity.powf(1.948f64)
 }
-#[cfg(test)]
-mod calc_ptf_ottoni2019_wm330_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_representative_effective_porosity ((0.2f64 ,) , [83.98248196067098f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ottoni2019_wm330(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Estimate saturated hydraulic conductivity from silt and clay.
 
 # Arguments
@@ -95,22 +79,6 @@ applicability domain."]
 pub fn calc_ptf_ottoni2019_wmssc(silt: f64, clay: f64) -> f64 {
     let log10_k_sat = 2.039f64 - 0.00874f64 * silt - 0.00723f64 * clay;
     10.0f64.powf(log10_k_sat)
-}
-#[cfg(test)]
-mod calc_ptf_ottoni2019_wmssc_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_representative_loam_texture ((30f64 , 20f64 ,) , [42.874591973376624f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ottoni2019_wmssc(inputs.0, inputs.1);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }
 #[doc = r"Estimate saturated hydraulic conductivity from silt, clay and bulk density.
 
@@ -142,20 +110,4 @@ applicability domain."]
 pub fn calc_ptf_ottoni2019_wmsscbd(silt: f64, clay: f64, bulk_density: f64) -> f64 {
     let log10_k_sat = 3.998f64 - 0.0101f64 * silt - 0.0152f64 * clay - 1.163f64 * bulk_density;
     10.0f64.powf(log10_k_sat)
-}
-#[cfg(test)]
-mod calc_ptf_ottoni2019_wmsscbd_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_representative_loam_texture ((30f64 , 20f64 , 1.3f64 ,) , [75.7007182299966f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_ottoni2019_wmsscbd(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0001f64, 0.01f64)
-        );
-    }
 }

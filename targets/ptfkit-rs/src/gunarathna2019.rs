@@ -44,22 +44,6 @@ Section 3.1 reports slight overprediction above 64% sand at this pressure."]
 pub fn calc_ptf_gunarathna2019_vwc10_set1(sand: f64) -> f64 {
     0.4802f64 - 0.0037f64 * sand
 }
-#[cfg(test)]
-mod calc_ptf_gunarathna2019_vwc10_set1_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_means ((65.1f64 ,) , [0.23933f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_gunarathna2019_vwc10_set1(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate volumetric water content at -10 kPa using Set 2.
 
 # Arguments
@@ -84,22 +68,6 @@ Predictions are empirical and are not clipped to physical bounds."]
 #[must_use]
 pub fn calc_ptf_gunarathna2019_vwc10_set2(sand: f64, silt: f64) -> f64 {
     0.3967f64 - 0.0029f64 * sand + 0.0025f64 * silt
-}
-#[cfg(test)]
-mod calc_ptf_gunarathna2019_vwc10_set2_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_means ((65.1f64 , 13.1f64 ,) , [0.24066f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_gunarathna2019_vwc10_set2(inputs.0, inputs.1);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate volumetric water content at -10 kPa using Set 3.
 
@@ -127,22 +95,6 @@ Predictions are empirical and are not clipped to physical bounds."]
 pub fn calc_ptf_gunarathna2019_vwc10_set3(sand: f64, silt: f64, bulk_density: f64) -> f64 {
     0.4436f64 - 0.0028f64 * sand + 0.0024f64 * silt - 0.034f64 * bulk_density
 }
-#[cfg(test)]
-mod calc_ptf_gunarathna2019_vwc10_set3_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_means ((65.1f64 , 13.1f64 , 1.49f64 ,) , [0.2421f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_gunarathna2019_vwc10_set3(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate volumetric water content at -10 kPa using Set 4.
 
 # Arguments
@@ -169,22 +121,6 @@ Predictions are empirical and are not clipped to physical bounds."]
 pub fn calc_ptf_gunarathna2019_vwc10_set4(sand: f64, silt: f64, organic_carbon: f64) -> f64 {
     0.3951f64 - 0.0029f64 * sand + 0.0023f64 * silt + 0.0052f64 * organic_carbon.powi(2)
 }
-#[cfg(test)]
-mod calc_ptf_gunarathna2019_vwc10_set4_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_means ((65.1f64 , 13.1f64 , 0.6f64 ,) , [0.238312f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_gunarathna2019_vwc10_set4(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate volumetric water content at -33 kPa using Set 1.
 
 # Arguments
@@ -210,22 +146,6 @@ Section 3.1 reports slight overprediction above 66% sand at this pressure."]
 pub fn calc_ptf_gunarathna2019_vwc33_set1(sand: f64) -> f64 {
     0.4357f64 - 0.0035f64 * sand
 }
-#[cfg(test)]
-mod calc_ptf_gunarathna2019_vwc33_set1_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_means ((65.1f64 ,) , [0.20785f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_gunarathna2019_vwc33_set1(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate volumetric water content at -33 kPa using Set 2.
 
 # Arguments
@@ -250,22 +170,6 @@ Predictions are empirical and are not clipped to physical bounds."]
 #[must_use]
 pub fn calc_ptf_gunarathna2019_vwc33_set2(sand: f64, silt: f64) -> f64 {
     0.3701f64 - 0.0029f64 * sand + 0.0020f64 * silt
-}
-#[cfg(test)]
-mod calc_ptf_gunarathna2019_vwc33_set2_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_means ((65.1f64 , 13.1f64 ,) , [0.20751f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_gunarathna2019_vwc33_set2(inputs.0, inputs.1);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate volumetric water content at -33 kPa using Set 3.
 
@@ -293,22 +197,6 @@ Predictions are empirical and are not clipped to physical bounds."]
 pub fn calc_ptf_gunarathna2019_vwc33_set3(sand: f64, silt: f64, bulk_density: f64) -> f64 {
     0.4236f64 - 0.0028f64 * sand + 0.0018f64 * silt - 0.0388f64 * bulk_density
 }
-#[cfg(test)]
-mod calc_ptf_gunarathna2019_vwc33_set3_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_means ((65.1f64 , 13.1f64 , 1.49f64 ,) , [0.207088f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_gunarathna2019_vwc33_set3(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate volumetric water content at -33 kPa using Set 4.
 
 # Arguments
@@ -335,22 +223,6 @@ Predictions are empirical and are not clipped to physical bounds."]
 pub fn calc_ptf_gunarathna2019_vwc33_set4(sand: f64, silt: f64, organic_carbon: f64) -> f64 {
     0.3686f64 - 0.0029f64 * sand + 0.0018f64 * silt + 0.0046f64 * organic_carbon.powi(2)
 }
-#[cfg(test)]
-mod calc_ptf_gunarathna2019_vwc33_set4_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_means ((65.1f64 , 13.1f64 , 0.6f64 ,) , [0.205046f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_gunarathna2019_vwc33_set4(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate volumetric water content at -1500 kPa using Set 1.
 
 # Arguments
@@ -375,22 +247,6 @@ Section 3.1 reports slight overprediction above 66% sand at this pressure."]
 #[must_use]
 pub fn calc_ptf_gunarathna2019_vwc1500_set1(sand: f64) -> f64 {
     0.3426f64 - 0.003f64 * sand
-}
-#[cfg(test)]
-mod calc_ptf_gunarathna2019_vwc1500_set1_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_means ((65.1f64 ,) , [0.1473f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_gunarathna2019_vwc1500_set1(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate volumetric water content at -1500 kPa using Set 3.
 
@@ -417,22 +273,6 @@ Predictions are empirical and are not clipped to physical bounds."]
 pub fn calc_ptf_gunarathna2019_vwc1500_set3(sand: f64, bulk_density: f64) -> f64 {
     0.6397f64 - 0.0028f64 * sand - 0.385f64 * bulk_density + 0.1169f64 * bulk_density.powi(2)
 }
-#[cfg(test)]
-mod calc_ptf_gunarathna2019_vwc1500_set3_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_means ((65.1f64 , 1.49f64 ,) , [0.14329969f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_gunarathna2019_vwc1500_set3(inputs.0, inputs.1);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate volumetric water content at -1500 kPa using Set 4.
 
 # Arguments
@@ -457,20 +297,4 @@ Predictions are empirical and are not clipped to physical bounds."]
 #[must_use]
 pub fn calc_ptf_gunarathna2019_vwc1500_set4(sand: f64, organic_carbon: f64) -> f64 {
     0.3278f64 - 0.0028f64 * sand + 0.0082f64 * organic_carbon.powi(2)
-}
-#[cfg(test)]
-mod calc_ptf_gunarathna2019_vwc1500_set4_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_published_predictor_means ((65.1f64 , 0.6f64 ,) , [0.148472f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_gunarathna2019_vwc1500_set4(inputs.0, inputs.1);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
 }

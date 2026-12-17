@@ -3,49 +3,104 @@
 import ptfkit.kalumba2021;
 
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 
-int main() {
-    {
-        const auto result = ptfkit::kalumba2021::calc_ptf_kalumba2021_mlr_pf00(
-            1179.0, 0.508, 0.219, 0.062, 0.04, 0.016, 5.97, 1.53);
-        assert_close(result, 0.397597, 0.001, 0.0, "volumetric_water_content", "volume_fraction",
-                     "registry", "table1_mean_pf00");
-    }
-    {
-        const auto result = ptfkit::kalumba2021::calc_ptf_kalumba2021_mlr_pf10(
-            1179.0, 0.508, 0.219, 0.062, 0.04, 0.016, 5.97, 1.53);
-        assert_close(result, 0.3771963, 0.001, 0.0, "volumetric_water_content", "volume_fraction",
-                     "registry", "table1_mean_pf10");
-    }
-    {
-        const auto result = ptfkit::kalumba2021::calc_ptf_kalumba2021_mlr_pf20(
-            75.0, 1179.0, 0.508, 0.273, 0.219, 0.062, 0.04, 0.016, 5.97, 1.53);
-        assert_close(result, 0.247092, 0.001, 0.0, "volumetric_water_content", "volume_fraction",
-                     "registry", "table1_mean_pf20");
-    }
-    {
-        const auto result = ptfkit::kalumba2021::calc_ptf_kalumba2021_mlr_pf28(
-            75.0, 1179.0, 0.508, 0.273, 0.219, 0.062, 0.337, 0.04, 0.016, 1.53);
-        assert_close(result, 0.166616, 0.001, 0.0, "volumetric_water_content", "volume_fraction",
-                     "registry", "table1_mean_pf28");
-    }
-    {
-        const auto result = ptfkit::kalumba2021::calc_ptf_kalumba2021_mlr_pf34(
-            75.0, 1179.0, 0.508, 0.273, 0.219, 0.062, 0.337, 0.04, 0.016, 1.53);
-        assert_close(result, 0.152364, 0.001, 0.0, "volumetric_water_content", "volume_fraction",
-                     "registry", "table1_mean_pf34");
-    }
-    {
-        const auto result = ptfkit::kalumba2021::calc_ptf_kalumba2021_mlr_pf42(
-            75.0, 1179.0, 0.508, 0.273, 0.219, 0.062, 0.337, 0.04, 0.016);
-        assert_close(result, 0.13411, 0.001, 0.0, "volumetric_water_content", "volume_fraction",
-                     "registry", "table1_mean_pf42");
-    }
-    {
-        const auto result =
-            ptfkit::kalumba2021::calc_ptf_kalumba2021_mlr_ksat(0.508, 0.062, 0.04, 1.53);
-        assert_close(result, 122.656, 0.0001, 0.01, "saturated_hydraulic_conductivity",
-                     "millimeter_per_hour", "registry", "table1_mean_ksat");
-    }
-    return 0;
+static int test_calc_ptf_kalumba2021_mlr_pf00(ptfkit_test_case sample) {
+    const auto result = ptfkit::kalumba2021::calc_ptf_kalumba2021_mlr_pf00(
+        ptfkit_test_case_input(sample, "elevation"), ptfkit_test_case_input(sample, "sand"),
+        ptfkit_test_case_input(sample, "silt"), ptfkit_test_case_input(sample, "stoniness"),
+        ptfkit_test_case_input(sample, "nitrogen"),
+        ptfkit_test_case_input(sample, "electrical_conductivity"),
+        ptfkit_test_case_input(sample, "ph"), ptfkit_test_case_input(sample, "bulk_density"));
+
+    return check_expected(sample, "water_content_pf00", result,
+                          VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+}
+
+static int test_calc_ptf_kalumba2021_mlr_pf10(ptfkit_test_case sample) {
+    const auto result = ptfkit::kalumba2021::calc_ptf_kalumba2021_mlr_pf10(
+        ptfkit_test_case_input(sample, "elevation"), ptfkit_test_case_input(sample, "sand"),
+        ptfkit_test_case_input(sample, "silt"), ptfkit_test_case_input(sample, "stoniness"),
+        ptfkit_test_case_input(sample, "nitrogen"),
+        ptfkit_test_case_input(sample, "electrical_conductivity"),
+        ptfkit_test_case_input(sample, "ph"), ptfkit_test_case_input(sample, "bulk_density"));
+
+    return check_expected(sample, "water_content_pf10", result,
+                          VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+}
+
+static int test_calc_ptf_kalumba2021_mlr_pf20(ptfkit_test_case sample) {
+    const auto result = ptfkit::kalumba2021::calc_ptf_kalumba2021_mlr_pf20(
+        ptfkit_test_case_input(sample, "depth"), ptfkit_test_case_input(sample, "elevation"),
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "clay"),
+        ptfkit_test_case_input(sample, "silt"), ptfkit_test_case_input(sample, "stoniness"),
+        ptfkit_test_case_input(sample, "nitrogen"),
+        ptfkit_test_case_input(sample, "electrical_conductivity"),
+        ptfkit_test_case_input(sample, "ph"), ptfkit_test_case_input(sample, "bulk_density"));
+
+    return check_expected(sample, "water_content_pf20", result,
+                          VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+}
+
+static int test_calc_ptf_kalumba2021_mlr_pf28(ptfkit_test_case sample) {
+    const auto result = ptfkit::kalumba2021::calc_ptf_kalumba2021_mlr_pf28(
+        ptfkit_test_case_input(sample, "depth"), ptfkit_test_case_input(sample, "elevation"),
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "clay"),
+        ptfkit_test_case_input(sample, "silt"), ptfkit_test_case_input(sample, "stoniness"),
+        ptfkit_test_case_input(sample, "organic_matter"),
+        ptfkit_test_case_input(sample, "nitrogen"),
+        ptfkit_test_case_input(sample, "electrical_conductivity"),
+        ptfkit_test_case_input(sample, "bulk_density"));
+
+    return check_expected(sample, "water_content_pf28", result,
+                          VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+}
+
+static int test_calc_ptf_kalumba2021_mlr_pf34(ptfkit_test_case sample) {
+    const auto result = ptfkit::kalumba2021::calc_ptf_kalumba2021_mlr_pf34(
+        ptfkit_test_case_input(sample, "depth"), ptfkit_test_case_input(sample, "elevation"),
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "clay"),
+        ptfkit_test_case_input(sample, "silt"), ptfkit_test_case_input(sample, "stoniness"),
+        ptfkit_test_case_input(sample, "organic_matter"),
+        ptfkit_test_case_input(sample, "nitrogen"),
+        ptfkit_test_case_input(sample, "electrical_conductivity"),
+        ptfkit_test_case_input(sample, "bulk_density"));
+
+    return check_expected(sample, "water_content_pf34", result,
+                          VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+}
+
+static int test_calc_ptf_kalumba2021_mlr_pf42(ptfkit_test_case sample) {
+    const auto result = ptfkit::kalumba2021::calc_ptf_kalumba2021_mlr_pf42(
+        ptfkit_test_case_input(sample, "depth"), ptfkit_test_case_input(sample, "elevation"),
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "clay"),
+        ptfkit_test_case_input(sample, "silt"), ptfkit_test_case_input(sample, "stoniness"),
+        ptfkit_test_case_input(sample, "organic_matter"),
+        ptfkit_test_case_input(sample, "nitrogen"),
+        ptfkit_test_case_input(sample, "electrical_conductivity"));
+
+    return check_expected(sample, "water_content_pf42", result,
+                          VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+}
+
+static int test_calc_ptf_kalumba2021_mlr_ksat(ptfkit_test_case sample) {
+    const auto result = ptfkit::kalumba2021::calc_ptf_kalumba2021_mlr_ksat(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "stoniness"),
+        ptfkit_test_case_input(sample, "nitrogen"), ptfkit_test_case_input(sample, "bulk_density"));
+
+    return check_expected(sample, "saturated_hydraulic_conductivity", result,
+                          SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR);
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("kalumba2021.yaml", calc_ptf_kalumba2021_mlr_pf00, NULL);
+    PTFKIT_TEST_CASES("kalumba2021.yaml", calc_ptf_kalumba2021_mlr_pf10, NULL);
+    PTFKIT_TEST_CASES("kalumba2021.yaml", calc_ptf_kalumba2021_mlr_pf20, NULL);
+    PTFKIT_TEST_CASES("kalumba2021.yaml", calc_ptf_kalumba2021_mlr_pf28, NULL);
+    PTFKIT_TEST_CASES("kalumba2021.yaml", calc_ptf_kalumba2021_mlr_pf34, NULL);
+    PTFKIT_TEST_CASES("kalumba2021.yaml", calc_ptf_kalumba2021_mlr_pf42, NULL);
+    PTFKIT_TEST_CASES("kalumba2021.yaml", calc_ptf_kalumba2021_mlr_ksat, NULL);
+    return ptfkit_test_cases_finish();
 }

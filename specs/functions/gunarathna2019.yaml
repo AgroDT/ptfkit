@@ -64,23 +64,6 @@ functions:
       reported_unit: mm/mm
       domain: null
       description: Volumetric water content at -10 kPa matric potential.
-    verification_cases:
-      - id: published_predictor_means
-        kind: calculated
-        inputs:
-          sand: 65.1
-        expected:
-          theta_10: 0.23933
-        rationale: >-
-          Calculated from Table 3, VWC10, Set 1, using the required
-          predictor means in Table 1. These are interior marginal means,
-          not an observed individual soil or a published prediction pair.
-          Sand 65.1% and silt 13.1% leave 21.8% clay for texture closure;
-          the separately rounded published clay mean is 21.9%.
-          Reference arithmetic directly substitutes the means into the
-          printed regression, multiplying factors for squared terms.
-          Across the extracted sets these inputs give positive water contents
-          ordered theta_1500 < theta_33 < theta_10.
     edge_cases: []
     documentation:
       notes:
@@ -116,24 +99,6 @@ functions:
       reported_unit: mm/mm
       domain: null
       description: Volumetric water content at -10 kPa matric potential.
-    verification_cases:
-      - id: published_predictor_means
-        kind: calculated
-        inputs:
-          sand: 65.1
-          silt: 13.1
-        expected:
-          theta_10: 0.24066
-        rationale: >-
-          Calculated from Table 3, VWC10, Set 2, using the required
-          predictor means in Table 1. These are interior marginal means,
-          not an observed individual soil or a published prediction pair.
-          Sand 65.1% and silt 13.1% leave 21.8% clay for texture closure;
-          the separately rounded published clay mean is 21.9%.
-          Reference arithmetic directly substitutes the means into the
-          printed regression, multiplying factors for squared terms.
-          Across the extracted sets these inputs give positive water contents
-          ordered theta_1500 < theta_33 < theta_10.
     edge_cases: []
     documentation:
       notes:
@@ -169,25 +134,6 @@ functions:
       reported_unit: mm/mm
       domain: null
       description: Volumetric water content at -10 kPa matric potential.
-    verification_cases:
-      - id: published_predictor_means
-        kind: calculated
-        inputs:
-          sand: 65.1
-          silt: 13.1
-          bulk_density: 1.49
-        expected:
-          theta_10: 0.2421
-        rationale: >-
-          Calculated from Table 3, VWC10, Set 3, using the required
-          predictor means in Table 1. These are interior marginal means,
-          not an observed individual soil or a published prediction pair.
-          Sand 65.1% and silt 13.1% leave 21.8% clay for texture closure;
-          the separately rounded published clay mean is 21.9%.
-          Reference arithmetic directly substitutes the means into the
-          printed regression, multiplying factors for squared terms.
-          Across the extracted sets these inputs give positive water contents
-          ordered theta_1500 < theta_33 < theta_10.
     edge_cases: []
     documentation:
       notes:
@@ -223,25 +169,6 @@ functions:
       reported_unit: mm/mm
       domain: null
       description: Volumetric water content at -10 kPa matric potential.
-    verification_cases:
-      - id: published_predictor_means
-        kind: calculated
-        inputs:
-          sand: 65.1
-          silt: 13.1
-          organic_carbon: 0.6
-        expected:
-          theta_10: 0.238312
-        rationale: >-
-          Calculated from Table 3, VWC10, Set 4, using the required
-          predictor means in Table 1. These are interior marginal means,
-          not an observed individual soil or a published prediction pair.
-          Sand 65.1% and silt 13.1% leave 21.8% clay for texture closure;
-          the separately rounded published clay mean is 21.9%.
-          Reference arithmetic directly substitutes the means into the
-          printed regression, multiplying factors for squared terms.
-          Across the extracted sets these inputs give positive water contents
-          ordered theta_1500 < theta_33 < theta_10.
     edge_cases: []
     documentation:
       notes:
@@ -275,23 +202,6 @@ functions:
       reported_unit: mm/mm
       domain: null
       description: Volumetric water content at -33 kPa matric potential.
-    verification_cases:
-      - id: published_predictor_means
-        kind: calculated
-        inputs:
-          sand: 65.1
-        expected:
-          theta_33: 0.20785
-        rationale: >-
-          Calculated from Table 3, VWC33, Set 1, using the required
-          predictor means in Table 1. These are interior marginal means,
-          not an observed individual soil or a published prediction pair.
-          Sand 65.1% and silt 13.1% leave 21.8% clay for texture closure;
-          the separately rounded published clay mean is 21.9%.
-          Reference arithmetic directly substitutes the means into the
-          printed regression, multiplying factors for squared terms.
-          Across the extracted sets these inputs give positive water contents
-          ordered theta_1500 < theta_33 < theta_10.
     edge_cases: []
     documentation:
       notes:
@@ -327,24 +237,6 @@ functions:
       reported_unit: mm/mm
       domain: null
       description: Volumetric water content at -33 kPa matric potential.
-    verification_cases:
-      - id: published_predictor_means
-        kind: calculated
-        inputs:
-          sand: 65.1
-          silt: 13.1
-        expected:
-          theta_33: 0.20751
-        rationale: >-
-          Calculated from Table 3, VWC33, Set 2, using the required
-          predictor means in Table 1. These are interior marginal means,
-          not an observed individual soil or a published prediction pair.
-          Sand 65.1% and silt 13.1% leave 21.8% clay for texture closure;
-          the separately rounded published clay mean is 21.9%.
-          Reference arithmetic directly substitutes the means into the
-          printed regression, multiplying factors for squared terms.
-          Across the extracted sets these inputs give positive water contents
-          ordered theta_1500 < theta_33 < theta_10.
     edge_cases: []
     documentation:
       notes:
@@ -380,25 +272,6 @@ functions:
       reported_unit: mm/mm
       domain: null
       description: Volumetric water content at -33 kPa matric potential.
-    verification_cases:
-      - id: published_predictor_means
-        kind: calculated
-        inputs:
-          sand: 65.1
-          silt: 13.1
-          bulk_density: 1.49
-        expected:
-          theta_33: 0.207088
-        rationale: >-
-          Calculated from Table 3, VWC33, Set 3, using the required
-          predictor means in Table 1. These are interior marginal means,
-          not an observed individual soil or a published prediction pair.
-          Sand 65.1% and silt 13.1% leave 21.8% clay for texture closure;
-          the separately rounded published clay mean is 21.9%.
-          Reference arithmetic directly substitutes the means into the
-          printed regression, multiplying factors for squared terms.
-          Across the extracted sets these inputs give positive water contents
-          ordered theta_1500 < theta_33 < theta_10.
     edge_cases: []
     documentation:
       notes:
@@ -434,25 +307,6 @@ functions:
       reported_unit: mm/mm
       domain: null
       description: Volumetric water content at -33 kPa matric potential.
-    verification_cases:
-      - id: published_predictor_means
-        kind: calculated
-        inputs:
-          sand: 65.1
-          silt: 13.1
-          organic_carbon: 0.6
-        expected:
-          theta_33: 0.205046
-        rationale: >-
-          Calculated from Table 3, VWC33, Set 4, using the required
-          predictor means in Table 1. These are interior marginal means,
-          not an observed individual soil or a published prediction pair.
-          Sand 65.1% and silt 13.1% leave 21.8% clay for texture closure;
-          the separately rounded published clay mean is 21.9%.
-          Reference arithmetic directly substitutes the means into the
-          printed regression, multiplying factors for squared terms.
-          Across the extracted sets these inputs give positive water contents
-          ordered theta_1500 < theta_33 < theta_10.
     edge_cases: []
     documentation:
       notes:
@@ -486,23 +340,6 @@ functions:
       reported_unit: mm/mm
       domain: null
       description: Volumetric water content at -1500 kPa matric potential.
-    verification_cases:
-      - id: published_predictor_means
-        kind: calculated
-        inputs:
-          sand: 65.1
-        expected:
-          theta_1500: 0.1473
-        rationale: >-
-          Calculated from Table 3, VWC1500, Set 1, using the required
-          predictor means in Table 1. These are interior marginal means,
-          not an observed individual soil or a published prediction pair.
-          Sand 65.1% and silt 13.1% leave 21.8% clay for texture closure;
-          the separately rounded published clay mean is 21.9%.
-          Reference arithmetic directly substitutes the means into the
-          printed regression, multiplying factors for squared terms.
-          Across the extracted sets these inputs give positive water contents
-          ordered theta_1500 < theta_33 < theta_10.
     edge_cases: []
     documentation:
       notes:
@@ -538,24 +375,6 @@ functions:
       reported_unit: mm/mm
       domain: null
       description: Volumetric water content at -1500 kPa matric potential.
-    verification_cases:
-      - id: published_predictor_means
-        kind: calculated
-        inputs:
-          sand: 65.1
-          bulk_density: 1.49
-        expected:
-          theta_1500: 0.14329969
-        rationale: >-
-          Calculated from Table 3, VWC1500, Set 3, using the required
-          predictor means in Table 1. These are interior marginal means,
-          not an observed individual soil or a published prediction pair.
-          Sand 65.1% and silt 13.1% leave 21.8% clay for texture closure;
-          the separately rounded published clay mean is 21.9%.
-          Reference arithmetic directly substitutes the means into the
-          printed regression, multiplying factors for squared terms.
-          Across the extracted sets these inputs give positive water contents
-          ordered theta_1500 < theta_33 < theta_10.
     edge_cases: []
     documentation:
       notes:
@@ -590,24 +409,6 @@ functions:
       reported_unit: mm/mm
       domain: null
       description: Volumetric water content at -1500 kPa matric potential.
-    verification_cases:
-      - id: published_predictor_means
-        kind: calculated
-        inputs:
-          sand: 65.1
-          organic_carbon: 0.6
-        expected:
-          theta_1500: 0.148472
-        rationale: >-
-          Calculated from Table 3, VWC1500, Set 4, using the required
-          predictor means in Table 1. These are interior marginal means,
-          not an observed individual soil or a published prediction pair.
-          Sand 65.1% and silt 13.1% leave 21.8% clay for texture closure;
-          the separately rounded published clay mean is 21.9%.
-          Reference arithmetic directly substitutes the means into the
-          printed regression, multiplying factors for squared terms.
-          Across the extracted sets these inputs give positive water contents
-          ordered theta_1500 < theta_33 < theta_10.
     edge_cases: []
     documentation:
       notes:
