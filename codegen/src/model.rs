@@ -248,6 +248,7 @@ impl<'de> Deserialize<'de> for Spec {
                     verification_tolerances: function.verification_tolerances,
                     implementation,
                     verification_cases: function.verification_cases,
+                    verification_cases_file: None,
                     edge_cases: function.edge_cases,
                     documentation: function.documentation,
                 })
@@ -766,6 +767,8 @@ pub(crate) struct Function {
     pub(crate) implementation: Option<Implementation>,
     #[serde(default)]
     pub(crate) verification_cases: Vec<VerificationCase>,
+    #[serde(skip)]
+    pub(crate) verification_cases_file: Option<String>,
     #[serde(default)]
     pub(crate) edge_cases: Vec<serde_json::Value>,
     #[serde(default)]
@@ -1551,7 +1554,7 @@ pub(crate) struct CompiledVerificationCase {
     pub(crate) expected: Vec<f64>,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub(crate) struct CompiledTolerance {
     pub(crate) absolute: f64,
     pub(crate) relative: f64,
@@ -1560,7 +1563,7 @@ pub(crate) struct CompiledTolerance {
     pub(crate) source: ToleranceSource,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub(crate) enum ToleranceSource {
     Registry,
     SourceOverride(String),

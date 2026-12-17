@@ -1,0 +1,13 @@
+common_inputs: &common_inputs
+  silt: 38.72
+  clay: 11.05
+  bulk_density: 1.42
+
+calc_ptf_jabro1992:
+  cases:
+    - id: loam
+      kind: calculated
+      inputs: *common_inputs
+      expected:
+        k_sat: 9.804037952717678e-06
+      rationale: Calculated from equation (3) and unit conversion.

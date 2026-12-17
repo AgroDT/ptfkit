@@ -1,6 +1,6 @@
-pub(crate) fn resolved_tolerance(expected: f64, absolute: f64, relative: f64) -> f64 {
-    absolute.max(relative * expected.abs()).max(1e-14)
-}
+#[path = "test_tolerance.rs"]
+mod tolerance;
+pub(crate) use tolerance::resolved_tolerance;
 
 #[rstest::rstest]
 #[case::absolute(4.0, 0.5, 0.0625, 0.5, [4.25, 4.5, 5.0])]

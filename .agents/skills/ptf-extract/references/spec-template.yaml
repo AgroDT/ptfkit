@@ -27,6 +27,8 @@ functions:
       reported_unit: source unit
       domain: null
       description: Source-supported output description.
+    # For external cases, omit verification_cases and put the list under
+    # calc_ptf_author2026.cases in specs/verification/author2026.yaml.
     verification_cases:
       - id: representative_case
         kind: calculated

@@ -3,325 +3,39 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.clapp1978 import Clapp1978Parameters, UsdaTextureClass, calc_ptf_clapp1978
 
 
-CASES_CALC_PTF_CLAPP1978 = [
-    (
-        {'soil_texture': UsdaTextureClass.SAND},
-        {
-            'b': 4.05,
-            'saturation_suction': 3.5,
-            'wetting_front_suction': 4.66,
-            'saturated_water_content': 0.395,
-            'saturated_hydraulic_conductivity': 1.056,
-            'sorptivity': 1.52,
-        },
-    ),
-    (
-        {'soil_texture': UsdaTextureClass.LOAMY_SAND},
-        {
-            'b': 4.38,
-            'saturation_suction': 1.78,
-            'wetting_front_suction': 2.38,
-            'saturated_water_content': 0.41,
-            'saturated_hydraulic_conductivity': 0.938,
-            'sorptivity': 1.04,
-        },
-    ),
-    (
-        {'soil_texture': UsdaTextureClass.SANDY_LOAM},
-        {
-            'b': 4.9,
-            'saturation_suction': 7.18,
-            'wetting_front_suction': 9.52,
-            'saturated_water_content': 0.435,
-            'saturated_hydraulic_conductivity': 0.208,
-            'sorptivity': 1.03,
-        },
-    ),
-    (
-        {'soil_texture': UsdaTextureClass.SILT_LOAM},
-        {
-            'b': 5.3,
-            'saturation_suction': 56.6,
-            'wetting_front_suction': 75.3,
-            'saturated_water_content': 0.485,
-            'saturated_hydraulic_conductivity': 0.0432,
-            'sorptivity': 1.26,
-        },
-    ),
-    (
-        {'soil_texture': UsdaTextureClass.LOAM},
-        {
-            'b': 5.39,
-            'saturation_suction': 14.6,
-            'wetting_front_suction': 20.0,
-            'saturated_water_content': 0.451,
-            'saturated_hydraulic_conductivity': 0.0417,
-            'sorptivity': 0.693,
-        },
-    ),
-    (
-        {'soil_texture': UsdaTextureClass.SANDY_CLAY_LOAM},
-        {
-            'b': 7.12,
-            'saturation_suction': 8.63,
-            'wetting_front_suction': 11.7,
-            'saturated_water_content': 0.42,
-            'saturated_hydraulic_conductivity': 0.0378,
-            'sorptivity': 0.488,
-        },
-    ),
-    (
-        {'soil_texture': UsdaTextureClass.SILTY_CLAY_LOAM},
-        {
-            'b': 7.75,
-            'saturation_suction': 14.6,
-            'wetting_front_suction': 19.7,
-            'saturated_water_content': 0.477,
-            'saturated_hydraulic_conductivity': 0.0102,
-            'sorptivity': 0.31,
-        },
-    ),
-    (
-        {'soil_texture': UsdaTextureClass.CLAY_LOAM},
-        {
-            'b': 8.52,
-            'saturation_suction': 36.1,
-            'wetting_front_suction': 48.1,
-            'saturated_water_content': 0.476,
-            'saturated_hydraulic_conductivity': 0.0147,
-            'sorptivity': 0.537,
-        },
-    ),
-    (
-        {'soil_texture': UsdaTextureClass.SANDY_CLAY},
-        {
-            'b': 10.4,
-            'saturation_suction': 6.16,
-            'wetting_front_suction': 8.18,
-            'saturated_water_content': 0.426,
-            'saturated_hydraulic_conductivity': 0.013,
-            'sorptivity': 0.223,
-        },
-    ),
-    (
-        {'soil_texture': UsdaTextureClass.SILTY_CLAY},
-        {
-            'b': 10.4,
-            'saturation_suction': 17.4,
-            'wetting_front_suction': 23.0,
-            'saturated_water_content': 0.492,
-            'saturated_hydraulic_conductivity': 0.0062,
-            'sorptivity': 0.242,
-        },
-    ),
-    (
-        {'soil_texture': UsdaTextureClass.CLAY},
-        {
-            'b': 11.4,
-            'saturation_suction': 18.6,
-            'wetting_front_suction': 24.3,
-            'saturated_water_content': 0.482,
-            'saturated_hydraulic_conductivity': 0.0077,
-            'sorptivity': 0.268,
-        },
-    ),
-]
-CASES_CALC_PTF_CLAPP1978_IDS = [
-    'table_2_sand',
-    'table_2_loamy_sand',
-    'table_2_sandy_loam',
-    'table_2_silt_loam',
-    'table_2_loam',
-    'table_2_sandy_clay_loam',
-    'table_2_silty_clay_loam',
-    'table_2_clay_loam',
-    'table_2_sandy_clay',
-    'table_2_silty_clay',
-    'table_2_clay',
-]
+TOLERANCES_CALC_PTF_CLAPP1978 = {
+    'b': tol.CAMPBELL_B_DIMENSIONLESS,
+    'saturation_suction': tol.MATRIC_POTENTIAL_CENTIMETER_WATER_HEAD,
+    'wetting_front_suction': tol.MATRIC_POTENTIAL_CENTIMETER_WATER_HEAD,
+    'saturated_water_content': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'saturated_hydraulic_conductivity': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_MINUTE,
+    'sorptivity': tol.SORPTIVITY_CENTIMETER_PER_SQUARE_ROOT_MINUTE,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_CLAPP1978, ids=CASES_CALC_PTF_CLAPP1978_IDS
+CASES_CALC_PTF_CLAPP1978 = VerificationCases(
+    'clapp1978.yaml',
+    'calc_ptf_clapp1978',
+    result_type=Clapp1978Parameters,
+    tolerances=TOLERANCES_CALC_PTF_CLAPP1978,
+    parsers={'soil_texture': UsdaTextureClass.from_string},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_CLAPP1978.params())
 def test_calc_ptf_clapp1978_verification(inputs: dict[str, object], expected: dict[str, float]):
     result = calc_ptf_clapp1978(**inputs)  # ty: ignore[no-matching-overload]
 
-    assert_close(
-        result.b,
-        expected['b'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='campbell_b',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.saturation_suction,
-        expected['saturation_suction'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='centimeter_water_head',
-        source='registry',
-    )
-    assert_close(
-        result.wetting_front_suction,
-        expected['wetting_front_suction'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='centimeter_water_head',
-        source='registry',
-    )
-    assert_close(
-        result.saturated_water_content,
-        expected['saturated_water_content'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.saturated_hydraulic_conductivity,
-        expected['saturated_hydraulic_conductivity'],
-        absolute=1e-5,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_minute',
-        source='registry',
-    )
-    assert_close(
-        result.sorptivity,
-        expected['sorptivity'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='sorptivity',
-        unit='centimeter_per_square_root_minute',
-        source='registry',
-    )
+    CASES_CALC_PTF_CLAPP1978.assert_result(result, expected)
 
 
-def test_calc_ptf_clapp1978_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_CLAPP1978, Clapp1978Parameters)
-    result = calc_ptf_clapp1978(**inputs, out=None)
-    assert_close(
-        result.b[0],
-        expected['b'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='campbell_b',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.saturation_suction[0],
-        expected['saturation_suction'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='centimeter_water_head',
-        source='registry',
-    )
-    assert_close(
-        result.wetting_front_suction[0],
-        expected['wetting_front_suction'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='centimeter_water_head',
-        source='registry',
-    )
-    assert_close(
-        result.saturated_water_content[0],
-        expected['saturated_water_content'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.saturated_hydraulic_conductivity[0],
-        expected['saturated_hydraulic_conductivity'],
-        absolute=1e-5,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_minute',
-        source='registry',
-    )
-    assert_close(
-        result.sorptivity[0],
-        expected['sorptivity'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='sorptivity',
-        unit='centimeter_per_square_root_minute',
-        source='registry',
-    )
-
-
-def test_calc_ptf_clapp1978_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_CLAPP1978, Clapp1978Parameters)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_clapp1978_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_CLAPP1978.vector(use_out=use_out)
     result = calc_ptf_clapp1978(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.b[0],
-        expected['b'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='campbell_b',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.saturation_suction[0],
-        expected['saturation_suction'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='centimeter_water_head',
-        source='registry',
-    )
-    assert_close(
-        result.wetting_front_suction[0],
-        expected['wetting_front_suction'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='centimeter_water_head',
-        source='registry',
-    )
-    assert_close(
-        result.saturated_water_content[0],
-        expected['saturated_water_content'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.saturated_hydraulic_conductivity[0],
-        expected['saturated_hydraulic_conductivity'],
-        absolute=1e-5,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_minute',
-        source='registry',
-    )
-    assert_close(
-        result.sorptivity[0],
-        expected['sorptivity'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='sorptivity',
-        unit='centimeter_per_square_root_minute',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_CLAPP1978.assert_vector_result(result, expected, out)

@@ -237,7 +237,10 @@ jobs:
         uses: ./.github/actions/setup-euptf2
 
       - name: Configure ptfkit-native
-        run: mise run native:configure
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libyaml-dev
+          mise run native:configure
 
       - name: Build ptfkit-native
         run: cmake --build targets/ptfkit-native/build

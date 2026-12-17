@@ -48,22 +48,3 @@ pub fn calc_ptf_jabro1992(silt: f64, clay: f64, bulk_density: f64) -> f64 {
         9.56f64 - 0.81f64 * silt.log10() - 1.09f64 * clay.log10() - 4.64f64 * bulk_density;
     10.0f64.powf(log10_k_sat_cm_per_hour) * (0.01f64 / 3600.0f64)
 }
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_loamy_sand_min_bd ((10f64 , 5f64 , 1.26f64 ,) , [0.0003849640675896946f64])]
-    # [case :: yaml_loam ((38.72f64 , 11.05f64 , 1.42f64 ,) , [0.000009804037952717678f64])]
-    # [case :: yaml_silty_clay_loam_max_silt ((52f64 , 30f64 , 1.97f64 ,) , [0.000000007292435947882127f64])]
-    # [case :: yaml_sandy_clay_min_silt_max_clay ((0.2f64 , 44f64 , 1.61f64 ,) , [0.00002032824027706267f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_jabro1992(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0000000001f64, 0.01f64)
-        );
-    }
-}

@@ -19,12 +19,20 @@ status when input validation fails; report the blocking input error.
 
 1. Read the selected YAML file and require at least one function with status
    `ready-for-implementation`. Only those functions participate in the status
-   transition; leave functions with any other status unchanged.
+   transition. Leave functions with any other status unchanged.
+   For each function without an inline `verification_cases` list, look up its
+   exact name in `specs/verification/<apa_article_key>.yaml`. Include its
+   `cases` and optional `tolerances` in the reviewed inputs. Preserve the
+   chosen format and the reviewed values.
 2. Run `mise run validate`. Treat any structural or semantic validation failure
-   as a blocker.
+   as a blocker. Validation resolves external lists by specification function
+   name and applies the same checks as for inline cases.
 3. Run `mise run generate` to update every codegen-owned target.
 4. Run `mise run verify`. Report any generator capability or target failure as
-   a blocker; do not hand-write a generated computational target.
+   a blocker. For external cases, check that the verification file is already
+   tracked or included in the proposed changes. Runtime tests need these files
+   even when a case edit leaves generated sources unchanged. Do not hand-write
+   a generated computational target.
 5. Only after all verification passes, change the selected source functions
    from `ready-for-implementation` to `implemented`.
 6. Run `mise run generate` once more to produce the final implemented state.

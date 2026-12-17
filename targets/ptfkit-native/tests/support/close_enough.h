@@ -5,7 +5,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
-#include <cstdlib>
+#include <stdlib.h>
 #include <print>
 
 inline double resolved_tolerance(double expected, double absolute, double relative) {
@@ -16,7 +16,7 @@ inline bool is_close(double actual, double expected, double absolute, double rel
     return std::abs(actual - expected) <= resolved_tolerance(expected, absolute, relative);
 }
 
-inline void _close_enough_impl(const char *file, int line, double actual, double expected,
+inline int ptfkit_test_compare(const char *file, int line, double actual, double expected,
                                double absolute, double relative, const char *quantity,
                                const char *unit, const char *source, const char *case_id) {
     const double tolerance = resolved_tolerance(expected, absolute, relative);
@@ -27,8 +27,9 @@ inline void _close_enough_impl(const char *file, int line, double actual, double
                      "tolerance={}, quantity={}, unit={}, source={}",
                      file, line, case_id, actual, expected, difference, tolerance, quantity, unit,
                      source);
-        std::exit(EXIT_FAILURE);
+        return 0;
     }
+    return 1;
 }
 
 #else
@@ -44,7 +45,7 @@ static inline int is_close(double actual, double expected, double absolute, doub
     return fabs(actual - expected) <= resolved_tolerance(expected, absolute, relative);
 }
 
-static inline void _close_enough_impl(const char *file, int line, double actual, double expected,
+static inline int ptfkit_test_compare(const char *file, int line, double actual, double expected,
                                       double absolute, double relative, const char *quantity,
                                       const char *unit, const char *source, const char *case_id) {
     const double tolerance = resolved_tolerance(expected, absolute, relative);
@@ -55,15 +56,19 @@ static inline void _close_enough_impl(const char *file, int line, double actual,
                 "tolerance=%.17g, quantity=%s, unit=%s, source=%s\n",
                 file, line, case_id, actual, expected, difference, tolerance, quantity, unit,
                 source);
-        exit(EXIT_FAILURE);
+        return 0;
     }
+    return 1;
 }
 #endif
 
-#define assert_close(actual, expected, absolute, relative, quantity, unit, source, case_id)        \
+#define check_close(...) ptfkit_test_compare(__FILE__, __LINE__, __VA_ARGS__)
+
+#define assert_close(...)                                                                          \
     do {                                                                                           \
-        _close_enough_impl(__FILE__, __LINE__, (actual), (expected), (absolute), (relative),       \
-                           (quantity), (unit), (source), (case_id));                               \
+        if (!check_close(__VA_ARGS__)) {                                                           \
+            exit(EXIT_FAILURE);                                                                    \
+        }                                                                                          \
     } while (0)
 
 #endif

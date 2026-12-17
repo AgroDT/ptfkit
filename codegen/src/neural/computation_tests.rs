@@ -320,7 +320,7 @@ fn blocked_model_needs_no_parameter_file() {
     fs::remove_file(root.join("specs/functions/controlled.npy")).unwrap();
     super::parameters::prepare(&root, std::slice::from_ref(&blocked)).unwrap();
     assert!(
-        super::public::render(&[blocked], &Default::default())
+        super::public::render(&[blocked], &Default::default(), &Default::default())
             .unwrap()
             .is_none()
     );

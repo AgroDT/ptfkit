@@ -3,217 +3,36 @@
 import ptfkit.clapp1978;
 
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 #include <type_traits>
 
-int main() {
-    {
-        const auto result =
-            ptfkit::clapp1978::calc_ptf_clapp1978(ptfkit::clapp1978::UsdaTextureClass::Sand);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::clapp1978::Clapp1978Parameters>);
-        assert_close(result.b, 4.05, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                     "table_2_sand");
-        assert_close(result.saturation_suction, 3.5, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "table_2_sand");
-        assert_close(result.wetting_front_suction, 4.66, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "table_2_sand");
-        assert_close(result.saturated_water_content, 0.395, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "table_2_sand");
-        assert_close(result.saturated_hydraulic_conductivity, 1.056, 0.00001, 0.01,
-                     "saturated_hydraulic_conductivity", "centimeter_per_minute", "registry",
-                     "table_2_sand");
-        assert_close(result.sorptivity, 1.52, 0.0001, 0.01, "sorptivity",
-                     "centimeter_per_square_root_minute", "registry", "table_2_sand");
-    }
-    {
-        const auto result =
-            ptfkit::clapp1978::calc_ptf_clapp1978(ptfkit::clapp1978::UsdaTextureClass::LoamySand);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::clapp1978::Clapp1978Parameters>);
-        assert_close(result.b, 4.38, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                     "table_2_loamy_sand");
-        assert_close(result.saturation_suction, 1.78, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "table_2_loamy_sand");
-        assert_close(result.wetting_front_suction, 2.38, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "table_2_loamy_sand");
-        assert_close(result.saturated_water_content, 0.41, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "table_2_loamy_sand");
-        assert_close(result.saturated_hydraulic_conductivity, 0.938, 0.00001, 0.01,
-                     "saturated_hydraulic_conductivity", "centimeter_per_minute", "registry",
-                     "table_2_loamy_sand");
-        assert_close(result.sorptivity, 1.04, 0.0001, 0.01, "sorptivity",
-                     "centimeter_per_square_root_minute", "registry", "table_2_loamy_sand");
-    }
-    {
-        const auto result =
-            ptfkit::clapp1978::calc_ptf_clapp1978(ptfkit::clapp1978::UsdaTextureClass::SandyLoam);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::clapp1978::Clapp1978Parameters>);
-        assert_close(result.b, 4.9, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                     "table_2_sandy_loam");
-        assert_close(result.saturation_suction, 7.18, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "table_2_sandy_loam");
-        assert_close(result.wetting_front_suction, 9.52, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "table_2_sandy_loam");
-        assert_close(result.saturated_water_content, 0.435, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "table_2_sandy_loam");
-        assert_close(result.saturated_hydraulic_conductivity, 0.208, 0.00001, 0.01,
-                     "saturated_hydraulic_conductivity", "centimeter_per_minute", "registry",
-                     "table_2_sandy_loam");
-        assert_close(result.sorptivity, 1.03, 0.0001, 0.01, "sorptivity",
-                     "centimeter_per_square_root_minute", "registry", "table_2_sandy_loam");
-    }
-    {
-        const auto result =
-            ptfkit::clapp1978::calc_ptf_clapp1978(ptfkit::clapp1978::UsdaTextureClass::SiltLoam);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::clapp1978::Clapp1978Parameters>);
-        assert_close(result.b, 5.3, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                     "table_2_silt_loam");
-        assert_close(result.saturation_suction, 56.6, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "table_2_silt_loam");
-        assert_close(result.wetting_front_suction, 75.3, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "table_2_silt_loam");
-        assert_close(result.saturated_water_content, 0.485, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "table_2_silt_loam");
-        assert_close(result.saturated_hydraulic_conductivity, 0.0432, 0.00001, 0.01,
-                     "saturated_hydraulic_conductivity", "centimeter_per_minute", "registry",
-                     "table_2_silt_loam");
-        assert_close(result.sorptivity, 1.26, 0.0001, 0.01, "sorptivity",
-                     "centimeter_per_square_root_minute", "registry", "table_2_silt_loam");
-    }
-    {
-        const auto result =
-            ptfkit::clapp1978::calc_ptf_clapp1978(ptfkit::clapp1978::UsdaTextureClass::Loam);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::clapp1978::Clapp1978Parameters>);
-        assert_close(result.b, 5.39, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                     "table_2_loam");
-        assert_close(result.saturation_suction, 14.6, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "table_2_loam");
-        assert_close(result.wetting_front_suction, 20.0, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "table_2_loam");
-        assert_close(result.saturated_water_content, 0.451, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "table_2_loam");
-        assert_close(result.saturated_hydraulic_conductivity, 0.0417, 0.00001, 0.01,
-                     "saturated_hydraulic_conductivity", "centimeter_per_minute", "registry",
-                     "table_2_loam");
-        assert_close(result.sorptivity, 0.693, 0.0001, 0.01, "sorptivity",
-                     "centimeter_per_square_root_minute", "registry", "table_2_loam");
-    }
-    {
-        const auto result = ptfkit::clapp1978::calc_ptf_clapp1978(
-            ptfkit::clapp1978::UsdaTextureClass::SandyClayLoam);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::clapp1978::Clapp1978Parameters>);
-        assert_close(result.b, 7.12, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                     "table_2_sandy_clay_loam");
-        assert_close(result.saturation_suction, 8.63, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "table_2_sandy_clay_loam");
-        assert_close(result.wetting_front_suction, 11.7, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "table_2_sandy_clay_loam");
-        assert_close(result.saturated_water_content, 0.42, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "table_2_sandy_clay_loam");
-        assert_close(result.saturated_hydraulic_conductivity, 0.0378, 0.00001, 0.01,
-                     "saturated_hydraulic_conductivity", "centimeter_per_minute", "registry",
-                     "table_2_sandy_clay_loam");
-        assert_close(result.sorptivity, 0.488, 0.0001, 0.01, "sorptivity",
-                     "centimeter_per_square_root_minute", "registry", "table_2_sandy_clay_loam");
-    }
-    {
-        const auto result = ptfkit::clapp1978::calc_ptf_clapp1978(
-            ptfkit::clapp1978::UsdaTextureClass::SiltyClayLoam);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::clapp1978::Clapp1978Parameters>);
-        assert_close(result.b, 7.75, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                     "table_2_silty_clay_loam");
-        assert_close(result.saturation_suction, 14.6, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "table_2_silty_clay_loam");
-        assert_close(result.wetting_front_suction, 19.7, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "table_2_silty_clay_loam");
-        assert_close(result.saturated_water_content, 0.477, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "table_2_silty_clay_loam");
-        assert_close(result.saturated_hydraulic_conductivity, 0.0102, 0.00001, 0.01,
-                     "saturated_hydraulic_conductivity", "centimeter_per_minute", "registry",
-                     "table_2_silty_clay_loam");
-        assert_close(result.sorptivity, 0.31, 0.0001, 0.01, "sorptivity",
-                     "centimeter_per_square_root_minute", "registry", "table_2_silty_clay_loam");
-    }
-    {
-        const auto result =
-            ptfkit::clapp1978::calc_ptf_clapp1978(ptfkit::clapp1978::UsdaTextureClass::ClayLoam);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::clapp1978::Clapp1978Parameters>);
-        assert_close(result.b, 8.52, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                     "table_2_clay_loam");
-        assert_close(result.saturation_suction, 36.1, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "table_2_clay_loam");
-        assert_close(result.wetting_front_suction, 48.1, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "table_2_clay_loam");
-        assert_close(result.saturated_water_content, 0.476, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "table_2_clay_loam");
-        assert_close(result.saturated_hydraulic_conductivity, 0.0147, 0.00001, 0.01,
-                     "saturated_hydraulic_conductivity", "centimeter_per_minute", "registry",
-                     "table_2_clay_loam");
-        assert_close(result.sorptivity, 0.537, 0.0001, 0.01, "sorptivity",
-                     "centimeter_per_square_root_minute", "registry", "table_2_clay_loam");
-    }
-    {
-        const auto result =
-            ptfkit::clapp1978::calc_ptf_clapp1978(ptfkit::clapp1978::UsdaTextureClass::SandyClay);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::clapp1978::Clapp1978Parameters>);
-        assert_close(result.b, 10.4, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                     "table_2_sandy_clay");
-        assert_close(result.saturation_suction, 6.16, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "table_2_sandy_clay");
-        assert_close(result.wetting_front_suction, 8.18, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "table_2_sandy_clay");
-        assert_close(result.saturated_water_content, 0.426, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "table_2_sandy_clay");
-        assert_close(result.saturated_hydraulic_conductivity, 0.013, 0.00001, 0.01,
-                     "saturated_hydraulic_conductivity", "centimeter_per_minute", "registry",
-                     "table_2_sandy_clay");
-        assert_close(result.sorptivity, 0.223, 0.0001, 0.01, "sorptivity",
-                     "centimeter_per_square_root_minute", "registry", "table_2_sandy_clay");
-    }
-    {
-        const auto result =
-            ptfkit::clapp1978::calc_ptf_clapp1978(ptfkit::clapp1978::UsdaTextureClass::SiltyClay);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::clapp1978::Clapp1978Parameters>);
-        assert_close(result.b, 10.4, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                     "table_2_silty_clay");
-        assert_close(result.saturation_suction, 17.4, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "table_2_silty_clay");
-        assert_close(result.wetting_front_suction, 23.0, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "table_2_silty_clay");
-        assert_close(result.saturated_water_content, 0.492, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "table_2_silty_clay");
-        assert_close(result.saturated_hydraulic_conductivity, 0.0062, 0.00001, 0.01,
-                     "saturated_hydraulic_conductivity", "centimeter_per_minute", "registry",
-                     "table_2_silty_clay");
-        assert_close(result.sorptivity, 0.242, 0.0001, 0.01, "sorptivity",
-                     "centimeter_per_square_root_minute", "registry", "table_2_silty_clay");
-    }
-    {
-        const auto result =
-            ptfkit::clapp1978::calc_ptf_clapp1978(ptfkit::clapp1978::UsdaTextureClass::Clay);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::clapp1978::Clapp1978Parameters>);
-        assert_close(result.b, 11.4, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                     "table_2_clay");
-        assert_close(result.saturation_suction, 18.6, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "table_2_clay");
-        assert_close(result.wetting_front_suction, 24.3, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "table_2_clay");
-        assert_close(result.saturated_water_content, 0.482, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "table_2_clay");
-        assert_close(result.saturated_hydraulic_conductivity, 0.0077, 0.00001, 0.01,
-                     "saturated_hydraulic_conductivity", "centimeter_per_minute", "registry",
-                     "table_2_clay");
-        assert_close(result.sorptivity, 0.268, 0.0001, 0.01, "sorptivity",
-                     "centimeter_per_square_root_minute", "registry", "table_2_clay");
-    }
-    return 0;
+static int test_calc_ptf_clapp1978(ptfkit_test_case sample) {
+    const auto result =
+        ptfkit::clapp1978::calc_ptf_clapp1978(ptfkit::clapp1978::usda_texture_class_from_string(
+                                                  ptfkit_test_case_choice(sample, "soil_texture"))
+                                                  .value());
+    static_assert(
+        std::is_same_v<std::remove_cv_t<decltype(result)>, ptfkit::clapp1978::Clapp1978Parameters>);
+
+    int passed = 1;
+    passed &= check_expected(sample, "b", result.b, CAMPBELL_B_DIMENSIONLESS);
+    passed &= check_expected(sample, "saturation_suction", result.saturation_suction,
+                             MATRIC_POTENTIAL_CENTIMETER_WATER_HEAD);
+    passed &= check_expected(sample, "wetting_front_suction", result.wetting_front_suction,
+                             MATRIC_POTENTIAL_CENTIMETER_WATER_HEAD);
+    passed &= check_expected(sample, "saturated_water_content", result.saturated_water_content,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "saturated_hydraulic_conductivity",
+                             result.saturated_hydraulic_conductivity,
+                             SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_MINUTE);
+    passed &= check_expected(sample, "sorptivity", result.sorptivity,
+                             SORPTIVITY_CENTIMETER_PER_SQUARE_ROOT_MINUTE);
+    return passed;
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("clapp1978.yaml", calc_ptf_clapp1978, NULL);
+    return ptfkit_test_cases_finish();
 }

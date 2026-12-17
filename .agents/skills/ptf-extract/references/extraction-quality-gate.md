@@ -43,7 +43,21 @@ APA-style slug and identifies the generated public module, for example
 ## Verification cases
 
 Every computationally complete function needs at least one verification case.
-Use only these provenance kinds:
+
+Keep short examples inline when they help explain the function. For formulas
+and bundled models, consider an external file when long tables or repeated
+records obscure the computational contract. Keep QRF cases inline.
+
+To externalize cases, omit `verification_cases` from the function. An explicit
+list, even an empty one, takes precedence. In
+`specs/verification/<apa_article_key>.yaml`, key each group by the exact
+specification function `name`. Put the list in `cases` and move any
+`verification_tolerances` to the adjacent `tolerances` mapping. Keep anchors
+and aliases in the same document. See `docs/src/contributing/verification.md`
+and the paired `specs/functions/clapp1978.yaml` and
+`specs/verification/clapp1978.yaml`.
+
+Apply the same provenance rules to both formats:
 
 - `published` when a complete input-output pair appears in the paper,
   supplementary material, official author software, or another authoritative
@@ -64,7 +78,7 @@ a published case where available and a calculated case otherwise.
 For record outputs, `expected` contains every output field. Verification cases
 contain provenance but no tolerance or precision fields. Generated tests use
 the resolved function-output policy from `specs/quantities.yaml` or an explicit
-function-level `verification_tolerances` override with `source_location`.
+function-level override with `source_location`.
 
 The lack of a published case is not an extraction or release blocker.
 

@@ -1,0 +1,7 @@
+extend = "../../../ruff.toml"
+
+[lint.isort]
+known-first-party = ["ptfkit", "_helpers", "_tolerances"]
+
+[lint]
+ignore = ["ANN201", "INP001", "PLR2004", "S101"]

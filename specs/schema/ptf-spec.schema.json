@@ -1158,7 +1158,7 @@
             }
           },
           "then": {
-            "required": ["implementation", "verification_cases"],
+            "required": ["implementation"],
             "properties": {
               "verification_cases": { "minItems": 1 }
             }

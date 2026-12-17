@@ -31,7 +31,7 @@ input error.
    optional relative tolerance, and concise rationale. Include the output
    description and nearest analogous entries. Add the policy only after the
    user accepts or edits it; never silently invent a registry entry.
-3. Extract only facts explicitly supported by the paper. Write its standalone
+3. Extract only facts explicitly supported by the paper. Write its source
    YAML directly to `specs/functions/<apa_article_key>.yaml`, following
    `references/spec-template.yaml`. Check every source-derived identifier that
    will become an input, output, record field, or local implementation variable
@@ -40,17 +40,19 @@ input error.
    record an explicit blocker, propose a portable replacement, and require the
    user to approve or edit that replacement before using it in the specification.
 4. Add every source-published input-output example as a `published`
-   `verification_cases` entry. If none exists, select physically meaningful
+   verification case. If none exists, select physically meaningful
    inputs and calculate the expected outputs with simple reference code as
    described in `references/extraction-quality-gate.md`. Give each case an ID
    that is unique within its function and valid as a Rust test function name.
+   Choose inline cases or the matching verification file per function using the
+   verification guidance in `references/extraction-quality-gate.md`.
    Use descriptive lowercase `snake_case` identifiers and avoid Rust keywords.
    Specification validation checks uniqueness but does not validate Rust
    identifier syntax. Invalid names can cause Rust code generation or subsequent
    compilation to fail even after specification validation succeeds.
 5. If the publication explicitly states an applicable output accuracy or
-   resolution, optionally propose a function-level `verification_tolerances`
-   override keyed by output name and cite its exact `source_location`. Do not
+   resolution, optionally propose an override keyed by output name in external
+   `tolerances` or inline `verification_tolerances`. Cite its `source_location`. Do not
    search indefinitely for one, put an override in a verification case, or use
    model-performance statistics such as RMSE as implementation tolerances.
 6. Record missing or ambiguous computational-contract information as explicit
@@ -65,8 +67,9 @@ input error.
 
 ## Output
 
-Return `Ready for user review` with the exact YAML path, or `Blocked` with the
-exact YAML path and explicit blockers.
+Return `Ready for user review` or `Blocked` with explicit blockers. Include the
+exact paths of the source specification and any external case files created or
+updated for review.
 
 ## Hard rules
 

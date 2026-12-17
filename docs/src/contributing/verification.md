@@ -67,6 +67,74 @@ other parts of the computational contract are complete. Missing or ambiguous
 parts of that contract remain blockers. Rights and licensing are a separate
 release gate.
 
+## External case files
+
+For a formula or bundled model in `specs/functions/<slug>.yaml`, omit the
+function's `verification_cases` field to load its entry from
+`specs/verification/<slug>.yaml`. Use the function's exact specification
+`name` as the key. Each entry contains a `cases` list and may also contain
+`tolerances` for individual outputs.
+
+For example, `specs/verification/jabro1992.yaml` includes this case.
+
+```yaml
+calc_ptf_jabro1992:
+  cases:
+    - id: loam
+      kind: calculated
+      inputs: {silt: 38.72, clay: 11.05, bulk_density: 1.42}
+      expected: {k_sat: 9.804037952717678e-06}
+      rationale: Calculated from equation (3) and unit conversion.
+```
+
+The choice is per function. An explicit inline list takes precedence, even
+when empty. Keep QRF cases inline. Define anchors and aliases in the same
+YAML document. See `specs/verification/clapp1978.yaml` for an enum input
+and a record result.
+
+A missing file or function entry supplies no cases. This is allowed for
+`draft` and `blocked` functions. Both `ready-for-implementation` and
+`implemented` require at least one case.
+
+`mise run validate` and `mise run generate` apply the same checks to both
+formats. Run generation after editing verification data. Tests read external
+inputs and expected values at runtime, so edits to these values work with
+existing test binaries. Changes to tolerances require regeneration and
+rebuilding compiled tests.
+
+Rust runs external YAML cases through one integration test target. It reads
+case IDs from YAML at runtime. Pass a substring filter or use `--exact` with the
+full case name. Use `--list` to print the case names.
+
+```sh
+cargo test --manifest-path targets/ptfkit-rs/Cargo.toml --test verification -- clapp1978
+cargo test --manifest-path targets/ptfkit-rs/Cargo.toml --test verification -- --list
+```
+
+CTest registers one test per native executable. For external YAML cases, the
+C and C++ runner reports each case by name and continues after comparison
+failures. A case counts as failed once even if several outputs differ. The
+executable returns a nonzero status if any case fails.
+
+To isolate a failure, [run the native executable](development.md#test-infrastructure)
+with the function name and case ID.
+
+During collection, pytest loads the inputs and expected values for every
+case in each selected module. The YAML case ID identifies the scalar test.
+For each function with external cases, pytest also runs the first case with
+one-element arrays. The `vector[array]` test passes `out=None`, and
+`vector[out]` checks that the function returns each supplied output buffer
+by identity. Both modes check the values against the same expected outputs.
+
+From `targets/ptfkit-py`, list the tests for one source or run a single case
+by its full node ID.
+
+```sh
+uv run pytest --no-cov --collect-only -q tests/test_jabro1992.py
+uv run pytest --no-cov 'tests/test_jabro1992.py::test_calc_ptf_jabro1992_verification[loam]'
+uv run pytest --no-cov 'tests/test_jabro1992.py::test_calc_ptf_jabro1992_vector[out]'
+```
+
 ## Numerical comparison
 
 Every scalar output and record field declares a stable physical or model
@@ -78,8 +146,11 @@ specific to the quantity × unit pair.
 An unknown quantity or unit is a validation error; there is no global
 scientific fallback and no implicit unit conversion.
 
-A publication may support a more appropriate function-output tolerance. Such
-an override is declared once on the function, not in an individual case:
+A publication may support a more appropriate tolerance for an output.
+For external cases, declare the override in the function's `tolerances`
+mapping alongside `cases`. For inline cases, use `verification_tolerances`
+on the function as shown below. Both mappings use the same output names
+and require a citation for each override.
 
 ```yaml
 verification_tolerances:
@@ -92,6 +163,12 @@ verification_tolerances:
 The cited override replaces the registry default. Model-performance metrics
 such as RMSE, MAE, bias, or R² must not be converted mechanically into
 implementation tolerances.
+
+For external cases, codegen resolves each output's tolerance and generates
+named constants in the Rust and Python test suites and a shared C/C++ header.
+Each constant carries the absolute and relative limits, quantity, unit, and
+source. The test helpers use the expected value of each case to compute the
+final tolerance.
 
 All Rust, Python, C, and C++ generated tests resolve the same comparison:
 
@@ -106,8 +183,8 @@ absorbs insignificant implementation and math-library variation and is much
 smaller than normal scientific tolerances. Failure messages report actual and
 expected values, their difference, and the resolved tolerance. Rust reports
 the case in the test name and the compared expressions in the assertion.
-Python, C, and C++ also report quantity, unit, and whether the tolerance came
-from the registry or a cited source override.
+External verification tests also report the quantity, unit, and tolerance
+source, including the citation for a source override.
 Specification compilation rejects any case whose resolved scientific tolerance
 is greater than or equal to the magnitude of a non-zero expected value, because
 such a comparison would accept zero.

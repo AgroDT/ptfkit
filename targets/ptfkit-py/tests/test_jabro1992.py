@@ -3,65 +3,29 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.jabro1992 import calc_ptf_jabro1992
 
 
-CASES_CALC_PTF_JABRO1992 = [
-    ({'bulk_density': 1.26, 'clay': 5.0, 'silt': 10.0}, {'k_sat': 0.0003849640675896946}),
-    ({'bulk_density': 1.42, 'clay': 11.05, 'silt': 38.72}, {'k_sat': 9.804037952717678e-6}),
-    ({'bulk_density': 1.97, 'clay': 30.0, 'silt': 52.0}, {'k_sat': 7.292435947882127e-9}),
-    ({'bulk_density': 1.61, 'clay': 44.0, 'silt': 0.2}, {'k_sat': 2.032824027706267e-5}),
-]
-CASES_CALC_PTF_JABRO1992_IDS = [
-    'loamy_sand_min_bd',
-    'loam',
-    'silty_clay_loam_max_silt',
-    'sandy_clay_min_silt_max_clay',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_JABRO1992, ids=CASES_CALC_PTF_JABRO1992_IDS
+CASES_CALC_PTF_JABRO1992 = VerificationCases(
+    'jabro1992.yaml',
+    'calc_ptf_jabro1992',
+    tolerances={'k_sat': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_METER_PER_SECOND},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_JABRO1992.params())
 def test_calc_ptf_jabro1992_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_jabro1992(**inputs)
 
-    assert_close(
-        result,
-        expected['k_sat'],
-        absolute=1e-10,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='meter_per_second',
-        source='registry',
-    )
+    CASES_CALC_PTF_JABRO1992.assert_result(result, expected)
 
 
-def test_calc_ptf_jabro1992_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_JABRO1992)
-    result = calc_ptf_jabro1992(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['k_sat'],
-        absolute=1e-10,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='meter_per_second',
-        source='registry',
-    )
-
-
-def test_calc_ptf_jabro1992_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_JABRO1992)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_jabro1992_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_JABRO1992.vector(use_out=use_out)
     result = calc_ptf_jabro1992(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['k_sat'],
-        absolute=1e-10,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='meter_per_second',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_JABRO1992.assert_vector_result(result, expected, out)

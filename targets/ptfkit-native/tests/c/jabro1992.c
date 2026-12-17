@@ -2,30 +2,20 @@
 
 #include <ptfkit/jabro1992.h>
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 
-int main() {
-    {
-        const double result = calc_ptf_jabro1992(10.0, 5.0, 1.26);
-        assert_close(result, 0.0003849640675896946, 0.0000000001, 0.01,
-                     "saturated_hydraulic_conductivity", "meter_per_second", "registry",
-                     "loamy_sand_min_bd");
-    }
-    {
-        const double result = calc_ptf_jabro1992(38.72, 11.05, 1.42);
-        assert_close(result, 0.000009804037952717678, 0.0000000001, 0.01,
-                     "saturated_hydraulic_conductivity", "meter_per_second", "registry", "loam");
-    }
-    {
-        const double result = calc_ptf_jabro1992(52.0, 30.0, 1.97);
-        assert_close(result, 0.000000007292435947882127, 0.0000000001, 0.01,
-                     "saturated_hydraulic_conductivity", "meter_per_second", "registry",
-                     "silty_clay_loam_max_silt");
-    }
-    {
-        const double result = calc_ptf_jabro1992(0.2, 44.0, 1.61);
-        assert_close(result, 0.00002032824027706267, 0.0000000001, 0.01,
-                     "saturated_hydraulic_conductivity", "meter_per_second", "registry",
-                     "sandy_clay_min_silt_max_clay");
-    }
-    return 0;
+static int test_calc_ptf_jabro1992(ptfkit_test_case sample) {
+    const double result = calc_ptf_jabro1992(ptfkit_test_case_input(sample, "silt"),
+                                             ptfkit_test_case_input(sample, "clay"),
+                                             ptfkit_test_case_input(sample, "bulk_density"));
+
+    return check_expected(sample, "k_sat", result,
+                          SATURATED_HYDRAULIC_CONDUCTIVITY_METER_PER_SECOND);
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("jabro1992.yaml", calc_ptf_jabro1992, NULL);
+    return ptfkit_test_cases_finish();
 }
