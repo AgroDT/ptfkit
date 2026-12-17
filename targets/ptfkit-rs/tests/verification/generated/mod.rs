@@ -2,16 +2,316 @@
 
 use crate::suite::{Suite, function};
 
+mod ahuja1984;
+mod aimrun2009;
+mod bai2022;
+mod bruand1994;
 mod clapp1978;
+mod dharumarajan2019;
+mod dijkerman1988;
+mod ferrerjulia2004;
+mod gunarathna2019;
 mod jabro1992;
+mod kalumba2021;
+mod lal1979;
+mod myeni2021;
+mod oosterveld1980;
+mod ottoni2019;
+mod pidgeon1972;
+mod rawls1982;
+mod rawls2003;
+mod saxton2006;
+mod tiwary2014;
+mod williams1992;
+mod zhao2016;
 
 pub(super) const SUITES: &[Suite] = &[
+    Suite {
+        file: "ahuja1984.yaml",
+        functions: &[function!(ahuja1984::calc_ptf_ahuja1984)],
+    },
+    Suite {
+        file: "aimrun2009.yaml",
+        functions: &[function!(aimrun2009::calc_ptf_aimrun2009)],
+    },
+    Suite {
+        file: "bai2022.yaml",
+        functions: &[function!(bai2022::calc_ptf_bai2022_bulk_density)],
+    },
+    Suite {
+        file: "bruand1994.yaml",
+        functions: &[
+            function!(bruand1994::calc_ptf_bruand1994_clay_available_water),
+            function!(bruand1994::calc_ptf_bruand1994_bulk_volume_available_water),
+        ],
+    },
     Suite {
         file: "clapp1978.yaml",
         functions: &[function!(clapp1978::calc_ptf_clapp1978)],
     },
     Suite {
+        file: "dharumarajan2019.yaml",
+        functions: &[function!(
+            dharumarajan2019::calc_ptf_dharumarajan2019_infiltration
+        )],
+    },
+    Suite {
+        file: "dijkerman1988.yaml",
+        functions: &[function!(
+            dijkerman1988::calc_ptf_dijkerman1988_available_water
+        )],
+    },
+    Suite {
+        file: "ferrerjulia2004.yaml",
+        functions: &[
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_campbell_shiozawa),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_saxton),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_dane_puckett),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_puckett),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_cosby),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_humic_acrisol_sand),
+            function!(
+                ferrerjulia2004::calc_ptf_ferrerjulia2004_humic_acrisol_texture_organic_matter
+            ),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_calcic_cambisol_sand),
+            function!(
+                ferrerjulia2004::calc_ptf_ferrerjulia2004_calcic_cambisol_texture_organic_matter
+            ),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_dystric_cambisol_sand),
+            function!(
+                ferrerjulia2004::calc_ptf_ferrerjulia2004_dystric_cambisol_texture_organic_matter
+            ),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_eutric_cambisol_sand),
+            function!(
+                ferrerjulia2004::calc_ptf_ferrerjulia2004_eutric_cambisol_texture_organic_matter
+            ),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_gleyic_cambisol_sand),
+            function!(
+                ferrerjulia2004::calc_ptf_ferrerjulia2004_gleyic_cambisol_texture_organic_matter
+            ),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_humic_cambisol_sand),
+            function!(
+                ferrerjulia2004::calc_ptf_ferrerjulia2004_humic_cambisol_texture_organic_matter
+            ),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_calcaric_fluvisol_sand),
+            function!(
+                ferrerjulia2004::calc_ptf_ferrerjulia2004_calcaric_fluvisol_texture_organic_matter
+            ),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_calcic_luvisol_sand),
+            function!(
+                ferrerjulia2004::calc_ptf_ferrerjulia2004_calcic_luvisol_texture_organic_matter
+            ),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_chromic_luvisol_sand),
+            function!(
+                ferrerjulia2004::calc_ptf_ferrerjulia2004_chromic_luvisol_texture_organic_matter
+            ),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_gleyic_luvisol_sand),
+            function!(
+                ferrerjulia2004::calc_ptf_ferrerjulia2004_gleyic_luvisol_texture_organic_matter
+            ),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_orthic_luvisol_sand),
+            function!(
+                ferrerjulia2004::calc_ptf_ferrerjulia2004_orthic_luvisol_texture_organic_matter
+            ),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_ranker_sand),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_ranker_texture_organic_matter),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_calcaric_regosol_sand),
+            function!(
+                ferrerjulia2004::calc_ptf_ferrerjulia2004_calcaric_regosol_texture_organic_matter
+            ),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_dystric_regosol_sand),
+            function!(
+                ferrerjulia2004::calc_ptf_ferrerjulia2004_dystric_regosol_texture_organic_matter
+            ),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_eutric_regosol_sand),
+            function!(
+                ferrerjulia2004::calc_ptf_ferrerjulia2004_eutric_regosol_texture_organic_matter
+            ),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_rendzina_sand),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_rendzina_texture_organic_matter),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_gleyic_solonchak_sand),
+            function!(
+                ferrerjulia2004::calc_ptf_ferrerjulia2004_gleyic_solonchak_texture_organic_matter
+            ),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_general_sand),
+            function!(ferrerjulia2004::calc_ptf_ferrerjulia2004_general_texture_organic_matter),
+        ],
+    },
+    Suite {
+        file: "gunarathna2019.yaml",
+        functions: &[
+            function!(gunarathna2019::calc_ptf_gunarathna2019_vwc10_set1),
+            function!(gunarathna2019::calc_ptf_gunarathna2019_vwc10_set2),
+            function!(gunarathna2019::calc_ptf_gunarathna2019_vwc10_set3),
+            function!(gunarathna2019::calc_ptf_gunarathna2019_vwc10_set4),
+            function!(gunarathna2019::calc_ptf_gunarathna2019_vwc33_set1),
+            function!(gunarathna2019::calc_ptf_gunarathna2019_vwc33_set2),
+            function!(gunarathna2019::calc_ptf_gunarathna2019_vwc33_set3),
+            function!(gunarathna2019::calc_ptf_gunarathna2019_vwc33_set4),
+            function!(gunarathna2019::calc_ptf_gunarathna2019_vwc1500_set1),
+            function!(gunarathna2019::calc_ptf_gunarathna2019_vwc1500_set3),
+            function!(gunarathna2019::calc_ptf_gunarathna2019_vwc1500_set4),
+        ],
+    },
+    Suite {
         file: "jabro1992.yaml",
         functions: &[function!(jabro1992::calc_ptf_jabro1992)],
+    },
+    Suite {
+        file: "kalumba2021.yaml",
+        functions: &[
+            function!(kalumba2021::calc_ptf_kalumba2021_mlr_pf00),
+            function!(kalumba2021::calc_ptf_kalumba2021_mlr_pf10),
+            function!(kalumba2021::calc_ptf_kalumba2021_mlr_pf20),
+            function!(kalumba2021::calc_ptf_kalumba2021_mlr_pf28),
+            function!(kalumba2021::calc_ptf_kalumba2021_mlr_pf34),
+            function!(kalumba2021::calc_ptf_kalumba2021_mlr_pf42),
+            function!(kalumba2021::calc_ptf_kalumba2021_mlr_ksat),
+        ],
+    },
+    Suite {
+        file: "lal1979.yaml",
+        functions: &[
+            function!(lal1979::calc_ptf_lal1979_group_i_water_0bar_from_clay),
+            function!(lal1979::calc_ptf_lal1979_group_i_water_0bar_from_sand),
+            function!(lal1979::calc_ptf_lal1979_group_ii_water_0bar_from_clay),
+            function!(lal1979::calc_ptf_lal1979_group_ii_water_0bar_from_sand),
+            function!(lal1979::calc_ptf_lal1979_group_i_water_01bar_from_clay),
+            function!(lal1979::calc_ptf_lal1979_group_i_water_03bar_from_clay),
+            function!(lal1979::calc_ptf_lal1979_group_i_water_01bar_from_sand),
+            function!(lal1979::calc_ptf_lal1979_group_i_water_03bar_from_sand),
+            function!(lal1979::calc_ptf_lal1979_group_ii_water_01bar_from_clay),
+            function!(lal1979::calc_ptf_lal1979_group_ii_water_03bar_from_clay),
+            function!(lal1979::calc_ptf_lal1979_group_ii_water_01bar_from_sand),
+            function!(lal1979::calc_ptf_lal1979_group_ii_water_03bar_from_sand),
+            function!(lal1979::calc_ptf_lal1979_group_i_water_15bar_from_clay),
+            function!(lal1979::calc_ptf_lal1979_group_i_water_15bar_from_sand),
+            function!(lal1979::calc_ptf_lal1979_group_i_water_15bar_from_silt),
+            function!(lal1979::calc_ptf_lal1979_group_ii_water_15bar_from_clay),
+            function!(lal1979::calc_ptf_lal1979_group_ii_water_15bar_from_sand),
+            function!(lal1979::calc_ptf_lal1979_group_i_moisture_equivalent_from_clay),
+            function!(lal1979::calc_ptf_lal1979_group_i_moisture_equivalent_from_sand),
+            function!(lal1979::calc_ptf_lal1979_group_ii_moisture_equivalent_from_clay),
+            function!(lal1979::calc_ptf_lal1979_group_ii_moisture_equivalent_from_sand),
+            function!(lal1979::calc_ptf_lal1979_group_ii_moisture_equivalent_from_silt),
+            function!(lal1979::calc_ptf_lal1979_group_ii_water_03bar_from_water_01bar),
+            function!(lal1979::calc_ptf_lal1979_group_ii_water_15bar_from_water_01bar),
+            function!(lal1979::calc_ptf_lal1979_group_i_upper_plastic_limit_from_organic_carbon),
+            function!(lal1979::calc_ptf_lal1979_group_i_lower_plastic_limit_from_organic_carbon),
+            function!(lal1979::calc_ptf_lal1979_group_i_plasticity_index_from_organic_carbon),
+            function!(lal1979::calc_ptf_lal1979_group_i_upper_plastic_limit_from_clay),
+            function!(lal1979::calc_ptf_lal1979_group_i_lower_plastic_limit_from_clay),
+            function!(lal1979::calc_ptf_lal1979_group_i_plasticity_index_from_clay),
+            function!(lal1979::calc_ptf_lal1979_group_i_lower_plastic_limit_from_sand),
+            function!(lal1979::calc_ptf_lal1979_group_i_plasticity_index_from_sand),
+            function!(lal1979::calc_ptf_lal1979_group_ii_upper_plastic_limit_from_organic_carbon),
+            function!(lal1979::calc_ptf_lal1979_group_ii_plasticity_index_from_organic_carbon),
+            function!(lal1979::calc_ptf_lal1979_group_ii_upper_plastic_limit_from_clay),
+            function!(lal1979::calc_ptf_lal1979_group_ii_lower_plastic_limit_from_clay),
+            function!(lal1979::calc_ptf_lal1979_group_ii_upper_plastic_limit_from_sand),
+            function!(lal1979::calc_ptf_lal1979_group_ii_lower_plastic_limit_from_sand),
+            function!(lal1979::calc_ptf_lal1979_group_ii_upper_plastic_limit_from_silt),
+            function!(lal1979::calc_ptf_lal1979_group_ii_lower_plastic_limit_from_silt),
+            function!(lal1979::calc_ptf_lal1979_group_ii_plasticity_index_from_silt),
+        ],
+    },
+    Suite {
+        file: "myeni2021.yaml",
+        functions: &[
+            function!(myeni2021::calc_ptf_myeni2021_fc),
+            function!(myeni2021::calc_ptf_myeni2021_pwp),
+        ],
+    },
+    Suite {
+        file: "oosterveld1980.yaml",
+        functions: &[
+            function!(oosterveld1980::calc_ptf_oosterveld1980_field_capacity_tension),
+            function!(oosterveld1980::calc_ptf_oosterveld1980_retention),
+            function!(oosterveld1980::calc_ptf_oosterveld1980_field_capacity),
+            function!(oosterveld1980::calc_ptf_oosterveld1980_wilting_point),
+            function!(oosterveld1980::calc_ptf_oosterveld1980_available_water),
+        ],
+    },
+    Suite {
+        file: "ottoni2019.yaml",
+        functions: &[
+            function!(ottoni2019::calc_ptf_ottoni2019_wm330),
+            function!(ottoni2019::calc_ptf_ottoni2019_wmssc),
+            function!(ottoni2019::calc_ptf_ottoni2019_wmsscbd),
+        ],
+    },
+    Suite {
+        file: "pidgeon1972.yaml",
+        functions: &[
+            function!(pidgeon1972::calc_ptf_pidgeon1972_fc),
+            function!(pidgeon1972::calc_ptf_pidgeon1972_fc_sand),
+            function!(pidgeon1972::calc_ptf_pidgeon1972_fc_sand_organic_matter),
+            function!(pidgeon1972::calc_ptf_pidgeon1972_fc_vol_sand_organic_matter),
+            function!(pidgeon1972::calc_ptf_pidgeon1972_pwp),
+            function!(pidgeon1972::calc_ptf_pidgeon1972_pwp_sand),
+            function!(pidgeon1972::calc_ptf_pidgeon1972_pwp_sand_organic_matter),
+            function!(pidgeon1972::calc_ptf_pidgeon1972_awc),
+            function!(pidgeon1972::calc_ptf_pidgeon1972_awc_sand_organic_matter),
+            function!(pidgeon1972::calc_ptf_pidgeon1972_awc_coarse_sand),
+            function!(pidgeon1972::calc_ptf_pidgeon1972_awc_fine_sand),
+            function!(pidgeon1972::calc_ptf_pidgeon1972_awc_very_fine_sand),
+            function!(pidgeon1972::calc_ptf_pidgeon1972_eawc),
+            function!(pidgeon1972::calc_ptf_pidgeon1972_eawc_sand),
+            function!(pidgeon1972::calc_ptf_pidgeon1972_eawc_sand_organic_matter),
+            function!(pidgeon1972::calc_ptf_pidgeon1972_eawc_coarse_sand_organic_matter),
+            function!(pidgeon1972::calc_ptf_pidgeon1972_eawc_fine_sand_organic_matter),
+        ],
+    },
+    Suite {
+        file: "rawls1982.yaml",
+        functions: &[
+            function!(rawls1982::calc_ptf_rawls1982_theta_1500),
+            function!(rawls1982::calc_ptf_rawls1982_theta_33),
+        ],
+    },
+    Suite {
+        file: "rawls2003.yaml",
+        functions: &[
+            function!(rawls2003::calc_ptf_rawls2003_soc_theta33_tree),
+            function!(rawls2003::calc_ptf_rawls2003_soc_theta1500_tree),
+            function!(rawls2003::calc_ptf_rawls2003_soc_theta33_gmdh),
+            function!(rawls2003::calc_ptf_rawls2003_soc_theta1500_gmdh),
+        ],
+    },
+    Suite {
+        file: "saxton2006.yaml",
+        functions: &[
+            function!(saxton2006::calc_ptf_saxton2006_tension_dry),
+            function!(saxton2006::calc_ptf_saxton2006_tension_wet),
+            function!(saxton2006::calc_ptf_saxton2006_conductivity),
+        ],
+    },
+    Suite {
+        file: "tiwary2014.yaml",
+        functions: &[function!(tiwary2014::calc_ptf_tiwary2014_igp)],
+    },
+    Suite {
+        file: "williams1992.yaml",
+        functions: &[
+            function!(williams1992::calc_ptf_williams1992_function_1),
+            function!(williams1992::calc_ptf_williams1992_function_2),
+            function!(williams1992::calc_ptf_williams1992_function_3),
+            function!(williams1992::calc_ptf_williams1992_function_4),
+            function!(williams1992::calc_ptf_williams1992_function_5),
+            function!(williams1992::calc_ptf_williams1992_function_6),
+            function!(williams1992::calc_ptf_williams1992_function_7),
+            function!(williams1992::calc_ptf_williams1992_function_8),
+        ],
+    },
+    Suite {
+        file: "zhao2016.yaml",
+        functions: &[
+            function!(zhao2016::calc_ptf_zhao2016_m2_1),
+            function!(zhao2016::calc_ptf_zhao2016_m2_2),
+            function!(zhao2016::calc_ptf_zhao2016_m2_3),
+            function!(zhao2016::calc_ptf_zhao2016_m2_4),
+            function!(zhao2016::calc_ptf_zhao2016_m2_5),
+            function!(zhao2016::calc_ptf_zhao2016_m2_6),
+        ],
     },
 ];

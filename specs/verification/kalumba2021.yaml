@@ -1,0 +1,128 @@
+calc_ptf_kalumba2021_mlr_pf00:
+  cases:
+    - id: table1_mean_pf00
+      kind: calculated
+      inputs:
+        elevation: 1179.0
+        sand: 0.508
+        silt: 0.219
+        stoniness: 0.062
+        nitrogen: 0.040
+        electrical_conductivity: 0.016
+        ph: 5.97
+        bulk_density: 1.53
+      expected:
+        water_content_pf00: 0.397597
+      source_location: "Table 1 means and Table 4 coefficients."
+      rationale: "Calculated from the published marginal means. The texture means convert to fractions and sum to 1.0; the case is an implementation check, not a source-native row or evidence of model accuracy."
+
+calc_ptf_kalumba2021_mlr_pf10:
+  cases:
+    - id: table1_mean_pf10
+      kind: calculated
+      inputs:
+        elevation: 1179.0
+        sand: 0.508
+        silt: 0.219
+        stoniness: 0.062
+        nitrogen: 0.040
+        electrical_conductivity: 0.016
+        ph: 5.97
+        bulk_density: 1.53
+      expected:
+        water_content_pf10: 0.3771963
+      source_location: "Table 1 means and Table 4 coefficients."
+      rationale: "Calculated from the published marginal means. The texture means convert to fractions and sum to 1.0; the case is an implementation check, not a source-native row or evidence of model accuracy."
+
+calc_ptf_kalumba2021_mlr_pf20:
+  cases:
+    - id: table1_mean_pf20
+      kind: calculated
+      inputs:
+        depth: 75.0
+        elevation: 1179.0
+        sand: 0.508
+        clay: 0.273
+        silt: 0.219
+        stoniness: 0.062
+        nitrogen: 0.040
+        electrical_conductivity: 0.016
+        ph: 5.97
+        bulk_density: 1.53
+      expected:
+        water_content_pf20: 0.247092
+      source_location: "Table 1 means and Table 4 coefficients."
+      rationale: "Calculated from the published marginal means. The texture means convert to fractions and sum to 1.0; the case is an implementation check, not a source-native row or evidence of model accuracy."
+
+calc_ptf_kalumba2021_mlr_pf28:
+  cases:
+    - id: table1_mean_pf28
+      kind: calculated
+      inputs:
+        depth: 75.0
+        elevation: 1179.0
+        sand: 0.508
+        clay: 0.273
+        silt: 0.219
+        stoniness: 0.062
+        organic_matter: 0.337
+        nitrogen: 0.040
+        electrical_conductivity: 0.016
+        bulk_density: 1.53
+      expected:
+        water_content_pf28: 0.166616
+      source_location: "Table 1 means and Table 4 coefficients."
+      rationale: "Calculated from the published marginal means. The texture means convert to fractions and sum to 1.0; the case is an implementation check, not a source-native row or evidence of model accuracy."
+
+calc_ptf_kalumba2021_mlr_pf34:
+  cases:
+    - id: table1_mean_pf34
+      kind: calculated
+      inputs:
+        depth: 75.0
+        elevation: 1179.0
+        sand: 0.508
+        clay: 0.273
+        silt: 0.219
+        stoniness: 0.062
+        organic_matter: 0.337
+        nitrogen: 0.040
+        electrical_conductivity: 0.016
+        bulk_density: 1.53
+      expected:
+        water_content_pf34: 0.152364
+      source_location: "Table 1 means and Table 4 coefficients."
+      rationale: "Calculated from the published marginal means. The texture means convert to fractions and sum to 1.0; the case is an implementation check, not a source-native row or evidence of model accuracy."
+
+calc_ptf_kalumba2021_mlr_pf42:
+  cases:
+    - id: table1_mean_pf42
+      kind: calculated
+      inputs:
+        depth: 75.0
+        elevation: 1179.0
+        sand: 0.508
+        clay: 0.273
+        silt: 0.219
+        stoniness: 0.062
+        organic_matter: 0.337
+        nitrogen: 0.040
+        electrical_conductivity: 0.016
+      expected:
+        water_content_pf42: 0.13411
+      source_location: "Table 1 means and Table 4 coefficients."
+      rationale: "Calculated from the published marginal means. The texture means convert to fractions and sum to 1.0; the case is an implementation check, not a source-native row or evidence of model accuracy."
+
+calc_ptf_kalumba2021_mlr_ksat:
+  cases:
+    - id: table1_mean_ksat
+      kind: calculated
+      inputs:
+        sand: 0.508
+        stoniness: 0.062
+        nitrogen: 0.040
+        bulk_density: 1.53
+      expected:
+        saturated_hydraulic_conductivity: 122.656
+      source_location: "Table 1 means and Table 4 coefficients."
+      rationale: "Calculated from the published marginal means. The texture means convert to fractions and sum to 1.0; the case is an implementation check, not a source-native row or evidence of model accuracy."

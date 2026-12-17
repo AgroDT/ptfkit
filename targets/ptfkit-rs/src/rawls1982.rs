@@ -38,22 +38,6 @@ Prediction target: Volumetric soil water content at -1500 kPa."]
 pub fn calc_ptf_rawls1982_theta_1500(clay: f64, organic_matter: f64) -> f64 {
     0.0260f64 + 0.0050f64 * clay + 0.0158f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_rawls1982_theta_1500_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_loamy_sand ((5.12f64 , 0.1f64 ,) , [0.05318f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_rawls1982_theta_1500(inputs.0, inputs.1);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate volumetric water content at -33 kPa using measured or estimated theta_1500.
 
 # Arguments
@@ -77,22 +61,6 @@ Prediction target: Volumetric soil water content at -33 kPa."]
 #[must_use]
 pub fn calc_ptf_rawls1982_theta_33(sand: f64, organic_matter: f64, theta_1500: f64) -> f64 {
     0.2391f64 - 0.0019f64 * sand + 0.0210f64 * organic_matter + 0.72f64 * theta_1500
-}
-#[cfg(test)]
-mod calc_ptf_rawls1982_theta_33_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_loamy_sand_with_estimated_theta_1500 ((85f64 , 0.1f64 , 0.05318f64 ,) , [0.1179896f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_rawls1982_theta_33(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
 }
 #[doc = r"Results returned by `calc_ptf_rawls1982_full_wrc`."]
 #[derive(Clone, Copy, Debug, PartialEq)]

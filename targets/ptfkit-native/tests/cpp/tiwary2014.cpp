@@ -3,29 +3,38 @@
 import ptfkit.tiwary2014;
 
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 #include <type_traits>
 
-int main() {
-    {
-        const auto result = ptfkit::tiwary2014::calc_ptf_tiwary2014_igp(37.3, 1.674, 4.6);
-        assert_close(result, 0.0000005103578, 0.0000000001, 0.01,
-                     "saturated_hydraulic_conductivity", "meter_per_second", "registry",
-                     "igp_saturated_conductivity_case");
-    }
-    {
+static int test_calc_ptf_tiwary2014_igp(ptfkit_test_case sample) {
+    const auto result = ptfkit::tiwary2014::calc_ptf_tiwary2014_igp(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "bulk_density"),
+        ptfkit_test_case_input(sample, "esp"));
+
+    return check_expected(sample, "k_sat", result,
+                          SATURATED_HYDRAULIC_CONDUCTIVITY_METER_PER_SECOND);
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("tiwary2014.yaml", calc_ptf_tiwary2014_igp, NULL);
+    if (ptfkit_test_case_selected("calc_ptf_tiwary2014_bsr", "black_soil_compatibility_case")) {
         const auto result =
             ptfkit::tiwary2014::calc_ptf_tiwary2014_bsr(54.9, 7.6, 61.6, 7.3, 21.4, 3.32);
         static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
                                      ptfkit::tiwary2014::Tiwary2014PTFResult>);
-        assert_close(result.w_33, 41.1729, 0.1, 0.0, "gravimetric_water_content", "mass_percent",
-                     "registry", "black_soil_compatibility_case");
-        assert_close(result.w_100, 36.8273, 0.1, 0.0, "gravimetric_water_content", "mass_percent",
-                     "registry", "black_soil_compatibility_case");
-        assert_close(result.w_1500, 21.6976, 0.1, 0.0, "gravimetric_water_content", "mass_percent",
-                     "registry", "black_soil_compatibility_case");
-        assert_close(result.k_sat, 0.000005373367, 0.0000000001, 0.01,
-                     "saturated_hydraulic_conductivity", "meter_per_second", "registry",
-                     "black_soil_compatibility_case");
+        int passed = 1;
+        passed &= check_close(result.w_33, 41.1729, 0.1, 0.0, "gravimetric_water_content",
+                              "mass_percent", "registry", "black_soil_compatibility_case");
+        passed &= check_close(result.w_100, 36.8273, 0.1, 0.0, "gravimetric_water_content",
+                              "mass_percent", "registry", "black_soil_compatibility_case");
+        passed &= check_close(result.w_1500, 21.6976, 0.1, 0.0, "gravimetric_water_content",
+                              "mass_percent", "registry", "black_soil_compatibility_case");
+        passed &= check_close(result.k_sat, 0.000005373367, 0.0000000001, 0.01,
+                              "saturated_hydraulic_conductivity", "meter_per_second", "registry",
+                              "black_soil_compatibility_case");
+        ptfkit_test_report("calc_ptf_tiwary2014_bsr", "black_soil_compatibility_case", passed);
     }
-    return 0;
+    return ptfkit_test_cases_finish();
 }

@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.pidgeon1972 import (
     calc_ptf_pidgeon1972_awc,
     calc_ptf_pidgeon1972_awc_coarse_sand,
@@ -25,994 +26,472 @@ from ptfkit.pidgeon1972 import (
 )
 
 
-CASES_CALC_PTF_PIDGEON1972_FC = [
-    ({'clay': 20.0, 'organic_matter': 2.0, 'silt': 30.0}, {'field_capacity': 21.26}),
-]
-CASES_CALC_PTF_PIDGEON1972_FC_IDS = [
-    'regression_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_PIDGEON1972_FC, ids=CASES_CALC_PTF_PIDGEON1972_FC_IDS
+CASES_CALC_PTF_PIDGEON1972_FC = VerificationCases(
+    'pidgeon1972.yaml',
+    'calc_ptf_pidgeon1972_fc',
+    tolerances={'field_capacity': tol.GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_PIDGEON1972_FC.params())
 def test_calc_ptf_pidgeon1972_fc_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_pidgeon1972_fc(**inputs)
 
-    assert_close(
-        result,
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_PIDGEON1972_FC.assert_result(result, expected)
 
 
-def test_calc_ptf_pidgeon1972_fc_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_FC)
-    result = calc_ptf_pidgeon1972_fc(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_pidgeon1972_fc_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_FC)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_pidgeon1972_fc_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_PIDGEON1972_FC.vector(use_out=use_out)
     result = calc_ptf_pidgeon1972_fc(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_PIDGEON1972_FC.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_PIDGEON1972_FC_SAND = [
-    ({'sand': 50.0}, {'field_capacity': 23.66}),
-]
-CASES_CALC_PTF_PIDGEON1972_FC_SAND_IDS = [
-    'regression_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_PIDGEON1972_FC_SAND,
-    ids=CASES_CALC_PTF_PIDGEON1972_FC_SAND_IDS,
+CASES_CALC_PTF_PIDGEON1972_FC_SAND = VerificationCases(
+    'pidgeon1972.yaml',
+    'calc_ptf_pidgeon1972_fc_sand',
+    tolerances={'field_capacity': tol.GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_PIDGEON1972_FC_SAND.params())
 def test_calc_ptf_pidgeon1972_fc_sand_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_pidgeon1972_fc_sand(**inputs)
 
-    assert_close(
-        result,
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_PIDGEON1972_FC_SAND.assert_result(result, expected)
 
 
-def test_calc_ptf_pidgeon1972_fc_sand_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_FC_SAND)
-    result = calc_ptf_pidgeon1972_fc_sand(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_pidgeon1972_fc_sand_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_FC_SAND)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_pidgeon1972_fc_sand_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_PIDGEON1972_FC_SAND.vector(use_out=use_out)
     result = calc_ptf_pidgeon1972_fc_sand(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_PIDGEON1972_FC_SAND.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_PIDGEON1972_FC_SAND_ORGANIC_MATTER = [
-    ({'organic_matter': 2.0, 'sand': 50.0}, {'field_capacity': 23.27}),
-]
-CASES_CALC_PTF_PIDGEON1972_FC_SAND_ORGANIC_MATTER_IDS = [
-    'regression_case',
-]
+CASES_CALC_PTF_PIDGEON1972_FC_SAND_ORGANIC_MATTER = VerificationCases(
+    'pidgeon1972.yaml',
+    'calc_ptf_pidgeon1972_fc_sand_organic_matter',
+    tolerances={'field_capacity': tol.GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT},
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_PIDGEON1972_FC_SAND_ORGANIC_MATTER,
-    ids=CASES_CALC_PTF_PIDGEON1972_FC_SAND_ORGANIC_MATTER_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_PIDGEON1972_FC_SAND_ORGANIC_MATTER.params()
 )
 def test_calc_ptf_pidgeon1972_fc_sand_organic_matter_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_pidgeon1972_fc_sand_organic_matter(**inputs)
 
-    assert_close(
-        result,
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
+    CASES_CALC_PTF_PIDGEON1972_FC_SAND_ORGANIC_MATTER.assert_result(result, expected)
+
+
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_pidgeon1972_fc_sand_organic_matter_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_PIDGEON1972_FC_SAND_ORGANIC_MATTER.vector(
+        use_out=use_out
     )
-
-
-def test_calc_ptf_pidgeon1972_fc_sand_organic_matter_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_FC_SAND_ORGANIC_MATTER)
-    result = calc_ptf_pidgeon1972_fc_sand_organic_matter(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_pidgeon1972_fc_sand_organic_matter_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_FC_SAND_ORGANIC_MATTER)
     result = calc_ptf_pidgeon1972_fc_sand_organic_matter(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_PIDGEON1972_FC_SAND_ORGANIC_MATTER.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_PIDGEON1972_FC_VOL_SAND_ORGANIC_MATTER = [
-    ({'organic_matter': 2.0, 'sand': 50.0}, {'field_capacity': 31.19}),
-]
-CASES_CALC_PTF_PIDGEON1972_FC_VOL_SAND_ORGANIC_MATTER_IDS = [
-    'regression_case',
-]
+CASES_CALC_PTF_PIDGEON1972_FC_VOL_SAND_ORGANIC_MATTER = VerificationCases(
+    'pidgeon1972.yaml',
+    'calc_ptf_pidgeon1972_fc_vol_sand_organic_matter',
+    tolerances={'field_capacity': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT},
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_PIDGEON1972_FC_VOL_SAND_ORGANIC_MATTER,
-    ids=CASES_CALC_PTF_PIDGEON1972_FC_VOL_SAND_ORGANIC_MATTER_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_PIDGEON1972_FC_VOL_SAND_ORGANIC_MATTER.params()
 )
 def test_calc_ptf_pidgeon1972_fc_vol_sand_organic_matter_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_pidgeon1972_fc_vol_sand_organic_matter(**inputs)
 
-    assert_close(
-        result,
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_PIDGEON1972_FC_VOL_SAND_ORGANIC_MATTER.assert_result(result, expected)
 
 
-def test_calc_ptf_pidgeon1972_fc_vol_sand_organic_matter_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_PIDGEON1972_FC_VOL_SAND_ORGANIC_MATTER
-    )
-    result = calc_ptf_pidgeon1972_fc_vol_sand_organic_matter(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_pidgeon1972_fc_vol_sand_organic_matter_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_PIDGEON1972_FC_VOL_SAND_ORGANIC_MATTER
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_pidgeon1972_fc_vol_sand_organic_matter_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_PIDGEON1972_FC_VOL_SAND_ORGANIC_MATTER.vector(
+        use_out=use_out
     )
     result = calc_ptf_pidgeon1972_fc_vol_sand_organic_matter(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
+
+    CASES_CALC_PTF_PIDGEON1972_FC_VOL_SAND_ORGANIC_MATTER.assert_vector_result(
+        result, expected, out
     )
 
 
-CASES_CALC_PTF_PIDGEON1972_PWP = [
-    ({'clay': 20.0, 'organic_matter': 2.0, 'silt': 30.0}, {'permanent_wilting_point': 11.11}),
-]
-CASES_CALC_PTF_PIDGEON1972_PWP_IDS = [
-    'regression_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_PIDGEON1972_PWP, ids=CASES_CALC_PTF_PIDGEON1972_PWP_IDS
+CASES_CALC_PTF_PIDGEON1972_PWP = VerificationCases(
+    'pidgeon1972.yaml',
+    'calc_ptf_pidgeon1972_pwp',
+    tolerances={'permanent_wilting_point': tol.GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_PIDGEON1972_PWP.params())
 def test_calc_ptf_pidgeon1972_pwp_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_pidgeon1972_pwp(**inputs)
 
-    assert_close(
-        result,
-        expected['permanent_wilting_point'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_PIDGEON1972_PWP.assert_result(result, expected)
 
 
-def test_calc_ptf_pidgeon1972_pwp_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_PWP)
-    result = calc_ptf_pidgeon1972_pwp(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['permanent_wilting_point'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_pidgeon1972_pwp_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_PWP)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_pidgeon1972_pwp_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_PIDGEON1972_PWP.vector(use_out=use_out)
     result = calc_ptf_pidgeon1972_pwp(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['permanent_wilting_point'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_PIDGEON1972_PWP.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_PIDGEON1972_PWP_SAND = [
-    ({'sand': 50.0}, {'permanent_wilting_point': 13.91}),
-]
-CASES_CALC_PTF_PIDGEON1972_PWP_SAND_IDS = [
-    'regression_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_PIDGEON1972_PWP_SAND,
-    ids=CASES_CALC_PTF_PIDGEON1972_PWP_SAND_IDS,
+CASES_CALC_PTF_PIDGEON1972_PWP_SAND = VerificationCases(
+    'pidgeon1972.yaml',
+    'calc_ptf_pidgeon1972_pwp_sand',
+    tolerances={'permanent_wilting_point': tol.GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_PIDGEON1972_PWP_SAND.params())
 def test_calc_ptf_pidgeon1972_pwp_sand_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_pidgeon1972_pwp_sand(**inputs)
 
-    assert_close(
-        result,
-        expected['permanent_wilting_point'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_PIDGEON1972_PWP_SAND.assert_result(result, expected)
 
 
-def test_calc_ptf_pidgeon1972_pwp_sand_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_PWP_SAND)
-    result = calc_ptf_pidgeon1972_pwp_sand(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['permanent_wilting_point'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_pidgeon1972_pwp_sand_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_PWP_SAND)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_pidgeon1972_pwp_sand_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_PIDGEON1972_PWP_SAND.vector(use_out=use_out)
     result = calc_ptf_pidgeon1972_pwp_sand(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['permanent_wilting_point'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_PIDGEON1972_PWP_SAND.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_PIDGEON1972_PWP_SAND_ORGANIC_MATTER = [
-    ({'organic_matter': 2.0, 'sand': 50.0}, {'permanent_wilting_point': 15.28}),
-]
-CASES_CALC_PTF_PIDGEON1972_PWP_SAND_ORGANIC_MATTER_IDS = [
-    'regression_case',
-]
+CASES_CALC_PTF_PIDGEON1972_PWP_SAND_ORGANIC_MATTER = VerificationCases(
+    'pidgeon1972.yaml',
+    'calc_ptf_pidgeon1972_pwp_sand_organic_matter',
+    tolerances={'permanent_wilting_point': tol.GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT},
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_PIDGEON1972_PWP_SAND_ORGANIC_MATTER,
-    ids=CASES_CALC_PTF_PIDGEON1972_PWP_SAND_ORGANIC_MATTER_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_PIDGEON1972_PWP_SAND_ORGANIC_MATTER.params()
 )
 def test_calc_ptf_pidgeon1972_pwp_sand_organic_matter_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_pidgeon1972_pwp_sand_organic_matter(**inputs)
 
-    assert_close(
-        result,
-        expected['permanent_wilting_point'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
+    CASES_CALC_PTF_PIDGEON1972_PWP_SAND_ORGANIC_MATTER.assert_result(result, expected)
+
+
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_pidgeon1972_pwp_sand_organic_matter_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_PIDGEON1972_PWP_SAND_ORGANIC_MATTER.vector(
+        use_out=use_out
     )
-
-
-def test_calc_ptf_pidgeon1972_pwp_sand_organic_matter_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_PWP_SAND_ORGANIC_MATTER)
-    result = calc_ptf_pidgeon1972_pwp_sand_organic_matter(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['permanent_wilting_point'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_pidgeon1972_pwp_sand_organic_matter_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_PWP_SAND_ORGANIC_MATTER)
     result = calc_ptf_pidgeon1972_pwp_sand_organic_matter(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['permanent_wilting_point'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_PIDGEON1972_PWP_SAND_ORGANIC_MATTER.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_PIDGEON1972_AWC = [
-    ({'clay': 20.0, 'organic_matter': 2.0}, {'available_water_capacity': 151.48}),
-]
-CASES_CALC_PTF_PIDGEON1972_AWC_IDS = [
-    'regression_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_PIDGEON1972_AWC, ids=CASES_CALC_PTF_PIDGEON1972_AWC_IDS
+CASES_CALC_PTF_PIDGEON1972_AWC = VerificationCases(
+    'pidgeon1972.yaml',
+    'calc_ptf_pidgeon1972_awc',
+    tolerances={'available_water_capacity': tol.AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_PIDGEON1972_AWC.params())
 def test_calc_ptf_pidgeon1972_awc_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_pidgeon1972_awc(**inputs)
 
-    assert_close(
-        result,
-        expected['available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
+    CASES_CALC_PTF_PIDGEON1972_AWC.assert_result(result, expected)
 
 
-def test_calc_ptf_pidgeon1972_awc_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_AWC)
-    result = calc_ptf_pidgeon1972_awc(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
-
-
-def test_calc_ptf_pidgeon1972_awc_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_AWC)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_pidgeon1972_awc_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_PIDGEON1972_AWC.vector(use_out=use_out)
     result = calc_ptf_pidgeon1972_awc(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_PIDGEON1972_AWC.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_PIDGEON1972_AWC_SAND_ORGANIC_MATTER = [
-    ({'organic_matter': 2.0, 'sand': 50.0}, {'available_water_capacity': 109.24}),
-]
-CASES_CALC_PTF_PIDGEON1972_AWC_SAND_ORGANIC_MATTER_IDS = [
-    'regression_case',
-]
+CASES_CALC_PTF_PIDGEON1972_AWC_SAND_ORGANIC_MATTER = VerificationCases(
+    'pidgeon1972.yaml',
+    'calc_ptf_pidgeon1972_awc_sand_organic_matter',
+    tolerances={'available_water_capacity': tol.AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER},
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_PIDGEON1972_AWC_SAND_ORGANIC_MATTER,
-    ids=CASES_CALC_PTF_PIDGEON1972_AWC_SAND_ORGANIC_MATTER_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_PIDGEON1972_AWC_SAND_ORGANIC_MATTER.params()
 )
 def test_calc_ptf_pidgeon1972_awc_sand_organic_matter_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_pidgeon1972_awc_sand_organic_matter(**inputs)
 
-    assert_close(
-        result,
-        expected['available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
+    CASES_CALC_PTF_PIDGEON1972_AWC_SAND_ORGANIC_MATTER.assert_result(result, expected)
+
+
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_pidgeon1972_awc_sand_organic_matter_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_PIDGEON1972_AWC_SAND_ORGANIC_MATTER.vector(
+        use_out=use_out
     )
-
-
-def test_calc_ptf_pidgeon1972_awc_sand_organic_matter_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_AWC_SAND_ORGANIC_MATTER)
-    result = calc_ptf_pidgeon1972_awc_sand_organic_matter(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
-
-
-def test_calc_ptf_pidgeon1972_awc_sand_organic_matter_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_AWC_SAND_ORGANIC_MATTER)
     result = calc_ptf_pidgeon1972_awc_sand_organic_matter(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_PIDGEON1972_AWC_SAND_ORGANIC_MATTER.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_PIDGEON1972_AWC_COARSE_SAND = [
-    ({'coarse_sand': 20.0}, {'available_water_capacity': 115.1}),
-]
-CASES_CALC_PTF_PIDGEON1972_AWC_COARSE_SAND_IDS = [
-    'regression_case',
-]
+CASES_CALC_PTF_PIDGEON1972_AWC_COARSE_SAND = VerificationCases(
+    'pidgeon1972.yaml',
+    'calc_ptf_pidgeon1972_awc_coarse_sand',
+    tolerances={'available_water_capacity': tol.AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER},
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_PIDGEON1972_AWC_COARSE_SAND,
-    ids=CASES_CALC_PTF_PIDGEON1972_AWC_COARSE_SAND_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_PIDGEON1972_AWC_COARSE_SAND.params()
 )
 def test_calc_ptf_pidgeon1972_awc_coarse_sand_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_pidgeon1972_awc_coarse_sand(**inputs)
 
-    assert_close(
-        result,
-        expected['available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
+    CASES_CALC_PTF_PIDGEON1972_AWC_COARSE_SAND.assert_result(result, expected)
 
 
-def test_calc_ptf_pidgeon1972_awc_coarse_sand_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_AWC_COARSE_SAND)
-    result = calc_ptf_pidgeon1972_awc_coarse_sand(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
-
-
-def test_calc_ptf_pidgeon1972_awc_coarse_sand_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_AWC_COARSE_SAND)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_pidgeon1972_awc_coarse_sand_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_PIDGEON1972_AWC_COARSE_SAND.vector(use_out=use_out)
     result = calc_ptf_pidgeon1972_awc_coarse_sand(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_PIDGEON1972_AWC_COARSE_SAND.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_PIDGEON1972_AWC_FINE_SAND = [
-    ({'fine_sand': 20.0}, {'available_water_capacity': 119.9}),
-]
-CASES_CALC_PTF_PIDGEON1972_AWC_FINE_SAND_IDS = [
-    'regression_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_PIDGEON1972_AWC_FINE_SAND,
-    ids=CASES_CALC_PTF_PIDGEON1972_AWC_FINE_SAND_IDS,
+CASES_CALC_PTF_PIDGEON1972_AWC_FINE_SAND = VerificationCases(
+    'pidgeon1972.yaml',
+    'calc_ptf_pidgeon1972_awc_fine_sand',
+    tolerances={'available_water_capacity': tol.AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_PIDGEON1972_AWC_FINE_SAND.params())
 def test_calc_ptf_pidgeon1972_awc_fine_sand_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_pidgeon1972_awc_fine_sand(**inputs)
 
-    assert_close(
-        result,
-        expected['available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
+    CASES_CALC_PTF_PIDGEON1972_AWC_FINE_SAND.assert_result(result, expected)
 
 
-def test_calc_ptf_pidgeon1972_awc_fine_sand_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_AWC_FINE_SAND)
-    result = calc_ptf_pidgeon1972_awc_fine_sand(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
-
-
-def test_calc_ptf_pidgeon1972_awc_fine_sand_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_AWC_FINE_SAND)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_pidgeon1972_awc_fine_sand_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_PIDGEON1972_AWC_FINE_SAND.vector(use_out=use_out)
     result = calc_ptf_pidgeon1972_awc_fine_sand(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_PIDGEON1972_AWC_FINE_SAND.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_PIDGEON1972_AWC_VERY_FINE_SAND = [
-    ({'very_fine_sand': 10.0}, {'available_water_capacity': 112.7}),
-]
-CASES_CALC_PTF_PIDGEON1972_AWC_VERY_FINE_SAND_IDS = [
-    'regression_case',
-]
+CASES_CALC_PTF_PIDGEON1972_AWC_VERY_FINE_SAND = VerificationCases(
+    'pidgeon1972.yaml',
+    'calc_ptf_pidgeon1972_awc_very_fine_sand',
+    tolerances={'available_water_capacity': tol.AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER},
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_PIDGEON1972_AWC_VERY_FINE_SAND,
-    ids=CASES_CALC_PTF_PIDGEON1972_AWC_VERY_FINE_SAND_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_PIDGEON1972_AWC_VERY_FINE_SAND.params()
 )
 def test_calc_ptf_pidgeon1972_awc_very_fine_sand_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_pidgeon1972_awc_very_fine_sand(**inputs)
 
-    assert_close(
-        result,
-        expected['available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
+    CASES_CALC_PTF_PIDGEON1972_AWC_VERY_FINE_SAND.assert_result(result, expected)
 
 
-def test_calc_ptf_pidgeon1972_awc_very_fine_sand_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_AWC_VERY_FINE_SAND)
-    result = calc_ptf_pidgeon1972_awc_very_fine_sand(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
-
-
-def test_calc_ptf_pidgeon1972_awc_very_fine_sand_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_AWC_VERY_FINE_SAND)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_pidgeon1972_awc_very_fine_sand_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_PIDGEON1972_AWC_VERY_FINE_SAND.vector(use_out=use_out)
     result = calc_ptf_pidgeon1972_awc_very_fine_sand(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_PIDGEON1972_AWC_VERY_FINE_SAND.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_PIDGEON1972_EAWC = [
-    (
-        {'clay': 20.0, 'organic_matter': 2.0, 'silt': 30.0},
-        {'extended_available_water_capacity': 16.12},
-    ),
-]
-CASES_CALC_PTF_PIDGEON1972_EAWC_IDS = [
-    'regression_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_PIDGEON1972_EAWC, ids=CASES_CALC_PTF_PIDGEON1972_EAWC_IDS
+CASES_CALC_PTF_PIDGEON1972_EAWC = VerificationCases(
+    'pidgeon1972.yaml',
+    'calc_ptf_pidgeon1972_eawc',
+    tolerances={
+        'extended_available_water_capacity': tol.AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER
+    },
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_PIDGEON1972_EAWC.params())
 def test_calc_ptf_pidgeon1972_eawc_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_pidgeon1972_eawc(**inputs)
 
-    assert_close(
-        result,
-        expected['extended_available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
+    CASES_CALC_PTF_PIDGEON1972_EAWC.assert_result(result, expected)
 
 
-def test_calc_ptf_pidgeon1972_eawc_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_EAWC)
-    result = calc_ptf_pidgeon1972_eawc(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['extended_available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
-
-
-def test_calc_ptf_pidgeon1972_eawc_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_EAWC)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_pidgeon1972_eawc_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_PIDGEON1972_EAWC.vector(use_out=use_out)
     result = calc_ptf_pidgeon1972_eawc(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['extended_available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_PIDGEON1972_EAWC.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_PIDGEON1972_EAWC_SAND = [
-    ({'sand': 50.0}, {'extended_available_water_capacity': 51.7}),
-]
-CASES_CALC_PTF_PIDGEON1972_EAWC_SAND_IDS = [
-    'regression_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_PIDGEON1972_EAWC_SAND,
-    ids=CASES_CALC_PTF_PIDGEON1972_EAWC_SAND_IDS,
+CASES_CALC_PTF_PIDGEON1972_EAWC_SAND = VerificationCases(
+    'pidgeon1972.yaml',
+    'calc_ptf_pidgeon1972_eawc_sand',
+    tolerances={
+        'extended_available_water_capacity': tol.AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER
+    },
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_PIDGEON1972_EAWC_SAND.params())
 def test_calc_ptf_pidgeon1972_eawc_sand_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_pidgeon1972_eawc_sand(**inputs)
 
-    assert_close(
-        result,
-        expected['extended_available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
+    CASES_CALC_PTF_PIDGEON1972_EAWC_SAND.assert_result(result, expected)
 
 
-def test_calc_ptf_pidgeon1972_eawc_sand_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_EAWC_SAND)
-    result = calc_ptf_pidgeon1972_eawc_sand(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['extended_available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
-
-
-def test_calc_ptf_pidgeon1972_eawc_sand_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_EAWC_SAND)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_pidgeon1972_eawc_sand_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_PIDGEON1972_EAWC_SAND.vector(use_out=use_out)
     result = calc_ptf_pidgeon1972_eawc_sand(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['extended_available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_PIDGEON1972_EAWC_SAND.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_PIDGEON1972_EAWC_SAND_ORGANIC_MATTER = [
-    ({'organic_matter': 2.0, 'sand': 50.0}, {'extended_available_water_capacity': 56.26}),
-]
-CASES_CALC_PTF_PIDGEON1972_EAWC_SAND_ORGANIC_MATTER_IDS = [
-    'regression_case',
-]
+CASES_CALC_PTF_PIDGEON1972_EAWC_SAND_ORGANIC_MATTER = VerificationCases(
+    'pidgeon1972.yaml',
+    'calc_ptf_pidgeon1972_eawc_sand_organic_matter',
+    tolerances={
+        'extended_available_water_capacity': tol.AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER
+    },
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_PIDGEON1972_EAWC_SAND_ORGANIC_MATTER,
-    ids=CASES_CALC_PTF_PIDGEON1972_EAWC_SAND_ORGANIC_MATTER_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_PIDGEON1972_EAWC_SAND_ORGANIC_MATTER.params()
 )
 def test_calc_ptf_pidgeon1972_eawc_sand_organic_matter_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_pidgeon1972_eawc_sand_organic_matter(**inputs)
 
-    assert_close(
-        result,
-        expected['extended_available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
+    CASES_CALC_PTF_PIDGEON1972_EAWC_SAND_ORGANIC_MATTER.assert_result(result, expected)
+
+
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_pidgeon1972_eawc_sand_organic_matter_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_PIDGEON1972_EAWC_SAND_ORGANIC_MATTER.vector(
+        use_out=use_out
     )
-
-
-def test_calc_ptf_pidgeon1972_eawc_sand_organic_matter_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_PIDGEON1972_EAWC_SAND_ORGANIC_MATTER
-    )
-    result = calc_ptf_pidgeon1972_eawc_sand_organic_matter(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['extended_available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
-
-
-def test_calc_ptf_pidgeon1972_eawc_sand_organic_matter_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_PIDGEON1972_EAWC_SAND_ORGANIC_MATTER)
     result = calc_ptf_pidgeon1972_eawc_sand_organic_matter(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['extended_available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_PIDGEON1972_EAWC_SAND_ORGANIC_MATTER.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_PIDGEON1972_EAWC_COARSE_SAND_ORGANIC_MATTER = [
-    ({'coarse_sand': 20.0, 'organic_matter': 2.0}, {'extended_available_water_capacity': 53.72}),
-]
-CASES_CALC_PTF_PIDGEON1972_EAWC_COARSE_SAND_ORGANIC_MATTER_IDS = [
-    'regression_case',
-]
+CASES_CALC_PTF_PIDGEON1972_EAWC_COARSE_SAND_ORGANIC_MATTER = VerificationCases(
+    'pidgeon1972.yaml',
+    'calc_ptf_pidgeon1972_eawc_coarse_sand_organic_matter',
+    tolerances={
+        'extended_available_water_capacity': tol.AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER
+    },
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_PIDGEON1972_EAWC_COARSE_SAND_ORGANIC_MATTER,
-    ids=CASES_CALC_PTF_PIDGEON1972_EAWC_COARSE_SAND_ORGANIC_MATTER_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_PIDGEON1972_EAWC_COARSE_SAND_ORGANIC_MATTER.params()
 )
 def test_calc_ptf_pidgeon1972_eawc_coarse_sand_organic_matter_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_pidgeon1972_eawc_coarse_sand_organic_matter(**inputs)
 
-    assert_close(
-        result,
-        expected['extended_available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
+    CASES_CALC_PTF_PIDGEON1972_EAWC_COARSE_SAND_ORGANIC_MATTER.assert_result(result, expected)
 
 
-def test_calc_ptf_pidgeon1972_eawc_coarse_sand_organic_matter_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_PIDGEON1972_EAWC_COARSE_SAND_ORGANIC_MATTER
-    )
-    result = calc_ptf_pidgeon1972_eawc_coarse_sand_organic_matter(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['extended_available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
-
-
-def test_calc_ptf_pidgeon1972_eawc_coarse_sand_organic_matter_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_PIDGEON1972_EAWC_COARSE_SAND_ORGANIC_MATTER
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_pidgeon1972_eawc_coarse_sand_organic_matter_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_PIDGEON1972_EAWC_COARSE_SAND_ORGANIC_MATTER.vector(
+        use_out=use_out
     )
     result = calc_ptf_pidgeon1972_eawc_coarse_sand_organic_matter(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['extended_available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
+
+    CASES_CALC_PTF_PIDGEON1972_EAWC_COARSE_SAND_ORGANIC_MATTER.assert_vector_result(
+        result, expected, out
     )
 
 
-CASES_CALC_PTF_PIDGEON1972_EAWC_FINE_SAND_ORGANIC_MATTER = [
-    ({'fine_sand': 20.0, 'organic_matter': 2.0}, {'extended_available_water_capacity': 59.58}),
-]
-CASES_CALC_PTF_PIDGEON1972_EAWC_FINE_SAND_ORGANIC_MATTER_IDS = [
-    'regression_case',
-]
+CASES_CALC_PTF_PIDGEON1972_EAWC_FINE_SAND_ORGANIC_MATTER = VerificationCases(
+    'pidgeon1972.yaml',
+    'calc_ptf_pidgeon1972_eawc_fine_sand_organic_matter',
+    tolerances={
+        'extended_available_water_capacity': tol.AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER
+    },
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_PIDGEON1972_EAWC_FINE_SAND_ORGANIC_MATTER,
-    ids=CASES_CALC_PTF_PIDGEON1972_EAWC_FINE_SAND_ORGANIC_MATTER_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_PIDGEON1972_EAWC_FINE_SAND_ORGANIC_MATTER.params()
 )
 def test_calc_ptf_pidgeon1972_eawc_fine_sand_organic_matter_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_pidgeon1972_eawc_fine_sand_organic_matter(**inputs)
 
-    assert_close(
-        result,
-        expected['extended_available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
+    CASES_CALC_PTF_PIDGEON1972_EAWC_FINE_SAND_ORGANIC_MATTER.assert_result(result, expected)
 
 
-def test_calc_ptf_pidgeon1972_eawc_fine_sand_organic_matter_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_PIDGEON1972_EAWC_FINE_SAND_ORGANIC_MATTER
-    )
-    result = calc_ptf_pidgeon1972_eawc_fine_sand_organic_matter(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['extended_available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
-    )
-
-
-def test_calc_ptf_pidgeon1972_eawc_fine_sand_organic_matter_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_PIDGEON1972_EAWC_FINE_SAND_ORGANIC_MATTER
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_pidgeon1972_eawc_fine_sand_organic_matter_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_PIDGEON1972_EAWC_FINE_SAND_ORGANIC_MATTER.vector(
+        use_out=use_out
     )
     result = calc_ptf_pidgeon1972_eawc_fine_sand_organic_matter(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['extended_available_water_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='available_water_capacity',
-        unit='millimeter_per_meter',
-        source='registry',
+
+    CASES_CALC_PTF_PIDGEON1972_EAWC_FINE_SAND_ORGANIC_MATTER.assert_vector_result(
+        result, expected, out
     )

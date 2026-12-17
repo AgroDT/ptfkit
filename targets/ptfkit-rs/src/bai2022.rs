@@ -47,22 +47,6 @@ of applicability outside the study area."]
 pub fn calc_ptf_bai2022_bulk_density(sand: f64, slope: f64, clay: f64) -> f64 {
     -0.281f64 + 0.004f64 * sand + 1.343f64 * slope + 0.008f64 * clay
 }
-#[cfg(test)]
-mod calc_ptf_bai2022_bulk_density_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_mean_texture_interior_slope ((18.13f64 , 0.9f64 , 17.2f64 ,) , [1.13782f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_bai2022_bulk_density(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Results returned by `calc_ptf_bai2022`."]
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Bai2022PTFResult {

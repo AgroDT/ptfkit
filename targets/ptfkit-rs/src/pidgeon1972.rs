@@ -41,22 +41,6 @@ The reviewed organic-matter coefficient is 1.54."]
 pub fn calc_ptf_pidgeon1972_fc(silt: f64, clay: f64, organic_matter: f64) -> f64 {
     7.38f64 + 0.16f64 * silt + 0.30f64 * clay + 1.54f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_pidgeon1972_fc_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_regression_case ((30f64 , 20f64 , 2f64 ,) , [21.26f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_pidgeon1972_fc(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate gravimetric field capacity from sand.
 
 # Arguments
@@ -78,22 +62,6 @@ Prediction target: Gravimetric field capacity"]
 #[must_use]
 pub fn calc_ptf_pidgeon1972_fc_sand(sand: f64) -> f64 {
     36.16f64 - 0.25f64 * sand
-}
-#[cfg(test)]
-mod calc_ptf_pidgeon1972_fc_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_regression_case ((50f64 ,) , [23.66f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_pidgeon1972_fc_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate gravimetric field capacity from sand and organic matter.
 
@@ -118,22 +86,6 @@ Prediction target: Gravimetric field capacity"]
 pub fn calc_ptf_pidgeon1972_fc_sand_organic_matter(sand: f64, organic_matter: f64) -> f64 {
     34.27f64 - 0.27f64 * sand + 1.25f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_pidgeon1972_fc_sand_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_regression_case ((50f64 , 2f64 ,) , [23.27f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_pidgeon1972_fc_sand_organic_matter(inputs.0, inputs.1);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate volumetric field capacity from sand and organic matter.
 
 # Arguments
@@ -156,22 +108,6 @@ Prediction target: Volumetric field capacity"]
 #[must_use]
 pub fn calc_ptf_pidgeon1972_fc_vol_sand_organic_matter(sand: f64, organic_matter: f64) -> f64 {
     38.15f64 - 0.17f64 * sand + 0.77f64 * organic_matter
-}
-#[cfg(test)]
-mod calc_ptf_pidgeon1972_fc_vol_sand_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_regression_case ((50f64 , 2f64 ,) , [31.19f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_pidgeon1972_fc_vol_sand_organic_matter(inputs.0, inputs.1);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate permanent wilting point from silt, clay, and organic matter.
 
@@ -197,22 +133,6 @@ Prediction target: Gravimetric permanent wilting point"]
 pub fn calc_ptf_pidgeon1972_pwp(silt: f64, clay: f64, organic_matter: f64) -> f64 {
     -4.19f64 + 0.19f64 * silt + 0.39f64 * clay + 0.90f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_pidgeon1972_pwp_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_regression_case ((30f64 , 20f64 , 2f64 ,) , [11.11f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_pidgeon1972_pwp(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate permanent wilting point from sand.
 
 # Arguments
@@ -234,22 +154,6 @@ Prediction target: Gravimetric permanent wilting point"]
 #[must_use]
 pub fn calc_ptf_pidgeon1972_pwp_sand(sand: f64) -> f64 {
     28.41f64 - 0.29f64 * sand
-}
-#[cfg(test)]
-mod calc_ptf_pidgeon1972_pwp_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_regression_case ((50f64 ,) , [13.91f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_pidgeon1972_pwp_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate permanent wilting point from sand and organic matter.
 
@@ -274,22 +178,6 @@ Prediction target: Gravimetric permanent wilting point"]
 pub fn calc_ptf_pidgeon1972_pwp_sand_organic_matter(sand: f64, organic_matter: f64) -> f64 {
     32.90f64 - 0.37f64 * sand + 0.44f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_pidgeon1972_pwp_sand_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_regression_case ((50f64 , 2f64 ,) , [15.28f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_pidgeon1972_pwp_sand_organic_matter(inputs.0, inputs.1);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate available water capacity from clay and organic matter.
 
 # Arguments
@@ -312,22 +200,6 @@ Prediction target: Available water capacity"]
 #[must_use]
 pub fn calc_ptf_pidgeon1972_awc(clay: f64, organic_matter: f64) -> f64 {
     169.3f64 - 1.50f64 * clay + 6.09f64 * organic_matter
-}
-#[cfg(test)]
-mod calc_ptf_pidgeon1972_awc_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_regression_case ((20f64 , 2f64 ,) , [151.48f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_pidgeon1972_awc(inputs.0, inputs.1);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate available water capacity from sand and organic matter.
 
@@ -352,22 +224,6 @@ Prediction target: Available water capacity"]
 pub fn calc_ptf_pidgeon1972_awc_sand_organic_matter(sand: f64, organic_matter: f64) -> f64 {
     1.0f64 + 1.84f64 * sand + 8.12f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_pidgeon1972_awc_sand_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_regression_case ((50f64 , 2f64 ,) , [109.24f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_pidgeon1972_awc_sand_organic_matter(inputs.0, inputs.1);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate available water capacity from coarse sand.
 
 # Arguments
@@ -389,22 +245,6 @@ Prediction target: Available water capacity"]
 #[must_use]
 pub fn calc_ptf_pidgeon1972_awc_coarse_sand(coarse_sand: f64) -> f64 {
     68.5f64 + 2.33f64 * coarse_sand
-}
-#[cfg(test)]
-mod calc_ptf_pidgeon1972_awc_coarse_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_regression_case ((20f64 ,) , [115.1f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_pidgeon1972_awc_coarse_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate available water capacity from fine sand.
 
@@ -428,22 +268,6 @@ Prediction target: Available water capacity"]
 pub fn calc_ptf_pidgeon1972_awc_fine_sand(fine_sand: f64) -> f64 {
     66.7f64 + 2.66f64 * fine_sand
 }
-#[cfg(test)]
-mod calc_ptf_pidgeon1972_awc_fine_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_regression_case ((20f64 ,) , [119.9f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_pidgeon1972_awc_fine_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate available water capacity from very fine sand.
 
 # Arguments
@@ -465,22 +289,6 @@ Prediction target: Available water capacity"]
 #[must_use]
 pub fn calc_ptf_pidgeon1972_awc_very_fine_sand(very_fine_sand: f64) -> f64 {
     66.9f64 + 4.58f64 * very_fine_sand
-}
-#[cfg(test)]
-mod calc_ptf_pidgeon1972_awc_very_fine_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_regression_case ((10f64 ,) , [112.7f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_pidgeon1972_awc_very_fine_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate extended available water capacity from silt, clay, and organic matter.
 
@@ -506,22 +314,6 @@ Prediction target: Extended available water capacity"]
 pub fn calc_ptf_pidgeon1972_eawc(silt: f64, clay: f64, organic_matter: f64) -> f64 {
     121.1f64 - 3.03f64 * silt - 1.38f64 * clay + 6.76f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_pidgeon1972_eawc_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_regression_case ((30f64 , 20f64 , 2f64 ,) , [16.12f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_pidgeon1972_eawc(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate extended available water capacity from sand.
 
 # Arguments
@@ -543,22 +335,6 @@ Prediction target: Extended available water capacity"]
 #[must_use]
 pub fn calc_ptf_pidgeon1972_eawc_sand(sand: f64) -> f64 {
     -25.8f64 + 1.55f64 * sand
-}
-#[cfg(test)]
-mod calc_ptf_pidgeon1972_eawc_sand_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_regression_case ((50f64 ,) , [51.7f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_pidgeon1972_eawc_sand(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate extended available water capacity from sand and organic matter.
 
@@ -582,22 +358,6 @@ Prediction target: Extended available water capacity"]
 #[must_use]
 pub fn calc_ptf_pidgeon1972_eawc_sand_organic_matter(sand: f64, organic_matter: f64) -> f64 {
     -10.8f64 + 1.15f64 * sand + 4.78f64 * organic_matter
-}
-#[cfg(test)]
-mod calc_ptf_pidgeon1972_eawc_sand_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_regression_case ((50f64 , 2f64 ,) , [56.26f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_pidgeon1972_eawc_sand_organic_matter(inputs.0, inputs.1);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate extended available water capacity from coarse sand and organic matter.
 
@@ -625,22 +385,6 @@ pub fn calc_ptf_pidgeon1972_eawc_coarse_sand_organic_matter(
 ) -> f64 {
     -7.4f64 + 2.37f64 * coarse_sand + 6.86f64 * organic_matter
 }
-#[cfg(test)]
-mod calc_ptf_pidgeon1972_eawc_coarse_sand_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_regression_case ((20f64 , 2f64 ,) , [53.72f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_pidgeon1972_eawc_coarse_sand_organic_matter(inputs.0, inputs.1);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate extended available water capacity from fine sand and organic matter.
 
 # Arguments
@@ -666,20 +410,4 @@ pub fn calc_ptf_pidgeon1972_eawc_fine_sand_organic_matter(
     organic_matter: f64,
 ) -> f64 {
     -18.0f64 + 3.11f64 * fine_sand + 7.69f64 * organic_matter
-}
-#[cfg(test)]
-mod calc_ptf_pidgeon1972_eawc_fine_sand_organic_matter_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_regression_case ((20f64 , 2f64 ,) , [59.58f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_pidgeon1972_eawc_fine_sand_organic_matter(inputs.0, inputs.1);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
 }

@@ -70,37 +70,6 @@ pub fn calc_ptf_chakraborty2011_eq1(clay: f64, silt: f64) -> Chakraborty2011PTFR
         water_content_1500,
     }
 }
-#[cfg(test)]
-mod calc_ptf_chakraborty2011_eq1_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_representative_case ((20f64 , 30f64 ,) , [0.2488f64 , 0.19758f64 , 0.13528f64 , 0.11702f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
-        let result = calc_ptf_chakraborty2011_eq1(inputs.0, inputs.1);
-        assertables::assert_in_delta!(
-            result.water_content_33,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.water_content_100,
-            expected[1],
-            resolved_tolerance(expected[1], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.water_content_500,
-            expected[2],
-            resolved_tolerance(expected[2], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.water_content_1500,
-            expected[3],
-            resolved_tolerance(expected[3], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate four gravimetric water contents from sand and bulk density.
 
 # Arguments
@@ -139,37 +108,6 @@ pub fn calc_ptf_chakraborty2011_eq2(sand: f64, bulk_density: f64) -> Chakraborty
         water_content_100,
         water_content_500,
         water_content_1500,
-    }
-}
-#[cfg(test)]
-mod calc_ptf_chakraborty2011_eq2_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_representative_case ((50f64 , 1.5f64 ,) , [0.219415f64 , 0.175765f64 , 0.141025f64 , 0.118315f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
-        let result = calc_ptf_chakraborty2011_eq2(inputs.0, inputs.1);
-        assertables::assert_in_delta!(
-            result.water_content_33,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.water_content_100,
-            expected[1],
-            resolved_tolerance(expected[1], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.water_content_500,
-            expected[2],
-            resolved_tolerance(expected[2], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.water_content_1500,
-            expected[3],
-            resolved_tolerance(expected[3], 0.001f64, 0f64)
-        );
     }
 }
 #[doc = r"Estimate four gravimetric water contents from clay, silt, and bulk density.
@@ -221,37 +159,6 @@ pub fn calc_ptf_chakraborty2011_eq3(
         water_content_1500,
     }
 }
-#[cfg(test)]
-mod calc_ptf_chakraborty2011_eq3_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_representative_case ((20f64 , 30f64 , 1.5f64 ,) , [0.25776f64 , 0.201085f64 , 0.139175f64 , 0.117865f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
-        let result = calc_ptf_chakraborty2011_eq3(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result.water_content_33,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.water_content_100,
-            expected[1],
-            resolved_tolerance(expected[1], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.water_content_500,
-            expected[2],
-            resolved_tolerance(expected[2], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.water_content_1500,
-            expected[3],
-            resolved_tolerance(expected[3], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate four gravimetric water contents from clay, silt, and sand.
 
 # Arguments
@@ -295,37 +202,6 @@ pub fn calc_ptf_chakraborty2011_eq4(clay: f64, silt: f64, sand: f64) -> Chakrabo
         water_content_100,
         water_content_500,
         water_content_1500,
-    }
-}
-#[cfg(test)]
-mod calc_ptf_chakraborty2011_eq4_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_representative_case ((20f64 , 30f64 , 50f64 ,) , [0.24397f64 , 0.19235f64 , 0.13116f64 , 0.11325f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
-        let result = calc_ptf_chakraborty2011_eq4(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result.water_content_33,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.water_content_100,
-            expected[1],
-            resolved_tolerance(expected[1], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.water_content_500,
-            expected[2],
-            resolved_tolerance(expected[2], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.water_content_1500,
-            expected[3],
-            resolved_tolerance(expected[3], 0.001f64, 0f64)
-        );
     }
 }
 #[doc = r"Estimate four gravimetric water contents from clay, silt, sand, and bulk density.
@@ -381,37 +257,6 @@ pub fn calc_ptf_chakraborty2011_eq5(
         water_content_100,
         water_content_500,
         water_content_1500,
-    }
-}
-#[cfg(test)]
-mod calc_ptf_chakraborty2011_eq5_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_representative_case ((20f64 , 30f64 , 50f64 , 1.5f64 ,) , [0.249785f64 , 0.19166f64 , 0.131065f64 , 0.110595f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
-        let result = calc_ptf_chakraborty2011_eq5(inputs.0, inputs.1, inputs.2, inputs.3);
-        assertables::assert_in_delta!(
-            result.water_content_33,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.water_content_100,
-            expected[1],
-            resolved_tolerance(expected[1], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.water_content_500,
-            expected[2],
-            resolved_tolerance(expected[2], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.water_content_1500,
-            expected[3],
-            resolved_tolerance(expected[3], 0.001f64, 0f64)
-        );
     }
 }
 #[doc = r"Estimate four gravimetric water contents from texture, organic carbon, and bulk density.
@@ -477,6 +322,161 @@ pub fn calc_ptf_chakraborty2011_eq6(
         water_content_100,
         water_content_500,
         water_content_1500,
+    }
+}
+#[cfg(test)]
+mod calc_ptf_chakraborty2011_eq1_tests {
+    use super::*;
+    use crate::test_support::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_case ((20f64 , 30f64 ,) , [0.2488f64 , 0.19758f64 , 0.13528f64 , 0.11702f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
+        let result = calc_ptf_chakraborty2011_eq1(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
+            result.water_content_33,
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.water_content_100,
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.water_content_500,
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.water_content_1500,
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
+        );
+    }
+}
+#[cfg(test)]
+mod calc_ptf_chakraborty2011_eq2_tests {
+    use super::*;
+    use crate::test_support::resolved_tolerance;
+    type Inputs = (f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_case ((50f64 , 1.5f64 ,) , [0.219415f64 , 0.175765f64 , 0.141025f64 , 0.118315f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
+        let result = calc_ptf_chakraborty2011_eq2(inputs.0, inputs.1);
+        assertables::assert_in_delta!(
+            result.water_content_33,
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.water_content_100,
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.water_content_500,
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.water_content_1500,
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
+        );
+    }
+}
+#[cfg(test)]
+mod calc_ptf_chakraborty2011_eq3_tests {
+    use super::*;
+    use crate::test_support::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_case ((20f64 , 30f64 , 1.5f64 ,) , [0.25776f64 , 0.201085f64 , 0.139175f64 , 0.117865f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
+        let result = calc_ptf_chakraborty2011_eq3(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
+            result.water_content_33,
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.water_content_100,
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.water_content_500,
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.water_content_1500,
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
+        );
+    }
+}
+#[cfg(test)]
+mod calc_ptf_chakraborty2011_eq4_tests {
+    use super::*;
+    use crate::test_support::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_case ((20f64 , 30f64 , 50f64 ,) , [0.24397f64 , 0.19235f64 , 0.13116f64 , 0.11325f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
+        let result = calc_ptf_chakraborty2011_eq4(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
+            result.water_content_33,
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.water_content_100,
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.water_content_500,
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.water_content_1500,
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
+        );
+    }
+}
+#[cfg(test)]
+mod calc_ptf_chakraborty2011_eq5_tests {
+    use super::*;
+    use crate::test_support::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_representative_case ((20f64 , 30f64 , 50f64 , 1.5f64 ,) , [0.249785f64 , 0.19166f64 , 0.131065f64 , 0.110595f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
+        let result = calc_ptf_chakraborty2011_eq5(inputs.0, inputs.1, inputs.2, inputs.3);
+        assertables::assert_in_delta!(
+            result.water_content_33,
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.water_content_100,
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.water_content_500,
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.water_content_1500,
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
+        );
     }
 }
 #[cfg(test)]

@@ -1,0 +1,11 @@
+calc_ptf_dharumarajan2019_infiltration:
+  cases:
+    - id: balanced_texture_case
+      kind: calculated
+      inputs:
+        sand: 50.0
+        silt: 20.0
+        clay: 30.0
+      expected:
+        infiltration_rate: 18.45
+      rationale: Calculated directly from the reported equation for a texture summing to 100%.

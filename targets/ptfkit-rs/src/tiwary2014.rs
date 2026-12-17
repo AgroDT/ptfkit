@@ -48,22 +48,6 @@ pub fn calc_ptf_tiwary2014_igp(sand: f64, bulk_density: f64, esp: f64) -> f64 {
     let k_sat_mm_per_hour = 4.079f64 + 0.047f64 * sand - 0.054f64 * esp - 2.238f64 * bulk_density;
     k_sat_mm_per_hour / 3600000.0f64
 }
-#[cfg(test)]
-mod calc_ptf_tiwary2014_igp_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_igp_saturated_conductivity_case ((37.3f64 , 1.674f64 , 4.6f64 ,) , [0.0000005103578f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_tiwary2014_igp(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.0000000001f64, 0.01f64)
-        );
-    }
-}
 #[doc = r"Results returned by `calc_ptf_tiwary2014_bsr`."]
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Tiwary2014PTFResult {

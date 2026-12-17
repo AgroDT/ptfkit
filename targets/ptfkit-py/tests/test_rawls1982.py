@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases, assert_close, prepare_vector_case
 from ptfkit.rawls1982 import (
     Rawls1982PTFResult,
     calc_full_wrc_rawls1982,
@@ -12,114 +13,52 @@ from ptfkit.rawls1982 import (
 )
 
 
-CASES_CALC_THETA_1500_RAWLS1982 = [
-    ({'clay': 5.12, 'organic_matter': 0.1}, {'theta_1500': 0.05318}),
-]
-CASES_CALC_THETA_1500_RAWLS1982_IDS = [
-    'loamy_sand',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_THETA_1500_RAWLS1982, ids=CASES_CALC_THETA_1500_RAWLS1982_IDS
+CASES_CALC_THETA_1500_RAWLS1982 = VerificationCases(
+    'rawls1982.yaml',
+    'calc_ptf_rawls1982_theta_1500',
+    tolerances={'theta_1500': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_THETA_1500_RAWLS1982.params())
 def test_calc_theta_1500_rawls1982_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_theta_1500_rawls1982(**inputs)
 
-    assert_close(
-        result,
-        expected['theta_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_THETA_1500_RAWLS1982.assert_result(result, expected)
 
 
-def test_calc_theta_1500_rawls1982_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_THETA_1500_RAWLS1982)
-    result = calc_theta_1500_rawls1982(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['theta_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_theta_1500_rawls1982_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_THETA_1500_RAWLS1982)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_theta_1500_rawls1982_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_THETA_1500_RAWLS1982.vector(use_out=use_out)
     result = calc_theta_1500_rawls1982(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['theta_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_THETA_1500_RAWLS1982.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_THETA_33_RAWLS1982 = [
-    ({'organic_matter': 0.1, 'sand': 85.0, 'theta_1500': 0.05318}, {'theta_33': 0.1179896}),
-]
-CASES_CALC_THETA_33_RAWLS1982_IDS = [
-    'loamy_sand_with_estimated_theta_1500',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_THETA_33_RAWLS1982, ids=CASES_CALC_THETA_33_RAWLS1982_IDS
+CASES_CALC_THETA_33_RAWLS1982 = VerificationCases(
+    'rawls1982.yaml',
+    'calc_ptf_rawls1982_theta_33',
+    tolerances={'theta_33': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION},
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_THETA_33_RAWLS1982.params())
 def test_calc_theta_33_rawls1982_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_theta_33_rawls1982(**inputs)
 
-    assert_close(
-        result,
-        expected['theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_THETA_33_RAWLS1982.assert_result(result, expected)
 
 
-def test_calc_theta_33_rawls1982_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_THETA_33_RAWLS1982)
-    result = calc_theta_33_rawls1982(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_theta_33_rawls1982_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_THETA_33_RAWLS1982)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_theta_33_rawls1982_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_THETA_33_RAWLS1982.vector(use_out=use_out)
     result = calc_theta_33_rawls1982(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_THETA_33_RAWLS1982.assert_vector_result(result, expected, out)
 
 
 CASES_CALC_FULL_WRC_RAWLS1982 = [

@@ -2,44 +2,68 @@
 
 #include <ptfkit/dharumarajan2019.h>
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 
-int main() {
-    {
+static int test_calc_ptf_dharumarajan2019_infiltration(ptfkit_test_case sample) {
+    const double result = calc_ptf_dharumarajan2019_infiltration(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "silt"),
+        ptfkit_test_case_input(sample, "clay"));
+
+    return check_expected(sample, "infiltration_rate", result,
+                          INFILTRATION_RATE_MILLIMETER_PER_HOUR);
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    if (ptfkit_test_case_selected("calc_ptf_dharumarajan2019_nkp", "northern_study_mean_case")) {
         const dharumarajan2019_water_retention_result result =
             calc_ptf_dharumarajan2019_nkp(43.2, 39.8, 33.6);
-        assert_close(result.field_capacity, 29.7912, 0.1, 0.0, "gravimetric_water_content",
-                     "mass_percent", "registry", "northern_study_mean_case");
-        assert_close(result.permanent_wilting_point, 18.9276, 0.1, 0.0, "gravimetric_water_content",
-                     "mass_percent", "registry", "northern_study_mean_case");
+        int passed = 1;
+        passed &= check_close(result.field_capacity, 29.7912, 0.1, 0.0, "gravimetric_water_content",
+                              "mass_percent", "registry", "northern_study_mean_case");
+        passed &= check_close(result.permanent_wilting_point, 18.9276, 0.1, 0.0,
+                              "gravimetric_water_content", "mass_percent", "registry",
+                              "northern_study_mean_case");
+        ptfkit_test_report("calc_ptf_dharumarajan2019_nkp", "northern_study_mean_case", passed);
     }
-    {
+    if (ptfkit_test_case_selected("calc_ptf_dharumarajan2019_nkp_clay",
+                                  "northern_study_mean_clay_case")) {
         const dharumarajan2019_water_retention_result result =
             calc_ptf_dharumarajan2019_nkp_clay(43.2);
-        assert_close(result.field_capacity, 30.2832, 0.1, 0.0, "gravimetric_water_content",
-                     "mass_percent", "registry", "northern_study_mean_clay_case");
-        assert_close(result.permanent_wilting_point, 19.157, 0.1, 0.0, "gravimetric_water_content",
-                     "mass_percent", "registry", "northern_study_mean_clay_case");
+        int passed = 1;
+        passed &= check_close(result.field_capacity, 30.2832, 0.1, 0.0, "gravimetric_water_content",
+                              "mass_percent", "registry", "northern_study_mean_clay_case");
+        passed &= check_close(result.permanent_wilting_point, 19.157, 0.1, 0.0,
+                              "gravimetric_water_content", "mass_percent", "registry",
+                              "northern_study_mean_clay_case");
+        ptfkit_test_report("calc_ptf_dharumarajan2019_nkp_clay", "northern_study_mean_clay_case",
+                           passed);
     }
-    {
+    if (ptfkit_test_case_selected("calc_ptf_dharumarajan2019_skp", "southern_study_mean_case")) {
         const dharumarajan2019_water_retention_result result =
             calc_ptf_dharumarajan2019_skp(31.5, 53.5, 14.7);
-        assert_close(result.field_capacity, 21.8169, 0.1, 0.0, "gravimetric_water_content",
-                     "mass_percent", "registry", "southern_study_mean_case");
-        assert_close(result.permanent_wilting_point, 11.3054, 0.1, 0.0, "gravimetric_water_content",
-                     "mass_percent", "registry", "southern_study_mean_case");
+        int passed = 1;
+        passed &= check_close(result.field_capacity, 21.8169, 0.1, 0.0, "gravimetric_water_content",
+                              "mass_percent", "registry", "southern_study_mean_case");
+        passed &= check_close(result.permanent_wilting_point, 11.3054, 0.1, 0.0,
+                              "gravimetric_water_content", "mass_percent", "registry",
+                              "southern_study_mean_case");
+        ptfkit_test_report("calc_ptf_dharumarajan2019_skp", "southern_study_mean_case", passed);
     }
-    {
+    if (ptfkit_test_case_selected("calc_ptf_dharumarajan2019_skp_clay",
+                                  "southern_study_mean_clay_case")) {
         const dharumarajan2019_water_retention_result result =
             calc_ptf_dharumarajan2019_skp_clay(31.5);
-        assert_close(result.field_capacity, 22.0255, 0.1, 0.0, "gravimetric_water_content",
-                     "mass_percent", "registry", "southern_study_mean_clay_case");
-        assert_close(result.permanent_wilting_point, 11.503, 0.1, 0.0, "gravimetric_water_content",
-                     "mass_percent", "registry", "southern_study_mean_clay_case");
+        int passed = 1;
+        passed &= check_close(result.field_capacity, 22.0255, 0.1, 0.0, "gravimetric_water_content",
+                              "mass_percent", "registry", "southern_study_mean_clay_case");
+        passed &= check_close(result.permanent_wilting_point, 11.503, 0.1, 0.0,
+                              "gravimetric_water_content", "mass_percent", "registry",
+                              "southern_study_mean_clay_case");
+        ptfkit_test_report("calc_ptf_dharumarajan2019_skp_clay", "southern_study_mean_clay_case",
+                           passed);
     }
-    {
-        const double result = calc_ptf_dharumarajan2019_infiltration(50.0, 20.0, 30.0);
-        assert_close(result, 18.45, 0.0001, 0.01, "infiltration_rate", "millimeter_per_hour",
-                     "registry", "balanced_texture_case");
-    }
-    return 0;
+    PTFKIT_TEST_CASES("dharumarajan2019.yaml", calc_ptf_dharumarajan2019_infiltration, NULL);
+    return ptfkit_test_cases_finish();
 }

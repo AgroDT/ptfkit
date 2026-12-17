@@ -1,0 +1,37 @@
+calc_ptf_saxton2006_tension_dry:
+  cases:
+    - id: table_3_sand_midpoint
+      kind: calculated
+      inputs:
+        theta: 0.07652425182429351
+        theta_1500: 0.05022058
+        theta_33: 0.10282792364858702
+      expected:
+        tension: 159.18094591362183
+      rationale: Calculated directly from Table 1, Equations 11, 14, and 15.
+
+calc_ptf_saxton2006_tension_wet:
+  cases:
+    - id: table_3_sand_theta_0_2
+      kind: calculated
+      inputs:
+        theta: 0.2
+        theta_33: 0.10282792364858702
+        theta_s: 0.46172240764858724
+        air_entry_tension: 0.5986789729513293
+      expected:
+        tension: 24.227216407352152
+      rationale: Calculated directly from Table 1, Equation 12.
+
+calc_ptf_saxton2006_conductivity:
+  cases:
+    - id: table_3_sand_theta_0_3
+      kind: calculated
+      inputs:
+        theta: 0.3
+        theta_s: 0.46172240764858724
+        saturated_conductivity: 108.1478278507403
+        conductivity_lambda: 0.18776158355467926
+      expected:
+        conductivity: 0.3003203142764693
+      rationale: Calculated directly from corrected Table 1, Equation 17.

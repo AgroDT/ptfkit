@@ -492,82 +492,6 @@ pub fn calc_ptf_wosten2001_class_parameters(
 ) -> Wosten2001ClassParameters {
     soil_class.into()
 }
-#[cfg(test)]
-mod calc_ptf_wosten2001_class_parameters_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (Wosten2001SoilClass,);
-    #[rstest::rstest]
-    # [case :: yaml_table_3_b1 ((Wosten2001SoilClass :: B1 ,) , [0.02f64 , 0.43f64 , 23.41f64 , 0.0234f64 , 0f64 , 1.801f64])]
-    # [case :: yaml_table_3_b2 ((Wosten2001SoilClass :: B2 ,) , [0.02f64 , 0.42f64 , 12.52f64 , 0.0276f64 , - 1.06f64 , 1.491f64])]
-    # [case :: yaml_table_3_b3 ((Wosten2001SoilClass :: B3 ,) , [0.02f64 , 0.46f64 , 15.42f64 , 0.0144f64 , - 0.215f64 , 1.534f64])]
-    # [case :: yaml_table_3_b4 ((Wosten2001SoilClass :: B4 ,) , [0.02f64 , 0.46f64 , 29.22f64 , 0.0156f64 , 0f64 , 1.406f64])]
-    # [case :: yaml_table_3_b5 ((Wosten2001SoilClass :: B5 ,) , [0.01f64 , 0.36f64 , 52.91f64 , 0.0452f64 , - 0.359f64 , 1.933f64])]
-    # [case :: yaml_table_3_b6 ((Wosten2001SoilClass :: B6 ,) , [0.01f64 , 0.38f64 , 100.69f64 , 0.0222f64 , - 1.747f64 , 1.238f64])]
-    # [case :: yaml_table_3_b7 ((Wosten2001SoilClass :: B7 ,) , [0f64 , 0.4f64 , 14.07f64 , 0.0194f64 , - 0.802f64 , 1.25f64])]
-    # [case :: yaml_table_3_b8 ((Wosten2001SoilClass :: B8 ,) , [0.01f64 , 0.43f64 , 2.36f64 , 0.0099f64 , - 2.244f64 , 1.288f64])]
-    # [case :: yaml_table_3_b9 ((Wosten2001SoilClass :: B9 ,) , [0f64 , 0.43f64 , 1.54f64 , 0.0065f64 , - 2.161f64 , 1.325f64])]
-    # [case :: yaml_table_3_b10 ((Wosten2001SoilClass :: B10 ,) , [0.01f64 , 0.43f64 , 0.7f64 , 0.0064f64 , - 3.884f64 , 1.21f64])]
-    # [case :: yaml_table_3_b11 ((Wosten2001SoilClass :: B11 ,) , [0.01f64 , 0.59f64 , 4.53f64 , 0.0195f64 , - 5.901f64 , 1.109f64])]
-    # [case :: yaml_table_3_b12 ((Wosten2001SoilClass :: B12 ,) , [0.01f64 , 0.54f64 , 5.37f64 , 0.0239f64 , - 5.681f64 , 1.094f64])]
-    # [case :: yaml_table_3_b13 ((Wosten2001SoilClass :: B13 ,) , [0.01f64 , 0.42f64 , 12.98f64 , 0.0084f64 , - 1.497f64 , 1.441f64])]
-    # [case :: yaml_table_3_b14 ((Wosten2001SoilClass :: B14 ,) , [0.01f64 , 0.42f64 , 0.8f64 , 0.0051f64 , 0f64 , 1.305f64])]
-    # [case :: yaml_table_3_b15 ((Wosten2001SoilClass :: B15 ,) , [0.01f64 , 0.53f64 , 81.28f64 , 0.0242f64 , - 1.476f64 , 1.28f64])]
-    # [case :: yaml_table_3_b16 ((Wosten2001SoilClass :: B16 ,) , [0.01f64 , 0.8f64 , 6.79f64 , 0.0176f64 , - 2.259f64 , 1.293f64])]
-    # [case :: yaml_table_3_b17 ((Wosten2001SoilClass :: B17 ,) , [0f64 , 0.72f64 , 4.46f64 , 0.018f64 , - 0.35f64 , 1.14f64])]
-    # [case :: yaml_table_3_b18 ((Wosten2001SoilClass :: B18 ,) , [0f64 , 0.77f64 , 6.67f64 , 0.0197f64 , - 1.845f64 , 1.154f64])]
-    # [case :: yaml_table_3_o1 ((Wosten2001SoilClass :: O1 ,) , [0.01f64 , 0.36f64 , 15.22f64 , 0.0224f64 , 0f64 , 2.286f64])]
-    # [case :: yaml_table_3_o2 ((Wosten2001SoilClass :: O2 ,) , [0.02f64 , 0.38f64 , 12.68f64 , 0.0213f64 , 0.168f64 , 1.951f64])]
-    # [case :: yaml_table_3_o3 ((Wosten2001SoilClass :: O3 ,) , [0.01f64 , 0.34f64 , 10.87f64 , 0.017f64 , 0f64 , 1.717f64])]
-    # [case :: yaml_table_3_o4 ((Wosten2001SoilClass :: O4 ,) , [0.01f64 , 0.35f64 , 9.86f64 , 0.0155f64 , 0f64 , 1.525f64])]
-    # [case :: yaml_table_3_o5 ((Wosten2001SoilClass :: O5 ,) , [0.01f64 , 0.32f64 , 25f64 , 0.0521f64 , 0f64 , 2.374f64])]
-    # [case :: yaml_table_3_o6 ((Wosten2001SoilClass :: O6 ,) , [0.01f64 , 0.33f64 , 33.92f64 , 0.0162f64 , - 1.33f64 , 1.311f64])]
-    # [case :: yaml_table_3_o7 ((Wosten2001SoilClass :: O7 ,) , [0.01f64 , 0.51f64 , 39.1f64 , 0.0123f64 , - 2.023f64 , 1.152f64])]
-    # [case :: yaml_table_3_o8 ((Wosten2001SoilClass :: O8 ,) , [0f64 , 0.47f64 , 9.08f64 , 0.0136f64 , - 0.803f64 , 1.342f64])]
-    # [case :: yaml_table_3_o9 ((Wosten2001SoilClass :: O9 ,) , [0f64 , 0.46f64 , 2.23f64 , 0.0094f64 , - 1.382f64 , 1.4f64])]
-    # [case :: yaml_table_3_o10 ((Wosten2001SoilClass :: O10 ,) , [0.01f64 , 0.48f64 , 2.12f64 , 0.0097f64 , - 1.879f64 , 1.257f64])]
-    # [case :: yaml_table_3_o11 ((Wosten2001SoilClass :: O11 ,) , [0f64 , 0.42f64 , 13.79f64 , 0.0191f64 , - 1.384f64 , 1.152f64])]
-    # [case :: yaml_table_3_o12 ((Wosten2001SoilClass :: O12 ,) , [0.01f64 , 0.56f64 , 1.02f64 , 0.0095f64 , - 4.295f64 , 1.158f64])]
-    # [case :: yaml_table_3_o13 ((Wosten2001SoilClass :: O13 ,) , [0.01f64 , 0.57f64 , 4.37f64 , 0.0194f64 , - 5.955f64 , 1.089f64])]
-    # [case :: yaml_table_3_o14 ((Wosten2001SoilClass :: O14 ,) , [0.01f64 , 0.38f64 , 1.51f64 , 0.003f64 , - 0.292f64 , 1.728f64])]
-    # [case :: yaml_table_3_o15 ((Wosten2001SoilClass :: O15 ,) , [0.01f64 , 0.41f64 , 3.7f64 , 0.0071f64 , 0.912f64 , 1.298f64])]
-    # [case :: yaml_table_3_o16 ((Wosten2001SoilClass :: O16 ,) , [0f64 , 0.89f64 , 1.07f64 , 0.0103f64 , - 1.411f64 , 1.376f64])]
-    # [case :: yaml_table_3_o17 ((Wosten2001SoilClass :: O17 ,) , [0.01f64 , 0.86f64 , 2.93f64 , 0.0123f64 , - 1.592f64 , 1.276f64])]
-    # [case :: yaml_table_3_o18 ((Wosten2001SoilClass :: O18 ,) , [0.01f64 , 0.57f64 , 34.45f64 , 0.0138f64 , - 1.204f64 , 1.323f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 6]) {
-        let result = calc_ptf_wosten2001_class_parameters(inputs.0);
-        assertables::assert_in_delta!(
-            result.theta_r,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.theta_s,
-            expected[1],
-            resolved_tolerance(expected[1], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.saturated_conductivity,
-            expected[2],
-            resolved_tolerance(expected[2], 0.0001f64, 0.01f64)
-        );
-        assertables::assert_in_delta!(
-            result.alpha,
-            expected[3],
-            resolved_tolerance(expected[3], 0.00001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.conductivity_shape_parameter,
-            expected[4],
-            resolved_tolerance(expected[4], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.n,
-            expected[5],
-            resolved_tolerance(expected[5], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Results returned by `calc_ptf_wosten2001_hydraulic`."]
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Wosten2001HydraulicResult {
@@ -628,33 +552,6 @@ pub fn calc_ptf_wosten2001_hydraulic(
     Wosten2001HydraulicResult {
         water_content,
         conductivity,
-    }
-}
-#[cfg(test)]
-mod calc_ptf_wosten2001_hydraulic_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64, f64, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_table_4_b1_topsoil_mineral_h100 ((0.02f64 , 0.43f64 , 23.41f64 , 0.0234f64 , 0f64 , 1.801f64 , 100f64 ,) , [0.21f64 , 0.16f64])]
-    # [case :: yaml_table_4_o1_subsoil_mineral_h100 ((0.01f64 , 0.36f64 , 15.22f64 , 0.0224f64 , 0f64 , 2.286f64 , 100f64 ,) , [0.124f64 , 0.096f64])]
-    # [case :: yaml_table_4_b16_topsoil_organic_h100 ((0.01f64 , 0.8f64 , 6.79f64 , 0.0176f64 , - 2.259f64 , 1.293f64 , 100f64 ,) , [0.622f64 , 0.088f64])]
-    # [case :: yaml_table_4_o18_subsoil_organic_h100 ((0.01f64 , 0.57f64 , 34.45f64 , 0.0138f64 , - 1.204f64 , 1.323f64 , 100f64 ,) , [0.456f64 , 0.6f64])]
-    # [case :: yaml_b3_h100_full_precision ((0.02f64 , 0.46f64 , 15.42f64 , 0.0144f64 , - 0.215f64 , 1.534f64 , 100f64 ,) , [0.3294148460516339f64 , 0.3526692308873073f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 2]) {
-        let result = calc_ptf_wosten2001_hydraulic(
-            inputs.0, inputs.1, inputs.2, inputs.3, inputs.4, inputs.5, inputs.6,
-        );
-        assertables::assert_in_delta!(
-            result.water_content,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.conductivity,
-            expected[1],
-            resolved_tolerance(expected[1], 0.005f64, 0.01f64)
-        );
     }
 }
 #[doc = r"Results returned by `calc_ptf_wosten2001_sand_topsoil_table5`."]
@@ -775,47 +672,6 @@ pub fn calc_ptf_wosten2001_sand_topsoil_table5(
         n,
     }
 }
-#[cfg(test)]
-mod calc_ptf_wosten2001_sand_topsoil_table5_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_figure_1_predictors_as_topsoil ((24f64 , 2f64 , 160f64 ,) , [1.469860509980007f64 , 0.4611829739101765f64 , 44.64230473213631f64 , 0.017492180519232788f64 , 1.999999478489978f64 , 1.5261145383023824f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 6]) {
-        let result = calc_ptf_wosten2001_sand_topsoil_table5(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result.bulk_density,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.theta_s,
-            expected[1],
-            resolved_tolerance(expected[1], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.saturated_conductivity,
-            expected[2],
-            resolved_tolerance(expected[2], 0.0001f64, 0.01f64)
-        );
-        assertables::assert_in_delta!(
-            result.alpha,
-            expected[3],
-            resolved_tolerance(expected[3], 0.00001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.conductivity_shape_parameter,
-            expected[4],
-            resolved_tolerance(expected[4], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.n,
-            expected[5],
-            resolved_tolerance(expected[5], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Evaluate the printed Table 5 regressions for mineral sandy subsoils.
 
 # Arguments
@@ -918,47 +774,6 @@ pub fn calc_ptf_wosten2001_sand_subsoil_table5(
         n,
     }
 }
-#[cfg(test)]
-mod calc_ptf_wosten2001_sand_subsoil_table5_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_figure_1_subsoil_predictors ((24f64 , 2f64 , 160f64 ,) , [1.5438372586842584f64 , 0.447549059123979f64 , 37.877428084848056f64 , 0.019769994693243722f64 , 1.9999995187508137f64 , 1.541904034937096f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 6]) {
-        let result = calc_ptf_wosten2001_sand_subsoil_table5(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result.bulk_density,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.theta_s,
-            expected[1],
-            resolved_tolerance(expected[1], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.saturated_conductivity,
-            expected[2],
-            resolved_tolerance(expected[2], 0.0001f64, 0.01f64)
-        );
-        assertables::assert_in_delta!(
-            result.alpha,
-            expected[3],
-            resolved_tolerance(expected[3], 0.00001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.conductivity_shape_parameter,
-            expected[4],
-            resolved_tolerance(expected[4], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.n,
-            expected[5],
-            resolved_tolerance(expected[5], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Evaluate the printed Table 5 regressions for mineral loam and clay soils.
 
 # Arguments
@@ -1037,6 +852,191 @@ pub fn calc_ptf_wosten2001_loam_clay_table5(
         alpha,
         conductivity_shape_parameter,
         n,
+    }
+}
+#[cfg(test)]
+mod calc_ptf_wosten2001_class_parameters_tests {
+    use super::*;
+    use crate::test_support::resolved_tolerance;
+    type Inputs = (Wosten2001SoilClass,);
+    #[rstest::rstest]
+    # [case :: yaml_table_3_b1 ((Wosten2001SoilClass :: B1 ,) , [0.02f64 , 0.43f64 , 23.41f64 , 0.0234f64 , 0f64 , 1.801f64])]
+    # [case :: yaml_table_3_b2 ((Wosten2001SoilClass :: B2 ,) , [0.02f64 , 0.42f64 , 12.52f64 , 0.0276f64 , - 1.06f64 , 1.491f64])]
+    # [case :: yaml_table_3_b3 ((Wosten2001SoilClass :: B3 ,) , [0.02f64 , 0.46f64 , 15.42f64 , 0.0144f64 , - 0.215f64 , 1.534f64])]
+    # [case :: yaml_table_3_b4 ((Wosten2001SoilClass :: B4 ,) , [0.02f64 , 0.46f64 , 29.22f64 , 0.0156f64 , 0f64 , 1.406f64])]
+    # [case :: yaml_table_3_b5 ((Wosten2001SoilClass :: B5 ,) , [0.01f64 , 0.36f64 , 52.91f64 , 0.0452f64 , - 0.359f64 , 1.933f64])]
+    # [case :: yaml_table_3_b6 ((Wosten2001SoilClass :: B6 ,) , [0.01f64 , 0.38f64 , 100.69f64 , 0.0222f64 , - 1.747f64 , 1.238f64])]
+    # [case :: yaml_table_3_b7 ((Wosten2001SoilClass :: B7 ,) , [0f64 , 0.4f64 , 14.07f64 , 0.0194f64 , - 0.802f64 , 1.25f64])]
+    # [case :: yaml_table_3_b8 ((Wosten2001SoilClass :: B8 ,) , [0.01f64 , 0.43f64 , 2.36f64 , 0.0099f64 , - 2.244f64 , 1.288f64])]
+    # [case :: yaml_table_3_b9 ((Wosten2001SoilClass :: B9 ,) , [0f64 , 0.43f64 , 1.54f64 , 0.0065f64 , - 2.161f64 , 1.325f64])]
+    # [case :: yaml_table_3_b10 ((Wosten2001SoilClass :: B10 ,) , [0.01f64 , 0.43f64 , 0.7f64 , 0.0064f64 , - 3.884f64 , 1.21f64])]
+    # [case :: yaml_table_3_b11 ((Wosten2001SoilClass :: B11 ,) , [0.01f64 , 0.59f64 , 4.53f64 , 0.0195f64 , - 5.901f64 , 1.109f64])]
+    # [case :: yaml_table_3_b12 ((Wosten2001SoilClass :: B12 ,) , [0.01f64 , 0.54f64 , 5.37f64 , 0.0239f64 , - 5.681f64 , 1.094f64])]
+    # [case :: yaml_table_3_b13 ((Wosten2001SoilClass :: B13 ,) , [0.01f64 , 0.42f64 , 12.98f64 , 0.0084f64 , - 1.497f64 , 1.441f64])]
+    # [case :: yaml_table_3_b14 ((Wosten2001SoilClass :: B14 ,) , [0.01f64 , 0.42f64 , 0.8f64 , 0.0051f64 , 0f64 , 1.305f64])]
+    # [case :: yaml_table_3_b15 ((Wosten2001SoilClass :: B15 ,) , [0.01f64 , 0.53f64 , 81.28f64 , 0.0242f64 , - 1.476f64 , 1.28f64])]
+    # [case :: yaml_table_3_b16 ((Wosten2001SoilClass :: B16 ,) , [0.01f64 , 0.8f64 , 6.79f64 , 0.0176f64 , - 2.259f64 , 1.293f64])]
+    # [case :: yaml_table_3_b17 ((Wosten2001SoilClass :: B17 ,) , [0f64 , 0.72f64 , 4.46f64 , 0.018f64 , - 0.35f64 , 1.14f64])]
+    # [case :: yaml_table_3_b18 ((Wosten2001SoilClass :: B18 ,) , [0f64 , 0.77f64 , 6.67f64 , 0.0197f64 , - 1.845f64 , 1.154f64])]
+    # [case :: yaml_table_3_o1 ((Wosten2001SoilClass :: O1 ,) , [0.01f64 , 0.36f64 , 15.22f64 , 0.0224f64 , 0f64 , 2.286f64])]
+    # [case :: yaml_table_3_o2 ((Wosten2001SoilClass :: O2 ,) , [0.02f64 , 0.38f64 , 12.68f64 , 0.0213f64 , 0.168f64 , 1.951f64])]
+    # [case :: yaml_table_3_o3 ((Wosten2001SoilClass :: O3 ,) , [0.01f64 , 0.34f64 , 10.87f64 , 0.017f64 , 0f64 , 1.717f64])]
+    # [case :: yaml_table_3_o4 ((Wosten2001SoilClass :: O4 ,) , [0.01f64 , 0.35f64 , 9.86f64 , 0.0155f64 , 0f64 , 1.525f64])]
+    # [case :: yaml_table_3_o5 ((Wosten2001SoilClass :: O5 ,) , [0.01f64 , 0.32f64 , 25f64 , 0.0521f64 , 0f64 , 2.374f64])]
+    # [case :: yaml_table_3_o6 ((Wosten2001SoilClass :: O6 ,) , [0.01f64 , 0.33f64 , 33.92f64 , 0.0162f64 , - 1.33f64 , 1.311f64])]
+    # [case :: yaml_table_3_o7 ((Wosten2001SoilClass :: O7 ,) , [0.01f64 , 0.51f64 , 39.1f64 , 0.0123f64 , - 2.023f64 , 1.152f64])]
+    # [case :: yaml_table_3_o8 ((Wosten2001SoilClass :: O8 ,) , [0f64 , 0.47f64 , 9.08f64 , 0.0136f64 , - 0.803f64 , 1.342f64])]
+    # [case :: yaml_table_3_o9 ((Wosten2001SoilClass :: O9 ,) , [0f64 , 0.46f64 , 2.23f64 , 0.0094f64 , - 1.382f64 , 1.4f64])]
+    # [case :: yaml_table_3_o10 ((Wosten2001SoilClass :: O10 ,) , [0.01f64 , 0.48f64 , 2.12f64 , 0.0097f64 , - 1.879f64 , 1.257f64])]
+    # [case :: yaml_table_3_o11 ((Wosten2001SoilClass :: O11 ,) , [0f64 , 0.42f64 , 13.79f64 , 0.0191f64 , - 1.384f64 , 1.152f64])]
+    # [case :: yaml_table_3_o12 ((Wosten2001SoilClass :: O12 ,) , [0.01f64 , 0.56f64 , 1.02f64 , 0.0095f64 , - 4.295f64 , 1.158f64])]
+    # [case :: yaml_table_3_o13 ((Wosten2001SoilClass :: O13 ,) , [0.01f64 , 0.57f64 , 4.37f64 , 0.0194f64 , - 5.955f64 , 1.089f64])]
+    # [case :: yaml_table_3_o14 ((Wosten2001SoilClass :: O14 ,) , [0.01f64 , 0.38f64 , 1.51f64 , 0.003f64 , - 0.292f64 , 1.728f64])]
+    # [case :: yaml_table_3_o15 ((Wosten2001SoilClass :: O15 ,) , [0.01f64 , 0.41f64 , 3.7f64 , 0.0071f64 , 0.912f64 , 1.298f64])]
+    # [case :: yaml_table_3_o16 ((Wosten2001SoilClass :: O16 ,) , [0f64 , 0.89f64 , 1.07f64 , 0.0103f64 , - 1.411f64 , 1.376f64])]
+    # [case :: yaml_table_3_o17 ((Wosten2001SoilClass :: O17 ,) , [0.01f64 , 0.86f64 , 2.93f64 , 0.0123f64 , - 1.592f64 , 1.276f64])]
+    # [case :: yaml_table_3_o18 ((Wosten2001SoilClass :: O18 ,) , [0.01f64 , 0.57f64 , 34.45f64 , 0.0138f64 , - 1.204f64 , 1.323f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 6]) {
+        let result = calc_ptf_wosten2001_class_parameters(inputs.0);
+        assertables::assert_in_delta!(
+            result.theta_r,
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.theta_s,
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.saturated_conductivity,
+            expected[2],
+            resolved_tolerance(expected[2], 0.0001f64, 0.01f64)
+        );
+        assertables::assert_in_delta!(
+            result.alpha,
+            expected[3],
+            resolved_tolerance(expected[3], 0.00001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.conductivity_shape_parameter,
+            expected[4],
+            resolved_tolerance(expected[4], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.n,
+            expected[5],
+            resolved_tolerance(expected[5], 0.001f64, 0f64)
+        );
+    }
+}
+#[cfg(test)]
+mod calc_ptf_wosten2001_hydraulic_tests {
+    use super::*;
+    use crate::test_support::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_table_4_b1_topsoil_mineral_h100 ((0.02f64 , 0.43f64 , 23.41f64 , 0.0234f64 , 0f64 , 1.801f64 , 100f64 ,) , [0.21f64 , 0.16f64])]
+    # [case :: yaml_table_4_o1_subsoil_mineral_h100 ((0.01f64 , 0.36f64 , 15.22f64 , 0.0224f64 , 0f64 , 2.286f64 , 100f64 ,) , [0.124f64 , 0.096f64])]
+    # [case :: yaml_table_4_b16_topsoil_organic_h100 ((0.01f64 , 0.8f64 , 6.79f64 , 0.0176f64 , - 2.259f64 , 1.293f64 , 100f64 ,) , [0.622f64 , 0.088f64])]
+    # [case :: yaml_table_4_o18_subsoil_organic_h100 ((0.01f64 , 0.57f64 , 34.45f64 , 0.0138f64 , - 1.204f64 , 1.323f64 , 100f64 ,) , [0.456f64 , 0.6f64])]
+    # [case :: yaml_b3_h100_full_precision ((0.02f64 , 0.46f64 , 15.42f64 , 0.0144f64 , - 0.215f64 , 1.534f64 , 100f64 ,) , [0.3294148460516339f64 , 0.3526692308873073f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 2]) {
+        let result = calc_ptf_wosten2001_hydraulic(
+            inputs.0, inputs.1, inputs.2, inputs.3, inputs.4, inputs.5, inputs.6,
+        );
+        assertables::assert_in_delta!(
+            result.water_content,
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.conductivity,
+            expected[1],
+            resolved_tolerance(expected[1], 0.005f64, 0.01f64)
+        );
+    }
+}
+#[cfg(test)]
+mod calc_ptf_wosten2001_sand_topsoil_table5_tests {
+    use super::*;
+    use crate::test_support::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_figure_1_predictors_as_topsoil ((24f64 , 2f64 , 160f64 ,) , [1.469860509980007f64 , 0.4611829739101765f64 , 44.64230473213631f64 , 0.017492180519232788f64 , 1.999999478489978f64 , 1.5261145383023824f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 6]) {
+        let result = calc_ptf_wosten2001_sand_topsoil_table5(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
+            result.bulk_density,
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.theta_s,
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.saturated_conductivity,
+            expected[2],
+            resolved_tolerance(expected[2], 0.0001f64, 0.01f64)
+        );
+        assertables::assert_in_delta!(
+            result.alpha,
+            expected[3],
+            resolved_tolerance(expected[3], 0.00001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.conductivity_shape_parameter,
+            expected[4],
+            resolved_tolerance(expected[4], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.n,
+            expected[5],
+            resolved_tolerance(expected[5], 0.001f64, 0f64)
+        );
+    }
+}
+#[cfg(test)]
+mod calc_ptf_wosten2001_sand_subsoil_table5_tests {
+    use super::*;
+    use crate::test_support::resolved_tolerance;
+    type Inputs = (f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_figure_1_subsoil_predictors ((24f64 , 2f64 , 160f64 ,) , [1.5438372586842584f64 , 0.447549059123979f64 , 37.877428084848056f64 , 0.019769994693243722f64 , 1.9999995187508137f64 , 1.541904034937096f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 6]) {
+        let result = calc_ptf_wosten2001_sand_subsoil_table5(inputs.0, inputs.1, inputs.2);
+        assertables::assert_in_delta!(
+            result.bulk_density,
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.theta_s,
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.saturated_conductivity,
+            expected[2],
+            resolved_tolerance(expected[2], 0.0001f64, 0.01f64)
+        );
+        assertables::assert_in_delta!(
+            result.alpha,
+            expected[3],
+            resolved_tolerance(expected[3], 0.00001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.conductivity_shape_parameter,
+            expected[4],
+            resolved_tolerance(expected[4], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.n,
+            expected[5],
+            resolved_tolerance(expected[5], 0.001f64, 0f64)
+        );
     }
 }
 #[cfg(test)]

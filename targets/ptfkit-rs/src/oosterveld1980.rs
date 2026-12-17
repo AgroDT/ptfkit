@@ -42,22 +42,6 @@ Equation 1 reports r = 0.67 and n = 134."]
 pub fn calc_ptf_oosterveld1980_field_capacity_tension(clay: f64) -> f64 {
     5.356f64 * clay.powf(0.421f64)
 }
-#[cfg(test)]
-mod calc_ptf_oosterveld1980_field_capacity_tension_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_table_1_loamy_sand ((6.6f64 ,) , [11.8540994164288f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_oosterveld1980_field_capacity_tension(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.01f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate gravimetric soil-moisture content from texture, depth, and tension.
 
 # Arguments
@@ -94,22 +78,6 @@ pub fn calc_ptf_oosterveld1980_retention(
     (35.367f64 + 0.644f64 * clay - 0.251f64 * sand - 0.045f64 * mean_depth)
         * tension.powf(-0.190f64)
 }
-#[cfg(test)]
-mod calc_ptf_oosterveld1980_retention_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_table_1_loamy_sand_inputs ((6.6f64 , 86.3f64 , 105f64 , 11.8f64 ,) , [8.2782468100413f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_oosterveld1980_retention(inputs.0, inputs.1, inputs.2, inputs.3);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate gravimetric soil-moisture content at field capacity.
 
 # Arguments
@@ -137,22 +105,6 @@ Equation 3 is obtained by substituting the Equation 1 field-capacity tension int
 pub fn calc_ptf_oosterveld1980_field_capacity(clay: f64, sand: f64, mean_depth: f64) -> f64 {
     (25.713f64 + 0.469f64 * clay - 0.184f64 * sand - 0.0329f64 * mean_depth) * clay.powf(-0.080f64)
 }
-#[cfg(test)]
-mod calc_ptf_oosterveld1980_field_capacity_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_table_1_loamy_sand ((6.6f64 , 86.3f64 , 105f64 ,) , [8.14707947394088f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_oosterveld1980_field_capacity(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate gravimetric soil-moisture content at the 1500 kPa wilting point.
 
 # Arguments
@@ -179,22 +131,6 @@ The paper takes moisture content at 1500 kPa as the wilting point."]
 #[must_use]
 pub fn calc_ptf_oosterveld1980_wilting_point(clay: f64, sand: f64, mean_depth: f64) -> f64 {
     4.035f64 + 0.299f64 * clay - 0.034f64 * sand - 0.016f64 * mean_depth
-}
-#[cfg(test)]
-mod calc_ptf_oosterveld1980_wilting_point_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_table_1_loamy_sand ((6.6f64 , 86.3f64 , 105f64 ,) , [1.3942f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_oosterveld1980_wilting_point(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate available gravimetric soil moisture between field capacity and wilting point.
 
@@ -228,20 +164,4 @@ pub fn calc_ptf_oosterveld1980_available_water(clay: f64, sand: f64, mean_depth:
     let wilting_point_moisture =
         4.035f64 + 0.299f64 * clay - 0.034f64 * sand - 0.016f64 * mean_depth;
     field_capacity_moisture - wilting_point_moisture
-}
-#[cfg(test)]
-mod calc_ptf_oosterveld1980_available_water_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_table_1_loamy_sand ((6.6f64 , 86.3f64 , 105f64 ,) , [6.75287947394088f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_oosterveld1980_available_water(inputs.0, inputs.1, inputs.2);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-    }
 }

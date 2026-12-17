@@ -3,17 +3,21 @@
 import ptfkit.ahuja1984;
 
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 
-int main() {
-    {
-        const auto result = ptfkit::ahuja1984::calc_ptf_ahuja1984(0.45, 0.25, 100.0, 4.0);
-        assert_close(result, 0.16, 0.00001, 0.01, "saturated_hydraulic_conductivity",
-                     "centimeter_per_hour", "registry", "exponent_four");
-    }
-    {
-        const auto result = ptfkit::ahuja1984::calc_ptf_ahuja1984(0.5, 0.2, 100.0, 5.0);
-        assert_close(result, 0.243, 0.00001, 0.01, "saturated_hydraulic_conductivity",
-                     "centimeter_per_hour", "registry", "exponent_five");
-    }
-    return 0;
+static int test_calc_ptf_ahuja1984(ptfkit_test_case sample) {
+    const auto result = ptfkit::ahuja1984::calc_ptf_ahuja1984(
+        ptfkit_test_case_input(sample, "total_porosity"),
+        ptfkit_test_case_input(sample, "theta_33"), ptfkit_test_case_input(sample, "coefficient_b"),
+        ptfkit_test_case_input(sample, "exponent_n"));
+
+    return check_expected(sample, "k_sat", result,
+                          SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_HOUR);
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("ahuja1984.yaml", calc_ptf_ahuja1984, NULL);
+    return ptfkit_test_cases_finish();
 }

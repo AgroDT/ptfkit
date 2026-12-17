@@ -1,0 +1,23 @@
+calc_ptf_rawls1982_theta_1500:
+  cases:
+    - id: loamy_sand
+      kind: calculated
+      inputs:
+        clay: 5.12
+        organic_matter: 0.1
+      expected:
+        theta_1500: 0.05318
+      rationale: Calculated directly from the -15 bar first-level regression in Table 3.
+
+calc_ptf_rawls1982_theta_33:
+  cases:
+    - id: loamy_sand_with_estimated_theta_1500
+      kind: calculated
+      inputs:
+        sand: 85.0
+        organic_matter: 0.1
+        theta_1500: 0.05318
+      expected:
+        theta_33: 0.1179896
+      rationale: Calculated directly from the -0.33 bar second-level regression in Table
+        3.

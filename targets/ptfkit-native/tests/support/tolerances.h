@@ -5,11 +5,38 @@
 
 #include "verification_cases.h"
 
+static const ptfkit_test_tolerance AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER = {
+    0.1, 0.0, "available_water_capacity", "millimeter_per_meter", "registry"};
+
+static const ptfkit_test_tolerance AVAILABLE_WATER_CAPACITY_VOLUME_FRACTION = {
+    0.001, 0.0, "available_water_capacity", "volume_fraction", "registry"};
+
 static const ptfkit_test_tolerance CAMPBELL_B_DIMENSIONLESS = {0.001, 0.0, "campbell_b",
                                                                "dimensionless", "registry"};
 
+static const ptfkit_test_tolerance DRY_BULK_DENSITY_GRAM_PER_CUBIC_CENTIMETER = {
+    0.001, 0.0, "dry_bulk_density", "gram_per_cubic_centimeter", "registry"};
+
+static const ptfkit_test_tolerance GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION = {
+    0.001, 0.0, "gravimetric_water_content", "mass_fraction", "registry"};
+
+static const ptfkit_test_tolerance GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT = {
+    0.1, 0.0, "gravimetric_water_content", "mass_percent", "registry"};
+
+static const ptfkit_test_tolerance INFILTRATION_RATE_MILLIMETER_PER_HOUR = {
+    0.0001, 0.01, "infiltration_rate", "millimeter_per_hour", "registry"};
+
 static const ptfkit_test_tolerance MATRIC_POTENTIAL_CENTIMETER_WATER_HEAD = {
     0.01, 0.0, "matric_potential", "centimeter_water_head", "registry"};
+
+static const ptfkit_test_tolerance MATRIC_POTENTIAL_KILOPASCAL = {0.01, 0.0, "matric_potential",
+                                                                  "kilopascal", "registry"};
+
+static const ptfkit_test_tolerance SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY = {
+    0.0001, 0.01, "saturated_hydraulic_conductivity", "centimeter_per_day", "registry"};
+
+static const ptfkit_test_tolerance SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_HOUR = {
+    1e-5, 0.01, "saturated_hydraulic_conductivity", "centimeter_per_hour", "registry"};
 
 static const ptfkit_test_tolerance SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_MINUTE = {
     1e-5, 0.01, "saturated_hydraulic_conductivity", "centimeter_per_minute", "registry"};
@@ -17,10 +44,22 @@ static const ptfkit_test_tolerance SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_P
 static const ptfkit_test_tolerance SATURATED_HYDRAULIC_CONDUCTIVITY_METER_PER_SECOND = {
     1e-10, 0.01, "saturated_hydraulic_conductivity", "meter_per_second", "registry"};
 
+static const ptfkit_test_tolerance SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR = {
+    0.0001, 0.01, "saturated_hydraulic_conductivity", "millimeter_per_hour", "registry"};
+
+static const ptfkit_test_tolerance SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_MINUTE = {
+    0.0001, 0.01, "saturated_hydraulic_conductivity", "millimeter_per_minute", "registry"};
+
 static const ptfkit_test_tolerance SORPTIVITY_CENTIMETER_PER_SQUARE_ROOT_MINUTE = {
     0.0001, 0.01, "sorptivity", "centimeter_per_square_root_minute", "registry"};
 
+static const ptfkit_test_tolerance UNSATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR = {
+    0.0001, 0.01, "unsaturated_hydraulic_conductivity", "millimeter_per_hour", "registry"};
+
 static const ptfkit_test_tolerance VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION = {
     0.001, 0.0, "volumetric_water_content", "volume_fraction", "registry"};
+
+static const ptfkit_test_tolerance VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT = {
+    0.1, 0.0, "volumetric_water_content", "volume_percent", "registry"};
 
 #endif

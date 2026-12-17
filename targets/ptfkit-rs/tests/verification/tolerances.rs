@@ -2,6 +2,22 @@
 
 use crate::cases::Tolerance;
 
+pub(crate) const AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER: Tolerance = Tolerance {
+    absolute: 0.1,
+    relative: 0.0,
+    quantity: "available_water_capacity",
+    unit: "millimeter_per_meter",
+    source: "registry",
+};
+
+pub(crate) const AVAILABLE_WATER_CAPACITY_VOLUME_FRACTION: Tolerance = Tolerance {
+    absolute: 0.001,
+    relative: 0.0,
+    quantity: "available_water_capacity",
+    unit: "volume_fraction",
+    source: "registry",
+};
+
 pub(crate) const CAMPBELL_B_DIMENSIONLESS: Tolerance = Tolerance {
     absolute: 0.001,
     relative: 0.0,
@@ -10,11 +26,67 @@ pub(crate) const CAMPBELL_B_DIMENSIONLESS: Tolerance = Tolerance {
     source: "registry",
 };
 
+pub(crate) const DRY_BULK_DENSITY_GRAM_PER_CUBIC_CENTIMETER: Tolerance = Tolerance {
+    absolute: 0.001,
+    relative: 0.0,
+    quantity: "dry_bulk_density",
+    unit: "gram_per_cubic_centimeter",
+    source: "registry",
+};
+
+pub(crate) const GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION: Tolerance = Tolerance {
+    absolute: 0.001,
+    relative: 0.0,
+    quantity: "gravimetric_water_content",
+    unit: "mass_fraction",
+    source: "registry",
+};
+
+pub(crate) const GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT: Tolerance = Tolerance {
+    absolute: 0.1,
+    relative: 0.0,
+    quantity: "gravimetric_water_content",
+    unit: "mass_percent",
+    source: "registry",
+};
+
+pub(crate) const INFILTRATION_RATE_MILLIMETER_PER_HOUR: Tolerance = Tolerance {
+    absolute: 0.0001,
+    relative: 0.01,
+    quantity: "infiltration_rate",
+    unit: "millimeter_per_hour",
+    source: "registry",
+};
+
 pub(crate) const MATRIC_POTENTIAL_CENTIMETER_WATER_HEAD: Tolerance = Tolerance {
     absolute: 0.01,
     relative: 0.0,
     quantity: "matric_potential",
     unit: "centimeter_water_head",
+    source: "registry",
+};
+
+pub(crate) const MATRIC_POTENTIAL_KILOPASCAL: Tolerance = Tolerance {
+    absolute: 0.01,
+    relative: 0.0,
+    quantity: "matric_potential",
+    unit: "kilopascal",
+    source: "registry",
+};
+
+pub(crate) const SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY: Tolerance = Tolerance {
+    absolute: 0.0001,
+    relative: 0.01,
+    quantity: "saturated_hydraulic_conductivity",
+    unit: "centimeter_per_day",
+    source: "registry",
+};
+
+pub(crate) const SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_HOUR: Tolerance = Tolerance {
+    absolute: 1e-5,
+    relative: 0.01,
+    quantity: "saturated_hydraulic_conductivity",
+    unit: "centimeter_per_hour",
     source: "registry",
 };
 
@@ -34,6 +106,22 @@ pub(crate) const SATURATED_HYDRAULIC_CONDUCTIVITY_METER_PER_SECOND: Tolerance = 
     source: "registry",
 };
 
+pub(crate) const SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR: Tolerance = Tolerance {
+    absolute: 0.0001,
+    relative: 0.01,
+    quantity: "saturated_hydraulic_conductivity",
+    unit: "millimeter_per_hour",
+    source: "registry",
+};
+
+pub(crate) const SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_MINUTE: Tolerance = Tolerance {
+    absolute: 0.0001,
+    relative: 0.01,
+    quantity: "saturated_hydraulic_conductivity",
+    unit: "millimeter_per_minute",
+    source: "registry",
+};
+
 pub(crate) const SORPTIVITY_CENTIMETER_PER_SQUARE_ROOT_MINUTE: Tolerance = Tolerance {
     absolute: 0.0001,
     relative: 0.01,
@@ -42,10 +130,26 @@ pub(crate) const SORPTIVITY_CENTIMETER_PER_SQUARE_ROOT_MINUTE: Tolerance = Toler
     source: "registry",
 };
 
+pub(crate) const UNSATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR: Tolerance = Tolerance {
+    absolute: 0.0001,
+    relative: 0.01,
+    quantity: "unsaturated_hydraulic_conductivity",
+    unit: "millimeter_per_hour",
+    source: "registry",
+};
+
 pub(crate) const VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION: Tolerance = Tolerance {
     absolute: 0.001,
     relative: 0.0,
     quantity: "volumetric_water_content",
     unit: "volume_fraction",
+    source: "registry",
+};
+
+pub(crate) const VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT: Tolerance = Tolerance {
+    absolute: 0.1,
+    relative: 0.0,
+    quantity: "volumetric_water_content",
+    unit: "volume_percent",
     source: "registry",
 };

@@ -300,16 +300,6 @@ functions:
       reported_unit: mm/h
       domain: "Observed study range: 2.3 <= value <= 35"
       description: Soil infiltration rate measured with a double-ring infiltrometer.
-    verification_cases:
-      - id: balanced_texture_case
-        kind: calculated
-        inputs:
-          sand: 50.0
-          silt: 20.0
-          clay: 30.0
-        expected:
-          infiltration_rate: 18.45
-        rationale: Calculated directly from the reported equation for a texture summing to 100%.
     edge_cases: []
     documentation:
       notes:

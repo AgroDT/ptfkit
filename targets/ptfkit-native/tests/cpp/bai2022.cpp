@@ -3,30 +3,43 @@
 import ptfkit.bai2022;
 
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 #include <type_traits>
 
-int main() {
-    {
-        const auto result = ptfkit::bai2022::calc_ptf_bai2022_bulk_density(18.13, 0.9, 17.2);
-        assert_close(result, 1.13782, 0.001, 0.0, "dry_bulk_density", "gram_per_cubic_centimeter",
-                     "registry", "mean_texture_interior_slope");
-    }
-    {
+static int test_calc_ptf_bai2022_bulk_density(ptfkit_test_case sample) {
+    const auto result = ptfkit::bai2022::calc_ptf_bai2022_bulk_density(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "slope"),
+        ptfkit_test_case_input(sample, "clay"));
+
+    return check_expected(sample, "bulk_density", result,
+                          DRY_BULK_DENSITY_GRAM_PER_CUBIC_CENTIMETER);
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("bai2022.yaml", calc_ptf_bai2022_bulk_density, NULL);
+    if (ptfkit_test_case_selected("calc_ptf_bai2022", "mean_texture_positive_transforms")) {
         const auto result =
             ptfkit::bai2022::calc_ptf_bai2022(18.13, 64.67, 17.2, 100.0, 500.0, 0.9, 1000.0);
         static_assert(
             std::is_same_v<std::remove_cv_t<decltype(result)>, ptfkit::bai2022::Bai2022PTFResult>);
-        assert_close(result.alpha, 0.011921759728631647, 0.00001, 0.0, "van_genuchten_alpha",
-                     "inverse_centimeter", "registry", "mean_texture_positive_transforms");
-        assert_close(result.n, 1.7433930000000002, 0.001, 0.0, "van_genuchten_n", "dimensionless",
-                     "registry", "mean_texture_positive_transforms");
-        assert_close(result.theta_r, 0.09204291885824034, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "mean_texture_positive_transforms");
-        assert_close(result.theta_s, 0.4984116325806734, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "mean_texture_positive_transforms");
-        assert_close(result.k_sat, 0.02655529995752791, 0.00001, 0.01,
-                     "saturated_hydraulic_conductivity", "centimeter_per_minute", "registry",
-                     "mean_texture_positive_transforms");
+        int passed = 1;
+        passed &=
+            check_close(result.alpha, 0.011921759728631647, 0.00001, 0.0, "van_genuchten_alpha",
+                        "inverse_centimeter", "registry", "mean_texture_positive_transforms");
+        passed &= check_close(result.n, 1.7433930000000002, 0.001, 0.0, "van_genuchten_n",
+                              "dimensionless", "registry", "mean_texture_positive_transforms");
+        passed &=
+            check_close(result.theta_r, 0.09204291885824034, 0.001, 0.0, "volumetric_water_content",
+                        "volume_fraction", "registry", "mean_texture_positive_transforms");
+        passed &=
+            check_close(result.theta_s, 0.4984116325806734, 0.001, 0.0, "volumetric_water_content",
+                        "volume_fraction", "registry", "mean_texture_positive_transforms");
+        passed &= check_close(result.k_sat, 0.02655529995752791, 0.00001, 0.01,
+                              "saturated_hydraulic_conductivity", "centimeter_per_minute",
+                              "registry", "mean_texture_positive_transforms");
+        ptfkit_test_report("calc_ptf_bai2022", "mean_texture_positive_transforms", passed);
     }
-    return 0;
+    return ptfkit_test_cases_finish();
 }

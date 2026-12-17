@@ -2,67 +2,70 @@
 
 #include <ptfkit/zhao2016.h>
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 
-int main() {
-    {
-        const double result = calc_ptf_zhao2016_m2_1(1.32, 63.33, 17.41);
-        assert_close(result, 0.378, 0.0001, 0.01, "saturated_hydraulic_conductivity",
-                     "millimeter_per_minute", "registry", "published_predictor_means");
-    }
-    {
-        const double result = calc_ptf_zhao2016_m2_1(1.2, 60.0, 20.0);
-        assert_close(result, 0.561576533395387, 0.0001, 0.01, "saturated_hydraulic_conductivity",
-                     "millimeter_per_minute", "registry", "interior_soil");
-    }
-    {
-        const double result = calc_ptf_zhao2016_m2_2(1.32, 63.33, 17.41);
-        assert_close(result, 0.371, 0.0001, 0.01, "saturated_hydraulic_conductivity",
-                     "millimeter_per_minute", "registry", "published_predictor_means");
-    }
-    {
-        const double result = calc_ptf_zhao2016_m2_2(1.2, 60.0, 20.0);
-        assert_close(result, 0.5567321826328834, 0.0001, 0.01, "saturated_hydraulic_conductivity",
-                     "millimeter_per_minute", "registry", "interior_soil");
-    }
-    {
-        const double result = calc_ptf_zhao2016_m2_3(1.32, 63.33, 17.41);
-        assert_close(result, 0.371, 0.0001, 0.01, "saturated_hydraulic_conductivity",
-                     "millimeter_per_minute", "registry", "published_predictor_means");
-    }
-    {
-        const double result = calc_ptf_zhao2016_m2_3(1.2, 60.0, 20.0);
-        assert_close(result, 0.5595593556871192, 0.0001, 0.01, "saturated_hydraulic_conductivity",
-                     "millimeter_per_minute", "registry", "interior_soil");
-    }
-    {
-        const double result = calc_ptf_zhao2016_m2_4(1.32, 63.33, 17.41);
-        assert_close(result, 0.371, 0.0001, 0.01, "saturated_hydraulic_conductivity",
-                     "millimeter_per_minute", "registry", "published_predictor_means");
-    }
-    {
-        const double result = calc_ptf_zhao2016_m2_4(1.2, 60.0, 20.0);
-        assert_close(result, 0.5615354864546015, 0.0001, 0.01, "saturated_hydraulic_conductivity",
-                     "millimeter_per_minute", "registry", "interior_soil");
-    }
-    {
-        const double result = calc_ptf_zhao2016_m2_5(1.32, 63.33, 17.41);
-        assert_close(result, 0.3705, 0.0001, 0.01, "saturated_hydraulic_conductivity",
-                     "millimeter_per_minute", "registry", "published_predictor_means");
-    }
-    {
-        const double result = calc_ptf_zhao2016_m2_5(1.2, 60.0, 20.0);
-        assert_close(result, 0.5638008258201379, 0.0001, 0.01, "saturated_hydraulic_conductivity",
-                     "millimeter_per_minute", "registry", "interior_soil");
-    }
-    {
-        const double result = calc_ptf_zhao2016_m2_6(1.32, 63.33, 17.41);
-        assert_close(result, 0.3655, 0.0001, 0.01, "saturated_hydraulic_conductivity",
-                     "millimeter_per_minute", "registry", "published_predictor_means");
-    }
-    {
-        const double result = calc_ptf_zhao2016_m2_6(1.2, 60.0, 20.0);
-        assert_close(result, 0.5853502159254489, 0.0001, 0.01, "saturated_hydraulic_conductivity",
-                     "millimeter_per_minute", "registry", "interior_soil");
-    }
-    return 0;
+static int test_calc_ptf_zhao2016_m2_1(ptfkit_test_case sample) {
+    const double result = calc_ptf_zhao2016_m2_1(ptfkit_test_case_input(sample, "bulk_density"),
+                                                 ptfkit_test_case_input(sample, "silt"),
+                                                 ptfkit_test_case_input(sample, "clay"));
+
+    return check_expected(sample, "ks", result,
+                          SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_MINUTE);
+}
+
+static int test_calc_ptf_zhao2016_m2_2(ptfkit_test_case sample) {
+    const double result = calc_ptf_zhao2016_m2_2(ptfkit_test_case_input(sample, "bulk_density"),
+                                                 ptfkit_test_case_input(sample, "silt"),
+                                                 ptfkit_test_case_input(sample, "clay"));
+
+    return check_expected(sample, "ks", result,
+                          SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_MINUTE);
+}
+
+static int test_calc_ptf_zhao2016_m2_3(ptfkit_test_case sample) {
+    const double result = calc_ptf_zhao2016_m2_3(ptfkit_test_case_input(sample, "bulk_density"),
+                                                 ptfkit_test_case_input(sample, "silt"),
+                                                 ptfkit_test_case_input(sample, "clay"));
+
+    return check_expected(sample, "ks", result,
+                          SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_MINUTE);
+}
+
+static int test_calc_ptf_zhao2016_m2_4(ptfkit_test_case sample) {
+    const double result = calc_ptf_zhao2016_m2_4(ptfkit_test_case_input(sample, "bulk_density"),
+                                                 ptfkit_test_case_input(sample, "silt"),
+                                                 ptfkit_test_case_input(sample, "clay"));
+
+    return check_expected(sample, "ks", result,
+                          SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_MINUTE);
+}
+
+static int test_calc_ptf_zhao2016_m2_5(ptfkit_test_case sample) {
+    const double result = calc_ptf_zhao2016_m2_5(ptfkit_test_case_input(sample, "bulk_density"),
+                                                 ptfkit_test_case_input(sample, "silt"),
+                                                 ptfkit_test_case_input(sample, "clay"));
+
+    return check_expected(sample, "ks", result,
+                          SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_MINUTE);
+}
+
+static int test_calc_ptf_zhao2016_m2_6(ptfkit_test_case sample) {
+    const double result = calc_ptf_zhao2016_m2_6(ptfkit_test_case_input(sample, "bulk_density"),
+                                                 ptfkit_test_case_input(sample, "silt"),
+                                                 ptfkit_test_case_input(sample, "clay"));
+
+    return check_expected(sample, "ks", result,
+                          SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_MINUTE);
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("zhao2016.yaml", calc_ptf_zhao2016_m2_1, NULL);
+    PTFKIT_TEST_CASES("zhao2016.yaml", calc_ptf_zhao2016_m2_2, NULL);
+    PTFKIT_TEST_CASES("zhao2016.yaml", calc_ptf_zhao2016_m2_3, NULL);
+    PTFKIT_TEST_CASES("zhao2016.yaml", calc_ptf_zhao2016_m2_4, NULL);
+    PTFKIT_TEST_CASES("zhao2016.yaml", calc_ptf_zhao2016_m2_5, NULL);
+    PTFKIT_TEST_CASES("zhao2016.yaml", calc_ptf_zhao2016_m2_6, NULL);
+    return ptfkit_test_cases_finish();
 }

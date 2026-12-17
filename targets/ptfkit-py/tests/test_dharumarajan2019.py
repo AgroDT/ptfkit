@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases, assert_close, prepare_vector_case
 from ptfkit.dharumarajan2019 import (
     Dharumarajan2019WaterRetentionResult,
     calc_ptf_dharumarajan2019_infiltration,
@@ -380,59 +381,28 @@ def test_calc_ptf_dharumarajan2019_skp_clay_out():
     )
 
 
-CASES_CALC_PTF_DHARUMARAJAN2019_INFILTRATION = [
-    ({'clay': 30.0, 'sand': 50.0, 'silt': 20.0}, {'infiltration_rate': 18.45}),
-]
-CASES_CALC_PTF_DHARUMARAJAN2019_INFILTRATION_IDS = [
-    'balanced_texture_case',
-]
+CASES_CALC_PTF_DHARUMARAJAN2019_INFILTRATION = VerificationCases(
+    'dharumarajan2019.yaml',
+    'calc_ptf_dharumarajan2019_infiltration',
+    tolerances={'infiltration_rate': tol.INFILTRATION_RATE_MILLIMETER_PER_HOUR},
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_DHARUMARAJAN2019_INFILTRATION,
-    ids=CASES_CALC_PTF_DHARUMARAJAN2019_INFILTRATION_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_DHARUMARAJAN2019_INFILTRATION.params()
 )
 def test_calc_ptf_dharumarajan2019_infiltration_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_dharumarajan2019_infiltration(**inputs)
 
-    assert_close(
-        result,
-        expected['infiltration_rate'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='infiltration_rate',
-        unit='millimeter_per_hour',
-        source='registry',
-    )
+    CASES_CALC_PTF_DHARUMARAJAN2019_INFILTRATION.assert_result(result, expected)
 
 
-def test_calc_ptf_dharumarajan2019_infiltration_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_DHARUMARAJAN2019_INFILTRATION)
-    result = calc_ptf_dharumarajan2019_infiltration(**inputs, out=None)
-    assert_close(
-        result[0],
-        expected['infiltration_rate'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='infiltration_rate',
-        unit='millimeter_per_hour',
-        source='registry',
-    )
-
-
-def test_calc_ptf_dharumarajan2019_infiltration_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_DHARUMARAJAN2019_INFILTRATION)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_dharumarajan2019_infiltration_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_DHARUMARAJAN2019_INFILTRATION.vector(use_out=use_out)
     result = calc_ptf_dharumarajan2019_infiltration(**inputs, out=out)
-    assert result is out
-    assert_close(
-        result[0],
-        expected['infiltration_rate'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='infiltration_rate',
-        unit='millimeter_per_hour',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_DHARUMARAJAN2019_INFILTRATION.assert_vector_result(result, expected, out)

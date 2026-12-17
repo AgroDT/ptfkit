@@ -4720,49 +4720,6 @@ pub fn calc_ptf_rudiyanto2021_sscbd(
         tortuosity,
     }
 }
-#[cfg(test)]
-mod calc_ptf_rudiyanto2021_sscbd_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_supplementary_grid_interior_1 ((0.4f64 , 0.4f64 , 0.2f64 , 1.3f64 ,) , [0.5027197622352826f64 , 0.10173785014587847f64 , 1.137427106472391f64 , 0.26042209910111946f64 , 137.74901843564234f64 , 3.029799268158129f64])]
-    # [case :: yaml_supplementary_grid_interior_2 ((0.6f64 , 0.2f64 , 0.2f64 , 1.38f64 ,) , [0.43075881091024226f64 , 0.10872851822757343f64 , 1.3564179521379245f64 , 0.24341272424512878f64 , 157.96206622634435f64 , 2.9838755248163222f64])]
-    # [case :: yaml_supplementary_grid_interior_3 ((0.2f64 , 0.4f64 , 0.4f64 , 1.27f64 ,) , [0.5276977260189039f64 , 0.1503023055865966f64 , 1.0774474515878412f64 , 0.13588651786215242f64 , 344.2553994176192f64 , 3.067488216331624f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 6]) {
-        let result = calc_ptf_rudiyanto2021_sscbd(inputs.0, inputs.1, inputs.2, inputs.3);
-        assertables::assert_in_delta!(
-            result.theta_s,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.alpha,
-            expected[1],
-            resolved_tolerance(expected[1], 0.00001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.n,
-            expected[2],
-            resolved_tolerance(expected[2], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.m,
-            expected[3],
-            resolved_tolerance(expected[3], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.k_sat,
-            expected[4],
-            resolved_tolerance(expected[4], 0.0001f64, 0.01f64)
-        );
-        assertables::assert_in_delta!(
-            result.tortuosity,
-            expected[5],
-            resolved_tolerance(expected[5], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate six FXW hydraulic parameters from texture fractions.
 
 # Arguments
@@ -9965,6 +9922,83 @@ pub fn calc_ptf_rudiyanto2021_ssc(sand: f64, silt: f64, clay: f64) -> Rudiyanto2
         tortuosity,
     }
 }
+#[doc = r"Return six median FXW hydraulic parameters for a soil textural class.
+
+# Arguments
+
+  * soil_texture: Soil textural class used to select the Table 1 median FXW parameters.
+
+# Returns
+
+A [`Rudiyanto2021Parameters`].
+
+# Models
+
+  * h(theta): Modified Fredlund-Xing model of Wang et al. (2018), equations (1)-(4).
+  * k(h): FXW hydraulic conductivity, equations (5)-(7).
+
+# Notes
+
+Prediction target: Six representative FXW retention and conductivity parameters.
+Table 1 medians, rather than means, define the class PTF in sections 2.3.1 and 3.3.3. Bulk
+density is not returned as a hydraulic parameter.
+Parameters n and m are independent FXW parameters; do not impose the van Genuchten restriction m
+= 1 - 1/n.
+
+# Warnings
+
+Some classes have few observations; sandy clay is not represented.
+Independent-soil validation of the class PTF is identified as future work in section 3.3.3."]
+#[cfg_attr(feature = "inline", inline)]
+#[must_use]
+pub fn calc_ptf_rudiyanto2021_texture(
+    soil_texture: NeuroFXTextureClass,
+) -> Rudiyanto2021Parameters {
+    soil_texture.into()
+}
+#[cfg(test)]
+mod calc_ptf_rudiyanto2021_sscbd_tests {
+    use super::*;
+    use crate::test_support::resolved_tolerance;
+    type Inputs = (f64, f64, f64, f64);
+    #[rstest::rstest]
+    # [case :: yaml_supplementary_grid_interior_1 ((0.4f64 , 0.4f64 , 0.2f64 , 1.3f64 ,) , [0.5027197622352826f64 , 0.10173785014587847f64 , 1.137427106472391f64 , 0.26042209910111946f64 , 137.74901843564234f64 , 3.029799268158129f64])]
+    # [case :: yaml_supplementary_grid_interior_2 ((0.6f64 , 0.2f64 , 0.2f64 , 1.38f64 ,) , [0.43075881091024226f64 , 0.10872851822757343f64 , 1.3564179521379245f64 , 0.24341272424512878f64 , 157.96206622634435f64 , 2.9838755248163222f64])]
+    # [case :: yaml_supplementary_grid_interior_3 ((0.2f64 , 0.4f64 , 0.4f64 , 1.27f64 ,) , [0.5276977260189039f64 , 0.1503023055865966f64 , 1.0774474515878412f64 , 0.13588651786215242f64 , 344.2553994176192f64 , 3.067488216331624f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 6]) {
+        let result = calc_ptf_rudiyanto2021_sscbd(inputs.0, inputs.1, inputs.2, inputs.3);
+        assertables::assert_in_delta!(
+            result.theta_s,
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.alpha,
+            expected[1],
+            resolved_tolerance(expected[1], 0.00001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.n,
+            expected[2],
+            resolved_tolerance(expected[2], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.m,
+            expected[3],
+            resolved_tolerance(expected[3], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.k_sat,
+            expected[4],
+            resolved_tolerance(expected[4], 0.0001f64, 0.01f64)
+        );
+        assertables::assert_in_delta!(
+            result.tortuosity,
+            expected[5],
+            resolved_tolerance(expected[5], 0.001f64, 0f64)
+        );
+    }
+}
 #[cfg(test)]
 mod calc_ptf_rudiyanto2021_ssc_tests {
     use super::*;
@@ -10007,40 +10041,6 @@ mod calc_ptf_rudiyanto2021_ssc_tests {
             resolved_tolerance(expected[5], 0.001f64, 0f64)
         );
     }
-}
-#[doc = r"Return six median FXW hydraulic parameters for a soil textural class.
-
-# Arguments
-
-  * soil_texture: Soil textural class used to select the Table 1 median FXW parameters.
-
-# Returns
-
-A [`Rudiyanto2021Parameters`].
-
-# Models
-
-  * h(theta): Modified Fredlund-Xing model of Wang et al. (2018), equations (1)-(4).
-  * k(h): FXW hydraulic conductivity, equations (5)-(7).
-
-# Notes
-
-Prediction target: Six representative FXW retention and conductivity parameters.
-Table 1 medians, rather than means, define the class PTF in sections 2.3.1 and 3.3.3. Bulk
-density is not returned as a hydraulic parameter.
-Parameters n and m are independent FXW parameters; do not impose the van Genuchten restriction m
-= 1 - 1/n.
-
-# Warnings
-
-Some classes have few observations; sandy clay is not represented.
-Independent-soil validation of the class PTF is identified as future work in section 3.3.3."]
-#[cfg_attr(feature = "inline", inline)]
-#[must_use]
-pub fn calc_ptf_rudiyanto2021_texture(
-    soil_texture: NeuroFXTextureClass,
-) -> Rudiyanto2021Parameters {
-    soil_texture.into()
 }
 #[cfg(test)]
 mod calc_ptf_rudiyanto2021_texture_tests {

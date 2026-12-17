@@ -62,27 +62,6 @@ pub fn calc_ptf_bruand1994_clay_water_retention(clay_content: f64) -> Bruand1994
         water_content_1500_kpa,
     }
 }
-#[cfg(test)]
-mod calc_ptf_bruand1994_clay_water_retention_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_table_1_oxfordian_horizon_1 ((62.1f64 ,) , [0.2914f64 , 0.235907f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 2]) {
-        let result = calc_ptf_bruand1994_clay_water_retention(inputs.0);
-        assertables::assert_in_delta!(
-            result.water_content_30_kpa,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.water_content_1500_kpa,
-            expected[1],
-            resolved_tolerance(expected[1], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Results returned by `calc_ptf_bruand1994_bulk_volume_water_retention`."]
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Bruand1994BulkVolumeWaterContents {
@@ -129,27 +108,6 @@ pub fn calc_ptf_bruand1994_bulk_volume_water_retention(
         water_content_1500_kpa,
     }
 }
-#[cfg(test)]
-mod calc_ptf_bruand1994_bulk_volume_water_retention_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_table_1_oxfordian_horizon_1 ((0.695f64 ,) , [0.261315f64 , 0.208595f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 2]) {
-        let result = calc_ptf_bruand1994_bulk_volume_water_retention(inputs.0);
-        assertables::assert_in_delta!(
-            result.water_content_30_kpa,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.water_content_1500_kpa,
-            expected[1],
-            resolved_tolerance(expected[1], 0.001f64, 0f64)
-        );
-    }
-}
 #[doc = r"Estimate volumetric available water capacity from clay content.
 
 # Arguments
@@ -183,22 +141,6 @@ limit or permission to ignore clay fabric."]
 #[must_use]
 pub fn calc_ptf_bruand1994_clay_available_water(clay_content: f64) -> f64 {
     (0.035f64 + 0.033e-2f64 * clay_content) / (0.471f64 + 0.411e-2f64 * clay_content)
-}
-#[cfg(test)]
-mod calc_ptf_bruand1994_clay_available_water_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64,);
-    #[rstest::rstest]
-    # [case :: yaml_table_1_oxfordian_horizon_1 ((62.1f64 ,) , [0.07641232610560551f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_bruand1994_clay_available_water(inputs.0);
-        assertables::assert_in_delta!(
-            result,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-    }
 }
 #[doc = r"Estimate volumetric available water capacity from bulk volume.
 
@@ -234,18 +176,44 @@ pub fn calc_ptf_bruand1994_bulk_volume_available_water(bulk_volume: f64) -> f64 
     -0.014f64 / bulk_volume + 0.096f64
 }
 #[cfg(test)]
-mod calc_ptf_bruand1994_bulk_volume_available_water_tests {
+mod calc_ptf_bruand1994_clay_water_retention_tests {
     use super::*;
     use crate::test_support::resolved_tolerance;
     type Inputs = (f64,);
     #[rstest::rstest]
-    # [case :: yaml_table_1_oxfordian_horizon_1 ((0.695f64 ,) , [0.07585611510791367f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 1]) {
-        let result = calc_ptf_bruand1994_bulk_volume_available_water(inputs.0);
+    # [case :: yaml_table_1_oxfordian_horizon_1 ((62.1f64 ,) , [0.2914f64 , 0.235907f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 2]) {
+        let result = calc_ptf_bruand1994_clay_water_retention(inputs.0);
         assertables::assert_in_delta!(
-            result,
+            result.water_content_30_kpa,
             expected[0],
             resolved_tolerance(expected[0], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.water_content_1500_kpa,
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
+        );
+    }
+}
+#[cfg(test)]
+mod calc_ptf_bruand1994_bulk_volume_water_retention_tests {
+    use super::*;
+    use crate::test_support::resolved_tolerance;
+    type Inputs = (f64,);
+    #[rstest::rstest]
+    # [case :: yaml_table_1_oxfordian_horizon_1 ((0.695f64 ,) , [0.261315f64 , 0.208595f64])]
+    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 2]) {
+        let result = calc_ptf_bruand1994_bulk_volume_water_retention(inputs.0);
+        assertables::assert_in_delta!(
+            result.water_content_30_kpa,
+            expected[0],
+            resolved_tolerance(expected[0], 0.001f64, 0f64)
+        );
+        assertables::assert_in_delta!(
+            result.water_content_1500_kpa,
+            expected[1],
+            resolved_tolerance(expected[1], 0.001f64, 0f64)
         );
     }
 }
