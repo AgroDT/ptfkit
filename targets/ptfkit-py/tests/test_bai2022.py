@@ -4,7 +4,7 @@ from __future__ import annotations
 import pytest
 
 import _tolerances as tol
-from _helpers import VerificationCases, assert_close, prepare_vector_case
+from _helpers import VerificationCases
 from ptfkit.bai2022 import Bai2022PTFResult, calc_ptf_bai2022, calc_ptf_bai2022_bulk_density
 
 
@@ -33,181 +33,33 @@ def test_calc_ptf_bai2022_bulk_density_vector(*, use_out: bool):
     CASES_CALC_PTF_BAI2022_BULK_DENSITY.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_BAI2022 = [
-    (
-        {
-            'altitude': 1000.0,
-            'clay': 17.2,
-            'depth': 100.0,
-            'precipitation': 500.0,
-            'sand': 18.13,
-            'silt': 64.67,
-            'slope': 0.9,
-        },
-        {
-            'alpha': 0.011921759728631647,
-            'n': 1.7433930000000002,
-            'theta_r': 0.09204291885824034,
-            'theta_s': 0.4984116325806734,
-            'k_sat': 0.02655529995752791,
-        },
-    ),
-]
-CASES_CALC_PTF_BAI2022_IDS = [
-    'mean_texture_positive_transforms',
-]
+TOLERANCES_CALC_PTF_BAI2022 = {
+    'alpha': tol.VAN_GENUCHTEN_ALPHA_INVERSE_CENTIMETER,
+    'n': tol.VAN_GENUCHTEN_N_DIMENSIONLESS,
+    'theta_r': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_s': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'k_sat': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_MINUTE,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_BAI2022, ids=CASES_CALC_PTF_BAI2022_IDS
+CASES_CALC_PTF_BAI2022 = VerificationCases(
+    'bai2022.yaml',
+    'calc_ptf_bai2022',
+    result_type=Bai2022PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_BAI2022,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_BAI2022.params())
 def test_calc_ptf_bai2022_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_bai2022(**inputs)
 
-    assert_close(
-        result.alpha,
-        expected['alpha'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.n,
-        expected['n'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_n',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.theta_r,
-        expected['theta_r'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s,
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.k_sat,
-        expected['k_sat'],
-        absolute=1e-5,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_minute',
-        source='registry',
-    )
+    CASES_CALC_PTF_BAI2022.assert_result(result, expected)
 
 
-def test_calc_ptf_bai2022_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_BAI2022, Bai2022PTFResult)
-    result = calc_ptf_bai2022(**inputs, out=None)
-    assert_close(
-        result.alpha[0],
-        expected['alpha'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.n[0],
-        expected['n'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_n',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.theta_r[0],
-        expected['theta_r'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s[0],
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.k_sat[0],
-        expected['k_sat'],
-        absolute=1e-5,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_minute',
-        source='registry',
-    )
-
-
-def test_calc_ptf_bai2022_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_BAI2022, Bai2022PTFResult)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_bai2022_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_BAI2022.vector(use_out=use_out)
     result = calc_ptf_bai2022(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.alpha[0],
-        expected['alpha'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.n[0],
-        expected['n'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_n',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.theta_r[0],
-        expected['theta_r'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s[0],
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.k_sat[0],
-        expected['k_sat'],
-        absolute=1e-5,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_minute',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_BAI2022.assert_vector_result(result, expected, out)

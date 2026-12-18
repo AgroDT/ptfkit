@@ -12,3 +12,48 @@ calc_ptf_dijkerman1988_available_water:
         arithmetic from the paper's combined equation gives
         1.23 - 0.04 * 10 + 0.35 * 30 = 11.33. This is a calculated value,
         not a published difference of the rounded table outputs.
+
+calc_ptf_dijkerman1988:
+  cases:
+    - id: veeneklaas_table_2_2_a
+      kind: published
+      inputs: {clay: 5.0, sand: 92.5}
+      expected: {water_content_15_bar: 2.7, water_content_one_third_bar: 4.6}
+      source_location: Veeneklaas et al. (1991), Table 2.2, row A, PDF page index 15; transcribed in supplied research notes.
+      notes: Published g/kg outputs divided by 10 to obtain mass percent.
+    - id: veeneklaas_table_2_2_b
+      kind: published
+      inputs: {clay: 12.5, sand: 77.5}
+      expected: {water_content_15_bar: 5.6, water_content_one_third_bar: 9.8}
+      source_location: Veeneklaas et al. (1991), Table 2.2, row B, PDF page index 15; transcribed in supplied research notes.
+      notes: Published g/kg outputs divided by 10 to obtain mass percent.
+    - id: veeneklaas_table_2_2_c
+      kind: published
+      inputs: {clay: 10.0, sand: 60.0}
+      expected: {water_content_15_bar: 4.6, water_content_one_third_bar: 16.0}
+      source_location: Veeneklaas et al. (1991), Table 2.2, row C, PDF page index 15; transcribed in supplied research notes.
+      notes: Published g/kg outputs divided by 10 to obtain mass percent.
+    - id: veeneklaas_table_2_2_d
+      kind: published
+      inputs: {clay: 27.5, sand: 62.5}
+      expected: {water_content_15_bar: 11.5, water_content_one_third_bar: 15.1}
+      source_location: Veeneklaas et al. (1991), Table 2.2, row D, PDF page index 15; transcribed in supplied research notes.
+      notes: Published g/kg outputs divided by 10 to obtain mass percent.
+    - id: veeneklaas_table_2_2_e
+      kind: published
+      inputs: {clay: 42.5, sand: 10.0}
+      expected: {water_content_15_bar: 17.3, water_content_one_third_bar: 33.5}
+      source_location: Veeneklaas et al. (1991), Table 2.2, row E, PDF page index 15; transcribed in supplied research notes.
+      notes: Published g/kg outputs divided by 10 to obtain mass percent.
+    - id: veeneklaas_table_2_2_f
+      kind: published
+      inputs: {clay: 32.5, sand: 32.5}
+      expected: {water_content_15_bar: 13.4, water_content_one_third_bar: 25.6}
+      source_location: Veeneklaas et al. (1991), Table 2.2, row F, PDF page index 15; transcribed in supplied research notes.
+      notes: Published g/kg outputs divided by 10 to obtain mass percent.
+    - id: veeneklaas_table_2_2_g
+      kind: published
+      inputs: {clay: 17.5, sand: 38.5}
+      expected: {water_content_15_bar: 7.6, water_content_one_third_bar: 23.5}
+      source_location: Veeneklaas et al. (1991), Table 2.2, row G, PDF page index 15; transcribed in supplied research notes.
+      notes: Published g/kg outputs divided by 10 to obtain mass percent.

@@ -2,42 +2,27 @@
 
 #include <ptfkit/li2007.h>
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 
-int main() {
-    {
-        const li2007_ptf_result result = calc_ptf_li2007(85.0, 10.0, 5.0, 1.2, 0.21);
-        assert_close(result.theta_s, 0.5256803583157499, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "loamy_sand");
-        assert_close(result.a_vg, 0.9491464758307142, 0.00001, 0.0, "van_genuchten_alpha",
-                     "inverse_centimeter", "registry", "loamy_sand");
-        assert_close(result.n_vg, 1.1657804980997006, 0.001, 0.0, "van_genuchten_n",
-                     "dimensionless", "registry", "loamy_sand");
-        assert_close(result.k_sat, 0.000006549110367333547, 0.0000000001, 0.01,
-                     "saturated_hydraulic_conductivity", "meter_per_second", "registry",
-                     "loamy_sand");
-    }
-    {
-        const li2007_ptf_result result = calc_ptf_li2007(50.23, 38.72, 11.05, 1.42, 0.65);
-        assert_close(result.theta_s, 0.49659526127697506, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "loam");
-        assert_close(result.a_vg, 0.009519989841950734, 0.00001, 0.0, "van_genuchten_alpha",
-                     "inverse_centimeter", "registry", "loam");
-        assert_close(result.n_vg, 1.1806286355149054, 0.001, 0.0, "van_genuchten_n",
-                     "dimensionless", "registry", "loam");
-        assert_close(result.k_sat, 0.00000045117324656202257, 0.0000000001, 0.01,
-                     "saturated_hydraulic_conductivity", "meter_per_second", "registry", "loam");
-    }
-    {
-        const li2007_ptf_result result = calc_ptf_li2007(12.88, 60.0, 27.12, 1.48, 1.02);
-        assert_close(result.theta_s, 0.4053061510618609, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "silty_clay");
-        assert_close(result.a_vg, 0.0018530400762371828, 0.00001, 0.0, "van_genuchten_alpha",
-                     "inverse_centimeter", "registry", "silty_clay");
-        assert_close(result.n_vg, 1.2080428739797433, 0.001, 0.0, "van_genuchten_n",
-                     "dimensionless", "registry", "silty_clay");
-        assert_close(result.k_sat, 0.0000015151432632107234, 0.0000000001, 0.01,
-                     "saturated_hydraulic_conductivity", "meter_per_second", "registry",
-                     "silty_clay");
-    }
-    return 0;
+static int test_calc_ptf_li2007(ptfkit_test_case sample) {
+    const li2007_ptf_result result = calc_ptf_li2007(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "silt"),
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "bulk_density"),
+        ptfkit_test_case_input(sample, "soil_organic_matter"));
+
+    int passed = 1;
+    passed &=
+        check_expected(sample, "theta_s", result.theta_s, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "a_vg", result.a_vg, VAN_GENUCHTEN_ALPHA_INVERSE_CENTIMETER);
+    passed &= check_expected(sample, "n_vg", result.n_vg, VAN_GENUCHTEN_N_DIMENSIONLESS);
+    passed &= check_expected(sample, "k_sat", result.k_sat,
+                             SATURATED_HYDRAULIC_CONDUCTIVITY_METER_PER_SECOND);
+    return passed;
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("li2007.yaml", calc_ptf_li2007, NULL);
+    return ptfkit_test_cases_finish();
 }

@@ -2,6 +2,82 @@
 
 use crate::{Case, tolerances as tol};
 
+pub(super) fn calc_ptf_dharumarajan2019_nkp(case: &Case) -> Result<(), String> {
+    let result = ptfkit::dharumarajan2019::calc_ptf_dharumarajan2019_nkp(
+        case.input("clay")?,
+        case.input("sand")?,
+        case.input("cation_exchange_capacity")?,
+    );
+
+    case.check_expected(
+        "field_capacity",
+        result.field_capacity,
+        tol::GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT,
+    )?;
+    case.check_expected(
+        "permanent_wilting_point",
+        result.permanent_wilting_point,
+        tol::GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT,
+    )?;
+
+    Ok(())
+}
+
+pub(super) fn calc_ptf_dharumarajan2019_nkp_clay(case: &Case) -> Result<(), String> {
+    let result = ptfkit::dharumarajan2019::calc_ptf_dharumarajan2019_nkp_clay(case.input("clay")?);
+
+    case.check_expected(
+        "field_capacity",
+        result.field_capacity,
+        tol::GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT,
+    )?;
+    case.check_expected(
+        "permanent_wilting_point",
+        result.permanent_wilting_point,
+        tol::GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT,
+    )?;
+
+    Ok(())
+}
+
+pub(super) fn calc_ptf_dharumarajan2019_skp(case: &Case) -> Result<(), String> {
+    let result = ptfkit::dharumarajan2019::calc_ptf_dharumarajan2019_skp(
+        case.input("clay")?,
+        case.input("sand")?,
+        case.input("cation_exchange_capacity")?,
+    );
+
+    case.check_expected(
+        "field_capacity",
+        result.field_capacity,
+        tol::GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT,
+    )?;
+    case.check_expected(
+        "permanent_wilting_point",
+        result.permanent_wilting_point,
+        tol::GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT,
+    )?;
+
+    Ok(())
+}
+
+pub(super) fn calc_ptf_dharumarajan2019_skp_clay(case: &Case) -> Result<(), String> {
+    let result = ptfkit::dharumarajan2019::calc_ptf_dharumarajan2019_skp_clay(case.input("clay")?);
+
+    case.check_expected(
+        "field_capacity",
+        result.field_capacity,
+        tol::GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT,
+    )?;
+    case.check_expected(
+        "permanent_wilting_point",
+        result.permanent_wilting_point,
+        tol::GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT,
+    )?;
+
+    Ok(())
+}
+
 pub(super) fn calc_ptf_dharumarajan2019_infiltration(case: &Case) -> Result<(), String> {
     let result = ptfkit::dharumarajan2019::calc_ptf_dharumarajan2019_infiltration(
         case.input("sand")?,

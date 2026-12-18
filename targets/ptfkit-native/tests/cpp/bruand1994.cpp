@@ -7,6 +7,34 @@ import ptfkit.bruand1994;
 #include "support/tolerances.h"
 #include <type_traits>
 
+static int test_calc_ptf_bruand1994_clay_water_retention(ptfkit_test_case sample) {
+    const auto result = ptfkit::bruand1994::calc_ptf_bruand1994_clay_water_retention(
+        ptfkit_test_case_input(sample, "clay_content"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::bruand1994::Bruand1994ClayWaterContents>);
+
+    int passed = 1;
+    passed &= check_expected(sample, "water_content_30_kpa", result.water_content_30_kpa,
+                             GRAVIMETRIC_WATER_CONTENT_CUBIC_CENTIMETER_PER_GRAM);
+    passed &= check_expected(sample, "water_content_1500_kpa", result.water_content_1500_kpa,
+                             GRAVIMETRIC_WATER_CONTENT_CUBIC_CENTIMETER_PER_GRAM);
+    return passed;
+}
+
+static int test_calc_ptf_bruand1994_bulk_volume_water_retention(ptfkit_test_case sample) {
+    const auto result = ptfkit::bruand1994::calc_ptf_bruand1994_bulk_volume_water_retention(
+        ptfkit_test_case_input(sample, "bulk_volume"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::bruand1994::Bruand1994BulkVolumeWaterContents>);
+
+    int passed = 1;
+    passed &= check_expected(sample, "water_content_30_kpa", result.water_content_30_kpa,
+                             GRAVIMETRIC_WATER_CONTENT_CUBIC_CENTIMETER_PER_GRAM);
+    passed &= check_expected(sample, "water_content_1500_kpa", result.water_content_1500_kpa,
+                             GRAVIMETRIC_WATER_CONTENT_CUBIC_CENTIMETER_PER_GRAM);
+    return passed;
+}
+
 static int test_calc_ptf_bruand1994_clay_available_water(ptfkit_test_case sample) {
     const auto result = ptfkit::bruand1994::calc_ptf_bruand1994_clay_available_water(
         ptfkit_test_case_input(sample, "clay_content"));
@@ -25,37 +53,8 @@ static int test_calc_ptf_bruand1994_bulk_volume_available_water(ptfkit_test_case
 
 int main(int argc, char **argv) {
     ptfkit_test_cases_start(argc, argv);
-    if (ptfkit_test_case_selected("calc_ptf_bruand1994_clay_water_retention",
-                                  "table_1_oxfordian_horizon_1")) {
-        const auto result = ptfkit::bruand1994::calc_ptf_bruand1994_clay_water_retention(62.1);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::bruand1994::Bruand1994ClayWaterContents>);
-        int passed = 1;
-        passed &= check_close(result.water_content_30_kpa, 0.2914, 0.001, 0.0,
-                              "gravimetric_water_content", "cubic_centimeter_per_gram", "registry",
-                              "table_1_oxfordian_horizon_1");
-        passed &= check_close(result.water_content_1500_kpa, 0.235907, 0.001, 0.0,
-                              "gravimetric_water_content", "cubic_centimeter_per_gram", "registry",
-                              "table_1_oxfordian_horizon_1");
-        ptfkit_test_report("calc_ptf_bruand1994_clay_water_retention",
-                           "table_1_oxfordian_horizon_1", passed);
-    }
-    if (ptfkit_test_case_selected("calc_ptf_bruand1994_bulk_volume_water_retention",
-                                  "table_1_oxfordian_horizon_1")) {
-        const auto result =
-            ptfkit::bruand1994::calc_ptf_bruand1994_bulk_volume_water_retention(0.695);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::bruand1994::Bruand1994BulkVolumeWaterContents>);
-        int passed = 1;
-        passed &= check_close(result.water_content_30_kpa, 0.261315, 0.001, 0.0,
-                              "gravimetric_water_content", "cubic_centimeter_per_gram", "registry",
-                              "table_1_oxfordian_horizon_1");
-        passed &= check_close(result.water_content_1500_kpa, 0.208595, 0.001, 0.0,
-                              "gravimetric_water_content", "cubic_centimeter_per_gram", "registry",
-                              "table_1_oxfordian_horizon_1");
-        ptfkit_test_report("calc_ptf_bruand1994_bulk_volume_water_retention",
-                           "table_1_oxfordian_horizon_1", passed);
-    }
+    PTFKIT_TEST_CASES("bruand1994.yaml", calc_ptf_bruand1994_clay_water_retention, NULL);
+    PTFKIT_TEST_CASES("bruand1994.yaml", calc_ptf_bruand1994_bulk_volume_water_retention, NULL);
     PTFKIT_TEST_CASES("bruand1994.yaml", calc_ptf_bruand1994_clay_available_water, NULL);
     PTFKIT_TEST_CASES("bruand1994.yaml", calc_ptf_bruand1994_bulk_volume_available_water, NULL);
     return ptfkit_test_cases_finish();

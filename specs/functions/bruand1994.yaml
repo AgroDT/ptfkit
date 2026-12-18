@@ -51,20 +51,6 @@ functions:
           reported_unit: cm^3/g
           domain: value >= 0
           description: Calculated water volume per dry-soil mass at -1500 kPa matric potential.
-    verification_cases:
-      - id: table_1_oxfordian_horizon_1
-        kind: calculated
-        inputs: {clay_content: 62.1}
-        expected: {water_content_30_kpa: 0.2914, water_content_1500_kpa: 0.235907}
-        source_location: >-
-          Table 1, Oxfordian horizon 1 clay content; expected values calculated
-          from equations 4 and 5.
-        rationale: >-
-          The published 62.1% clay predictor is an interior observation from the
-          validation dataset. Decimal arithmetic applied independently to the
-          published regressions gives 0.043 + 0.400e-2 * 62.1 = 0.2914 and
-          0.008 + 0.367e-2 * 62.1 = 0.235907. These are calculated expectations,
-          not measured Table 1 outputs or evidence of model accuracy.
     edge_cases: []
     documentation:
       notes:
@@ -121,20 +107,6 @@ functions:
           reported_unit: cm^3/g
           domain: value >= 0
           description: Calculated water volume per dry-soil mass at -1500 kPa matric potential.
-    verification_cases:
-      - id: table_1_oxfordian_horizon_1
-        kind: calculated
-        inputs: {bulk_volume: 0.695}
-        expected: {water_content_30_kpa: 0.261315, water_content_1500_kpa: 0.208595}
-        source_location: >-
-          Table 1, Oxfordian horizon 1 bulk volume; expected values calculated
-          from equations 8 and 9.
-        rationale: >-
-          The published 0.695 cm^3/g bulk volume is an interior observation from
-          the validation dataset. Decimal arithmetic applied independently to the
-          published regressions gives -0.376 + 0.917 * 0.695 = 0.261315 and
-          -0.362 + 0.821 * 0.695 = 0.208595. These are calculated expectations,
-          not measured Table 1 outputs or evidence of model accuracy.
     edge_cases: []
     documentation:
       notes:

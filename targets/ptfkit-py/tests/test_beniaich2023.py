@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.beniaich2023 import (
     Beniaich2023PTFResult,
     calc_ptf_beniaich2023_mlr1,
@@ -20,1365 +21,293 @@ from ptfkit.beniaich2023 import (
 )
 
 
-CASES_CALC_PTF_BENIAICH2023_SLR1 = [
-    (
-        {'clay': 20.0},
-        {
-            'water_saturation': 0.57427,
-            'water_field_capacity': 0.17577,
-            'water_wilting_point': 0.09621,
-        },
-    ),
-]
-CASES_CALC_PTF_BENIAICH2023_SLR1_IDS = [
-    'representative_case',
-]
+TOLERANCES_CALC_PTF_BENIAICH2023_SLR1 = {
+    'water_saturation': tol.GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION,
+    'water_field_capacity': tol.GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION,
+    'water_wilting_point': tol.GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_BENIAICH2023_SLR1,
-    ids=CASES_CALC_PTF_BENIAICH2023_SLR1_IDS,
+CASES_CALC_PTF_BENIAICH2023_SLR1 = VerificationCases(
+    'beniaich2023.yaml',
+    'calc_ptf_beniaich2023_slr1',
+    result_type=Beniaich2023PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_BENIAICH2023_SLR1,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_BENIAICH2023_SLR1.params())
 def test_calc_ptf_beniaich2023_slr1_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_beniaich2023_slr1(**inputs)
 
-    assert_close(
-        result.water_saturation,
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity,
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point,
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_BENIAICH2023_SLR1.assert_result(result, expected)
 
 
-def test_calc_ptf_beniaich2023_slr1_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_BENIAICH2023_SLR1, Beniaich2023PTFResult
-    )
-    result = calc_ptf_beniaich2023_slr1(**inputs, out=None)
-    assert_close(
-        result.water_saturation[0],
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity[0],
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point[0],
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_beniaich2023_slr1_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_BENIAICH2023_SLR1, Beniaich2023PTFResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_beniaich2023_slr1_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_BENIAICH2023_SLR1.vector(use_out=use_out)
     result = calc_ptf_beniaich2023_slr1(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.water_saturation[0],
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity[0],
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point[0],
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_BENIAICH2023_SLR1.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_BENIAICH2023_SLR2 = [
-    (
-        {'silt': 30.0},
-        {
-            'water_saturation': 0.68478,
-            'water_field_capacity': 0.24878,
-            'water_wilting_point': 0.16131,
-        },
-    ),
-]
-CASES_CALC_PTF_BENIAICH2023_SLR2_IDS = [
-    'representative_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_BENIAICH2023_SLR2,
-    ids=CASES_CALC_PTF_BENIAICH2023_SLR2_IDS,
+CASES_CALC_PTF_BENIAICH2023_SLR2 = VerificationCases(
+    'beniaich2023.yaml',
+    'calc_ptf_beniaich2023_slr2',
+    result_type=Beniaich2023PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_BENIAICH2023_SLR1,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_BENIAICH2023_SLR2.params())
 def test_calc_ptf_beniaich2023_slr2_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_beniaich2023_slr2(**inputs)
 
-    assert_close(
-        result.water_saturation,
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity,
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point,
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_BENIAICH2023_SLR2.assert_result(result, expected)
 
 
-def test_calc_ptf_beniaich2023_slr2_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_BENIAICH2023_SLR2, Beniaich2023PTFResult
-    )
-    result = calc_ptf_beniaich2023_slr2(**inputs, out=None)
-    assert_close(
-        result.water_saturation[0],
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity[0],
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point[0],
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_beniaich2023_slr2_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_BENIAICH2023_SLR2, Beniaich2023PTFResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_beniaich2023_slr2_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_BENIAICH2023_SLR2.vector(use_out=use_out)
     result = calc_ptf_beniaich2023_slr2(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.water_saturation[0],
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity[0],
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point[0],
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_BENIAICH2023_SLR2.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_BENIAICH2023_SLR3 = [
-    (
-        {'sand': 50.0},
-        {
-            'water_saturation': 0.6007,
-            'water_field_capacity': 0.1848,
-            'water_wilting_point': 0.11077,
-        },
-    ),
-]
-CASES_CALC_PTF_BENIAICH2023_SLR3_IDS = [
-    'representative_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_BENIAICH2023_SLR3,
-    ids=CASES_CALC_PTF_BENIAICH2023_SLR3_IDS,
+CASES_CALC_PTF_BENIAICH2023_SLR3 = VerificationCases(
+    'beniaich2023.yaml',
+    'calc_ptf_beniaich2023_slr3',
+    result_type=Beniaich2023PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_BENIAICH2023_SLR1,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_BENIAICH2023_SLR3.params())
 def test_calc_ptf_beniaich2023_slr3_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_beniaich2023_slr3(**inputs)
 
-    assert_close(
-        result.water_saturation,
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity,
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point,
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_BENIAICH2023_SLR3.assert_result(result, expected)
 
 
-def test_calc_ptf_beniaich2023_slr3_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_BENIAICH2023_SLR3, Beniaich2023PTFResult
-    )
-    result = calc_ptf_beniaich2023_slr3(**inputs, out=None)
-    assert_close(
-        result.water_saturation[0],
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity[0],
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point[0],
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_beniaich2023_slr3_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_BENIAICH2023_SLR3, Beniaich2023PTFResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_beniaich2023_slr3_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_BENIAICH2023_SLR3.vector(use_out=use_out)
     result = calc_ptf_beniaich2023_slr3(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.water_saturation[0],
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity[0],
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point[0],
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_BENIAICH2023_SLR3.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_BENIAICH2023_SLR4 = [
-    (
-        {'clay': 20.0, 'silt': 30.0},
-        {
-            'water_saturation': 0.74501,
-            'water_field_capacity': 0.30678,
-            'water_wilting_point': 0.19915,
-        },
-    ),
-]
-CASES_CALC_PTF_BENIAICH2023_SLR4_IDS = [
-    'representative_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_BENIAICH2023_SLR4,
-    ids=CASES_CALC_PTF_BENIAICH2023_SLR4_IDS,
+CASES_CALC_PTF_BENIAICH2023_SLR4 = VerificationCases(
+    'beniaich2023.yaml',
+    'calc_ptf_beniaich2023_slr4',
+    result_type=Beniaich2023PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_BENIAICH2023_SLR1,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_BENIAICH2023_SLR4.params())
 def test_calc_ptf_beniaich2023_slr4_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_beniaich2023_slr4(**inputs)
 
-    assert_close(
-        result.water_saturation,
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity,
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point,
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_BENIAICH2023_SLR4.assert_result(result, expected)
 
 
-def test_calc_ptf_beniaich2023_slr4_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_BENIAICH2023_SLR4, Beniaich2023PTFResult
-    )
-    result = calc_ptf_beniaich2023_slr4(**inputs, out=None)
-    assert_close(
-        result.water_saturation[0],
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity[0],
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point[0],
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_beniaich2023_slr4_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_BENIAICH2023_SLR4, Beniaich2023PTFResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_beniaich2023_slr4_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_BENIAICH2023_SLR4.vector(use_out=use_out)
     result = calc_ptf_beniaich2023_slr4(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.water_saturation[0],
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity[0],
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point[0],
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_BENIAICH2023_SLR4.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_BENIAICH2023_SLR5 = [
-    (
-        {'clay': 20.0, 'silt': 40.0},
-        {
-            'water_saturation': 0.68578,
-            'water_field_capacity': 0.241875,
-            'water_wilting_point': 0.16176,
-        },
-    ),
-]
-CASES_CALC_PTF_BENIAICH2023_SLR5_IDS = [
-    'representative_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_BENIAICH2023_SLR5,
-    ids=CASES_CALC_PTF_BENIAICH2023_SLR5_IDS,
+CASES_CALC_PTF_BENIAICH2023_SLR5 = VerificationCases(
+    'beniaich2023.yaml',
+    'calc_ptf_beniaich2023_slr5',
+    result_type=Beniaich2023PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_BENIAICH2023_SLR1,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_BENIAICH2023_SLR5.params())
 def test_calc_ptf_beniaich2023_slr5_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_beniaich2023_slr5(**inputs)
 
-    assert_close(
-        result.water_saturation,
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity,
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point,
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_BENIAICH2023_SLR5.assert_result(result, expected)
 
 
-def test_calc_ptf_beniaich2023_slr5_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_BENIAICH2023_SLR5, Beniaich2023PTFResult
-    )
-    result = calc_ptf_beniaich2023_slr5(**inputs, out=None)
-    assert_close(
-        result.water_saturation[0],
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity[0],
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point[0],
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_beniaich2023_slr5_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_BENIAICH2023_SLR5, Beniaich2023PTFResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_beniaich2023_slr5_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_BENIAICH2023_SLR5.vector(use_out=use_out)
     result = calc_ptf_beniaich2023_slr5(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.water_saturation[0],
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity[0],
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point[0],
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_BENIAICH2023_SLR5.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_BENIAICH2023_SLR6 = [
-    (
-        {'soil_organic_matter': 2.0},
-        {
-            'water_saturation': 0.66749,
-            'water_field_capacity': 0.24009,
-            'water_wilting_point': 0.15562,
-        },
-    ),
-]
-CASES_CALC_PTF_BENIAICH2023_SLR6_IDS = [
-    'representative_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_BENIAICH2023_SLR6,
-    ids=CASES_CALC_PTF_BENIAICH2023_SLR6_IDS,
+CASES_CALC_PTF_BENIAICH2023_SLR6 = VerificationCases(
+    'beniaich2023.yaml',
+    'calc_ptf_beniaich2023_slr6',
+    result_type=Beniaich2023PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_BENIAICH2023_SLR1,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_BENIAICH2023_SLR6.params())
 def test_calc_ptf_beniaich2023_slr6_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_beniaich2023_slr6(**inputs)
 
-    assert_close(
-        result.water_saturation,
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity,
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point,
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_BENIAICH2023_SLR6.assert_result(result, expected)
 
 
-def test_calc_ptf_beniaich2023_slr6_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_BENIAICH2023_SLR6, Beniaich2023PTFResult
-    )
-    result = calc_ptf_beniaich2023_slr6(**inputs, out=None)
-    assert_close(
-        result.water_saturation[0],
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity[0],
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point[0],
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_beniaich2023_slr6_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_BENIAICH2023_SLR6, Beniaich2023PTFResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_beniaich2023_slr6_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_BENIAICH2023_SLR6.vector(use_out=use_out)
     result = calc_ptf_beniaich2023_slr6(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.water_saturation[0],
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity[0],
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point[0],
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_BENIAICH2023_SLR6.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_BENIAICH2023_MLR1 = [
-    (
-        {'sand': 50.0, 'silt': 30.0, 'soil_organic_matter': 2.0},
-        {
-            'water_saturation': 0.56266,
-            'water_field_capacity': 0.17238,
-            'water_wilting_point': 0.09366,
-        },
-    ),
-]
-CASES_CALC_PTF_BENIAICH2023_MLR1_IDS = [
-    'representative_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_BENIAICH2023_MLR1,
-    ids=CASES_CALC_PTF_BENIAICH2023_MLR1_IDS,
+CASES_CALC_PTF_BENIAICH2023_MLR1 = VerificationCases(
+    'beniaich2023.yaml',
+    'calc_ptf_beniaich2023_mlr1',
+    result_type=Beniaich2023PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_BENIAICH2023_SLR1,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_BENIAICH2023_MLR1.params())
 def test_calc_ptf_beniaich2023_mlr1_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_beniaich2023_mlr1(**inputs)
 
-    assert_close(
-        result.water_saturation,
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity,
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point,
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_BENIAICH2023_MLR1.assert_result(result, expected)
 
 
-def test_calc_ptf_beniaich2023_mlr1_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_BENIAICH2023_MLR1, Beniaich2023PTFResult
-    )
-    result = calc_ptf_beniaich2023_mlr1(**inputs, out=None)
-    assert_close(
-        result.water_saturation[0],
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity[0],
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point[0],
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_beniaich2023_mlr1_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_BENIAICH2023_MLR1, Beniaich2023PTFResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_beniaich2023_mlr1_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_BENIAICH2023_MLR1.vector(use_out=use_out)
     result = calc_ptf_beniaich2023_mlr1(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.water_saturation[0],
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity[0],
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point[0],
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_BENIAICH2023_MLR1.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_BENIAICH2023_MLR2 = [
-    (
-        {'sand': 50.0, 'soil_organic_matter': 2.0},
-        {
-            'water_saturation': 0.58954,
-            'water_field_capacity': 0.18025,
-            'water_wilting_point': 0.10825,
-        },
-    ),
-]
-CASES_CALC_PTF_BENIAICH2023_MLR2_IDS = [
-    'representative_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_BENIAICH2023_MLR2,
-    ids=CASES_CALC_PTF_BENIAICH2023_MLR2_IDS,
+CASES_CALC_PTF_BENIAICH2023_MLR2 = VerificationCases(
+    'beniaich2023.yaml',
+    'calc_ptf_beniaich2023_mlr2',
+    result_type=Beniaich2023PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_BENIAICH2023_SLR1,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_BENIAICH2023_MLR2.params())
 def test_calc_ptf_beniaich2023_mlr2_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_beniaich2023_mlr2(**inputs)
 
-    assert_close(
-        result.water_saturation,
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity,
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point,
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_BENIAICH2023_MLR2.assert_result(result, expected)
 
 
-def test_calc_ptf_beniaich2023_mlr2_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_BENIAICH2023_MLR2, Beniaich2023PTFResult
-    )
-    result = calc_ptf_beniaich2023_mlr2(**inputs, out=None)
-    assert_close(
-        result.water_saturation[0],
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity[0],
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point[0],
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_beniaich2023_mlr2_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_BENIAICH2023_MLR2, Beniaich2023PTFResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_beniaich2023_mlr2_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_BENIAICH2023_MLR2.vector(use_out=use_out)
     result = calc_ptf_beniaich2023_mlr2(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.water_saturation[0],
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity[0],
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point[0],
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_BENIAICH2023_MLR2.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_BENIAICH2023_MLR3 = [
-    (
-        {'silt': 30.0, 'soil_organic_matter': 2.0},
-        {
-            'water_saturation': 0.67031,
-            'water_field_capacity': 0.24275,
-            'water_wilting_point': 0.15755,
-        },
-    ),
-]
-CASES_CALC_PTF_BENIAICH2023_MLR3_IDS = [
-    'representative_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_BENIAICH2023_MLR3,
-    ids=CASES_CALC_PTF_BENIAICH2023_MLR3_IDS,
+CASES_CALC_PTF_BENIAICH2023_MLR3 = VerificationCases(
+    'beniaich2023.yaml',
+    'calc_ptf_beniaich2023_mlr3',
+    result_type=Beniaich2023PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_BENIAICH2023_SLR1,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_BENIAICH2023_MLR3.params())
 def test_calc_ptf_beniaich2023_mlr3_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_beniaich2023_mlr3(**inputs)
 
-    assert_close(
-        result.water_saturation,
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity,
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point,
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_BENIAICH2023_MLR3.assert_result(result, expected)
 
 
-def test_calc_ptf_beniaich2023_mlr3_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_BENIAICH2023_MLR3, Beniaich2023PTFResult
-    )
-    result = calc_ptf_beniaich2023_mlr3(**inputs, out=None)
-    assert_close(
-        result.water_saturation[0],
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity[0],
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point[0],
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_beniaich2023_mlr3_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_BENIAICH2023_MLR3, Beniaich2023PTFResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_beniaich2023_mlr3_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_BENIAICH2023_MLR3.vector(use_out=use_out)
     result = calc_ptf_beniaich2023_mlr3(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.water_saturation[0],
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity[0],
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point[0],
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_BENIAICH2023_MLR3.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_BENIAICH2023_MLR4 = [
-    (
-        {'clay': 20.0, 'soil_organic_matter': 2.0},
-        {
-            'water_saturation': 0.5589,
-            'water_field_capacity': 0.16859,
-            'water_wilting_point': 0.09157,
-        },
-    ),
-]
-CASES_CALC_PTF_BENIAICH2023_MLR4_IDS = [
-    'representative_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_BENIAICH2023_MLR4,
-    ids=CASES_CALC_PTF_BENIAICH2023_MLR4_IDS,
+CASES_CALC_PTF_BENIAICH2023_MLR4 = VerificationCases(
+    'beniaich2023.yaml',
+    'calc_ptf_beniaich2023_mlr4',
+    result_type=Beniaich2023PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_BENIAICH2023_SLR1,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_BENIAICH2023_MLR4.params())
 def test_calc_ptf_beniaich2023_mlr4_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_beniaich2023_mlr4(**inputs)
 
-    assert_close(
-        result.water_saturation,
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity,
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point,
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_BENIAICH2023_MLR4.assert_result(result, expected)
 
 
-def test_calc_ptf_beniaich2023_mlr4_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_BENIAICH2023_MLR4, Beniaich2023PTFResult
-    )
-    result = calc_ptf_beniaich2023_mlr4(**inputs, out=None)
-    assert_close(
-        result.water_saturation[0],
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity[0],
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point[0],
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_beniaich2023_mlr4_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_BENIAICH2023_MLR4, Beniaich2023PTFResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_beniaich2023_mlr4_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_BENIAICH2023_MLR4.vector(use_out=use_out)
     result = calc_ptf_beniaich2023_mlr4(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.water_saturation[0],
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity[0],
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point[0],
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_BENIAICH2023_MLR4.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_BENIAICH2023_MLR5 = [
-    (
-        {'clay': 20.0, 'silt': 30.0, 'soil_organic_matter': 2.0},
-        {
-            'water_saturation': 0.56229,
-            'water_field_capacity': 0.172,
-            'water_wilting_point': 0.09379,
-        },
-    ),
-]
-CASES_CALC_PTF_BENIAICH2023_MLR5_IDS = [
-    'representative_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_BENIAICH2023_MLR5,
-    ids=CASES_CALC_PTF_BENIAICH2023_MLR5_IDS,
+CASES_CALC_PTF_BENIAICH2023_MLR5 = VerificationCases(
+    'beniaich2023.yaml',
+    'calc_ptf_beniaich2023_mlr5',
+    result_type=Beniaich2023PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_BENIAICH2023_SLR1,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_BENIAICH2023_MLR5.params())
 def test_calc_ptf_beniaich2023_mlr5_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_beniaich2023_mlr5(**inputs)
 
-    assert_close(
-        result.water_saturation,
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity,
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point,
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_BENIAICH2023_MLR5.assert_result(result, expected)
 
 
-def test_calc_ptf_beniaich2023_mlr5_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_BENIAICH2023_MLR5, Beniaich2023PTFResult
-    )
-    result = calc_ptf_beniaich2023_mlr5(**inputs, out=None)
-    assert_close(
-        result.water_saturation[0],
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity[0],
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point[0],
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_beniaich2023_mlr5_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_BENIAICH2023_MLR5, Beniaich2023PTFResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_beniaich2023_mlr5_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_BENIAICH2023_MLR5.vector(use_out=use_out)
     result = calc_ptf_beniaich2023_mlr5(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.water_saturation[0],
-        expected['water_saturation'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_field_capacity[0],
-        expected['water_field_capacity'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_wilting_point[0],
-        expected['water_wilting_point'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_BENIAICH2023_MLR5.assert_vector_result(result, expected, out)

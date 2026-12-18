@@ -1,0 +1,33 @@
+calc_ptf_gupta1979:
+  cases:
+    - id: calcptf_predictors_point_regressions
+      kind: calculated
+      inputs:
+        sand: 58.6
+        silt: 30.3
+        clay: 11.1
+        organic_matter: 3.7928
+        bulk_density: 1.42
+      expected:
+        theta_40_cm: 0.4033312024
+        theta_70_cm: 0.3540531584
+        theta_100_cm: 0.3258745448
+        theta_200_cm: 0.2793909176
+        theta_330_cm: 0.2525202024
+        theta_600_cm: 0.2263572248
+        theta_1000_cm: 0.2079666064
+        theta_2000_cm: 0.1872239376
+        theta_4000_cm: 0.16339464
+        theta_7000_cm: 0.157275044
+        theta_10000_cm: 0.1497972984
+        theta_15000_cm: 0.1415263584
+      source_location: >-
+        Predictor values are from the USDA-ARS CalcPTF v3 shipped example;
+        organic matter is its documented conversion of 2.2% organic carbon by
+        the factor 1.724. Expected values were calculated from article Table 1.
+      rationale: >-
+        The shipped predictor set is a physically valid soil within every
+        article-reported calibration range, and its sand, silt, and clay contents
+        sum to 100%. Expected values were independently calculated with decimal
+        arithmetic from the 12 published point regressions; this is not evidence
+        of model accuracy.

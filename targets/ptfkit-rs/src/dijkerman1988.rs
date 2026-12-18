@@ -90,30 +90,3 @@ Available moisture estimated using one-third bar may be somewhat low according t
 pub fn calc_ptf_dijkerman1988_available_water(clay: f64, silt: f64) -> f64 {
     1.23f64 - 0.04f64 * clay + 0.35f64 * silt
 }
-#[cfg(test)]
-mod calc_ptf_dijkerman1988_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_veeneklaas_table_2_2_a ((5f64 , 92.5f64 ,) , [2.7f64 , 4.6f64])]
-    # [case :: yaml_veeneklaas_table_2_2_b ((12.5f64 , 77.5f64 ,) , [5.6f64 , 9.8f64])]
-    # [case :: yaml_veeneklaas_table_2_2_c ((10f64 , 60f64 ,) , [4.6f64 , 16f64])]
-    # [case :: yaml_veeneklaas_table_2_2_d ((27.5f64 , 62.5f64 ,) , [11.5f64 , 15.1f64])]
-    # [case :: yaml_veeneklaas_table_2_2_e ((42.5f64 , 10f64 ,) , [17.3f64 , 33.5f64])]
-    # [case :: yaml_veeneklaas_table_2_2_f ((32.5f64 , 32.5f64 ,) , [13.4f64 , 25.6f64])]
-    # [case :: yaml_veeneklaas_table_2_2_g ((17.5f64 , 38.5f64 ,) , [7.6f64 , 23.5f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 2]) {
-        let result = calc_ptf_dijkerman1988(inputs.0, inputs.1);
-        assertables::assert_in_delta!(
-            result.water_content_15_bar,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.water_content_one_third_bar,
-            expected[1],
-            resolved_tolerance(expected[1], 0.1f64, 0f64)
-        );
-    }
-}

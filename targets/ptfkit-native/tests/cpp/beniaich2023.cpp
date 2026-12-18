@@ -3,129 +3,203 @@
 import ptfkit.beniaich2023;
 
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 #include <type_traits>
 
-int main() {
-    {
-        const auto result = ptfkit::beniaich2023::calc_ptf_beniaich2023_slr1(20.0);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::beniaich2023::Beniaich2023PTFResult>);
-        assert_close(result.water_saturation, 0.57427, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_field_capacity, 0.17577, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_wilting_point, 0.09621, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-    }
-    {
-        const auto result = ptfkit::beniaich2023::calc_ptf_beniaich2023_slr2(30.0);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::beniaich2023::Beniaich2023PTFResult>);
-        assert_close(result.water_saturation, 0.68478, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_field_capacity, 0.24878, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_wilting_point, 0.16131, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-    }
-    {
-        const auto result = ptfkit::beniaich2023::calc_ptf_beniaich2023_slr3(50.0);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::beniaich2023::Beniaich2023PTFResult>);
-        assert_close(result.water_saturation, 0.6007, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_field_capacity, 0.1848, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_wilting_point, 0.11077, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-    }
-    {
-        const auto result = ptfkit::beniaich2023::calc_ptf_beniaich2023_slr4(20.0, 30.0);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::beniaich2023::Beniaich2023PTFResult>);
-        assert_close(result.water_saturation, 0.74501, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_field_capacity, 0.30678, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_wilting_point, 0.19915, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-    }
-    {
-        const auto result = ptfkit::beniaich2023::calc_ptf_beniaich2023_slr5(20.0, 40.0);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::beniaich2023::Beniaich2023PTFResult>);
-        assert_close(result.water_saturation, 0.68578, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_field_capacity, 0.241875, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_wilting_point, 0.16176, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-    }
-    {
-        const auto result = ptfkit::beniaich2023::calc_ptf_beniaich2023_slr6(2.0);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::beniaich2023::Beniaich2023PTFResult>);
-        assert_close(result.water_saturation, 0.66749, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_field_capacity, 0.24009, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_wilting_point, 0.15562, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-    }
-    {
-        const auto result = ptfkit::beniaich2023::calc_ptf_beniaich2023_mlr1(30.0, 50.0, 2.0);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::beniaich2023::Beniaich2023PTFResult>);
-        assert_close(result.water_saturation, 0.56266, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_field_capacity, 0.17238, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_wilting_point, 0.09366, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-    }
-    {
-        const auto result = ptfkit::beniaich2023::calc_ptf_beniaich2023_mlr2(50.0, 2.0);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::beniaich2023::Beniaich2023PTFResult>);
-        assert_close(result.water_saturation, 0.58954, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_field_capacity, 0.18025, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_wilting_point, 0.10825, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-    }
-    {
-        const auto result = ptfkit::beniaich2023::calc_ptf_beniaich2023_mlr3(30.0, 2.0);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::beniaich2023::Beniaich2023PTFResult>);
-        assert_close(result.water_saturation, 0.67031, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_field_capacity, 0.24275, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_wilting_point, 0.15755, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-    }
-    {
-        const auto result = ptfkit::beniaich2023::calc_ptf_beniaich2023_mlr4(20.0, 2.0);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::beniaich2023::Beniaich2023PTFResult>);
-        assert_close(result.water_saturation, 0.5589, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_field_capacity, 0.16859, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_wilting_point, 0.09157, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-    }
-    {
-        const auto result = ptfkit::beniaich2023::calc_ptf_beniaich2023_mlr5(20.0, 30.0, 2.0);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::beniaich2023::Beniaich2023PTFResult>);
-        assert_close(result.water_saturation, 0.56229, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_field_capacity, 0.172, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_wilting_point, 0.09379, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-    }
-    return 0;
+static int test_calc_ptf_beniaich2023_slr1(ptfkit_test_case sample) {
+    const auto result =
+        ptfkit::beniaich2023::calc_ptf_beniaich2023_slr1(ptfkit_test_case_input(sample, "clay"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::beniaich2023::Beniaich2023PTFResult>);
+
+    int passed = 1;
+    passed &= check_expected(sample, "water_saturation", result.water_saturation,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_field_capacity", result.water_field_capacity,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_wilting_point", result.water_wilting_point,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    return passed;
+}
+
+static int test_calc_ptf_beniaich2023_slr2(ptfkit_test_case sample) {
+    const auto result =
+        ptfkit::beniaich2023::calc_ptf_beniaich2023_slr2(ptfkit_test_case_input(sample, "silt"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::beniaich2023::Beniaich2023PTFResult>);
+
+    int passed = 1;
+    passed &= check_expected(sample, "water_saturation", result.water_saturation,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_field_capacity", result.water_field_capacity,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_wilting_point", result.water_wilting_point,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    return passed;
+}
+
+static int test_calc_ptf_beniaich2023_slr3(ptfkit_test_case sample) {
+    const auto result =
+        ptfkit::beniaich2023::calc_ptf_beniaich2023_slr3(ptfkit_test_case_input(sample, "sand"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::beniaich2023::Beniaich2023PTFResult>);
+
+    int passed = 1;
+    passed &= check_expected(sample, "water_saturation", result.water_saturation,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_field_capacity", result.water_field_capacity,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_wilting_point", result.water_wilting_point,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    return passed;
+}
+
+static int test_calc_ptf_beniaich2023_slr4(ptfkit_test_case sample) {
+    const auto result = ptfkit::beniaich2023::calc_ptf_beniaich2023_slr4(
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "silt"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::beniaich2023::Beniaich2023PTFResult>);
+
+    int passed = 1;
+    passed &= check_expected(sample, "water_saturation", result.water_saturation,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_field_capacity", result.water_field_capacity,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_wilting_point", result.water_wilting_point,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    return passed;
+}
+
+static int test_calc_ptf_beniaich2023_slr5(ptfkit_test_case sample) {
+    const auto result = ptfkit::beniaich2023::calc_ptf_beniaich2023_slr5(
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "silt"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::beniaich2023::Beniaich2023PTFResult>);
+
+    int passed = 1;
+    passed &= check_expected(sample, "water_saturation", result.water_saturation,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_field_capacity", result.water_field_capacity,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_wilting_point", result.water_wilting_point,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    return passed;
+}
+
+static int test_calc_ptf_beniaich2023_slr6(ptfkit_test_case sample) {
+    const auto result = ptfkit::beniaich2023::calc_ptf_beniaich2023_slr6(
+        ptfkit_test_case_input(sample, "soil_organic_matter"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::beniaich2023::Beniaich2023PTFResult>);
+
+    int passed = 1;
+    passed &= check_expected(sample, "water_saturation", result.water_saturation,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_field_capacity", result.water_field_capacity,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_wilting_point", result.water_wilting_point,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    return passed;
+}
+
+static int test_calc_ptf_beniaich2023_mlr1(ptfkit_test_case sample) {
+    const auto result = ptfkit::beniaich2023::calc_ptf_beniaich2023_mlr1(
+        ptfkit_test_case_input(sample, "silt"), ptfkit_test_case_input(sample, "sand"),
+        ptfkit_test_case_input(sample, "soil_organic_matter"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::beniaich2023::Beniaich2023PTFResult>);
+
+    int passed = 1;
+    passed &= check_expected(sample, "water_saturation", result.water_saturation,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_field_capacity", result.water_field_capacity,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_wilting_point", result.water_wilting_point,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    return passed;
+}
+
+static int test_calc_ptf_beniaich2023_mlr2(ptfkit_test_case sample) {
+    const auto result = ptfkit::beniaich2023::calc_ptf_beniaich2023_mlr2(
+        ptfkit_test_case_input(sample, "sand"),
+        ptfkit_test_case_input(sample, "soil_organic_matter"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::beniaich2023::Beniaich2023PTFResult>);
+
+    int passed = 1;
+    passed &= check_expected(sample, "water_saturation", result.water_saturation,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_field_capacity", result.water_field_capacity,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_wilting_point", result.water_wilting_point,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    return passed;
+}
+
+static int test_calc_ptf_beniaich2023_mlr3(ptfkit_test_case sample) {
+    const auto result = ptfkit::beniaich2023::calc_ptf_beniaich2023_mlr3(
+        ptfkit_test_case_input(sample, "silt"),
+        ptfkit_test_case_input(sample, "soil_organic_matter"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::beniaich2023::Beniaich2023PTFResult>);
+
+    int passed = 1;
+    passed &= check_expected(sample, "water_saturation", result.water_saturation,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_field_capacity", result.water_field_capacity,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_wilting_point", result.water_wilting_point,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    return passed;
+}
+
+static int test_calc_ptf_beniaich2023_mlr4(ptfkit_test_case sample) {
+    const auto result = ptfkit::beniaich2023::calc_ptf_beniaich2023_mlr4(
+        ptfkit_test_case_input(sample, "clay"),
+        ptfkit_test_case_input(sample, "soil_organic_matter"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::beniaich2023::Beniaich2023PTFResult>);
+
+    int passed = 1;
+    passed &= check_expected(sample, "water_saturation", result.water_saturation,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_field_capacity", result.water_field_capacity,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_wilting_point", result.water_wilting_point,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    return passed;
+}
+
+static int test_calc_ptf_beniaich2023_mlr5(ptfkit_test_case sample) {
+    const auto result = ptfkit::beniaich2023::calc_ptf_beniaich2023_mlr5(
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "silt"),
+        ptfkit_test_case_input(sample, "soil_organic_matter"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::beniaich2023::Beniaich2023PTFResult>);
+
+    int passed = 1;
+    passed &= check_expected(sample, "water_saturation", result.water_saturation,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_field_capacity", result.water_field_capacity,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_wilting_point", result.water_wilting_point,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    return passed;
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("beniaich2023.yaml", calc_ptf_beniaich2023_slr1, NULL);
+    PTFKIT_TEST_CASES("beniaich2023.yaml", calc_ptf_beniaich2023_slr2, NULL);
+    PTFKIT_TEST_CASES("beniaich2023.yaml", calc_ptf_beniaich2023_slr3, NULL);
+    PTFKIT_TEST_CASES("beniaich2023.yaml", calc_ptf_beniaich2023_slr4, NULL);
+    PTFKIT_TEST_CASES("beniaich2023.yaml", calc_ptf_beniaich2023_slr5, NULL);
+    PTFKIT_TEST_CASES("beniaich2023.yaml", calc_ptf_beniaich2023_slr6, NULL);
+    PTFKIT_TEST_CASES("beniaich2023.yaml", calc_ptf_beniaich2023_mlr1, NULL);
+    PTFKIT_TEST_CASES("beniaich2023.yaml", calc_ptf_beniaich2023_mlr2, NULL);
+    PTFKIT_TEST_CASES("beniaich2023.yaml", calc_ptf_beniaich2023_mlr3, NULL);
+    PTFKIT_TEST_CASES("beniaich2023.yaml", calc_ptf_beniaich2023_mlr4, NULL);
+    PTFKIT_TEST_CASES("beniaich2023.yaml", calc_ptf_beniaich2023_mlr5, NULL);
+    return ptfkit_test_cases_finish();
 }

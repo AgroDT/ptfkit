@@ -11,6 +11,15 @@ static const ptfkit_test_tolerance AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER
 static const ptfkit_test_tolerance AVAILABLE_WATER_CAPACITY_VOLUME_FRACTION = {
     0.001, 0.0, "available_water_capacity", "volume_fraction", "registry"};
 
+static const ptfkit_test_tolerance BROOKS_COREY_ALPHA_INVERSE_CENTIMETER = {
+    1e-5, 0.0, "brooks_corey_alpha", "inverse_centimeter", "registry"};
+
+static const ptfkit_test_tolerance BRUNSWICK_N_DIMENSIONLESS = {0.001, 0.0, "brunswick_n",
+                                                                "dimensionless", "registry"};
+
+static const ptfkit_test_tolerance BRUNSWICK_TAU_DIMENSIONLESS = {0.001, 0.0, "brunswick_tau",
+                                                                  "dimensionless", "registry"};
+
 static const ptfkit_test_tolerance CALC_PTF_SZABO2021_MVG_PTF01_ALP_MEAN = {
     2e-14, 2e-13, "van_genuchten_alpha", "inverse_centimeter",
     "source override: Binary64 upstream reproduction policy: "
@@ -44,8 +53,17 @@ static const ptfkit_test_tolerance CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN = {
 static const ptfkit_test_tolerance CAMPBELL_B_DIMENSIONLESS = {0.001, 0.0, "campbell_b",
                                                                "dimensionless", "registry"};
 
+static const ptfkit_test_tolerance CONDUCTIVITY_SHAPE_PARAMETER_DIMENSIONLESS = {
+    0.001, 0.0, "conductivity_shape_parameter", "dimensionless", "registry"};
+
 static const ptfkit_test_tolerance DRY_BULK_DENSITY_GRAM_PER_CUBIC_CENTIMETER = {
     0.001, 0.0, "dry_bulk_density", "gram_per_cubic_centimeter", "registry"};
+
+static const ptfkit_test_tolerance GRAVEL_VOLUME_FRACTION_VOLUME_FRACTION = {
+    0.001, 0.0, "gravel_volume_fraction", "volume_fraction", "registry"};
+
+static const ptfkit_test_tolerance GRAVIMETRIC_WATER_CONTENT_CUBIC_CENTIMETER_PER_GRAM = {
+    0.001, 0.0, "gravimetric_water_content", "cubic_centimeter_per_gram", "registry"};
 
 static const ptfkit_test_tolerance GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION = {
     0.001, 0.0, "gravimetric_water_content", "mass_fraction", "registry"};
@@ -53,14 +71,32 @@ static const ptfkit_test_tolerance GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION = {
 static const ptfkit_test_tolerance GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT = {
     0.1, 0.0, "gravimetric_water_content", "mass_percent", "registry"};
 
+static const ptfkit_test_tolerance HUTSON_CASS_B_DIMENSIONLESS = {0.001, 0.0, "hutson_cass_b",
+                                                                  "dimensionless", "registry"};
+
 static const ptfkit_test_tolerance INFILTRATION_RATE_MILLIMETER_PER_HOUR = {
     0.0001, 0.01, "infiltration_rate", "millimeter_per_hour", "registry"};
+
+static const ptfkit_test_tolerance LOG_SATURATED_HYDRAULIC_CONDUCTIVITY_REPORTED_LOG_VALUE = {
+    0.001, 0.0, "log_saturated_hydraulic_conductivity", "reported_log_value", "registry"};
+
+static const ptfkit_test_tolerance LOG_SATURATION_POTENTIAL_REPORTED_LOG_VALUE = {
+    0.001, 0.0, "log_saturation_potential", "reported_log_value", "registry"};
 
 static const ptfkit_test_tolerance MATRIC_POTENTIAL_CENTIMETER_WATER_HEAD = {
     0.01, 0.0, "matric_potential", "centimeter_water_head", "registry"};
 
 static const ptfkit_test_tolerance MATRIC_POTENTIAL_KILOPASCAL = {0.01, 0.0, "matric_potential",
                                                                   "kilopascal", "registry"};
+
+static const ptfkit_test_tolerance OSMOTIC_POTENTIAL_KILOPASCAL = {0.01, 0.0, "osmotic_potential",
+                                                                   "kilopascal", "registry"};
+
+static const ptfkit_test_tolerance RETENTION_COEFFICIENT_A_KILOPASCAL = {
+    1e-9, 0.01, "retention_coefficient_a", "kilopascal", "registry"};
+
+static const ptfkit_test_tolerance RETENTION_COEFFICIENT_B_DIMENSIONLESS = {
+    0.001, 0.0, "retention_coefficient_b", "dimensionless", "registry"};
 
 static const ptfkit_test_tolerance SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY = {
     0.0001, 0.01, "saturated_hydraulic_conductivity", "centimeter_per_day", "registry"};
@@ -85,6 +121,21 @@ static const ptfkit_test_tolerance SORPTIVITY_CENTIMETER_PER_SQUARE_ROOT_MINUTE 
 
 static const ptfkit_test_tolerance UNSATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR = {
     0.0001, 0.01, "unsaturated_hydraulic_conductivity", "millimeter_per_hour", "registry"};
+
+static const ptfkit_test_tolerance VAN_GENUCHTEN_ALPHA_INVERSE_CENTIMETER = {
+    1e-5, 0.0, "van_genuchten_alpha", "inverse_centimeter", "registry"};
+
+static const ptfkit_test_tolerance VAN_GENUCHTEN_ALPHA_INVERSE_KILOPASCAL = {
+    1e-5, 0.0, "van_genuchten_alpha", "inverse_kilopascal", "registry"};
+
+static const ptfkit_test_tolerance VAN_GENUCHTEN_N_DIMENSIONLESS = {0.001, 0.0, "van_genuchten_n",
+                                                                    "dimensionless", "registry"};
+
+static const ptfkit_test_tolerance VARALLYAI_M_DIMENSIONLESS = {0.001, 0.0, "varallyai_m",
+                                                                "dimensionless", "registry"};
+
+static const ptfkit_test_tolerance VARALLYAI_PF_STAR_DIMENSIONLESS = {
+    0.001, 0.0, "varallyai_pf_star", "dimensionless", "registry"};
 
 static const ptfkit_test_tolerance VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION = {
     0.001, 0.0, "volumetric_water_content", "volume_fraction", "registry"};

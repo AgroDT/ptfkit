@@ -2,6 +2,24 @@
 
 use crate::{Case, tolerances as tol};
 
+pub(super) fn calc_ptf_dijkerman1988(case: &Case) -> Result<(), String> {
+    let result =
+        ptfkit::dijkerman1988::calc_ptf_dijkerman1988(case.input("clay")?, case.input("sand")?);
+
+    case.check_expected(
+        "water_content_15_bar",
+        result.water_content_15_bar,
+        tol::GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT,
+    )?;
+    case.check_expected(
+        "water_content_one_third_bar",
+        result.water_content_one_third_bar,
+        tol::GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT,
+    )?;
+
+    Ok(())
+}
+
 pub(super) fn calc_ptf_dijkerman1988_available_water(case: &Case) -> Result<(), String> {
     let result = ptfkit::dijkerman1988::calc_ptf_dijkerman1988_available_water(
         case.input("clay")?,

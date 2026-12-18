@@ -3,127 +3,36 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.mayr1999 import Mayr1999PTFResult, calc_ptf_mayr1999
 
 
-CASES_CALC_PTF_MAYR1999 = [
-    (
-        {'bulk_density': 1.3, 'clay': 20.0, 'organic_carbon': 2.0, 'sand': 40.0, 'silt': 40.0},
-        {'a_hc': 9.19922782578422, 'b_hc': 8.52432443785475, 'theta_s': 0.48733161333},
-    ),
-    (
-        {'bulk_density': 1.2, 'clay': 60.0, 'organic_carbon': 2.0, 'sand': 20.0, 'silt': 20.0},
-        {'a_hc': 14.5305137640911, 'b_hc': 18.9375141190925, 'theta_s': 0.52145684162},
-    ),
-    (
-        {'bulk_density': 1.5, 'clay': 5.0, 'organic_carbon': 1.0, 'sand': 90.0, 'silt': 5.0},
-        {'a_hc': 2.40216699550362, 'b_hc': 3.2690464531591, 'theta_s': 0.4209756915},
-    ),
-]
-CASES_CALC_PTF_MAYR1999_IDS = [
-    'representative_loam',
-    'representative_clay',
-    'representative_sand',
-]
+TOLERANCES_CALC_PTF_MAYR1999 = {
+    'a_hc': tol.MATRIC_POTENTIAL_CENTIMETER_WATER_HEAD,
+    'b_hc': tol.HUTSON_CASS_B_DIMENSIONLESS,
+    'theta_s': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_MAYR1999, ids=CASES_CALC_PTF_MAYR1999_IDS
+CASES_CALC_PTF_MAYR1999 = VerificationCases(
+    'mayr1999.yaml',
+    'calc_ptf_mayr1999',
+    result_type=Mayr1999PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_MAYR1999,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_MAYR1999.params())
 def test_calc_ptf_mayr1999_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_mayr1999(**inputs)
 
-    assert_close(
-        result.a_hc,
-        expected['a_hc'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='centimeter_water_head',
-        source='registry',
-    )
-    assert_close(
-        result.b_hc,
-        expected['b_hc'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='hutson_cass_b',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s,
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_MAYR1999.assert_result(result, expected)
 
 
-def test_calc_ptf_mayr1999_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_MAYR1999, Mayr1999PTFResult)
-    result = calc_ptf_mayr1999(**inputs, out=None)
-    assert_close(
-        result.a_hc[0],
-        expected['a_hc'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='centimeter_water_head',
-        source='registry',
-    )
-    assert_close(
-        result.b_hc[0],
-        expected['b_hc'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='hutson_cass_b',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s[0],
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_mayr1999_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_MAYR1999, Mayr1999PTFResult)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_mayr1999_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_MAYR1999.vector(use_out=use_out)
     result = calc_ptf_mayr1999(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.a_hc[0],
-        expected['a_hc'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='centimeter_water_head',
-        source='registry',
-    )
-    assert_close(
-        result.b_hc[0],
-        expected['b_hc'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='hutson_cass_b',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s[0],
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_MAYR1999.assert_vector_result(result, expected, out)

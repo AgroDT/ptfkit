@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.chakraborty2011 import (
     Chakraborty2011PTFResult,
     calc_ptf_chakraborty2011_eq1,
@@ -15,913 +16,164 @@ from ptfkit.chakraborty2011 import (
 )
 
 
-CASES_CALC_PTF_CHAKRABORTY2011_EQ1 = [
-    (
-        {'clay': 20.0, 'silt': 30.0},
-        {
-            'water_content_33': 0.2488,
-            'water_content_100': 0.19758,
-            'water_content_500': 0.13528,
-            'water_content_1500': 0.11702,
-        },
-    ),
-]
-CASES_CALC_PTF_CHAKRABORTY2011_EQ1_IDS = [
-    'representative_case',
-]
+TOLERANCES_CALC_PTF_CHAKRABORTY2011_EQ1 = {
+    'water_content_33': tol.GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION,
+    'water_content_100': tol.GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION,
+    'water_content_500': tol.GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION,
+    'water_content_1500': tol.GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_CHAKRABORTY2011_EQ1,
-    ids=CASES_CALC_PTF_CHAKRABORTY2011_EQ1_IDS,
+CASES_CALC_PTF_CHAKRABORTY2011_EQ1 = VerificationCases(
+    'chakraborty2011.yaml',
+    'calc_ptf_chakraborty2011_eq1',
+    result_type=Chakraborty2011PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_CHAKRABORTY2011_EQ1,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_CHAKRABORTY2011_EQ1.params())
 def test_calc_ptf_chakraborty2011_eq1_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_chakraborty2011_eq1(**inputs)
 
-    assert_close(
-        result.water_content_33,
-        expected['water_content_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_100,
-        expected['water_content_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_500,
-        expected['water_content_500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500,
-        expected['water_content_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_CHAKRABORTY2011_EQ1.assert_result(result, expected)
 
 
-def test_calc_ptf_chakraborty2011_eq1_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_CHAKRABORTY2011_EQ1, Chakraborty2011PTFResult
-    )
-    result = calc_ptf_chakraborty2011_eq1(**inputs, out=None)
-    assert_close(
-        result.water_content_33[0],
-        expected['water_content_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_100[0],
-        expected['water_content_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_500[0],
-        expected['water_content_500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500[0],
-        expected['water_content_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_chakraborty2011_eq1_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_CHAKRABORTY2011_EQ1, Chakraborty2011PTFResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_chakraborty2011_eq1_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_CHAKRABORTY2011_EQ1.vector(use_out=use_out)
     result = calc_ptf_chakraborty2011_eq1(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.water_content_33[0],
-        expected['water_content_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_100[0],
-        expected['water_content_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_500[0],
-        expected['water_content_500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500[0],
-        expected['water_content_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_CHAKRABORTY2011_EQ1.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_CHAKRABORTY2011_EQ2 = [
-    (
-        {'bulk_density': 1.5, 'sand': 50.0},
-        {
-            'water_content_33': 0.219415,
-            'water_content_100': 0.175765,
-            'water_content_500': 0.141025,
-            'water_content_1500': 0.118315,
-        },
-    ),
-]
-CASES_CALC_PTF_CHAKRABORTY2011_EQ2_IDS = [
-    'representative_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_CHAKRABORTY2011_EQ2,
-    ids=CASES_CALC_PTF_CHAKRABORTY2011_EQ2_IDS,
+CASES_CALC_PTF_CHAKRABORTY2011_EQ2 = VerificationCases(
+    'chakraborty2011.yaml',
+    'calc_ptf_chakraborty2011_eq2',
+    result_type=Chakraborty2011PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_CHAKRABORTY2011_EQ1,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_CHAKRABORTY2011_EQ2.params())
 def test_calc_ptf_chakraborty2011_eq2_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_chakraborty2011_eq2(**inputs)
 
-    assert_close(
-        result.water_content_33,
-        expected['water_content_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_100,
-        expected['water_content_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_500,
-        expected['water_content_500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500,
-        expected['water_content_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_CHAKRABORTY2011_EQ2.assert_result(result, expected)
 
 
-def test_calc_ptf_chakraborty2011_eq2_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_CHAKRABORTY2011_EQ2, Chakraborty2011PTFResult
-    )
-    result = calc_ptf_chakraborty2011_eq2(**inputs, out=None)
-    assert_close(
-        result.water_content_33[0],
-        expected['water_content_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_100[0],
-        expected['water_content_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_500[0],
-        expected['water_content_500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500[0],
-        expected['water_content_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_chakraborty2011_eq2_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_CHAKRABORTY2011_EQ2, Chakraborty2011PTFResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_chakraborty2011_eq2_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_CHAKRABORTY2011_EQ2.vector(use_out=use_out)
     result = calc_ptf_chakraborty2011_eq2(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.water_content_33[0],
-        expected['water_content_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_100[0],
-        expected['water_content_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_500[0],
-        expected['water_content_500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500[0],
-        expected['water_content_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_CHAKRABORTY2011_EQ2.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_CHAKRABORTY2011_EQ3 = [
-    (
-        {'bulk_density': 1.5, 'clay': 20.0, 'silt': 30.0},
-        {
-            'water_content_33': 0.25776,
-            'water_content_100': 0.201085,
-            'water_content_500': 0.139175,
-            'water_content_1500': 0.117865,
-        },
-    ),
-]
-CASES_CALC_PTF_CHAKRABORTY2011_EQ3_IDS = [
-    'representative_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_CHAKRABORTY2011_EQ3,
-    ids=CASES_CALC_PTF_CHAKRABORTY2011_EQ3_IDS,
+CASES_CALC_PTF_CHAKRABORTY2011_EQ3 = VerificationCases(
+    'chakraborty2011.yaml',
+    'calc_ptf_chakraborty2011_eq3',
+    result_type=Chakraborty2011PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_CHAKRABORTY2011_EQ1,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_CHAKRABORTY2011_EQ3.params())
 def test_calc_ptf_chakraborty2011_eq3_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_chakraborty2011_eq3(**inputs)
 
-    assert_close(
-        result.water_content_33,
-        expected['water_content_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_100,
-        expected['water_content_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_500,
-        expected['water_content_500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500,
-        expected['water_content_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_CHAKRABORTY2011_EQ3.assert_result(result, expected)
 
 
-def test_calc_ptf_chakraborty2011_eq3_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_CHAKRABORTY2011_EQ3, Chakraborty2011PTFResult
-    )
-    result = calc_ptf_chakraborty2011_eq3(**inputs, out=None)
-    assert_close(
-        result.water_content_33[0],
-        expected['water_content_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_100[0],
-        expected['water_content_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_500[0],
-        expected['water_content_500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500[0],
-        expected['water_content_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_chakraborty2011_eq3_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_CHAKRABORTY2011_EQ3, Chakraborty2011PTFResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_chakraborty2011_eq3_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_CHAKRABORTY2011_EQ3.vector(use_out=use_out)
     result = calc_ptf_chakraborty2011_eq3(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.water_content_33[0],
-        expected['water_content_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_100[0],
-        expected['water_content_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_500[0],
-        expected['water_content_500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500[0],
-        expected['water_content_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_CHAKRABORTY2011_EQ3.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_CHAKRABORTY2011_EQ4 = [
-    (
-        {'clay': 20.0, 'sand': 50.0, 'silt': 30.0},
-        {
-            'water_content_33': 0.24397,
-            'water_content_100': 0.19235,
-            'water_content_500': 0.13116,
-            'water_content_1500': 0.11325,
-        },
-    ),
-]
-CASES_CALC_PTF_CHAKRABORTY2011_EQ4_IDS = [
-    'representative_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_CHAKRABORTY2011_EQ4,
-    ids=CASES_CALC_PTF_CHAKRABORTY2011_EQ4_IDS,
+CASES_CALC_PTF_CHAKRABORTY2011_EQ4 = VerificationCases(
+    'chakraborty2011.yaml',
+    'calc_ptf_chakraborty2011_eq4',
+    result_type=Chakraborty2011PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_CHAKRABORTY2011_EQ1,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_CHAKRABORTY2011_EQ4.params())
 def test_calc_ptf_chakraborty2011_eq4_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_chakraborty2011_eq4(**inputs)
 
-    assert_close(
-        result.water_content_33,
-        expected['water_content_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_100,
-        expected['water_content_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_500,
-        expected['water_content_500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500,
-        expected['water_content_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_CHAKRABORTY2011_EQ4.assert_result(result, expected)
 
 
-def test_calc_ptf_chakraborty2011_eq4_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_CHAKRABORTY2011_EQ4, Chakraborty2011PTFResult
-    )
-    result = calc_ptf_chakraborty2011_eq4(**inputs, out=None)
-    assert_close(
-        result.water_content_33[0],
-        expected['water_content_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_100[0],
-        expected['water_content_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_500[0],
-        expected['water_content_500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500[0],
-        expected['water_content_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_chakraborty2011_eq4_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_CHAKRABORTY2011_EQ4, Chakraborty2011PTFResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_chakraborty2011_eq4_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_CHAKRABORTY2011_EQ4.vector(use_out=use_out)
     result = calc_ptf_chakraborty2011_eq4(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.water_content_33[0],
-        expected['water_content_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_100[0],
-        expected['water_content_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_500[0],
-        expected['water_content_500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500[0],
-        expected['water_content_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_CHAKRABORTY2011_EQ4.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_CHAKRABORTY2011_EQ5 = [
-    (
-        {'bulk_density': 1.5, 'clay': 20.0, 'sand': 50.0, 'silt': 30.0},
-        {
-            'water_content_33': 0.249785,
-            'water_content_100': 0.19166,
-            'water_content_500': 0.131065,
-            'water_content_1500': 0.110595,
-        },
-    ),
-]
-CASES_CALC_PTF_CHAKRABORTY2011_EQ5_IDS = [
-    'representative_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_CHAKRABORTY2011_EQ5,
-    ids=CASES_CALC_PTF_CHAKRABORTY2011_EQ5_IDS,
+CASES_CALC_PTF_CHAKRABORTY2011_EQ5 = VerificationCases(
+    'chakraborty2011.yaml',
+    'calc_ptf_chakraborty2011_eq5',
+    result_type=Chakraborty2011PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_CHAKRABORTY2011_EQ1,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_CHAKRABORTY2011_EQ5.params())
 def test_calc_ptf_chakraborty2011_eq5_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_chakraborty2011_eq5(**inputs)
 
-    assert_close(
-        result.water_content_33,
-        expected['water_content_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_100,
-        expected['water_content_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_500,
-        expected['water_content_500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500,
-        expected['water_content_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_CHAKRABORTY2011_EQ5.assert_result(result, expected)
 
 
-def test_calc_ptf_chakraborty2011_eq5_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_CHAKRABORTY2011_EQ5, Chakraborty2011PTFResult
-    )
-    result = calc_ptf_chakraborty2011_eq5(**inputs, out=None)
-    assert_close(
-        result.water_content_33[0],
-        expected['water_content_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_100[0],
-        expected['water_content_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_500[0],
-        expected['water_content_500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500[0],
-        expected['water_content_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_chakraborty2011_eq5_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_CHAKRABORTY2011_EQ5, Chakraborty2011PTFResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_chakraborty2011_eq5_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_CHAKRABORTY2011_EQ5.vector(use_out=use_out)
     result = calc_ptf_chakraborty2011_eq5(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.water_content_33[0],
-        expected['water_content_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_100[0],
-        expected['water_content_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_500[0],
-        expected['water_content_500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500[0],
-        expected['water_content_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_CHAKRABORTY2011_EQ5.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_CHAKRABORTY2011_EQ6 = [
-    (
-        {'bulk_density': 1.5, 'clay': 20.0, 'organic_carbon': 0.5, 'sand': 50.0, 'silt': 30.0},
-        {
-            'water_content_33': 0.25207,
-            'water_content_100': 0.19695,
-            'water_content_500': 0.13364,
-            'water_content_1500': 0.113175,
-        },
-    ),
-]
-CASES_CALC_PTF_CHAKRABORTY2011_EQ6_IDS = [
-    'representative_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_CHAKRABORTY2011_EQ6,
-    ids=CASES_CALC_PTF_CHAKRABORTY2011_EQ6_IDS,
+CASES_CALC_PTF_CHAKRABORTY2011_EQ6 = VerificationCases(
+    'chakraborty2011.yaml',
+    'calc_ptf_chakraborty2011_eq6',
+    result_type=Chakraborty2011PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_CHAKRABORTY2011_EQ1,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_CHAKRABORTY2011_EQ6.params())
 def test_calc_ptf_chakraborty2011_eq6_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_chakraborty2011_eq6(**inputs)
 
-    assert_close(
-        result.water_content_33,
-        expected['water_content_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_100,
-        expected['water_content_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_500,
-        expected['water_content_500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500,
-        expected['water_content_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_CHAKRABORTY2011_EQ6.assert_result(result, expected)
 
 
-def test_calc_ptf_chakraborty2011_eq6_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_CHAKRABORTY2011_EQ6, Chakraborty2011PTFResult
-    )
-    result = calc_ptf_chakraborty2011_eq6(**inputs, out=None)
-    assert_close(
-        result.water_content_33[0],
-        expected['water_content_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_100[0],
-        expected['water_content_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_500[0],
-        expected['water_content_500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500[0],
-        expected['water_content_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_chakraborty2011_eq6_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_CHAKRABORTY2011_EQ6, Chakraborty2011PTFResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_chakraborty2011_eq6_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_CHAKRABORTY2011_EQ6.vector(use_out=use_out)
     result = calc_ptf_chakraborty2011_eq6(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.water_content_33[0],
-        expected['water_content_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_100[0],
-        expected['water_content_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_500[0],
-        expected['water_content_500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500[0],
-        expected['water_content_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_CHAKRABORTY2011_EQ6.assert_vector_result(result, expected, out)

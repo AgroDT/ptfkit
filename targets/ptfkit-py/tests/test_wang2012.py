@@ -3,124 +3,36 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.wang2012 import Wang2012PTFResult, calc_ptf_wang2012
 
 
-CASES_CALC_PTF_WANG2012 = [
-    (
-        {
-            'altitude': 1193.0,
-            'bulk_density': 1.22,
-            'clay': 5.0,
-            'sand': 85.0,
-            'silt': 10.0,
-            'soil_organic_carbon': 0.033,
-        },
-        {'theta_s': 0.61540575, 'theta_fc': 0.38491949, 'k_sat': 3.872974e-5},
-    ),
-]
-CASES_CALC_PTF_WANG2012_IDS = [
-    'derivation_minimum_soc_case',
-]
+TOLERANCES_CALC_PTF_WANG2012 = {
+    'theta_s': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_fc': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'k_sat': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_METER_PER_SECOND,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_WANG2012, ids=CASES_CALC_PTF_WANG2012_IDS
+CASES_CALC_PTF_WANG2012 = VerificationCases(
+    'wang2012.yaml',
+    'calc_ptf_wang2012',
+    result_type=Wang2012PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_WANG2012,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_WANG2012.params())
 def test_calc_ptf_wang2012_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_wang2012(**inputs)
 
-    assert_close(
-        result.theta_s,
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_fc,
-        expected['theta_fc'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.k_sat,
-        expected['k_sat'],
-        absolute=1e-10,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='meter_per_second',
-        source='registry',
-    )
+    CASES_CALC_PTF_WANG2012.assert_result(result, expected)
 
 
-def test_calc_ptf_wang2012_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_WANG2012, Wang2012PTFResult)
-    result = calc_ptf_wang2012(**inputs, out=None)
-    assert_close(
-        result.theta_s[0],
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_fc[0],
-        expected['theta_fc'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.k_sat[0],
-        expected['k_sat'],
-        absolute=1e-10,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='meter_per_second',
-        source='registry',
-    )
-
-
-def test_calc_ptf_wang2012_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_WANG2012, Wang2012PTFResult)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_wang2012_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_WANG2012.vector(use_out=use_out)
     result = calc_ptf_wang2012(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.theta_s[0],
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_fc[0],
-        expected['theta_fc'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.k_sat[0],
-        expected['k_sat'],
-        absolute=1e-10,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='meter_per_second',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_WANG2012.assert_vector_result(result, expected, out)

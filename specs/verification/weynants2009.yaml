@@ -1,0 +1,70 @@
+calc_ptf_weynants2009:
+  cases:
+    - id: documented_software_example
+      kind: published
+      inputs:
+        clay: 0.4
+        sand: 0.4
+        bulk_density: 1.6
+        organic_carbon: 0.5
+      expected:
+        theta_r: 0
+        theta_s: 0.37510324355999997
+        alpha: 0.012928448646402616
+        n: 1.3337333705101033
+        k0: 2.4832320757840964
+        tau: -1.9142081927400001
+      source_location: >-
+        Documented example for spsh 1.1.0 function ptf.cW, independently
+        reproduced from the pinned source routine.
+    - id: texture_boundary_probe
+      kind: calculated
+      inputs:
+        clay: 0
+        sand: 100
+        bulk_density: 1.4
+        organic_carbon: 0
+      expected:
+        theta_r: 0
+        theta_s: 0.40720914046000001
+        alpha: 0.053788122229093446
+        n: 1.5683070876994081
+        k0: 65.550992709190439
+        tau: -1.1933718963
+      rationale: >-
+        Exercises documented software endpoints for clay, sand, and organic
+        carbon while preserving clay plus sand equal to 100 percent.
+    - id: retained_audit_probe
+      kind: calculated
+      inputs:
+        clay: 20
+        sand: 60
+        bulk_density: 1.4
+        organic_carbon: 1
+      expected:
+        theta_r: 0
+        theta_s: 0.43282436646
+        alpha: 0.023128261899904089
+        n: 1.2074232069081889
+        k0: 16.321357404948603
+        tau: -4.0964287542999998
+      rationale: >-
+        Retains the supplied interior audit probe with a physically valid
+        texture and organic-carbon value inside the corrected training ranges.
+    - id: organic_carbon_unit_regression
+      kind: calculated
+      inputs:
+        clay: 20
+        sand: 60
+        bulk_density: 1.4
+        organic_carbon: 10
+      expected:
+        theta_r: 0
+        theta_s: 0.43282436646
+        alpha: 0.0094678596921950482
+        n: 1.2074232069081889
+        k0: 3.9887309808464453
+        tau: -4.0964287542999998
+      rationale: >-
+        Changes organic carbon from 1 to 10 without conversion so a regression
+        to the superseded g/kg interpretation changes alpha and K0 visibly.

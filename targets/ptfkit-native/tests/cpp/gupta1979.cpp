@@ -3,37 +3,48 @@
 import ptfkit.gupta1979;
 
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 #include <type_traits>
 
-int main() {
-    {
-        const auto result = ptfkit::gupta1979::calc_ptf_gupta1979(58.6, 30.3, 11.1, 3.7928, 1.42);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::gupta1979::Gupta1979WaterContents>);
-        assert_close(result.theta_40_cm, 0.4033312024, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "calcptf_predictors_point_regressions");
-        assert_close(result.theta_70_cm, 0.3540531584, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "calcptf_predictors_point_regressions");
-        assert_close(result.theta_100_cm, 0.3258745448, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "calcptf_predictors_point_regressions");
-        assert_close(result.theta_200_cm, 0.2793909176, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "calcptf_predictors_point_regressions");
-        assert_close(result.theta_330_cm, 0.2525202024, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "calcptf_predictors_point_regressions");
-        assert_close(result.theta_600_cm, 0.2263572248, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "calcptf_predictors_point_regressions");
-        assert_close(result.theta_1000_cm, 0.2079666064, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "calcptf_predictors_point_regressions");
-        assert_close(result.theta_2000_cm, 0.1872239376, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "calcptf_predictors_point_regressions");
-        assert_close(result.theta_4000_cm, 0.16339464, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "calcptf_predictors_point_regressions");
-        assert_close(result.theta_7000_cm, 0.157275044, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "calcptf_predictors_point_regressions");
-        assert_close(result.theta_10000_cm, 0.1497972984, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "calcptf_predictors_point_regressions");
-        assert_close(result.theta_15000_cm, 0.1415263584, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "calcptf_predictors_point_regressions");
-    }
-    return 0;
+static int test_calc_ptf_gupta1979(ptfkit_test_case sample) {
+    const auto result = ptfkit::gupta1979::calc_ptf_gupta1979(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "silt"),
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "organic_matter"),
+        ptfkit_test_case_input(sample, "bulk_density"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::gupta1979::Gupta1979WaterContents>);
+
+    int passed = 1;
+    passed &= check_expected(sample, "theta_40_cm", result.theta_40_cm,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "theta_70_cm", result.theta_70_cm,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "theta_100_cm", result.theta_100_cm,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "theta_200_cm", result.theta_200_cm,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "theta_330_cm", result.theta_330_cm,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "theta_600_cm", result.theta_600_cm,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "theta_1000_cm", result.theta_1000_cm,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "theta_2000_cm", result.theta_2000_cm,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "theta_4000_cm", result.theta_4000_cm,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "theta_7000_cm", result.theta_7000_cm,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "theta_10000_cm", result.theta_10000_cm,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "theta_15000_cm", result.theta_15000_cm,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    return passed;
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("gupta1979.yaml", calc_ptf_gupta1979, NULL);
+    return ptfkit_test_cases_finish();
 }

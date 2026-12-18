@@ -3,22 +3,31 @@
 import ptfkit.saxton1986;
 
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 #include <type_traits>
 
-int main() {
-    {
-        const auto result =
-            ptfkit::saxton1986::calc_ptf_saxton1986_calcptf_parameters(58.6, 11.1, 1.42, 2.6);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::saxton1986::Saxton1986CalcPTFParameters>);
-        assert_close(result.theta_r, 0.0, 0.001, 0.0, "volumetric_water_content", "volume_fraction",
-                     "registry", "calcptf_shipped_example");
-        assert_close(result.theta_s, 0.45385, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "calcptf_shipped_example");
-        assert_close(result.alpha, 0.11593, 0.00001, 0.0, "brooks_corey_alpha",
-                     "inverse_centimeter", "registry", "calcptf_shipped_example");
-        assert_close(result.conductivity_lambda, 0.2109, 0.001, 0.0, "conductivity_shape_parameter",
-                     "dimensionless", "registry", "calcptf_shipped_example");
-    }
-    return 0;
+static int test_calc_ptf_saxton1986_calcptf_parameters(ptfkit_test_case sample) {
+    const auto result = ptfkit::saxton1986::calc_ptf_saxton1986_calcptf_parameters(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "clay"),
+        ptfkit_test_case_input(sample, "bulk_density"),
+        ptfkit_test_case_input(sample, "particle_density"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::saxton1986::Saxton1986CalcPTFParameters>);
+
+    int passed = 1;
+    passed &=
+        check_expected(sample, "theta_r", result.theta_r, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &=
+        check_expected(sample, "theta_s", result.theta_s, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "alpha", result.alpha, BROOKS_COREY_ALPHA_INVERSE_CENTIMETER);
+    passed &= check_expected(sample, "conductivity_lambda", result.conductivity_lambda,
+                             CONDUCTIVITY_SHAPE_PARAMETER_DIMENSIONLESS);
+    return passed;
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("saxton1986.yaml", calc_ptf_saxton1986_calcptf_parameters, NULL);
+    return ptfkit_test_cases_finish();
 }

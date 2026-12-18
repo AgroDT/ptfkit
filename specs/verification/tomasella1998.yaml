@@ -1,0 +1,27 @@
+calc_ptf_tomasella1998:
+  cases:
+    - id: calcptf_predictors_point_regressions
+      kind: calculated
+      inputs:
+        organic_carbon: 2.2
+        silt: 30.3
+        clay: 11.1
+      expected:
+        porosity: 53.6593
+        theta_1: 42.7285
+        theta_3: 38.1288
+        theta_6: 33.1158
+        theta_10: 29.8220
+        theta_33: 21.4382
+        theta_100: 18.2748
+        theta_500: 13.3915
+        theta_1500: 9.8506
+      source_location: >-
+        Predictor values are from the USDA-ARS CalcPTF version 3 shipped
+        example; expected values were independently calculated from article
+        Table 2.
+      rationale: >-
+        The shipped predictor set is a physically valid texture within the
+        common article-reported ranges, and its sand, silt, and clay contents
+        sum to 100%. Expected values were calculated directly from the nine
+        published point regressions; this is not evidence of model accuracy.

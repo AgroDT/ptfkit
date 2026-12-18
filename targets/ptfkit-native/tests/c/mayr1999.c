@@ -2,34 +2,25 @@
 
 #include <ptfkit/mayr1999.h>
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 
-int main() {
-    {
-        const mayr1999_ptf_result result = calc_ptf_mayr1999(40.0, 40.0, 20.0, 1.3, 2.0);
-        assert_close(result.a_hc, 9.19922782578422, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "representative_loam");
-        assert_close(result.b_hc, 8.52432443785475, 0.001, 0.0, "hutson_cass_b", "dimensionless",
-                     "registry", "representative_loam");
-        assert_close(result.theta_s, 0.48733161333, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "representative_loam");
-    }
-    {
-        const mayr1999_ptf_result result = calc_ptf_mayr1999(20.0, 20.0, 60.0, 1.2, 2.0);
-        assert_close(result.a_hc, 14.5305137640911, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "representative_clay");
-        assert_close(result.b_hc, 18.9375141190925, 0.001, 0.0, "hutson_cass_b", "dimensionless",
-                     "registry", "representative_clay");
-        assert_close(result.theta_s, 0.52145684162, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "representative_clay");
-    }
-    {
-        const mayr1999_ptf_result result = calc_ptf_mayr1999(90.0, 5.0, 5.0, 1.5, 1.0);
-        assert_close(result.a_hc, 2.40216699550362, 0.01, 0.0, "matric_potential",
-                     "centimeter_water_head", "registry", "representative_sand");
-        assert_close(result.b_hc, 3.2690464531591, 0.001, 0.0, "hutson_cass_b", "dimensionless",
-                     "registry", "representative_sand");
-        assert_close(result.theta_s, 0.4209756915, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "representative_sand");
-    }
-    return 0;
+static int test_calc_ptf_mayr1999(ptfkit_test_case sample) {
+    const mayr1999_ptf_result result = calc_ptf_mayr1999(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "silt"),
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "bulk_density"),
+        ptfkit_test_case_input(sample, "organic_carbon"));
+
+    int passed = 1;
+    passed &= check_expected(sample, "a_hc", result.a_hc, MATRIC_POTENTIAL_CENTIMETER_WATER_HEAD);
+    passed &= check_expected(sample, "b_hc", result.b_hc, HUTSON_CASS_B_DIMENSIONLESS);
+    passed &=
+        check_expected(sample, "theta_s", result.theta_s, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    return passed;
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("mayr1999.yaml", calc_ptf_mayr1999, NULL);
+    return ptfkit_test_cases_finish();
 }

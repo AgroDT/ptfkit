@@ -2,19 +2,29 @@
 
 #include <ptfkit/hodnett2002.h>
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 
-int main() {
-    {
-        const hodnett2002_ptf_result result =
-            calc_ptf_hodnett2002(39.2, 24.2, 36.7, 1.4, 1.2, 15.9, 5.85);
-        assert_close(result.alpha, 0.245183615037873, 0.00001, 0.0, "van_genuchten_alpha",
-                     "inverse_kilopascal", "registry", "calibration_dataset_mean_properties");
-        assert_close(result.n, 1.36739326352383, 0.001, 0.0, "van_genuchten_n", "dimensionless",
-                     "registry", "calibration_dataset_mean_properties");
-        assert_close(result.theta_s, 0.4993353, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "calibration_dataset_mean_properties");
-        assert_close(result.theta_r, 0.21344216, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "calibration_dataset_mean_properties");
-    }
-    return 0;
+static int test_calc_ptf_hodnett2002(ptfkit_test_case sample) {
+    const hodnett2002_ptf_result result = calc_ptf_hodnett2002(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "silt"),
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "organic_carbon"),
+        ptfkit_test_case_input(sample, "bulk_density"),
+        ptfkit_test_case_input(sample, "cation_exchange_capacity"),
+        ptfkit_test_case_input(sample, "ph"));
+
+    int passed = 1;
+    passed &= check_expected(sample, "alpha", result.alpha, VAN_GENUCHTEN_ALPHA_INVERSE_KILOPASCAL);
+    passed &= check_expected(sample, "n", result.n, VAN_GENUCHTEN_N_DIMENSIONLESS);
+    passed &=
+        check_expected(sample, "theta_s", result.theta_s, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &=
+        check_expected(sample, "theta_r", result.theta_r, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    return passed;
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("hodnett2002.yaml", calc_ptf_hodnett2002, NULL);
+    return ptfkit_test_cases_finish();
 }

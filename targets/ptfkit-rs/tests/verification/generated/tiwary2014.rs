@@ -17,3 +17,37 @@ pub(super) fn calc_ptf_tiwary2014_igp(case: &Case) -> Result<(), String> {
 
     Ok(())
 }
+
+pub(super) fn calc_ptf_tiwary2014_bsr(case: &Case) -> Result<(), String> {
+    let result = ptfkit::tiwary2014::calc_ptf_tiwary2014_bsr(
+        case.input("clay")?,
+        case.input("ph")?,
+        case.input("cation_exchange_capacity")?,
+        case.input("esp")?,
+        case.input("emp")?,
+        case.input("excm")?,
+    );
+
+    case.check_expected(
+        "w_33",
+        result.w_33,
+        tol::GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT,
+    )?;
+    case.check_expected(
+        "w_100",
+        result.w_100,
+        tol::GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT,
+    )?;
+    case.check_expected(
+        "w_1500",
+        result.w_1500,
+        tol::GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT,
+    )?;
+    case.check_expected(
+        "k_sat",
+        result.k_sat,
+        tol::SATURATED_HYDRAULIC_CONDUCTIVITY_METER_PER_SECOND,
+    )?;
+
+    Ok(())
+}

@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.vereecken1989 import (
     Vereecken1989DetailedPTFResult,
     Vereecken1989PTFResult,
@@ -12,315 +13,58 @@ from ptfkit.vereecken1989 import (
 )
 
 
-CASES_CALC_PTF_VEREECKEN1989 = [
-    (
-        {'bulk_density': 1.466, 'carbon': 1.03, 'clay': 10.93, 'sand': 52.14},
-        {
-            'theta_r': 0.08406999999999999,
-            'theta_s': 0.4060520000000001,
-            'alpha': 0.003581613076579849,
-            'n': 0.8602234826041976,
-        },
-    ),
-]
-CASES_CALC_PTF_VEREECKEN1989_IDS = [
-    'dataset_mean_properties',
-]
+TOLERANCES_CALC_PTF_VEREECKEN1989 = {
+    'theta_r': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_s': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'alpha': tol.VAN_GENUCHTEN_ALPHA_INVERSE_CENTIMETER,
+    'n': tol.VAN_GENUCHTEN_N_DIMENSIONLESS,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_VEREECKEN1989, ids=CASES_CALC_PTF_VEREECKEN1989_IDS
+CASES_CALC_PTF_VEREECKEN1989 = VerificationCases(
+    'vereecken1989.yaml',
+    'calc_ptf_vereecken1989',
+    result_type=Vereecken1989PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_VEREECKEN1989,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_VEREECKEN1989.params())
 def test_calc_ptf_vereecken1989_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_vereecken1989(**inputs)
 
-    assert_close(
-        result.theta_r,
-        expected['theta_r'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s,
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.alpha,
-        expected['alpha'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.n,
-        expected['n'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_n',
-        unit='dimensionless',
-        source='registry',
-    )
+    CASES_CALC_PTF_VEREECKEN1989.assert_result(result, expected)
 
 
-def test_calc_ptf_vereecken1989_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_VEREECKEN1989, Vereecken1989PTFResult
-    )
-    result = calc_ptf_vereecken1989(**inputs, out=None)
-    assert_close(
-        result.theta_r[0],
-        expected['theta_r'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s[0],
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.alpha[0],
-        expected['alpha'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.n[0],
-        expected['n'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_n',
-        unit='dimensionless',
-        source='registry',
-    )
-
-
-def test_calc_ptf_vereecken1989_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_VEREECKEN1989, Vereecken1989PTFResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_vereecken1989_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_VEREECKEN1989.vector(use_out=use_out)
     result = calc_ptf_vereecken1989(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.theta_r[0],
-        expected['theta_r'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s[0],
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.alpha[0],
-        expected['alpha'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.n[0],
-        expected['n'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_n',
-        unit='dimensionless',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_VEREECKEN1989.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_VEREECKEN1989_DETAILED = [
-    (
-        {
-            'bulk_density': 1.466,
-            'carbon': 1.03,
-            'clay': 10.93,
-            'geometric_mean_particle_size': 0.07,
-            'geometric_standard_deviation': 4.07,
-            'particle_1000_500': 0.88,
-            'particle_100_50': 16.3,
-            'particle_10_2': 5.15,
-            'particle_2000_1000': 0.25,
-            'particle_200_100': 21.15,
-            'particle_20_10': 7.0,
-            'particle_500_200': 13.53,
-            'particle_50_20': 24.83,
-        },
-        {
-            'theta_r': 0.08277820000000001,
-            'theta_s': 0.4060520000000001,
-            'alpha': 0.02522115884641546,
-            'n': 0.517175605329397,
-        },
-    ),
-]
-CASES_CALC_PTF_VEREECKEN1989_DETAILED_IDS = [
-    'dataset_mean_properties',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_VEREECKEN1989_DETAILED,
-    ids=CASES_CALC_PTF_VEREECKEN1989_DETAILED_IDS,
+CASES_CALC_PTF_VEREECKEN1989_DETAILED = VerificationCases(
+    'vereecken1989.yaml',
+    'calc_ptf_vereecken1989_detailed',
+    result_type=Vereecken1989DetailedPTFResult,
+    tolerances=TOLERANCES_CALC_PTF_VEREECKEN1989,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_VEREECKEN1989_DETAILED.params())
 def test_calc_ptf_vereecken1989_detailed_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_vereecken1989_detailed(**inputs)
 
-    assert_close(
-        result.theta_r,
-        expected['theta_r'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s,
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.alpha,
-        expected['alpha'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.n,
-        expected['n'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_n',
-        unit='dimensionless',
-        source='registry',
-    )
+    CASES_CALC_PTF_VEREECKEN1989_DETAILED.assert_result(result, expected)
 
 
-def test_calc_ptf_vereecken1989_detailed_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_VEREECKEN1989_DETAILED, Vereecken1989DetailedPTFResult
-    )
-    result = calc_ptf_vereecken1989_detailed(**inputs, out=None)
-    assert_close(
-        result.theta_r[0],
-        expected['theta_r'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s[0],
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.alpha[0],
-        expected['alpha'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.n[0],
-        expected['n'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_n',
-        unit='dimensionless',
-        source='registry',
-    )
-
-
-def test_calc_ptf_vereecken1989_detailed_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_VEREECKEN1989_DETAILED, Vereecken1989DetailedPTFResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_vereecken1989_detailed_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_VEREECKEN1989_DETAILED.vector(use_out=use_out)
     result = calc_ptf_vereecken1989_detailed(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.theta_r[0],
-        expected['theta_r'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s[0],
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.alpha[0],
-        expected['alpha'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.n[0],
-        expected['n'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_n',
-        unit='dimensionless',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_VEREECKEN1989_DETAILED.assert_vector_result(result, expected, out)

@@ -2,28 +2,38 @@
 
 #include <ptfkit/tomasella1998.h>
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 
-int main() {
-    {
-        const tomasella1998_water_contents result = calc_ptf_tomasella1998(2.2, 30.3, 11.1);
-        assert_close(result.porosity, 53.6593, 0.1, 0.0, "volumetric_water_content",
-                     "volume_percent", "registry", "calcptf_predictors_point_regressions");
-        assert_close(result.theta_1, 42.7285, 0.1, 0.0, "volumetric_water_content",
-                     "volume_percent", "registry", "calcptf_predictors_point_regressions");
-        assert_close(result.theta_3, 38.1288, 0.1, 0.0, "volumetric_water_content",
-                     "volume_percent", "registry", "calcptf_predictors_point_regressions");
-        assert_close(result.theta_6, 33.1158, 0.1, 0.0, "volumetric_water_content",
-                     "volume_percent", "registry", "calcptf_predictors_point_regressions");
-        assert_close(result.theta_10, 29.822, 0.1, 0.0, "volumetric_water_content",
-                     "volume_percent", "registry", "calcptf_predictors_point_regressions");
-        assert_close(result.theta_33, 21.4382, 0.1, 0.0, "volumetric_water_content",
-                     "volume_percent", "registry", "calcptf_predictors_point_regressions");
-        assert_close(result.theta_100, 18.2748, 0.1, 0.0, "volumetric_water_content",
-                     "volume_percent", "registry", "calcptf_predictors_point_regressions");
-        assert_close(result.theta_500, 13.3915, 0.1, 0.0, "volumetric_water_content",
-                     "volume_percent", "registry", "calcptf_predictors_point_regressions");
-        assert_close(result.theta_1500, 9.8506, 0.1, 0.0, "volumetric_water_content",
-                     "volume_percent", "registry", "calcptf_predictors_point_regressions");
-    }
-    return 0;
+static int test_calc_ptf_tomasella1998(ptfkit_test_case sample) {
+    const tomasella1998_water_contents result = calc_ptf_tomasella1998(
+        ptfkit_test_case_input(sample, "organic_carbon"), ptfkit_test_case_input(sample, "silt"),
+        ptfkit_test_case_input(sample, "clay"));
+
+    int passed = 1;
+    passed &= check_expected(sample, "porosity", result.porosity,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT);
+    passed &=
+        check_expected(sample, "theta_1", result.theta_1, VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT);
+    passed &=
+        check_expected(sample, "theta_3", result.theta_3, VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT);
+    passed &=
+        check_expected(sample, "theta_6", result.theta_6, VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT);
+    passed &= check_expected(sample, "theta_10", result.theta_10,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT);
+    passed &= check_expected(sample, "theta_33", result.theta_33,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT);
+    passed &= check_expected(sample, "theta_100", result.theta_100,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT);
+    passed &= check_expected(sample, "theta_500", result.theta_500,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT);
+    passed &= check_expected(sample, "theta_1500", result.theta_1500,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT);
+    return passed;
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("tomasella1998.yaml", calc_ptf_tomasella1998, NULL);
+    return ptfkit_test_cases_finish();
 }

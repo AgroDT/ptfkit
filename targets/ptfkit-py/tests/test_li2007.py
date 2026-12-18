@@ -3,181 +3,37 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.li2007 import Li2007PTFResult, calc_ptf_li2007
 
 
-CASES_CALC_PTF_LI2007 = [
-    (
-        {'bulk_density': 1.2, 'clay': 5.0, 'sand': 85.0, 'silt': 10.0, 'soil_organic_matter': 0.21},
-        {
-            'theta_s': 0.5256803583157499,
-            'a_vg': 0.9491464758307142,
-            'n_vg': 1.1657804980997006,
-            'k_sat': 6.549110367333547e-6,
-        },
-    ),
-    (
-        {
-            'bulk_density': 1.42,
-            'clay': 11.05,
-            'sand': 50.23,
-            'silt': 38.72,
-            'soil_organic_matter': 0.65,
-        },
-        {
-            'theta_s': 0.49659526127697506,
-            'a_vg': 0.009519989841950734,
-            'n_vg': 1.1806286355149054,
-            'k_sat': 4.5117324656202257e-7,
-        },
-    ),
-    (
-        {
-            'bulk_density': 1.48,
-            'clay': 27.12,
-            'sand': 12.88,
-            'silt': 60.0,
-            'soil_organic_matter': 1.02,
-        },
-        {
-            'theta_s': 0.4053061510618609,
-            'a_vg': 0.0018530400762371828,
-            'n_vg': 1.2080428739797433,
-            'k_sat': 1.5151432632107234e-6,
-        },
-    ),
-]
-CASES_CALC_PTF_LI2007_IDS = [
-    'loamy_sand',
-    'loam',
-    'silty_clay',
-]
+TOLERANCES_CALC_PTF_LI2007 = {
+    'theta_s': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'a_vg': tol.VAN_GENUCHTEN_ALPHA_INVERSE_CENTIMETER,
+    'n_vg': tol.VAN_GENUCHTEN_N_DIMENSIONLESS,
+    'k_sat': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_METER_PER_SECOND,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_LI2007, ids=CASES_CALC_PTF_LI2007_IDS
+CASES_CALC_PTF_LI2007 = VerificationCases(
+    'li2007.yaml',
+    'calc_ptf_li2007',
+    result_type=Li2007PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_LI2007,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_LI2007.params())
 def test_calc_ptf_li2007_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_li2007(**inputs)
 
-    assert_close(
-        result.theta_s,
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.a_vg,
-        expected['a_vg'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.n_vg,
-        expected['n_vg'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_n',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.k_sat,
-        expected['k_sat'],
-        absolute=1e-10,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='meter_per_second',
-        source='registry',
-    )
+    CASES_CALC_PTF_LI2007.assert_result(result, expected)
 
 
-def test_calc_ptf_li2007_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_LI2007, Li2007PTFResult)
-    result = calc_ptf_li2007(**inputs, out=None)
-    assert_close(
-        result.theta_s[0],
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.a_vg[0],
-        expected['a_vg'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.n_vg[0],
-        expected['n_vg'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_n',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.k_sat[0],
-        expected['k_sat'],
-        absolute=1e-10,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='meter_per_second',
-        source='registry',
-    )
-
-
-def test_calc_ptf_li2007_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_LI2007, Li2007PTFResult)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_li2007_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_LI2007.vector(use_out=use_out)
     result = calc_ptf_li2007(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.theta_s[0],
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.a_vg[0],
-        expected['a_vg'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.n_vg[0],
-        expected['n_vg'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_n',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.k_sat[0],
-        expected['k_sat'],
-        absolute=1e-10,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='meter_per_second',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_LI2007.assert_vector_result(result, expected, out)

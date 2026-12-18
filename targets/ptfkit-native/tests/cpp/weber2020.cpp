@@ -3,30 +3,37 @@
 import ptfkit.weber2020;
 
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 #include <type_traits>
 
-int main() {
-    {
-        const auto result =
-            ptfkit::weber2020::calc_ptf_weber2020(0.05, 0.45, 0.02, 1.6, -0.5, 100.0);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::weber2020::Weber2020PTFResult>);
-        assert_close(result.theta_snc_bw, 0.06267, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "representative_vgm_parameters");
-        assert_close(result.theta_sc_bw, 0.38607, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "representative_vgm_parameters");
-        assert_close(result.alpha_bw, 0.0201472407335197, 0.00001, 0.0, "van_genuchten_alpha",
-                     "inverse_centimeter", "registry", "representative_vgm_parameters");
-        assert_close(result.n_bw, 1.71980542683289, 0.001, 0.0, "brunswick_n", "dimensionless",
-                     "registry", "representative_vgm_parameters");
-        assert_close(result.tau_bw, -0.887, 0.001, 0.0, "brunswick_tau", "dimensionless",
-                     "registry", "representative_vgm_parameters");
-        assert_close(result.k_sc_bw, 172.186857498601, 0.0001, 0.01,
-                     "saturated_hydraulic_conductivity", "centimeter_per_day", "registry",
-                     "representative_vgm_parameters");
-        assert_close(result.k_snc_bw, 0.0190546071796325, 0.0001, 0.01,
-                     "saturated_hydraulic_conductivity", "centimeter_per_day", "registry",
-                     "representative_vgm_parameters");
-    }
-    return 0;
+static int test_calc_ptf_weber2020(ptfkit_test_case sample) {
+    const auto result = ptfkit::weber2020::calc_ptf_weber2020(
+        ptfkit_test_case_input(sample, "theta_r_vgm"),
+        ptfkit_test_case_input(sample, "theta_s_vgm"), ptfkit_test_case_input(sample, "alpha_vgm"),
+        ptfkit_test_case_input(sample, "n_vgm"), ptfkit_test_case_input(sample, "tau_vgm"),
+        ptfkit_test_case_input(sample, "k_s_vgm"));
+    static_assert(
+        std::is_same_v<std::remove_cv_t<decltype(result)>, ptfkit::weber2020::Weber2020PTFResult>);
+
+    int passed = 1;
+    passed &= check_expected(sample, "theta_snc_bw", result.theta_snc_bw,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "theta_sc_bw", result.theta_sc_bw,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &=
+        check_expected(sample, "alpha_bw", result.alpha_bw, VAN_GENUCHTEN_ALPHA_INVERSE_CENTIMETER);
+    passed &= check_expected(sample, "n_bw", result.n_bw, BRUNSWICK_N_DIMENSIONLESS);
+    passed &= check_expected(sample, "tau_bw", result.tau_bw, BRUNSWICK_TAU_DIMENSIONLESS);
+    passed &= check_expected(sample, "k_sc_bw", result.k_sc_bw,
+                             SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY);
+    passed &= check_expected(sample, "k_snc_bw", result.k_snc_bw,
+                             SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY);
+    return passed;
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("weber2020.yaml", calc_ptf_weber2020, NULL);
+    return ptfkit_test_cases_finish();
 }

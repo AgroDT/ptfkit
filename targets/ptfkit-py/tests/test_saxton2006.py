@@ -4,7 +4,7 @@ from __future__ import annotations
 import pytest
 
 import _tolerances as tol
-from _helpers import VerificationCases, assert_close, prepare_vector_case
+from _helpers import VerificationCases
 from ptfkit.saxton2006 import (
     Saxton2006DensityResult,
     Saxton2006GravelResult,
@@ -20,473 +20,74 @@ from ptfkit.saxton2006 import (
 )
 
 
-CASES_CALC_PTF_SAXTON2006 = [
-    (
-        {'clay': 0.05, 'organic_matter': 2.5, 'sand': 0.88},
-        {
-            'theta_1500': 0.05022058,
-            'theta_33': 0.10282792364858702,
-            'theta_s': 0.46172240764858724,
-            'plant_available_water': 0.05260734364858702,
-            'air_entry_tension': 0.5986789729513293,
-            'retention_a': 0.00018076452552206025,
-            'retention_b': 5.325903100453899,
-            'conductivity_lambda': 0.18776158355467926,
-            'saturated_conductivity': 108.1478278507403,
-            'normal_density': 1.4264356197312436,
-        },
-    ),
-]
-CASES_CALC_PTF_SAXTON2006_IDS = [
-    'table_3_sand',
-]
+TOLERANCES_CALC_PTF_SAXTON2006 = {
+    'theta_1500': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_33': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_s': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'plant_available_water': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'air_entry_tension': tol.MATRIC_POTENTIAL_KILOPASCAL,
+    'retention_a': tol.RETENTION_COEFFICIENT_A_KILOPASCAL,
+    'retention_b': tol.RETENTION_COEFFICIENT_B_DIMENSIONLESS,
+    'conductivity_lambda': tol.CONDUCTIVITY_SHAPE_PARAMETER_DIMENSIONLESS,
+    'saturated_conductivity': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR,
+    'normal_density': tol.DRY_BULK_DENSITY_GRAM_PER_CUBIC_CENTIMETER,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_SAXTON2006, ids=CASES_CALC_PTF_SAXTON2006_IDS
+CASES_CALC_PTF_SAXTON2006 = VerificationCases(
+    'saxton2006.yaml',
+    'calc_ptf_saxton2006',
+    result_type=Saxton2006PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_SAXTON2006,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SAXTON2006.params())
 def test_calc_ptf_saxton2006_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_saxton2006(**inputs)
 
-    assert_close(
-        result.theta_1500,
-        expected['theta_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_33,
-        expected['theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s,
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.plant_available_water,
-        expected['plant_available_water'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.air_entry_tension,
-        expected['air_entry_tension'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='kilopascal',
-        source='registry',
-    )
-    assert_close(
-        result.retention_a,
-        expected['retention_a'],
-        absolute=1e-9,
-        relative=0.01,
-        quantity='retention_coefficient_a',
-        unit='kilopascal',
-        source='registry',
-    )
-    assert_close(
-        result.retention_b,
-        expected['retention_b'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='retention_coefficient_b',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.conductivity_lambda,
-        expected['conductivity_lambda'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='conductivity_shape_parameter',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.saturated_conductivity,
-        expected['saturated_conductivity'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_hour',
-        source='registry',
-    )
-    assert_close(
-        result.normal_density,
-        expected['normal_density'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='dry_bulk_density',
-        unit='gram_per_cubic_centimeter',
-        source='registry',
-    )
+    CASES_CALC_PTF_SAXTON2006.assert_result(result, expected)
 
 
-def test_calc_ptf_saxton2006_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_SAXTON2006, Saxton2006PTFResult)
-    result = calc_ptf_saxton2006(**inputs, out=None)
-    assert_close(
-        result.theta_1500[0],
-        expected['theta_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_33[0],
-        expected['theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s[0],
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.plant_available_water[0],
-        expected['plant_available_water'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.air_entry_tension[0],
-        expected['air_entry_tension'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='kilopascal',
-        source='registry',
-    )
-    assert_close(
-        result.retention_a[0],
-        expected['retention_a'],
-        absolute=1e-9,
-        relative=0.01,
-        quantity='retention_coefficient_a',
-        unit='kilopascal',
-        source='registry',
-    )
-    assert_close(
-        result.retention_b[0],
-        expected['retention_b'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='retention_coefficient_b',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.conductivity_lambda[0],
-        expected['conductivity_lambda'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='conductivity_shape_parameter',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.saturated_conductivity[0],
-        expected['saturated_conductivity'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_hour',
-        source='registry',
-    )
-    assert_close(
-        result.normal_density[0],
-        expected['normal_density'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='dry_bulk_density',
-        unit='gram_per_cubic_centimeter',
-        source='registry',
-    )
-
-
-def test_calc_ptf_saxton2006_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_SAXTON2006, Saxton2006PTFResult)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_saxton2006_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SAXTON2006.vector(use_out=use_out)
     result = calc_ptf_saxton2006(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.theta_1500[0],
-        expected['theta_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_33[0],
-        expected['theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s[0],
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.plant_available_water[0],
-        expected['plant_available_water'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.air_entry_tension[0],
-        expected['air_entry_tension'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='kilopascal',
-        source='registry',
-    )
-    assert_close(
-        result.retention_a[0],
-        expected['retention_a'],
-        absolute=1e-9,
-        relative=0.01,
-        quantity='retention_coefficient_a',
-        unit='kilopascal',
-        source='registry',
-    )
-    assert_close(
-        result.retention_b[0],
-        expected['retention_b'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='retention_coefficient_b',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.conductivity_lambda[0],
-        expected['conductivity_lambda'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='conductivity_shape_parameter',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.saturated_conductivity[0],
-        expected['saturated_conductivity'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_hour',
-        source='registry',
-    )
-    assert_close(
-        result.normal_density[0],
-        expected['normal_density'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='dry_bulk_density',
-        unit='gram_per_cubic_centimeter',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_SAXTON2006.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_DENSITY_ADJUSTMENT_SAXTON2006 = [
-    (
-        {
-            'density_factor': 1.1,
-            'normal_density': 1.4264356197312436,
-            'theta_33': 0.10282792364858702,
-            'theta_s': 0.46172240764858724,
-        },
-        {
-            'adjusted_density': 1.569079181704368,
-            'adjusted_theta_s': 0.407894648413446,
-            'adjusted_theta_33': 0.09206237180155877,
-            'adjusted_theta_s_minus_33': 0.3158322766118873,
-        },
-    ),
-]
-CASES_CALC_DENSITY_ADJUSTMENT_SAXTON2006_IDS = [
-    'table_3_sand_compacted',
-]
+TOLERANCES_CALC_DENSITY_ADJUSTMENT_SAXTON2006 = {
+    'adjusted_density': tol.DRY_BULK_DENSITY_GRAM_PER_CUBIC_CENTIMETER,
+    'adjusted_theta_s': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'adjusted_theta_33': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'adjusted_theta_s_minus_33': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_DENSITY_ADJUSTMENT_SAXTON2006,
-    ids=CASES_CALC_DENSITY_ADJUSTMENT_SAXTON2006_IDS,
+CASES_CALC_DENSITY_ADJUSTMENT_SAXTON2006 = VerificationCases(
+    'saxton2006.yaml',
+    'calc_ptf_saxton2006_density',
+    result_type=Saxton2006DensityResult,
+    tolerances=TOLERANCES_CALC_DENSITY_ADJUSTMENT_SAXTON2006,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_DENSITY_ADJUSTMENT_SAXTON2006.params())
 def test_calc_density_adjustment_saxton2006_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_density_adjustment_saxton2006(**inputs)
 
-    assert_close(
-        result.adjusted_density,
-        expected['adjusted_density'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='dry_bulk_density',
-        unit='gram_per_cubic_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.adjusted_theta_s,
-        expected['adjusted_theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.adjusted_theta_33,
-        expected['adjusted_theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.adjusted_theta_s_minus_33,
-        expected['adjusted_theta_s_minus_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_DENSITY_ADJUSTMENT_SAXTON2006.assert_result(result, expected)
 
 
-def test_calc_density_adjustment_saxton2006_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_DENSITY_ADJUSTMENT_SAXTON2006, Saxton2006DensityResult
-    )
-    result = calc_density_adjustment_saxton2006(**inputs, out=None)
-    assert_close(
-        result.adjusted_density[0],
-        expected['adjusted_density'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='dry_bulk_density',
-        unit='gram_per_cubic_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.adjusted_theta_s[0],
-        expected['adjusted_theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.adjusted_theta_33[0],
-        expected['adjusted_theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.adjusted_theta_s_minus_33[0],
-        expected['adjusted_theta_s_minus_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_density_adjustment_saxton2006_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_DENSITY_ADJUSTMENT_SAXTON2006, Saxton2006DensityResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_density_adjustment_saxton2006_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_DENSITY_ADJUSTMENT_SAXTON2006.vector(use_out=use_out)
     result = calc_density_adjustment_saxton2006(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.adjusted_density[0],
-        expected['adjusted_density'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='dry_bulk_density',
-        unit='gram_per_cubic_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.adjusted_theta_s[0],
-        expected['adjusted_theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.adjusted_theta_33[0],
-        expected['adjusted_theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.adjusted_theta_s_minus_33[0],
-        expected['adjusted_theta_s_minus_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_DENSITY_ADJUSTMENT_SAXTON2006.assert_vector_result(result, expected, out)
 
 
 CASES_CALC_TENSION_DRY_SAXTON2006 = VerificationCases(
@@ -564,251 +165,65 @@ def test_calc_conductivity_saxton2006_vector(*, use_out: bool):
     CASES_CALC_CONDUCTIVITY_SAXTON2006.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_GRAVEL_ADJUSTMENT_SAXTON2006 = [
-    (
-        {
-            'gravel_weight_fraction': 0.2,
-            'matric_density': 1.4264356197312436,
-            'plant_available_water': 0.05260734364858702,
-            'saturated_conductivity': 108.1478278507403,
-        },
-        {
-            'gravel_volume_fraction': 0.11860834455314037,
-            'bulk_density': 1.5715605653291098,
-            'bulk_plant_available_water': 0.04636767370708995,
-            'bulk_saturated_conductivity': 97.54880510583706,
-        },
-    ),
-]
-CASES_CALC_GRAVEL_ADJUSTMENT_SAXTON2006_IDS = [
-    'table_3_sand_twenty_percent_gravel',
-]
+TOLERANCES_CALC_GRAVEL_ADJUSTMENT_SAXTON2006 = {
+    'gravel_volume_fraction': tol.GRAVEL_VOLUME_FRACTION_VOLUME_FRACTION,
+    'bulk_density': tol.DRY_BULK_DENSITY_GRAM_PER_CUBIC_CENTIMETER,
+    'bulk_plant_available_water': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'bulk_saturated_conductivity': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_GRAVEL_ADJUSTMENT_SAXTON2006,
-    ids=CASES_CALC_GRAVEL_ADJUSTMENT_SAXTON2006_IDS,
+CASES_CALC_GRAVEL_ADJUSTMENT_SAXTON2006 = VerificationCases(
+    'saxton2006.yaml',
+    'calc_ptf_saxton2006_gravel',
+    result_type=Saxton2006GravelResult,
+    tolerances=TOLERANCES_CALC_GRAVEL_ADJUSTMENT_SAXTON2006,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_GRAVEL_ADJUSTMENT_SAXTON2006.params())
 def test_calc_gravel_adjustment_saxton2006_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_gravel_adjustment_saxton2006(**inputs)
 
-    assert_close(
-        result.gravel_volume_fraction,
-        expected['gravel_volume_fraction'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravel_volume_fraction',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.bulk_density,
-        expected['bulk_density'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='dry_bulk_density',
-        unit='gram_per_cubic_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.bulk_plant_available_water,
-        expected['bulk_plant_available_water'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.bulk_saturated_conductivity,
-        expected['bulk_saturated_conductivity'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_hour',
-        source='registry',
-    )
+    CASES_CALC_GRAVEL_ADJUSTMENT_SAXTON2006.assert_result(result, expected)
 
 
-def test_calc_gravel_adjustment_saxton2006_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_GRAVEL_ADJUSTMENT_SAXTON2006, Saxton2006GravelResult
-    )
-    result = calc_gravel_adjustment_saxton2006(**inputs, out=None)
-    assert_close(
-        result.gravel_volume_fraction[0],
-        expected['gravel_volume_fraction'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravel_volume_fraction',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.bulk_density[0],
-        expected['bulk_density'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='dry_bulk_density',
-        unit='gram_per_cubic_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.bulk_plant_available_water[0],
-        expected['bulk_plant_available_water'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.bulk_saturated_conductivity[0],
-        expected['bulk_saturated_conductivity'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_hour',
-        source='registry',
-    )
-
-
-def test_calc_gravel_adjustment_saxton2006_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_GRAVEL_ADJUSTMENT_SAXTON2006, Saxton2006GravelResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_gravel_adjustment_saxton2006_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_GRAVEL_ADJUSTMENT_SAXTON2006.vector(use_out=use_out)
     result = calc_gravel_adjustment_saxton2006(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.gravel_volume_fraction[0],
-        expected['gravel_volume_fraction'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravel_volume_fraction',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.bulk_density[0],
-        expected['bulk_density'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='dry_bulk_density',
-        unit='gram_per_cubic_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.bulk_plant_available_water[0],
-        expected['bulk_plant_available_water'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.bulk_saturated_conductivity[0],
-        expected['bulk_saturated_conductivity'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='millimeter_per_hour',
-        source='registry',
-    )
+
+    CASES_CALC_GRAVEL_ADJUSTMENT_SAXTON2006.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_OSMOTIC_POTENTIAL_SAXTON2006 = [
-    (
-        {'electrical_conductivity': 4.0, 'theta': 0.3, 'theta_s': 0.46172240764858724},
-        {'saturated_osmotic_potential': 144.0, 'osmotic_potential': 221.6267556713219},
-    ),
-]
-CASES_CALC_OSMOTIC_POTENTIAL_SAXTON2006_IDS = [
-    'saline_partly_saturated_soil',
-]
+TOLERANCES_CALC_OSMOTIC_POTENTIAL_SAXTON2006 = {
+    'saturated_osmotic_potential': tol.OSMOTIC_POTENTIAL_KILOPASCAL,
+    'osmotic_potential': tol.OSMOTIC_POTENTIAL_KILOPASCAL,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_OSMOTIC_POTENTIAL_SAXTON2006,
-    ids=CASES_CALC_OSMOTIC_POTENTIAL_SAXTON2006_IDS,
+CASES_CALC_OSMOTIC_POTENTIAL_SAXTON2006 = VerificationCases(
+    'saxton2006.yaml',
+    'calc_ptf_saxton2006_salinity',
+    result_type=Saxton2006SalinityResult,
+    tolerances=TOLERANCES_CALC_OSMOTIC_POTENTIAL_SAXTON2006,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_OSMOTIC_POTENTIAL_SAXTON2006.params())
 def test_calc_osmotic_potential_saxton2006_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_osmotic_potential_saxton2006(**inputs)
 
-    assert_close(
-        result.saturated_osmotic_potential,
-        expected['saturated_osmotic_potential'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='osmotic_potential',
-        unit='kilopascal',
-        source='registry',
-    )
-    assert_close(
-        result.osmotic_potential,
-        expected['osmotic_potential'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='osmotic_potential',
-        unit='kilopascal',
-        source='registry',
-    )
+    CASES_CALC_OSMOTIC_POTENTIAL_SAXTON2006.assert_result(result, expected)
 
 
-def test_calc_osmotic_potential_saxton2006_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_OSMOTIC_POTENTIAL_SAXTON2006, Saxton2006SalinityResult
-    )
-    result = calc_osmotic_potential_saxton2006(**inputs, out=None)
-    assert_close(
-        result.saturated_osmotic_potential[0],
-        expected['saturated_osmotic_potential'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='osmotic_potential',
-        unit='kilopascal',
-        source='registry',
-    )
-    assert_close(
-        result.osmotic_potential[0],
-        expected['osmotic_potential'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='osmotic_potential',
-        unit='kilopascal',
-        source='registry',
-    )
-
-
-def test_calc_osmotic_potential_saxton2006_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_OSMOTIC_POTENTIAL_SAXTON2006, Saxton2006SalinityResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_osmotic_potential_saxton2006_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_OSMOTIC_POTENTIAL_SAXTON2006.vector(use_out=use_out)
     result = calc_osmotic_potential_saxton2006(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.saturated_osmotic_potential[0],
-        expected['saturated_osmotic_potential'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='osmotic_potential',
-        unit='kilopascal',
-        source='registry',
-    )
-    assert_close(
-        result.osmotic_potential[0],
-        expected['osmotic_potential'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='osmotic_potential',
-        unit='kilopascal',
-        source='registry',
-    )
+
+    CASES_CALC_OSMOTIC_POTENTIAL_SAXTON2006.assert_vector_result(result, expected, out)

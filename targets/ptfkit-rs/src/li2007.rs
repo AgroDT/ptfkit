@@ -99,36 +99,3 @@ pub fn calc_ptf_li2007(
         k_sat,
     }
 }
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_loamy_sand ((85f64 , 10f64 , 5f64 , 1.2f64 , 0.21f64 ,) , [0.5256803583157499f64 , 0.9491464758307142f64 , 1.1657804980997006f64 , 0.000006549110367333547f64])]
-    # [case :: yaml_loam ((50.23f64 , 38.72f64 , 11.05f64 , 1.42f64 , 0.65f64 ,) , [0.49659526127697506f64 , 0.009519989841950734f64 , 1.1806286355149054f64 , 0.00000045117324656202257f64])]
-    # [case :: yaml_silty_clay ((12.88f64 , 60f64 , 27.12f64 , 1.48f64 , 1.02f64 ,) , [0.4053061510618609f64 , 0.0018530400762371828f64 , 1.2080428739797433f64 , 0.0000015151432632107234f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
-        let result = calc_ptf_li2007(inputs.0, inputs.1, inputs.2, inputs.3, inputs.4);
-        assertables::assert_in_delta!(
-            result.theta_s,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.a_vg,
-            expected[1],
-            resolved_tolerance(expected[1], 0.00001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.n_vg,
-            expected[2],
-            resolved_tolerance(expected[2], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.k_sat,
-            expected[3],
-            resolved_tolerance(expected[3], 0.0000000001f64, 0.01f64)
-        );
-    }
-}

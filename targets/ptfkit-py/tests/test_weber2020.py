@@ -3,240 +3,40 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.weber2020 import Weber2020PTFResult, calc_ptf_weber2020
 
 
-CASES_CALC_PTF_WEBER2020 = [
-    (
-        {
-            'alpha_vgm': 0.02,
-            'k_s_vgm': 100.0,
-            'n_vgm': 1.6,
-            'tau_vgm': -0.5,
-            'theta_r_vgm': 0.05,
-            'theta_s_vgm': 0.45,
-        },
-        {
-            'theta_snc_bw': 0.06267,
-            'theta_sc_bw': 0.38607,
-            'alpha_bw': 0.0201472407335197,
-            'n_bw': 1.71980542683289,
-            'tau_bw': -0.887,
-            'k_sc_bw': 172.186857498601,
-            'k_snc_bw': 0.0190546071796325,
-        },
-    ),
-]
-CASES_CALC_PTF_WEBER2020_IDS = [
-    'representative_vgm_parameters',
-]
+TOLERANCES_CALC_PTF_WEBER2020 = {
+    'theta_snc_bw': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_sc_bw': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'alpha_bw': tol.VAN_GENUCHTEN_ALPHA_INVERSE_CENTIMETER,
+    'n_bw': tol.BRUNSWICK_N_DIMENSIONLESS,
+    'tau_bw': tol.BRUNSWICK_TAU_DIMENSIONLESS,
+    'k_sc_bw': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY,
+    'k_snc_bw': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_WEBER2020, ids=CASES_CALC_PTF_WEBER2020_IDS
+CASES_CALC_PTF_WEBER2020 = VerificationCases(
+    'weber2020.yaml',
+    'calc_ptf_weber2020',
+    result_type=Weber2020PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_WEBER2020,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_WEBER2020.params())
 def test_calc_ptf_weber2020_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_weber2020(**inputs)
 
-    assert_close(
-        result.theta_snc_bw,
-        expected['theta_snc_bw'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_sc_bw,
-        expected['theta_sc_bw'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.alpha_bw,
-        expected['alpha_bw'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.n_bw,
-        expected['n_bw'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='brunswick_n',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.tau_bw,
-        expected['tau_bw'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='brunswick_tau',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.k_sc_bw,
-        expected['k_sc_bw'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_day',
-        source='registry',
-    )
-    assert_close(
-        result.k_snc_bw,
-        expected['k_snc_bw'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_day',
-        source='registry',
-    )
+    CASES_CALC_PTF_WEBER2020.assert_result(result, expected)
 
 
-def test_calc_ptf_weber2020_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_WEBER2020, Weber2020PTFResult)
-    result = calc_ptf_weber2020(**inputs, out=None)
-    assert_close(
-        result.theta_snc_bw[0],
-        expected['theta_snc_bw'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_sc_bw[0],
-        expected['theta_sc_bw'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.alpha_bw[0],
-        expected['alpha_bw'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.n_bw[0],
-        expected['n_bw'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='brunswick_n',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.tau_bw[0],
-        expected['tau_bw'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='brunswick_tau',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.k_sc_bw[0],
-        expected['k_sc_bw'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_day',
-        source='registry',
-    )
-    assert_close(
-        result.k_snc_bw[0],
-        expected['k_snc_bw'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_day',
-        source='registry',
-    )
-
-
-def test_calc_ptf_weber2020_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_WEBER2020, Weber2020PTFResult)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_weber2020_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_WEBER2020.vector(use_out=use_out)
     result = calc_ptf_weber2020(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.theta_snc_bw[0],
-        expected['theta_snc_bw'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_sc_bw[0],
-        expected['theta_sc_bw'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.alpha_bw[0],
-        expected['alpha_bw'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.n_bw[0],
-        expected['n_bw'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='brunswick_n',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.tau_bw[0],
-        expected['tau_bw'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='brunswick_tau',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.k_sc_bw[0],
-        expected['k_sc_bw'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_day',
-        source='registry',
-    )
-    assert_close(
-        result.k_snc_bw[0],
-        expected['k_snc_bw'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_day',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_WEBER2020.assert_vector_result(result, expected, out)
