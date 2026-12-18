@@ -3,7 +3,7 @@ import pytest
 from ptfkit.enums import EnumParseError
 from ptfkit.soil import UsdaTextureClass
 from ptfkit.williams1992 import TextureClass
-from ptfkit.zhang_schaap2017 import Estimate
+from ptfkit.zhang2017 import Estimate
 
 
 def test_shared_and_local_enums_parse_yaml_names() -> None:

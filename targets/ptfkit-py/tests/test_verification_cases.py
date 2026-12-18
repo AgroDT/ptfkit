@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from _helpers import Tolerance, VerificationCases
-from ptfkit.zhang_schaap2017 import Estimate
+from ptfkit.zhang2017 import Estimate
 
 
 if TYPE_CHECKING:

@@ -5,7 +5,7 @@
 #include <string.h>
 
 static inline const char *ptfkit_qrf_test_directory(const char *source) {
-    if (strcmp(source, "szabo_weynants_weber2021") == 0) {
+    if (strcmp(source, "szabo2021") == 0) {
         const char *directory = getenv("PTFKIT_EUPTF2_WEIGHTS_DIR");
         if (directory != NULL) {
             return directory;

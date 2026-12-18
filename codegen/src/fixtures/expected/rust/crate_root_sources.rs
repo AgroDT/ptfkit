@@ -5,8 +5,8 @@
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 // Source publication modules.
-pub mod example10;
-pub mod example2;
+pub mod example1999;
+pub mod example2000;
 
 #[cfg(test)]
 mod test_support;

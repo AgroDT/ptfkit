@@ -6,7 +6,7 @@ module;
 #include <string_view>
 #include <cmath>
 
-export module ptfkit.tree_branch;
+export module ptfkit.test2026;
 
 /**
  * @brief Test source.
@@ -15,7 +15,7 @@ export module ptfkit.tree_branch;
  * Test (2026).
  */
 
-namespace ptfkit::tree_branch {
+namespace ptfkit::test2026 {
 
     export enum class Category {
         Coarse,
@@ -28,7 +28,7 @@ namespace ptfkit::tree_branch {
         return std::nullopt;
     }
 
-    [[nodiscard]] inline double tree_branch_scalar_tree(Category category, double predictor) {
+    [[nodiscard]] inline double test2026_scalar_tree(Category category, double predictor) {
         if (category == Category::Coarse) {
             if (predictor < 2.0) {
                 return 1.0;
@@ -51,8 +51,8 @@ namespace ptfkit::tree_branch {
      */
     export [[nodiscard]]
     inline double calc_ptf_tree_branch(Category category, double x) {
-        return tree_branch_scalar_tree(category, x);
+        return test2026_scalar_tree(category, x);
     }
 
 
-}  // namespace ptfkit::tree_branch
+}  // namespace ptfkit::test2026

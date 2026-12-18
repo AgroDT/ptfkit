@@ -7,9 +7,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from ptfkit import _zhang_schaap2017 as _models
-from ptfkit import zhang_schaap2017 as api
-from ptfkit.zhang_schaap2017 import ModelInputError, Rosetta3, Rosetta3Statistics
+from ptfkit import _zhang2017 as _models
+from ptfkit import zhang2017 as api
+from ptfkit.zhang2017 import ModelInputError, Rosetta3, Rosetta3Statistics
 
 
 def test_bundled_rosetta_runs_without_a_model_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):

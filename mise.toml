@@ -28,7 +28,7 @@ prek = "0.6.1"
 
 [vars]
 euptf2_test_weights_dir = """
-{{- env.PTFKIT_EUPTF2_WEIGHTS_DIR | default(value=env.PTFKIT_TEST_WEIGHTS_szabo_weynants_weber2021 | default(value=config_root ~ '/.cache/test-weights/szabo_weynants_weber2021')) -}}
+{{- env.PTFKIT_EUPTF2_WEIGHTS_DIR | default(value=env.PTFKIT_TEST_WEIGHTS_szabo2021 | default(value=config_root ~ '/.cache/test-weights/szabo2021')) -}}
 """
 
 [task_config]

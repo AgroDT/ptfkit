@@ -7,7 +7,7 @@ from enum import IntEnum
 from numbers import Real
 from typing import TYPE_CHECKING, Generic, NamedTuple, TypeVar, cast, overload
 
-from ptfkit import _zhang_schaap2017 as _models
+from ptfkit import _zhang2017 as _models
 from ptfkit.enums import EnumParseError
 
 

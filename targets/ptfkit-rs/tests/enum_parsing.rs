@@ -1,7 +1,7 @@
 use ptfkit::soil::UsdaTextureClass;
-use ptfkit::szabo_weynants_weber2021::Awc;
+use ptfkit::szabo2021::Awc;
 use ptfkit::williams1992::TextureClass;
-use ptfkit::zhang_schaap2017::{Estimate, ModelError};
+use ptfkit::zhang2017::{Estimate, ModelError};
 
 #[test]
 fn shared_and_local_enums_accept_yaml_names() {

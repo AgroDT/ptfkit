@@ -34,7 +34,7 @@ def for_qrf_model(name: str) -> pytest.MarkDecorator:
 
 def qrf_model(model: type[T], source: str) -> T:
     directory = environ.get(f'PTFKIT_TEST_WEIGHTS_{source}')
-    if source == 'szabo_weynants_weber2021':
+    if source == 'szabo2021':
         directory = environ.get('PTFKIT_EUPTF2_WEIGHTS_DIR', directory)
     if directory is None:
         pytest.skip(f'weights directory not configured for {source}')

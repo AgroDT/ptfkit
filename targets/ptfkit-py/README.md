@@ -39,7 +39,7 @@ the enum type and the original input.
 ```python
 from ptfkit.soil import UsdaTextureClass
 from ptfkit.williams1992 import TextureClass
-from ptfkit.zhang_schaap2017 import Estimate
+from ptfkit.zhang2017 import Estimate
 
 assert UsdaTextureClass.from_string('loamy_sand') is UsdaTextureClass.LOAMY_SAND
 assert TextureClass.from_string('class_1') is TextureClass.CLASS_1

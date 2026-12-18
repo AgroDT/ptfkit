@@ -444,13 +444,10 @@ mod tests {
         assert!(index.contains("modules/soil.md"));
         assert!(index.find("## Umbrella module") < index.find("## Shared domain modules"));
         assert!(index.find("## Shared domain modules") < index.find("## Source modules"));
-        for source in ["first_source", "second_source"] {
+        for source in ["first2026", "second2026"] {
             let page = contents(&files, &format!("modules/{source}.md"));
             assert!(page.contains("[`ptfkit::soil::SharedCategory`](soil.md#sharedcategory)"));
-            assert_eq!(
-                page.contains("## `SharedCategory`"),
-                source == "first_source"
-            );
+            assert_eq!(page.contains("## `SharedCategory`"), source == "first2026");
         }
         std::fs::remove_dir_all(root).unwrap();
     }
@@ -459,7 +456,7 @@ mod tests {
     fn documents_modules_functions_and_record_fields_from_compiled_sources() {
         let files = rendered_files();
         let index = contents(&files, "index.md");
-        let page = contents(&files, "modules/example2.md");
+        let page = contents(&files, "modules/example2000.md");
         let function_index = contents(&files, "functions.md");
 
         snapbox::assert_data_eq!(
@@ -468,7 +465,7 @@ mod tests {
         );
         snapbox::assert_data_eq!(
             page,
-            snapbox::file!["../../fixtures/expected/reference/cpp/example2.md"]
+            snapbox::file!["../../fixtures/expected/reference/cpp/example2000.md"]
         );
         snapbox::assert_data_eq!(
             function_index,
@@ -486,8 +483,8 @@ mod tests {
                 .filter(|line| line.starts_with("- [`ptfkit."))
                 .collect::<Vec<_>>(),
             [
-                "- [`ptfkit.example10`](example10.md) — Synthetic rendering example10.",
-                "- [`ptfkit.example2`](example2.md) — Synthetic rendering example2."
+                "- [`ptfkit.example1999`](example1999.md) — Synthetic rendering example1999.",
+                "- [`ptfkit.example2000`](example2000.md) — Synthetic rendering example2000."
             ]
         );
     }
@@ -501,8 +498,8 @@ mod tests {
     #[test]
     fn function_anchors_are_stable() {
         assert_eq!(
-            function_anchor("calc_ptf_example2"),
-            "function-calc_ptf_example2"
+            function_anchor("calc_ptf_example2000"),
+            "function-calc_ptf_example2000"
         );
     }
 

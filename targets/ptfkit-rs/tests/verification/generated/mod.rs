@@ -31,7 +31,7 @@ mod rawls2003;
 mod rudiyanto2021;
 mod saxton1986;
 mod saxton2006;
-mod szabo_weynants_weber2021;
+mod szabo2021;
 mod tiwary2014;
 mod tomasella1998;
 mod varallyai1982;
@@ -42,7 +42,7 @@ mod weber2020;
 mod weynants2009;
 mod williams1992;
 mod wosten2001;
-mod zhang_schaap2017;
+mod zhang2017;
 mod zhao2016;
 
 pub(super) const SUITES: &[Suite] = &[
@@ -387,320 +387,86 @@ pub(super) const SUITES: &[Suite] = &[
         ],
     },
     Suite {
-        file: "szabo_weynants_weber2021.yaml",
+        file: "szabo2021.yaml",
         functions: &[
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_awc_2_ptf01,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_awc_2_ptf02,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_awc_2_ptf03,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_awc_ptf01,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_awc_ptf03,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf01,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf02,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf03,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf04,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf05,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf06,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf07,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf08,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf09,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf11,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf12,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf13,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_2_ptf18,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_ptf01,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_ptf02,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_ptf03,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_ptf04,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_ptf06,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_ptf07,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_ptf08,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_ptf09,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_ptf11,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_fc_ptf14,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_ks_ptf01,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_ks_ptf02,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_ks_ptf05,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf01,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf02,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf04,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf05,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf06,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf12,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf13,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf20,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf21,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf23,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf27,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf28,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_mvg_ptf29,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_ths_ptf01,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_ths_ptf02,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_ths_ptf03,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_ths_ptf04,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_ths_ptf05,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf01,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf02,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf03,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf04,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf05,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf06,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf07,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf08,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf09,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf10,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf11,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf12,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf13,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf14,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf15,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf16,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf21,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf22,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf24,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf25,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf29,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_wp_ptf01,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_wp_ptf02,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_wp_ptf05,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_wp_ptf07,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_wp_ptf08,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_wp_ptf09,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_wp_ptf17,
-                with_weights
-            ),
-            function!(
-                szabo_weynants_weber2021::calc_ptf_szabo2021_vg_ptf26,
-                with_weights
-            ),
+            function!(szabo2021::calc_ptf_szabo2021_awc_2_ptf01, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_awc_2_ptf02, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_awc_2_ptf03, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_awc_ptf01, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_awc_ptf03, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_2_ptf01, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_2_ptf02, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_2_ptf03, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_2_ptf04, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_2_ptf05, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_2_ptf06, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_2_ptf07, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_2_ptf08, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_2_ptf09, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_2_ptf11, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_2_ptf12, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_2_ptf13, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_2_ptf18, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_ptf01, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_ptf02, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_ptf03, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_ptf04, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_ptf06, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_ptf07, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_ptf08, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_ptf09, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_ptf11, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_fc_ptf14, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_ks_ptf01, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_ks_ptf02, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_ks_ptf05, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_mvg_ptf01, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_mvg_ptf02, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_mvg_ptf04, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_mvg_ptf05, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_mvg_ptf06, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_mvg_ptf12, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_mvg_ptf13, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_mvg_ptf20, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_mvg_ptf21, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_mvg_ptf23, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_mvg_ptf27, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_mvg_ptf28, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_mvg_ptf29, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_ths_ptf01, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_ths_ptf02, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_ths_ptf03, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_ths_ptf04, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_ths_ptf05, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_vg_ptf01, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_vg_ptf02, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_vg_ptf03, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_vg_ptf04, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_vg_ptf05, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_vg_ptf06, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_vg_ptf07, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_vg_ptf08, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_vg_ptf09, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_vg_ptf10, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_vg_ptf11, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_vg_ptf12, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_vg_ptf13, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_vg_ptf14, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_vg_ptf15, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_vg_ptf16, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_vg_ptf21, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_vg_ptf22, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_vg_ptf24, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_vg_ptf25, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_vg_ptf29, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_wp_ptf01, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_wp_ptf02, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_wp_ptf05, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_wp_ptf07, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_wp_ptf08, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_wp_ptf09, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_wp_ptf17, with_weights),
+            function!(szabo2021::calc_ptf_szabo2021_vg_ptf26, with_weights),
         ],
     },
     Suite {
@@ -774,12 +540,12 @@ pub(super) const SUITES: &[Suite] = &[
         ],
     },
     Suite {
-        file: "zhang_schaap2017.yaml",
+        file: "zhang2017.yaml",
         functions: &[
-            function!(zhang_schaap2017::calc_ptf_zhang2017_mod2),
-            function!(zhang_schaap2017::calc_ptf_zhang2017_mod3),
-            function!(zhang_schaap2017::calc_ptf_zhang2017_mod4),
-            function!(zhang_schaap2017::calc_ptf_zhang2017_mod5),
+            function!(zhang2017::calc_ptf_zhang2017_mod2),
+            function!(zhang2017::calc_ptf_zhang2017_mod3),
+            function!(zhang2017::calc_ptf_zhang2017_mod4),
+            function!(zhang2017::calc_ptf_zhang2017_mod5),
         ],
     },
     Suite {

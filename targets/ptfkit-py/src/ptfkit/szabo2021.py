@@ -679,7 +679,7 @@ class PreparedWp(PreparedForest[Wp]):
 class QrfCollection(ForestCollection):
     """Prepare predictions from this weights collection."""
 
-    _collection = 'szabo_weynants_weber2021'
+    _collection = 'szabo2021'
     _hf_source = (HF_REPOSITORY, HF_REVISION, WEIGHT_FILES)
 
     def prepare_awc(self, ptf: Awc, inputs: QrfInputs) -> PreparedAwc:

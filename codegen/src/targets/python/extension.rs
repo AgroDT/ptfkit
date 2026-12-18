@@ -243,7 +243,7 @@ mod tests {
             entry,
             snapbox::file!["../../fixtures/expected/python/extension/ptfkit.c"]
         );
-        for slug in ["example2", "example10"] {
+        for slug in ["example2000", "example1999"] {
             assert_eq!(entry.matches(&format!("#include \"{slug}.c\"")).count(), 1);
             assert_eq!(entry.matches(&format!("if (ptfkit_register_{slug}(module) < 0) {{ Py_DECREF(module); return NULL; }}")).count(), 1);
             let source = &rendered
@@ -251,10 +251,10 @@ mod tests {
                 .find(|file| file.path.ends_with(format!("{slug}.c")))
                 .unwrap()
                 .contents;
-            if slug == "example2" {
+            if slug == "example2000" {
                 snapbox::assert_data_eq!(
                     source,
-                    snapbox::file!["../../fixtures/expected/python/extension/example2.c"]
+                    snapbox::file!["../../fixtures/expected/python/extension/example2000.c"]
                 );
             }
             for (suffix, nin, nout) in [("scalar", 2, 1), ("record", 1, 2)] {

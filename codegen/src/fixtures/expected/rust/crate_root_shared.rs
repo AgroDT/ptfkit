@@ -8,8 +8,8 @@ pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub mod water;
 
 // Source publication modules.
-pub mod first_source;
-pub mod second_source;
+pub mod first2026;
+pub mod second2026;
 
 #[cfg(test)]
 mod test_support;

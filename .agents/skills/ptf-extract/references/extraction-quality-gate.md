@@ -2,7 +2,10 @@
 
 Read the source and verification schemas before extracting. Use the same
 APA-style slug for the files in `specs/functions/` and `specs/verification/`.
-The slug identifies the generated public module, for example `cosby1984`.
+Use only the first author's surname in lowercase ASCII letters followed by
+the four-digit publication year (`^[a-z]+[0-9]{4}$`, e.g. `cosby1984`).
+Fold diacritics and omit spaces and punctuation. This slug identifies the
+generated public module.
 
 ## Required facts
 

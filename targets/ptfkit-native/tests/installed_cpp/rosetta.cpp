@@ -1,6 +1,6 @@
 #include <cmath>
 
-import ptfkit.zhang_schaap2017;
+import ptfkit.zhang2017;
 
 int main() {
     const auto model = ptfkit::Rosetta3::builtin();

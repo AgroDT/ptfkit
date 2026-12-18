@@ -49,7 +49,7 @@ Sources for the mapping are the [pinned R package table][selection-table] and
 ## Independent verification
 
 All targets read upstream predictions and split-boundary cases from
-`specs/verification/szabo_weynants_weber2021.yaml` at test time. Each target
+`specs/verification/szabo2021.yaml` at test time. Each target
 runs the same inputs through its public API and compares the resulting
 statistics with the expected values. The absolute and relative tolerances
 allow for binary64 rounding in averaging and output transformations.
@@ -60,13 +60,13 @@ The SDK installs the license and attribution beside the weights when
 
 The `rust:test`, `python:test`, and `native:test` Mise tasks depend on
 `models:fetch-test-weights` and set `PTFKIT_EUPTF2_WEIGHTS_DIR` to
-`.cache/test-weights/szabo_weynants_weber2021/` by default. The download task
+`.cache/test-weights/szabo2021/` by default. The download task
 recreates that cache if its `.revision` stamp is missing or differs from the
 pinned revision. It records the revision before downloading, so a retry
 after an interruption fetches only the missing files.
 A populated cache can be used offline.
 
-Set `PTFKIT_EUPTF2_WEIGHTS_DIR` or `PTFKIT_TEST_WEIGHTS_szabo_weynants_weber2021`
+Set `PTFKIT_EUPTF2_WEIGHTS_DIR` or `PTFKIT_TEST_WEIGHTS_szabo2021`
 before running Mise to use your own directory and skip the download.
 
 Use the QRF download script with the collection's generated manifest to
@@ -75,7 +75,7 @@ populate a directory for direct test commands and SDK packaging:
 ```sh
 export PTFKIT_EUPTF2_WEIGHTS_DIR=/path/to/weights
 cmake \
-  "-DPTFKIT_QRF_MANIFEST=$PWD/targets/ptfkit-native/cmake/qrf_szabo_weynants_weber2021.cmake" \
+  "-DPTFKIT_QRF_MANIFEST=$PWD/targets/ptfkit-native/cmake/qrf_szabo2021.cmake" \
   "-DPTFKIT_QRF_DESTINATION=$PTFKIT_EUPTF2_WEIGHTS_DIR" \
   -P targets/ptfkit-native/cmake/DownloadQrfWeights.cmake
 ```

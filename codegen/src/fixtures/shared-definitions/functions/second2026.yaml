@@ -15,9 +15,9 @@ $defs:
       - {key: first, value: {value: 0.3, other: 0.5}}
       - {key: second, value: {value: 0.4, other: 0.5}}
 functions:
-  - name: calc_ptf_second_source
+  - name: calc_ptf_second2026
     status: implemented
-    public_api: {name: calc_ptf_second_source, summary: Calculate the fixture value.}
+    public_api: {name: calc_ptf_second2026, summary: Calculate the fixture value.}
     scope: {prediction_target: Result., models: {h_theta: null, k_h: null}}
     inputs:
       - name: category

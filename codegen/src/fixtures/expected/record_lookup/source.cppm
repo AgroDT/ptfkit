@@ -5,7 +5,7 @@ module;
 #include <optional>
 #include <string_view>
 
-export module ptfkit.record_lookup_expression;
+export module ptfkit.test2026;
 
 /**
  * @brief Test source.
@@ -14,7 +14,7 @@ export module ptfkit.record_lookup_expression;
  * Test (2026).
  */
 
-namespace ptfkit::record_lookup_expression {
+namespace ptfkit::test2026 {
 
     export enum class Texture {
         Sand,
@@ -55,4 +55,4 @@ namespace ptfkit::record_lookup_expression {
     }
 
 
-}  // namespace ptfkit::record_lookup_expression
+}  // namespace ptfkit::test2026

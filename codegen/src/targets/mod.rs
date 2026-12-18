@@ -511,7 +511,7 @@ mod tests {
         let registry = &files[Path::new("verification/generated/mod.rs")];
 
         let compact = registry.split_whitespace().collect::<String>();
-        for slug in ["example2", "example10"] {
+        for slug in ["example2000", "example1999"] {
             assert_eq!(registry.matches(&format!("{slug}.yaml")).count(), 1);
             let path = format!("verification/generated/{slug}.rs");
             let module = &files[Path::new(&path)];
@@ -634,7 +634,7 @@ mod tests {
         crate::test_support::copy_shared_definition_fixture(&root);
         let mut entries = crate::load_validated_specifications(&root).unwrap();
         std::fs::remove_dir_all(root).unwrap();
-        entries.retain(|entry| entry.slug == "first_source");
+        entries.retain(|entry| entry.slug == "first2026");
 
         let functions = compile::functions(entries).unwrap();
         let native = native::render(&functions).unwrap();
@@ -644,9 +644,9 @@ mod tests {
         let py = &python[0].contents;
 
         assert!(c.contains("PTFKIT_TEST_ENUM(sample, category, ptfkit_soil_shared_category)"));
-        assert!(c.contains("PTFKIT_TEST_ENUM(sample, category, first_source_shared_category)"));
+        assert!(c.contains("PTFKIT_TEST_ENUM(sample, category, first2026_shared_category)"));
         assert!(cpp.contains("ptfkit::soil::shared_category_from_string("));
-        assert!(cpp.contains("ptfkit::first_source::shared_category_from_string("));
+        assert!(cpp.contains("ptfkit::first2026::shared_category_from_string("));
         assert!(py.contains(": _soil.SharedCategory.from_string"));
         assert!(py.contains(": SharedCategory.from_string"));
     }
@@ -662,32 +662,32 @@ mod tests {
             (
                 rust::render(&functions).unwrap(),
                 "soil.rs",
-                "first_source.rs",
-                "second_source.rs",
+                "first2026.rs",
+                "second2026.rs",
                 "pubenumSharedCategory",
                 "crate::soil::SharedCategory",
             ),
             (
                 native.c_headers,
                 "ptfkit/soil.h",
-                "ptfkit/first_source.h",
-                "ptfkit/second_source.h",
+                "ptfkit/first2026.h",
+                "ptfkit/second2026.h",
                 "}ptfkit_soil_shared_category;",
                 "ptfkit_soil_shared_categorycategory",
             ),
             (
                 native.cpp_modules,
                 "soil.cppm",
-                "first_source.cppm",
-                "second_source.cppm",
+                "first2026.cppm",
+                "second2026.cppm",
                 "exportenumclassSharedCategory",
                 "ptfkit::soil::SharedCategorycategory",
             ),
             (
                 python::render(&functions).unwrap().wrappers,
                 "ptfkit/soil.py",
-                "ptfkit/first_source.py",
-                "ptfkit/second_source.py",
+                "ptfkit/first2026.py",
+                "ptfkit/second2026.py",
                 "classSharedCategory(Enum):",
                 "_soil.SharedCategory",
             ),
@@ -729,7 +729,7 @@ mod tests {
                 .contains("from typing import TYPE_CHECKING\n\nfrom ptfkit.enums import EnumArray")
         );
         assert!(
-            generated("ptfkit/first_source.py")
+            generated("ptfkit/first2026.py")
                 .contains("message = 'expected SharedCategory or EnumArray[SharedCategory]'")
         );
         std::fs::remove_dir_all(root).unwrap();

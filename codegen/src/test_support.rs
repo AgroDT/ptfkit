@@ -44,7 +44,7 @@ pub(crate) fn write_cases(root: &Path, slug: &str, cases: &str) {
 
 pub(crate) fn entries() -> Vec<crate::model::Entry> {
     let root = fixture_root("renderers");
-    for slug in ["example10", "example2"] {
+    for slug in ["example1999", "example2000"] {
         write_cases(
             &root,
             slug,
@@ -70,7 +70,7 @@ pub(crate) fn copy_shared_definition_fixture(root: &Path) {
         root.join("specs/definitions/soil.yaml"),
     )
     .unwrap();
-    for source in ["first_source", "second_source"] {
+    for source in ["first2026", "second2026"] {
         for directory in ["functions", "verification"] {
             let path = format!("{directory}/{source}.yaml");
             fs::copy(fixture.join(&path), root.join("specs").join(path)).unwrap();

@@ -231,10 +231,10 @@ mod tests {
         let root = fixture_root("definition-naming");
         crate::test_support::write_cases(
             &root,
-            "example",
+            "example2026",
             include_str!("../fixtures/verification/source.yaml"),
         );
-        let path = root.join("specs/functions/example.yaml");
+        let path = root.join("specs/functions/example2026.yaml");
         let valid = document();
         write(&path, &valid);
         load_all(&root).expect("all six definition kinds with conforming names must load");
@@ -262,10 +262,10 @@ mod tests {
         let root = fixture_root("declaration-naming");
         crate::test_support::write_cases(
             &root,
-            "example",
+            "example2026",
             include_str!("../fixtures/verification/source.yaml"),
         );
-        let path = root.join("specs/functions/example.yaml");
+        let path = root.join("specs/functions/example2026.yaml");
         let valid = document();
         write(&path, &valid);
         load_all(&root).expect("conforming inline and reusable declarations must load");
@@ -359,10 +359,10 @@ mod tests {
         let root = fixture_root("name-boundaries");
         crate::test_support::write_cases(
             &root,
-            "example",
+            "example2026",
             include_str!("../fixtures/verification/source.yaml"),
         );
-        let path = root.join("specs/functions/example.yaml");
+        let path = root.join("specs/functions/example2026.yaml");
         let mut valid = document();
         valid["$defs"]["Result"]["name"] = json!("PTF2026Result");
         write(&path, &valid);

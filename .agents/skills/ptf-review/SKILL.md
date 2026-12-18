@@ -9,8 +9,10 @@ description: Independently review a generated ptfkit PTF source against its YAML
 
 Use `$ptf-review <apa_article_key>`.
 
-Accept exactly one positional argument: an APA-style source slug such as
-`cosby1984`. It identifies `specs/functions/<apa_article_key>.yaml`; the
+Accept one source slug such as `cosby1984` as the sole positional argument.
+Use the first author's surname in lowercase ASCII letters followed by the
+four-digit publication year (`^[a-z]+[0-9]{4}$`).
+The slug identifies `specs/functions/<apa_article_key>.yaml`; the
 filename stem is the sole source identity. Reject a missing argument, more than
 one argument, a path, or an unknown slug. Report the input error without
 modifying repository state.

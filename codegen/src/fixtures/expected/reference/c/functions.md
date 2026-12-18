@@ -8,7 +8,7 @@ title: C function index
 
 | Function | Summary | Header |
 | --- | --- | --- |
-| [`calc_ptf_example2_record`](headers/example2.md#function-calc_ptf_example2_record) | Record example2. | [`<ptfkit/example2.h>`](headers/example2.md) |
-| [`calc_ptf_example2_scalar`](headers/example2.md#function-calc_ptf_example2_scalar) | Scalar example2. | [`<ptfkit/example2.h>`](headers/example2.md) |
-| [`calc_ptf_example10_record`](headers/example10.md#function-calc_ptf_example10_record) | Record example10. | [`<ptfkit/example10.h>`](headers/example10.md) |
-| [`calc_ptf_example10_scalar`](headers/example10.md#function-calc_ptf_example10_scalar) | Scalar example10. | [`<ptfkit/example10.h>`](headers/example10.md) |
+| [`calc_ptf_example1999_record`](headers/example1999.md#function-calc_ptf_example1999_record) | Record example1999. | [`<ptfkit/example1999.h>`](headers/example1999.md) |
+| [`calc_ptf_example1999_scalar`](headers/example1999.md#function-calc_ptf_example1999_scalar) | Scalar example1999. | [`<ptfkit/example1999.h>`](headers/example1999.md) |
+| [`calc_ptf_example2000_record`](headers/example2000.md#function-calc_ptf_example2000_record) | Record example2000. | [`<ptfkit/example2000.h>`](headers/example2000.md) |
+| [`calc_ptf_example2000_scalar`](headers/example2000.md#function-calc_ptf_example2000_scalar) | Scalar example2000. | [`<ptfkit/example2000.h>`](headers/example2000.md) |

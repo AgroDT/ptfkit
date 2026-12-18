@@ -1,4 +1,4 @@
-#include <ptfkit/szabo_weynants_weber2021.h>
+#include <ptfkit/szabo2021.h>
 #include "support/close_enough.h"
 
 static int check_preparation_errors(void) {

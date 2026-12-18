@@ -55,5 +55,5 @@ mod test_support;
 mod dense_models;
 
 pub mod models;
-pub mod szabo_weynants_weber2021;
-pub mod zhang_schaap2017;
+pub mod szabo2021;
+pub mod zhang2017;

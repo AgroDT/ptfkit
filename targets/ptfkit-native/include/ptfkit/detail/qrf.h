@@ -5656,7 +5656,7 @@ PTFKIT_MODEL_INLINE ptfkit_model_status ptfkit_detail_qrf_calculation_77(
     return PTFKIT_MODEL_OK;
 }
 
-static const ptfkit_qrf_model ptfkit_detail_qrf_models_szabo_weynants_weber2021[] = {
+static const ptfkit_qrf_model ptfkit_detail_qrf_models_szabo2021[] = {
     {0,
      "AWC_2_PTF01",
      "awc_2_ptf01.npy",
@@ -6595,16 +6595,16 @@ static const ptfkit_qrf_model ptfkit_detail_qrf_models_szabo_weynants_weber2021[
      ptfkit_detail_qrf_calculation_77},
 };
 
-static const char *const ptfkit_detail_qrf_predictors_szabo_weynants_weber2021[] = {
+static const char *const ptfkit_detail_qrf_predictors_szabo2021[] = {
     "ussand", "ussilt", "usclay", "depth_m", "bd", "caco3", "cec", "oc", "ph_h2o",
 };
 
-static const ptfkit_qrf_variant ptfkit_detail_qrf_variants_szabo_weynants_weber2021_awc[] = {
+static const ptfkit_qrf_variant ptfkit_detail_qrf_variants_szabo2021_awc[] = {
     {3, {0, 1, 2, 3}},
     {4, {0, 1, 2, 3, 4}},
 };
 
-static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo_weynants_weber2021_awc[] = {
+static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo2021_awc[] = {
     {UINT64_C(15), 1},  {UINT64_C(143), 1}, {UINT64_C(31), 1},  {UINT64_C(47), 1},
     {UINT64_C(271), 1}, {UINT64_C(79), 1},  {UINT64_C(159), 2}, {UINT64_C(175), 1},
     {UINT64_C(399), 1}, {UINT64_C(207), 1}, {UINT64_C(63), 1},  {UINT64_C(287), 1},
@@ -6615,13 +6615,13 @@ static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo_weynants_webe
     {UINT64_C(479), 2}, {UINT64_C(495), 1}, {UINT64_C(383), 1}, {UINT64_C(511), 2},
 };
 
-static const ptfkit_qrf_variant ptfkit_detail_qrf_variants_szabo_weynants_weber2021_awc2[] = {
+static const ptfkit_qrf_variant ptfkit_detail_qrf_variants_szabo2021_awc2[] = {
     {0, {0, 1, 2, 3}},
     {1, {0, 1, 2, 3, 7}},
     {2, {0, 1, 2, 3, 4}},
 };
 
-static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo_weynants_weber2021_awc2[] = {
+static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo2021_awc2[] = {
     {UINT64_C(15), 1},  {UINT64_C(143), 2}, {UINT64_C(31), 3},  {UINT64_C(47), 1},
     {UINT64_C(271), 1}, {UINT64_C(79), 1},  {UINT64_C(159), 3}, {UINT64_C(175), 2},
     {UINT64_C(399), 2}, {UINT64_C(207), 2}, {UINT64_C(63), 3},  {UINT64_C(287), 3},
@@ -6632,14 +6632,14 @@ static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo_weynants_webe
     {UINT64_C(479), 3}, {UINT64_C(495), 2}, {UINT64_C(383), 3}, {UINT64_C(511), 3},
 };
 
-static const ptfkit_qrf_variant ptfkit_detail_qrf_variants_szabo_weynants_weber2021_fc[] = {
+static const ptfkit_qrf_variant ptfkit_detail_qrf_variants_szabo2021_fc[] = {
     {18, {0, 1, 2, 3}},       {19, {0, 1, 2, 3, 7}},    {20, {0, 1, 2, 3, 4}},
     {21, {0, 1, 2, 3, 5}},    {22, {0, 1, 2, 3, 6}},    {23, {0, 1, 2, 3, 7, 4}},
     {24, {0, 1, 2, 3, 7, 5}}, {25, {0, 1, 2, 3, 7, 8}}, {26, {0, 1, 2, 3, 4, 5}},
     {27, {0, 1, 2, 3, 5, 8}},
 };
 
-static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo_weynants_weber2021_fc[] = {
+static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo2021_fc[] = {
     {UINT64_C(15), 1},  {UINT64_C(143), 2},  {UINT64_C(31), 1},  {UINT64_C(47), 1},
     {UINT64_C(271), 1}, {UINT64_C(79), 5},   {UINT64_C(159), 2}, {UINT64_C(175), 2},
     {UINT64_C(399), 2}, {UINT64_C(207), 2},  {UINT64_C(63), 3},  {UINT64_C(287), 3},
@@ -6650,7 +6650,7 @@ static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo_weynants_webe
     {UINT64_C(479), 6}, {UINT64_C(495), 7},  {UINT64_C(383), 5}, {UINT64_C(511), 6},
 };
 
-static const ptfkit_qrf_variant ptfkit_detail_qrf_variants_szabo_weynants_weber2021_fc2[] = {
+static const ptfkit_qrf_variant ptfkit_detail_qrf_variants_szabo2021_fc2[] = {
     {5, {0, 1, 2, 3}},           {6, {0, 1, 2, 3, 7}},     {7, {0, 1, 2, 3, 4}},
     {8, {0, 1, 2, 3, 5}},        {9, {0, 1, 2, 3, 8}},     {10, {0, 1, 2, 3, 6}},
     {11, {0, 1, 2, 3, 7, 4}},    {12, {0, 1, 2, 3, 7, 5}}, {13, {0, 1, 2, 3, 7, 8}},
@@ -6658,7 +6658,7 @@ static const ptfkit_qrf_variant ptfkit_detail_qrf_variants_szabo_weynants_weber2
     {17, {0, 1, 2, 3, 7, 4, 8}},
 };
 
-static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo_weynants_weber2021_fc2[] = {
+static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo2021_fc2[] = {
     {UINT64_C(15), 1},   {UINT64_C(143), 2}, {UINT64_C(31), 3},   {UINT64_C(47), 1},
     {UINT64_C(271), 1},  {UINT64_C(79), 1},  {UINT64_C(159), 3},  {UINT64_C(175), 2},
     {UINT64_C(399), 2},  {UINT64_C(207), 6}, {UINT64_C(63), 3},   {UINT64_C(287), 3},
@@ -6669,13 +6669,13 @@ static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo_weynants_webe
     {UINT64_C(479), 11}, {UINT64_C(495), 9}, {UINT64_C(383), 10}, {UINT64_C(511), 13},
 };
 
-static const ptfkit_qrf_variant ptfkit_detail_qrf_variants_szabo_weynants_weber2021_ks[] = {
+static const ptfkit_qrf_variant ptfkit_detail_qrf_variants_szabo2021_ks[] = {
     {28, {0, 1, 2, 3}},
     {29, {0, 1, 2, 3, 7}},
     {30, {0, 1, 2, 3, 8}},
 };
 
-static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo_weynants_weber2021_ks[] = {
+static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo2021_ks[] = {
     {UINT64_C(15), 1},  {UINT64_C(143), 2}, {UINT64_C(31), 1},  {UINT64_C(47), 1},
     {UINT64_C(271), 1}, {UINT64_C(79), 1},  {UINT64_C(159), 2}, {UINT64_C(175), 2},
     {UINT64_C(399), 2}, {UINT64_C(207), 2}, {UINT64_C(63), 1},  {UINT64_C(287), 3},
@@ -6686,7 +6686,7 @@ static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo_weynants_webe
     {UINT64_C(479), 2}, {UINT64_C(495), 2}, {UINT64_C(383), 3}, {UINT64_C(511), 2},
 };
 
-static const ptfkit_qrf_variant ptfkit_detail_qrf_variants_szabo_weynants_weber2021_mvg[] = {
+static const ptfkit_qrf_variant ptfkit_detail_qrf_variants_szabo2021_mvg[] = {
     {31, {0, 1, 2, 3}},
     {32, {0, 1, 2, 3, 7}},
     {33, {0, 1, 2, 3, 5}},
@@ -6702,7 +6702,7 @@ static const ptfkit_qrf_variant ptfkit_detail_qrf_variants_szabo_weynants_weber2
     {43, {0, 1, 2, 3, 7, 4, 8, 6}},
 };
 
-static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo_weynants_weber2021_mvg[] = {
+static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo2021_mvg[] = {
     {UINT64_C(15), 1},   {UINT64_C(143), 2}, {UINT64_C(31), 1},   {UINT64_C(47), 3},
     {UINT64_C(271), 4},  {UINT64_C(79), 5},  {UINT64_C(159), 2},  {UINT64_C(175), 2},
     {UINT64_C(399), 2},  {UINT64_C(207), 2}, {UINT64_C(63), 3},   {UINT64_C(287), 6},
@@ -6713,12 +6713,12 @@ static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo_weynants_webe
     {UINT64_C(479), 13}, {UINT64_C(495), 8}, {UINT64_C(383), 6},  {UINT64_C(511), 11},
 };
 
-static const ptfkit_qrf_variant ptfkit_detail_qrf_variants_szabo_weynants_weber2021_ths[] = {
+static const ptfkit_qrf_variant ptfkit_detail_qrf_variants_szabo2021_ths[] = {
     {44, {0, 1, 2, 3}},    {45, {0, 1, 2, 3, 7}}, {46, {0, 1, 2, 3, 4}},
     {47, {0, 1, 2, 3, 5}}, {48, {0, 1, 2, 3, 8}},
 };
 
-static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo_weynants_weber2021_ths[] = {
+static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo2021_ths[] = {
     {UINT64_C(15), 1},  {UINT64_C(143), 2}, {UINT64_C(31), 3},  {UINT64_C(47), 4},
     {UINT64_C(271), 5}, {UINT64_C(79), 1},  {UINT64_C(159), 3}, {UINT64_C(175), 2},
     {UINT64_C(399), 2}, {UINT64_C(207), 2}, {UINT64_C(63), 3},  {UINT64_C(287), 3},
@@ -6729,7 +6729,7 @@ static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo_weynants_webe
     {UINT64_C(479), 3}, {UINT64_C(495), 2}, {UINT64_C(383), 3}, {UINT64_C(511), 3},
 };
 
-static const ptfkit_qrf_variant ptfkit_detail_qrf_variants_szabo_weynants_weber2021_vg[] = {
+static const ptfkit_qrf_variant ptfkit_detail_qrf_variants_szabo2021_vg[] = {
     {49, {0, 1, 2, 3}},          {50, {0, 1, 2, 3, 7}},       {51, {0, 1, 2, 3, 4}},
     {52, {0, 1, 2, 3, 5}},       {53, {0, 1, 2, 3, 8}},       {54, {0, 1, 2, 3, 6}},
     {55, {0, 1, 2, 3, 7, 4}},    {56, {0, 1, 2, 3, 7, 5}},    {57, {0, 1, 2, 3, 7, 8}},
@@ -6740,7 +6740,7 @@ static const ptfkit_qrf_variant ptfkit_detail_qrf_variants_szabo_weynants_weber2
     {77, {0, 1, 2, 3, 5, 8, 6}},
 };
 
-static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo_weynants_weber2021_vg[] = {
+static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo2021_vg[] = {
     {UINT64_C(15), 1},   {UINT64_C(143), 2},  {UINT64_C(31), 3},   {UINT64_C(47), 4},
     {UINT64_C(271), 5},  {UINT64_C(79), 6},   {UINT64_C(159), 7},  {UINT64_C(175), 8},
     {UINT64_C(399), 9},  {UINT64_C(207), 10}, {UINT64_C(63), 11},  {UINT64_C(287), 12},
@@ -6751,13 +6751,13 @@ static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo_weynants_webe
     {UINT64_C(479), 21}, {UINT64_C(495), 17}, {UINT64_C(383), 19}, {UINT64_C(511), 21},
 };
 
-static const ptfkit_qrf_variant ptfkit_detail_qrf_variants_szabo_weynants_weber2021_wp[] = {
+static const ptfkit_qrf_variant ptfkit_detail_qrf_variants_szabo2021_wp[] = {
     {70, {0, 1, 2, 3}},          {71, {0, 1, 2, 3, 7}},    {72, {0, 1, 2, 3, 8}},
     {73, {0, 1, 2, 3, 7, 4}},    {74, {0, 1, 2, 3, 7, 5}}, {75, {0, 1, 2, 3, 7, 8}},
     {76, {0, 1, 2, 3, 7, 4, 5}},
 };
 
-static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo_weynants_weber2021_wp[] = {
+static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo2021_wp[] = {
     {UINT64_C(15), 1},  {UINT64_C(143), 2}, {UINT64_C(31), 1},  {UINT64_C(47), 1},
     {UINT64_C(271), 1}, {UINT64_C(79), 1},  {UINT64_C(159), 2}, {UINT64_C(175), 2},
     {UINT64_C(399), 2}, {UINT64_C(207), 2}, {UINT64_C(63), 1},  {UINT64_C(287), 1},
@@ -6768,29 +6768,21 @@ static const ptfkit_qrf_selection_row ptfkit_detail_qrf_rows_szabo_weynants_webe
     {UINT64_C(479), 4}, {UINT64_C(495), 2}, {UINT64_C(383), 3}, {UINT64_C(511), 6},
 };
 
-static const ptfkit_qrf_target ptfkit_detail_qrf_targets_szabo_weynants_weber2021[] = {
-    {"AWC", ptfkit_detail_qrf_variants_szabo_weynants_weber2021_awc, 2,
-     ptfkit_detail_qrf_rows_szabo_weynants_weber2021_awc, 32},
-    {"AWC_2", ptfkit_detail_qrf_variants_szabo_weynants_weber2021_awc2, 3,
-     ptfkit_detail_qrf_rows_szabo_weynants_weber2021_awc2, 32},
-    {"FC", ptfkit_detail_qrf_variants_szabo_weynants_weber2021_fc, 10,
-     ptfkit_detail_qrf_rows_szabo_weynants_weber2021_fc, 32},
-    {"FC_2", ptfkit_detail_qrf_variants_szabo_weynants_weber2021_fc2, 13,
-     ptfkit_detail_qrf_rows_szabo_weynants_weber2021_fc2, 32},
-    {"KS", ptfkit_detail_qrf_variants_szabo_weynants_weber2021_ks, 3,
-     ptfkit_detail_qrf_rows_szabo_weynants_weber2021_ks, 32},
-    {"MVG", ptfkit_detail_qrf_variants_szabo_weynants_weber2021_mvg, 13,
-     ptfkit_detail_qrf_rows_szabo_weynants_weber2021_mvg, 32},
-    {"THS", ptfkit_detail_qrf_variants_szabo_weynants_weber2021_ths, 5,
-     ptfkit_detail_qrf_rows_szabo_weynants_weber2021_ths, 32},
-    {"VG", ptfkit_detail_qrf_variants_szabo_weynants_weber2021_vg, 22,
-     ptfkit_detail_qrf_rows_szabo_weynants_weber2021_vg, 32},
-    {"WP", ptfkit_detail_qrf_variants_szabo_weynants_weber2021_wp, 7,
-     ptfkit_detail_qrf_rows_szabo_weynants_weber2021_wp, 32},
+static const ptfkit_qrf_target ptfkit_detail_qrf_targets_szabo2021[] = {
+    {"AWC", ptfkit_detail_qrf_variants_szabo2021_awc, 2, ptfkit_detail_qrf_rows_szabo2021_awc, 32},
+    {"AWC_2", ptfkit_detail_qrf_variants_szabo2021_awc2, 3, ptfkit_detail_qrf_rows_szabo2021_awc2,
+     32},
+    {"FC", ptfkit_detail_qrf_variants_szabo2021_fc, 10, ptfkit_detail_qrf_rows_szabo2021_fc, 32},
+    {"FC_2", ptfkit_detail_qrf_variants_szabo2021_fc2, 13, ptfkit_detail_qrf_rows_szabo2021_fc2,
+     32},
+    {"KS", ptfkit_detail_qrf_variants_szabo2021_ks, 3, ptfkit_detail_qrf_rows_szabo2021_ks, 32},
+    {"MVG", ptfkit_detail_qrf_variants_szabo2021_mvg, 13, ptfkit_detail_qrf_rows_szabo2021_mvg, 32},
+    {"THS", ptfkit_detail_qrf_variants_szabo2021_ths, 5, ptfkit_detail_qrf_rows_szabo2021_ths, 32},
+    {"VG", ptfkit_detail_qrf_variants_szabo2021_vg, 22, ptfkit_detail_qrf_rows_szabo2021_vg, 32},
+    {"WP", ptfkit_detail_qrf_variants_szabo2021_wp, 7, ptfkit_detail_qrf_rows_szabo2021_wp, 32},
 };
 
 static const ptfkit_qrf_collection ptfkit_detail_qrf_collections[] = {
-    {"szabo_weynants_weber2021", ptfkit_detail_qrf_models_szabo_weynants_weber2021, 78,
-     ptfkit_detail_qrf_predictors_szabo_weynants_weber2021,
-     ptfkit_detail_qrf_targets_szabo_weynants_weber2021, 9},
+    {"szabo2021", ptfkit_detail_qrf_models_szabo2021, 78, ptfkit_detail_qrf_predictors_szabo2021,
+     ptfkit_detail_qrf_targets_szabo2021, 9},
 };

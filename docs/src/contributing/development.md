@@ -169,7 +169,12 @@ forest are independent source data.
 
 ### Generation conventions
 
-The specification filename stem is the APA-style source slug. Codegen uses it
+Name each source in `specs/functions/` and its matching file in
+`specs/verification/` after the first author's surname and publication year.
+Use lowercase ASCII letters, omit spaces and punctuation, and fold diacritics
+(e.g. `Ferrer Julià` becomes `ferrerjulia2004.yaml` for the 2004 paper).
+Codegen checks the filename stem against `^[a-z]+[0-9]{4}$`. Verify the author
+and year against the citation during review. Codegen uses the source slug
 for Rust, Python, and C++ modules, C headers, tests, and documentation. Generated
 function names follow `calc_ptf_<first-author><year>[_<extra>]` where applicable.
 

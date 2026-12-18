@@ -1,7 +1,7 @@
 """EU-PTF v2 model API."""
 
 from ptfkit._models import ModelInputError
-from ptfkit.szabo_weynants_weber2021 import (
+from ptfkit.szabo2021 import (
     HF_REPOSITORY,
     HF_REVISION,
     WEIGHT_FILES,

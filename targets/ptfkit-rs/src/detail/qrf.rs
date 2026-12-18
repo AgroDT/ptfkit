@@ -7159,7 +7159,7 @@ fn calculation_77(
     Ok(_ptfkit_prediction)
 }
 
-pub(crate) static QRF_SZABO_WEYNANTS_WEBER2021: &[Forest] = &[
+pub(crate) static QRF_SZABO2021: &[Forest] = &[
     Forest {
         id: 0,
         name: "AWC_2_PTF01",
@@ -7865,5 +7865,5 @@ pub(crate) static QRF_SZABO_WEYNANTS_WEBER2021: &[Forest] = &[
 ];
 
 #[cfg(feature = "hf")]
-pub(crate) const QRF_SZABO_WEYNANTS_WEBER2021_HF: (&str, &str) =
+pub(crate) const QRF_SZABO2021_HF: (&str, &str) =
     ("AgroDT/euptf2", "0d4e892b189a3fce905ea2c96850da9d53b928df");
