@@ -63,7 +63,12 @@
       "required": ["hf_repo", "revision"],
       "properties": {
         "hf_repo": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*$" },
-        "revision": { "type": "string", "pattern": "^[0-9a-f]{40}$" }
+        "revision": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "extra_file": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^([A-Za-z0-9_][A-Za-z0-9_.-]*/)*[A-Za-z0-9_][A-Za-z0-9_.-]*$" }
+        }
       }
     },
     "generation": {

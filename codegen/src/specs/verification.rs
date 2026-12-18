@@ -31,10 +31,8 @@ pub(crate) enum Error {
     },
     #[error("move verification_tolerances for `{function}` to its tolerances in {path:?}")]
     InlineTolerances { path: PathBuf, function: String },
-    #[error(
-        "external verification case file `{file}` is unsupported for QRF function `{function}`"
-    )]
-    Unsupported { function: String, file: String },
+    #[error("move inline QRF verification cases for `{function}` to {path:?}")]
+    InlineQrf { function: String, path: PathBuf },
 }
 
 #[derive(Deserialize)]
@@ -55,12 +53,18 @@ pub(super) fn resolve(path: &Path, spec: &mut Value) -> Result<Vec<usize>, Error
         .flatten()
         .enumerate()
     {
-        if function.get("verification_cases").is_some() {
-            continue;
-        }
         let Some(name) = function.get("name").and_then(Value::as_str) else {
             continue;
         };
+        if function.get("verification_cases").is_some() {
+            if function.pointer("/implementation/qrf_model").is_some() {
+                return Err(Error::InlineQrf {
+                    function: name.to_owned(),
+                    path: path.to_owned(),
+                });
+            }
+            continue;
+        }
         let groups = match &mut document {
             Some(groups) => groups,
             None => document.insert(read(path)?),

@@ -6,6 +6,7 @@ repos:
     rev: v6.0.0
     hooks:
       - id: check-added-large-files
+        exclude: '^specs/verification/szabo_weynants_weber2021\.yaml$'
       - id: check-toml
       - id: check-yaml
       - id: end-of-file-fixer

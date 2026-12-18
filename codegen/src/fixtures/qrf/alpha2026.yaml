@@ -1,6 +1,7 @@
 qrf_weights:
   hf_repo: collection/alpha
   revision: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  extra_file: [docs/NOTICE, LICENSE]
 source:
   summary: Synthetic publication with one quantile regression forest.
   citation_apa: Example (2026).
@@ -41,5 +42,3 @@ functions:
       expr: 'fitted_value.mean'
     - name: value_quantile
       expr: 'fitted_value.quantile'
-  verification_cases:
-  - {id: constant_leaf, kind: calculated, inputs: {depth: 30}, expected: {mean: 0.25, q50: 0.25}, rationale: A single leaf with response 0.25 predicts 0.25 for both statistics.}

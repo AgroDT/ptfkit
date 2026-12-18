@@ -1,4 +1,4 @@
-use std::process::ExitCode;
+use std::{env, io, process::ExitCode};
 
 mod cases;
 mod generated;
@@ -23,4 +23,15 @@ fn main() -> ExitCode {
             ExitCode::FAILURE
         }
     }
+}
+
+fn weights_directory(source: &str) -> io::Result<std::ffi::OsString> {
+    if source == "szabo_weynants_weber2021"
+        && let Some(directory) = env::var_os("PTFKIT_EUPTF2_WEIGHTS_DIR")
+    {
+        return Ok(directory);
+    }
+
+    env::var_os(format!("PTFKIT_TEST_WEIGHTS_{source}"))
+        .ok_or_else(|| io::Error::other(format!("no weights directory configured for {source}")))
 }

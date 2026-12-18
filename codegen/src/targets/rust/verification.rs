@@ -22,8 +22,9 @@ pub(in crate::targets) fn render(
         let slug = &function.entry.slug;
         let module = format_ident!("{slug}");
         let callback = format_ident!("{}", spec.name);
+        let options = crate::qrf::enabled(spec).then(|| quote!(, with_weights));
         suites.entry(file).or_default().push(quote! {
-            function!(#module::#callback)
+            function!(#module::#callback #options)
         });
         modules
             .entry(slug)
@@ -98,6 +99,60 @@ fn render_function(function: &CompiledFunction, tolerances: &Tolerances) -> Stri
             let policy = format_ident!("{}", tolerances.name(tolerance));
             quote!(case.check_expected(#name, #actual, tol::#policy)?;)
         });
+    let checks = quote!(#(#assertions)*);
+    if crate::qrf::enabled(spec) {
+        let binding = spec
+            .implementation
+            .as_ref()
+            .unwrap()
+            .qrf_model
+            .as_ref()
+            .unwrap();
+        let model = &binding.name;
+        let (load, calculate) = if let Some(selection) = &function.entry.spec.qrf_selection {
+            let target = binding.target.as_deref().unwrap();
+            let (method, ty) = crate::qrf::target_names(target);
+            let prepare = format_ident!("prepare_{method}");
+            let selector = format_ident!("{ty}");
+            let variant = format_ident!("{}", crate::qrf::variant_name(target, model));
+            let required = selection.required_predictors.iter().map(|name| {
+                if spec.inputs.iter().any(|input| input.name() == name) {
+                    quote!(case.input(#name)?)
+                } else {
+                    quote!(0.0)
+                }
+            });
+            let optional = spec.inputs.iter().filter_map(|input| {
+                let name = input.name();
+                let setter = format_ident!("with_{name}");
+                (!selection
+                    .required_predictors
+                    .iter()
+                    .any(|required| required == name))
+                .then(|| quote!(.#setter(case.input(#name)?)))
+            });
+            (
+                quote!(crate::weights_directory(#slug).map(ptfkit::#source::QrfCollection::from_dir)),
+                quote! {
+                    let soil = ptfkit::#source::QrfInputs::new(#(#required),*) #(#optional)*;
+                    let result = model.#prepare(ptfkit::#source::#selector::#variant, &soil)
+                        .map_err(|error| error.to_string())?.calc().map_err(|error| error.to_string())?;
+                },
+            )
+        } else {
+            (
+                quote!(crate::weights_directory(#slug).and_then(|directory| ptfkit::#source::QrfModel::from_dir(directory, #model))),
+                quote!(let result = model.#call(#(#inputs),*).map_err(|error| error.to_string())?;),
+            )
+        };
+        return format!(
+            "pub(super) fn {call}(group: &mut crate::runner::Group) {{\n\
+             let model = std::cell::LazyCell::new(|| {load});\n\n\
+             group.run(|case: &Case| {{\n\
+             let model = model.as_ref().map_err(|error| error.to_string())?;\n\
+             {calculate}\n\n{checks}\n\nOk(())\n}});\n}}"
+        );
+    }
     let run = if crate::neural::public::enabled(spec) {
         let class = format_ident!("{}", crate::neural::public::model_class(&function.entry));
         quote! {
@@ -107,7 +162,6 @@ fn render_function(function: &CompiledFunction, tolerances: &Tolerances) -> Stri
     } else {
         quote!(let result = ptfkit::#source::#call(#(#inputs),*);)
     };
-    let checks = quote!(#(#assertions)*);
     format!(
         "pub(super) fn {call}(case: &Case) -> Result<(), String> {{\n{run}\n\n{checks}\n\nOk(())\n}}"
     )

@@ -69,7 +69,7 @@ release gate.
 
 ## External case files
 
-For a formula or bundled model in `specs/functions/<slug>.yaml`, omit the
+For a function in `specs/functions/<slug>.yaml`, omit the
 function's `verification_cases` field to load its entry from
 `specs/verification/<slug>.yaml`. Use the function's exact specification
 `name` as the key. Each entry contains a `cases` list and may also contain
@@ -87,8 +87,10 @@ calc_ptf_jabro1992:
       rationale: Calculated from equation (3) and unit conversion.
 ```
 
-The choice is per function. An explicit inline list takes precedence, even
-when empty. Keep QRF cases inline. Define anchors and aliases in the same
+QRF functions require external cases. Move any `verification_tolerances`
+to the same function's `tolerances` mapping. Other functions in the same
+publication can use inline cases. An explicit inline list takes precedence
+for those functions, even when empty. Define anchors and aliases in the same
 YAML document. See `specs/verification/clapp1978.yaml` for an enum input
 and a record result.
 

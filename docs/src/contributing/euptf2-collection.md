@@ -48,36 +48,49 @@ Sources for the mapping are the [pinned R package table][selection-table] and
 
 ## Independent verification
 
-The publication specification includes the upstream predictions and split-boundary
-cases in `verification_cases`. Each target runs the same inputs and expected
-statistics through the named public methods. The declared absolute and relative
-tolerances allow for binary64 rounding in averaging and output transformations.
+All targets read upstream predictions and split-boundary cases from
+`specs/verification/szabo_weynants_weber2021.yaml` at test time. Each target
+runs the same inputs through its public API and compares the resulting
+statistics with the expected values. The absolute and relative tolerances
+allow for binary64 rounding in averaging and output transformations.
+Changes to the tolerances require regeneration and a rebuild.
 
-`mise run generate` embeds the reference rows directly in the Rust test cases.
-`mise run models:prepare` emits the verification tables for the native and
-Python tests. C and C++ share the same test table. The SDK installs the license
-and attribution beside the weights when `PTFKIT_BUNDLE_EUPTF2_WEIGHTS` is enabled.
+The SDK installs the license and attribution beside the weights when
+`PTFKIT_BUNDLE_EUPTF2_WEIGHTS` is enabled.
 
-To fetch the pinned files for local tests, run the SDK download script from the
-repository root and export the same directory for the test runners.
+The `rust:test`, `python:test`, and `native:test` Mise tasks depend on
+`models:fetch-test-weights` and set `PTFKIT_EUPTF2_WEIGHTS_DIR` to
+`.cache/test-weights/szabo_weynants_weber2021/` by default. The download task
+recreates that cache if its `.revision` stamp is missing or differs from the
+pinned revision. It records the revision before downloading, so a retry
+after an interruption fetches only the missing files.
+A populated cache can be used offline.
+
+Set `PTFKIT_EUPTF2_WEIGHTS_DIR` or `PTFKIT_TEST_WEIGHTS_szabo_weynants_weber2021`
+before running Mise to use your own directory and skip the download.
+
+Use the QRF download script with the collection's generated manifest to
+populate a directory for direct test commands and SDK packaging:
 
 ```sh
 export PTFKIT_EUPTF2_WEIGHTS_DIR=/path/to/weights
-cmake "-DPTFKIT_EUPTF2_WEIGHTS_DIR=$PTFKIT_EUPTF2_WEIGHTS_DIR" \
-  -P targets/ptfkit-native/cmake/DownloadEuptf2.cmake
+cmake \
+  "-DPTFKIT_QRF_MANIFEST=$PWD/targets/ptfkit-native/cmake/qrf_szabo_weynants_weber2021.cmake" \
+  "-DPTFKIT_QRF_DESTINATION=$PTFKIT_EUPTF2_WEIGHTS_DIR" \
+  -P targets/ptfkit-native/cmake/DownloadQrfWeights.cmake
 ```
 
-`mise run rust:test` runs the Rust verification cases when
-`PTFKIT_EUPTF2_WEIGHTS_DIR` is set. Cargo marks the generated cases as ignored
-in a default run so they remain visible when weights are unavailable. After
+`mise run rust:test` includes the QRF verification cases. The Rust runner marks
+them as ignored in a default run so they remain visible when weights are
+unavailable. With `PTFKIT_EUPTF2_WEIGHTS_DIR` set and the arrays prepared by
 `mise run models:prepare`, run them directly from the repository root with:
 
 ```sh
-cargo test --manifest-path targets/ptfkit-rs/Cargo.toml --test 'qrf_*' -- --ignored
+cargo test --manifest-path targets/ptfkit-rs/Cargo.toml --test verification -- --ignored calc_ptf_szabo2021_
 ```
 
-Each model has its own integration test binary. Its cases share the loaded
-forest, and the process releases it on exit. To run one model, replace
-`'qrf_*'` with its test target, such as `qrf_awc_2_ptf01`. To select one
-case, pass its name before `-- --ignored`, for example
-`calc_ptf_szabo2021_awc_2_ptf01::case_01_yaml_original_sample_1`.
+The shared verification test binary filters named cases before accessing their
+weights. It runs each selected forest's cases together and releases the fixture
+before starting the next forest. Use a function name to select one model, or
+pass a full case name with `--exact`. List available cases without loading any
+weights with `cargo test --test verification -- --ignored --list` in the Rust crate.

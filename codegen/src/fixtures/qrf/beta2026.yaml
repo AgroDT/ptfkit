@@ -41,5 +41,3 @@ functions:
       expr: 'fitted_value.mean'
     - name: value_quantile
       expr: 'fitted_value.quantile'
-  verification_cases:
-  - {id: constant_leaf, kind: calculated, inputs: {depth: 30}, expected: {mean: 0.75, q50: 0.75}, rationale: A single leaf with response 0.75 predicts 0.75 for both statistics.}

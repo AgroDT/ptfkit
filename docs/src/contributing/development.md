@@ -115,8 +115,7 @@ mise run models:prepare
 
 The target build and test tasks run preparation automatically. Run it explicitly
 before direct Cargo, Python or CMake builds in a checkout. Preparation writes
-model arrays and target-specific verification tables into the target
-directories. The native C and C++ tests use the same tables.
+the bundled model arrays into the target directories.
 `generate-check` verifies the committed APIs and test harnesses.
 
 Release CI runs preparation before packaging. The crate, sdist and native SDK
@@ -128,6 +127,9 @@ the cross-target scientific tests. See [EU-PTF v2 parameters](euptf2-collection.
 Each QRF publication defines one collection identified by its source slug.
 Set `qrf_model.file` to the relative NPY path for each model and add
 `qrf_weights` when the collection has a pinned Hugging Face revision.
+List accompanying files such as a license in `qrf_weights.extra_file` using
+paths relative to the same repository revision. Codegen includes them in the
+CMake download manifest alongside the model files.
 If `qrf_selection.api_name` is set, it names the generated native collection API.
 Generation works with the specification alone. Target test adapters resolve
 the weights directory for the publication being verified.
@@ -166,6 +168,7 @@ the YAML rather than adding them to generated files.
 
 Codegen reads inline cases from `specs/functions/<slug>.yaml` and looks up
 functions without an inline list in `specs/verification/<slug>.yaml`.
+QRF functions always use the external file.
 See [external case files](verification.md#external-case-files) for the format
 and rules for missing cases. Shared test
 helpers and their comparator tests are maintained by hand in each target:

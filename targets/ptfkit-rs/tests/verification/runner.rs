@@ -14,6 +14,7 @@ pub(crate) struct Runner {
     options: Options,
     cases: CasesDir,
     passed: usize,
+    ignored: usize,
     failed: usize,
     ok_label: &'static str,
     failed_label: &'static str,
@@ -25,6 +26,7 @@ impl Runner {
             options,
             cases: CasesDir::new(),
             passed: 0,
+            ignored: 0,
             failed: 0,
             ok_label: if io::stdout().is_terminal() {
                 "\x1b[32mok\x1b[0m"
@@ -45,7 +47,10 @@ impl Runner {
         }
 
         if !self.options.list {
-            println!("\n{} passed, {} failed", self.passed, self.failed);
+            println!(
+                "\n{} passed, {} failed, {} ignored",
+                self.passed, self.failed, self.ignored
+            );
         }
 
         if self.failed == 0 {
@@ -59,6 +64,7 @@ impl Runner {
         let functions: Vec<_> = suite
             .functions
             .iter()
+            .filter(|function| !self.options.only_ignored || function.ignored)
             .filter(|function| self.options.includes_function(function.label))
             .collect();
         if functions.is_empty() {
@@ -81,13 +87,20 @@ impl Runner {
                 continue;
             };
 
-            for case in cases {
-                self.run_case(function, case);
-            }
+            (function.run)(&mut Group {
+                runner: self,
+                function,
+                cases,
+            });
         }
     }
 
-    fn run_case(&mut self, function: &Function, case: &Case) {
+    fn run_case(
+        &mut self,
+        function: &Function,
+        case: &Case,
+        verify: &dyn Fn(&Case) -> Result<(), String>,
+    ) {
         let name = format!("{}::{}", function.label, case.id);
         if !self.options.includes_case(&name) {
             return;
@@ -97,10 +110,20 @@ impl Runner {
             return;
         }
 
-        match panic::catch_unwind(|| (function.run)(case)) {
+        if function.ignored && !self.options.run_ignored {
+            self.ignored += 1;
+            if !self.options.quiet {
+                println!("test {name} ... ignored");
+            }
+            return;
+        }
+
+        match panic::catch_unwind(panic::AssertUnwindSafe(|| verify(case))) {
             Ok(Ok(())) => {
                 self.passed += 1;
-                println!("test {name} ... {}", self.ok_label);
+                if !self.options.quiet {
+                    println!("test {name} ... {}", self.ok_label);
+                }
             }
             Ok(Err(error)) => {
                 self.report_error(format!("test {name} ... {}\n{error}", self.failed_label))
@@ -112,5 +135,19 @@ impl Runner {
     fn report_error(&mut self, error: String) {
         self.failed += 1;
         eprintln!("{error}");
+    }
+}
+
+pub(crate) struct Group<'a> {
+    runner: &'a mut Runner,
+    function: &'a Function,
+    cases: &'a [Case],
+}
+
+impl Group<'_> {
+    pub(crate) fn run(&mut self, verify: impl Fn(&Case) -> Result<(), String>) {
+        for case in self.cases {
+            self.runner.run_case(self.function, case, &verify);
+        }
     }
 }

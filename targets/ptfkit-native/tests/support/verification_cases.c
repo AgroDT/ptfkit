@@ -45,7 +45,7 @@ void ptfkit_test_cases_start(int argc, char **argv) {
     }
 }
 
-static int ptfkit_test_function_selected(const char *function) {
+int ptfkit_test_function_selected(const char *function) {
     return !selected_function || strcmp(function, selected_function) == 0;
 }
 

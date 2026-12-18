@@ -35,5 +35,13 @@ usage = 'arg "<upstream>" help="Path to the upstream checkout"'
 run = 'uv run --no-project --with numpy==2.4.3 python codegen/scripts/import_rosetta3.py --upstream "{{ usage.upstream }}"'
 
 ["models:prepare"]
-description = "Prepare exact model arrays and verification cases"
+description = "Prepare exact model arrays"
 run = "cargo run --manifest-path codegen/Cargo.toml -- prepare-models"
+
+["models:fetch-test-weights"]
+description = "Fetch the pinned EU-PTF v2 weights needed by the tests"
+run = '''
+{% if env.PTFKIT_EUPTF2_WEIGHTS_DIR is undefined and env.PTFKIT_TEST_WEIGHTS_szabo_weynants_weber2021 is undefined -%}
+cmake "-DPTFKIT_QRF_MANIFEST={{ config_root }}/targets/ptfkit-native/cmake/qrf_szabo_weynants_weber2021.cmake" "-DPTFKIT_QRF_DESTINATION={{ vars.euptf2_test_weights_dir }}" -DPTFKIT_QRF_CACHE=ON -P targets/ptfkit-native/cmake/DownloadQrfWeights.cmake
+{% endif -%}
+'''

@@ -1,0 +1,3 @@
+calc_ptf_scalar2026:
+  cases:
+  - {id: constant_leaf, kind: calculated, inputs: {depth: 30}, expected: {mean: 0.5, q50: 0.5}, rationale: A single leaf with response 0.5 predicts 0.5 for both statistics.}

@@ -11,6 +11,36 @@ static const ptfkit_test_tolerance AVAILABLE_WATER_CAPACITY_MILLIMETER_PER_METER
 static const ptfkit_test_tolerance AVAILABLE_WATER_CAPACITY_VOLUME_FRACTION = {
     0.001, 0.0, "available_water_capacity", "volume_fraction", "registry"};
 
+static const ptfkit_test_tolerance CALC_PTF_SZABO2021_MVG_PTF01_ALP_MEAN = {
+    2e-14, 2e-13, "van_genuchten_alpha", "inverse_centimeter",
+    "source override: Binary64 upstream reproduction policy: "
+    "docs/src/contributing/euptf2-collection.md#independent-verification."};
+
+static const ptfkit_test_tolerance CALC_PTF_SZABO2021_MVG_PTF01_K0_MEAN = {
+    2e-14, 2e-13, "unsaturated_hydraulic_conductivity", "centimeter_per_day",
+    "source override: Binary64 upstream reproduction policy: "
+    "docs/src/contributing/euptf2-collection.md#independent-verification."};
+
+static const ptfkit_test_tolerance CALC_PTF_SZABO2021_MVG_PTF01_L_MEAN = {
+    2e-14, 2e-13, "conductivity_shape_parameter", "dimensionless",
+    "source override: Binary64 upstream reproduction policy: "
+    "docs/src/contributing/euptf2-collection.md#independent-verification."};
+
+static const ptfkit_test_tolerance CALC_PTF_SZABO2021_MVG_PTF01_M_MEAN = {
+    2e-14, 2e-13, "van_genuchten_m", "dimensionless",
+    "source override: Binary64 upstream reproduction policy: "
+    "docs/src/contributing/euptf2-collection.md#independent-verification."};
+
+static const ptfkit_test_tolerance CALC_PTF_SZABO2021_MVG_PTF01_N_MEAN = {
+    2e-14, 2e-13, "van_genuchten_n", "dimensionless",
+    "source override: Binary64 upstream reproduction policy: "
+    "docs/src/contributing/euptf2-collection.md#independent-verification."};
+
+static const ptfkit_test_tolerance CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN = {
+    2e-14, 2e-13, "volumetric_water_content", "volume_fraction",
+    "source override: Binary64 upstream reproduction policy: "
+    "docs/src/contributing/euptf2-collection.md#independent-verification."};
+
 static const ptfkit_test_tolerance CAMPBELL_B_DIMENSIONLESS = {0.001, 0.0, "campbell_b",
                                                                "dimensionless", "registry"};
 

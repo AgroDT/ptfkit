@@ -122,7 +122,8 @@ pub(crate) fn render(entries: &[Entry]) -> Result<Option<Files>> {
         )?;
 
         if let Some(weights) = &collection.entry.spec.qrf_weights {
-            let paths = collection.files();
+            let mut paths = collection.files();
+            paths.extend(weights.extra_file.iter().map(String::as_str));
             let cmake_paths = paths
                 .iter()
                 .map(|path| format!("    {path:?}\n"))

@@ -6,9 +6,24 @@
 
 static inline const char *ptfkit_qrf_test_directory(const char *source) {
     if (strcmp(source, "szabo_weynants_weber2021") == 0) {
-        return getenv("PTFKIT_EUPTF2_WEIGHTS_DIR");
+        const char *directory = getenv("PTFKIT_EUPTF2_WEIGHTS_DIR");
+        if (directory != NULL) {
+            return directory;
+        }
     }
-    return NULL;
+
+    const char prefix[] = "PTFKIT_TEST_WEIGHTS_";
+    size_t source_length = strlen(source) + 1;
+    char *variable = (char *)malloc(sizeof(prefix) - 1 + source_length);
+    if (variable == NULL) {
+        return NULL;
+    }
+
+    memcpy(variable, prefix, sizeof(prefix) - 1);
+    memcpy(variable + sizeof(prefix) - 1, source, source_length);
+    const char *directory = getenv(variable);
+    free(variable);
+    return directory;
 }
 
 #endif

@@ -1,0 +1,3 @@
+calc_ptf_beta2026:
+  cases:
+  - {id: constant_leaf, kind: calculated, inputs: {depth: 30}, expected: {mean: 0.75, q50: 0.75}, rationale: A single leaf with response 0.75 predicts 0.75 for both statistics.}

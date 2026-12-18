@@ -8,6 +8,8 @@ use std::collections::BTreeMap;
 pub(crate) struct QrfWeights {
     pub(crate) hf_repo: String,
     pub(crate) revision: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub(crate) extra_file: Vec<String>,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]

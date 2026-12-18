@@ -34,6 +34,7 @@ typedef struct {
 void ptfkit_test_cases_start(int argc, char **argv);
 void ptfkit_test_run(const char *file, const char *function, int (*test)(ptfkit_test_case),
                      void *context);
+int ptfkit_test_function_selected(const char *function);
 int ptfkit_test_case_selected(const char *function, const char *id);
 void ptfkit_test_report(const char *function, const char *id, int passed);
 int ptfkit_test_cases_finish(void);
