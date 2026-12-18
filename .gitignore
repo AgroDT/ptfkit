@@ -16,3 +16,6 @@ targets/ptfkit-native/model_data/
 
 # Staged YAML fixtures for the Rust source package.
 targets/ptfkit-rs/tests/verification/data/
+
+# Temporary codegen outputs
+*.ptfkit-tmp-*

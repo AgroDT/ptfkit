@@ -60,20 +60,12 @@ struct PythonResultClass {
     docstring: PythonDocstring,
 }
 
-pub(crate) fn render_with_definitions(
-    functions: &[CompiledFunction],
+pub(super) fn shared(
+    shared: &crate::targets::Shared<'_>,
     documents: &[crate::specs::DefinitionDocument],
-) -> Result<Vec<GeneratedFile>> {
-    let mut modules: BTreeMap<String, Vec<&CompiledFunction>> = BTreeMap::new();
-    for function in functions {
-        modules
-            .entry(format!("ptfkit.{}", function.entry.slug))
-            .or_default()
-            .push(function);
-    }
-
+) -> Vec<GeneratedFile> {
     let mut generated = Vec::new();
-    for (document, definitions) in crate::targets::shared_enum_groups(functions) {
+    for (&document, definitions) in shared {
         let mut module = Module::new(WRAPPER_HEADER);
         if let Some(entry) = documents.iter().find(|entry| entry.module == document) {
             module.blank_line();
@@ -102,6 +94,19 @@ if TYPE_CHECKING:"#,
             module.into_string(),
         ));
     }
+    generated
+}
+
+pub(super) fn local(functions: &[CompiledFunction]) -> Result<Vec<GeneratedFile>> {
+    let mut generated = Vec::new();
+    let mut modules: BTreeMap<String, Vec<&CompiledFunction>> = BTreeMap::new();
+    for function in functions {
+        modules
+            .entry(format!("ptfkit.{}", function.entry.slug))
+            .or_default()
+            .push(function);
+    }
+
     for (module, functions) in modules {
         let mode = functions[0].entry.spec.generation.public_python;
         if mode == PythonGeneration::Manual {

@@ -18,7 +18,7 @@ use crate::{
 use crate::{
     output::GeneratedFile,
     specs::DefinitionDocument,
-    targets::{group_by_source, record_types, shared_enum_groups},
+    targets::{group_by_source, record_types},
 };
 
 pub(super) mod verification;
@@ -30,19 +30,32 @@ pub(crate) fn render(functions: &[CompiledFunction]) -> Result<Vec<GeneratedFile
     render_with_definitions(functions, &[])
 }
 
+#[cfg(test)]
 pub(crate) fn render_with_definitions(
     functions: &[CompiledFunction],
     documents: &[DefinitionDocument],
 ) -> Result<Vec<GeneratedFile>> {
-    let shared = shared_enum_groups(functions);
-    let sources = group_by_source(functions);
+    let mut files = shared(
+        &super::shared_enum_groups(functions),
+        &group_by_source(functions).into_keys().collect::<Vec<_>>(),
+        documents,
+    );
+    files.extend(local(functions)?);
+    Ok(files)
+}
+
+pub(super) fn shared(
+    shared: &super::Shared<'_>,
+    source_modules: &[&str],
+    documents: &[DefinitionDocument],
+) -> Vec<GeneratedFile> {
     let shared_modules = shared.keys().copied().collect::<Vec<_>>();
-    let source_modules = sources.keys().copied().collect::<Vec<_>>();
+
     let mut generated = vec![GeneratedFile::new(
         "lib.rs".into(),
-        crate_root(&shared_modules, &source_modules),
+        crate_root(&shared_modules, source_modules),
     )];
-    for (document, definitions) in &shared {
+    for (document, definitions) in shared {
         let module_docs = documents
             .iter()
             .find(|entry| entry.module == *document)
@@ -60,7 +73,11 @@ pub(crate) fn render_with_definitions(
             render_tokens(module_docs, quote!(#(#definitions)*)),
         ));
     }
-    generated.extend(sources
+    generated
+}
+
+pub(super) fn local(functions: &[CompiledFunction]) -> Result<Vec<GeneratedFile>> {
+    group_by_source(functions)
         .into_iter()
         .map(|(slug, functions)| {
             let first = functions
@@ -128,8 +145,7 @@ pub(crate) fn render_with_definitions(
                 ),
             ))
         })
-        .collect::<Result<Vec<_>>>()?);
-    Ok(generated)
+        .collect()
 }
 
 fn crate_root(shared_modules: &[&str], source_modules: &[&str]) -> String {
@@ -1249,7 +1265,7 @@ values:
         std::fs::write(target.join("test_support.rs"), helper).unwrap();
         crate::output::commit(
             &root,
-            &[crate::output::Output::new(&crate::output::RUST, files)],
+            vec![crate::output::Output::new(&crate::output::RUST, files)],
         )
         .unwrap();
         snapbox::assert_data_eq!(

@@ -43,7 +43,11 @@ struct Group {
     tolerances: Map<String, Value>,
 }
 
-pub(super) fn resolve(path: &Path, spec: &mut Value) -> Result<Vec<usize>, Error> {
+pub(super) fn resolve(
+    path: &Path,
+    spec: &mut Value,
+    mut dependency: impl FnMut(&Path),
+) -> Result<Vec<usize>, Error> {
     let mut document = None;
     let mut external = Vec::new();
     for (index, function) in spec
@@ -67,7 +71,10 @@ pub(super) fn resolve(path: &Path, spec: &mut Value) -> Result<Vec<usize>, Error
         }
         let groups = match &mut document {
             Some(groups) => groups,
-            None => document.insert(read(path)?),
+            None => {
+                dependency(path);
+                document.insert(read(path)?)
+            }
         };
         let Some(group) = groups.remove(name) else {
             // The schema enforces a nonempty list for code-generating statuses.

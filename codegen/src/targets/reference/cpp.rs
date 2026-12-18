@@ -8,20 +8,40 @@ use crate::{
     model::{CompiledFunction, EnumDefinition, Output, OutputField},
     output::GeneratedFile,
     render::{Writer, markdown},
-    targets::{group_by_source, shared_enum_groups},
+    targets::group_by_source,
 };
 
+#[cfg(test)]
 pub(crate) fn render(functions: &[CompiledFunction]) -> Result<Vec<GeneratedFile>> {
-    let sources = group_by_source(functions);
-    let shared = shared_enum_groups(functions);
+    let metadata = crate::targets::formula_metadata(functions);
+    let mut files = shared(
+        &metadata.iter().collect::<Vec<_>>(),
+        &crate::targets::shared_enum_groups(functions),
+    )?;
+    files.extend(local(functions)?);
+    Ok(files)
+}
+
+pub(in crate::targets) fn local(functions: &[CompiledFunction]) -> Result<Vec<GeneratedFile>> {
+    let mut files = Vec::new();
+    for (slug, functions) in group_by_source(functions) {
+        files.push(module_file(slug, &functions)?);
+    }
+    Ok(files)
+}
+
+pub(in crate::targets) fn shared(
+    sources: &[&crate::targets::Source],
+    shared: &crate::targets::Shared<'_>,
+) -> Result<Vec<GeneratedFile>> {
     let mut files = vec![markdown::markdown_file("index.md", |writer| {
-        render_index(writer, &sources, &shared);
+        render_index(writer, sources, shared);
     })];
     files.push(markdown::markdown_file("modules/ptfkit.md", |writer| {
-        render_umbrella(writer, &sources, &shared);
+        render_umbrella(writer, sources, shared);
     }));
 
-    for (module, definitions) in &shared {
+    for (module, definitions) in shared {
         files.push(markdown::markdown_file(
             format!("modules/{module}.md"),
             |writer| {
@@ -43,14 +63,16 @@ pub(crate) fn render(functions: &[CompiledFunction]) -> Result<Vec<GeneratedFile
         ));
     }
 
-    let mut index_entries = Vec::new();
-    for (slug, functions) in sources {
-        files.push(module_file(slug, &functions)?);
-        for function in functions {
-            index_entries.push((slug, function));
-        }
-    }
-    index_entries.sort_by_key(|(_, function)| natural_sort_key(&function.core.name));
+    let mut index_entries = sources
+        .iter()
+        .flat_map(|source| {
+            source
+                .formulas
+                .iter()
+                .map(move |(name, summary)| (&source.slug, name, summary))
+        })
+        .collect::<Vec<_>>();
+    index_entries.sort_by_key(|(_, name, _)| natural_sort_key(name));
     files.push(markdown::markdown_file("functions.md", |writer| {
         render_functions_index(writer, &index_entries);
     }));
@@ -68,7 +90,7 @@ fn module_file(slug: &str, functions: &[&CompiledFunction]) -> Result<GeneratedF
 
 fn render_index(
     writer: &mut Writer,
-    sources: &std::collections::BTreeMap<&str, Vec<&CompiledFunction>>,
+    sources: &[&crate::targets::Source],
     shared: &std::collections::BTreeMap<&str, Vec<&EnumDefinition>>,
 ) {
     markdown::generated_frontmatter(writer, |writer| {
@@ -83,16 +105,11 @@ fn render_index(
         writer.blank_line();
     }
     writer.write("## Source modules\n\n");
-    for (slug, functions) in sources {
+    for source in sources {
+        let slug = &source.slug;
         writer.line(format_args!(
             "- [`ptfkit.{slug}`](modules/{slug}.md) — {}",
-            escape_text(
-                docs::for_source(
-                    &functions[0].entry.spec.source,
-                    &functions[0].entry.spec.scope
-                )
-                .summary,
-            )
+            escape_text(&source.summary,)
         ));
     }
     writer.blank_line();
@@ -101,7 +118,7 @@ fn render_index(
 
 fn render_umbrella(
     writer: &mut Writer,
-    sources: &std::collections::BTreeMap<&str, Vec<&CompiledFunction>>,
+    sources: &[&crate::targets::Source],
     shared: &std::collections::BTreeMap<&str, Vec<&EnumDefinition>>,
 ) {
     markdown::generated_frontmatter(writer, |writer| {
@@ -118,16 +135,11 @@ fn render_umbrella(
     for module in shared.keys() {
         writer.line(format_args!("- [`ptfkit.{module}`]({module}.md)"));
     }
-    for (slug, functions) in sources {
+    for source in sources {
+        let slug = &source.slug;
         writer.line(format_args!(
             "- [`ptfkit.{slug}`]({slug}.md) — {}",
-            escape_text(
-                docs::for_source(
-                    &functions[0].entry.spec.source,
-                    &functions[0].entry.spec.scope
-                )
-                .summary,
-            )
+            escape_text(&source.summary,)
         ));
     }
 }
@@ -324,17 +336,17 @@ fn render_function_documentation(writer: &mut Writer, function: &CompiledFunctio
     Ok(())
 }
 
-fn render_functions_index(writer: &mut Writer, functions: &[(&str, &CompiledFunction)]) {
+fn render_functions_index(writer: &mut Writer, functions: &[(&String, &String, &String)]) {
     markdown::generated_frontmatter(writer, |writer| {
         writer.line("title: C++ function index");
     });
     writer.write("# C++ function index\n\n| Function | Summary | Module |\n| --- | --- | --- |\n");
-    for (slug, function) in functions {
-        let qualified = format!("ptfkit::{slug}::{}", function.core.name);
+    for (slug, name, summary) in functions {
+        let qualified = format!("ptfkit::{slug}::{}", name);
         writer.line(format_args!(
             "| [`{qualified}`](modules/{slug}.md#{}) | {} | [`ptfkit.{slug}`](modules/{slug}.md) |",
-            function_anchor(&function.core.name),
-            escape_table(docs::for_function(spec(function)).summary),
+            function_anchor(name),
+            escape_table(summary),
         ));
     }
 }

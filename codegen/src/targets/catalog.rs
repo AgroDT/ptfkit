@@ -11,10 +11,19 @@ pub(super) struct Output {
     pub(super) definitions: Vec<GeneratedFile>,
 }
 
+#[cfg(test)]
 pub(super) fn render(entries: &[Entry], definitions: &[DefinitionDocument]) -> Output {
-    let mut files = vec![markdown::markdown_file("index.md", |writer| {
-        IndexPage { entries }.render(writer);
-    })];
+    let metadata = entries
+        .iter()
+        .map(|e| super::Source::new(e, &[]))
+        .collect::<Vec<_>>();
+    let mut result = shared(&metadata, definitions);
+    result.sources.extend(local(entries));
+    result
+}
+
+pub(super) fn local(entries: &[Entry]) -> Vec<GeneratedFile> {
+    let mut files = Vec::new();
     for entry in entries {
         files.push(markdown::markdown_file(
             format!("{}.md", entry.slug),
@@ -23,6 +32,13 @@ pub(super) fn render(entries: &[Entry], definitions: &[DefinitionDocument]) -> O
             },
         ));
     }
+    files
+}
+
+pub(super) fn shared(entries: &[super::Source], definitions: &[DefinitionDocument]) -> Output {
+    let files = vec![markdown::markdown_file("index.md", |writer| {
+        IndexPage { entries }.render(writer);
+    })];
     let mut definition_files = vec![markdown::markdown_file("index.md", |writer| {
         markdown::generated_frontmatter(writer, |writer| writer.line("title: Shared definitions"));
         writer.write(
@@ -58,7 +74,7 @@ pub(super) fn render(entries: &[Entry], definitions: &[DefinitionDocument]) -> O
 }
 
 struct IndexPage<'a> {
-    entries: &'a [Entry],
+    entries: &'a [super::Source],
 }
 
 impl Render for IndexPage<'_> {
@@ -73,14 +89,13 @@ Each page describes the source, scope, inputs, outputs, status, and limitations 
 | --- | --- | ---: |\n",
         );
         for entry in self.entries {
-            let source = docs::for_source(&entry.spec.source, &entry.spec.scope);
-            let territory = source.territory.unwrap_or("\u{2014}");
+            let territory = entry.territory.as_deref().unwrap_or("\u{2014}");
             writer.line(format_args!(
                 "| [{}](./{}.md) | {} | {} |",
-                escape_table(source.summary),
+                escape_table(&entry.summary),
                 entry.slug,
                 escape_table(territory),
-                entry.spec.functions.len(),
+                entry.names.len(),
             ));
         }
     }

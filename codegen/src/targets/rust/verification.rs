@@ -8,37 +8,35 @@ use crate::{
     targets::Tolerances,
 };
 
+#[cfg(test)]
 pub(in crate::targets) fn render(
     functions: &[CompiledFunction],
     tolerances: &Tolerances,
 ) -> Vec<GeneratedFile> {
-    let mut suites = BTreeMap::<_, Vec<_>>::new();
+    let mut files = local(functions, tolerances);
+    files.push(registry(&crate::targets::formula_metadata(functions)));
+    files
+}
+
+pub(in crate::targets) fn local(
+    functions: &[CompiledFunction],
+    tolerances: &Tolerances,
+) -> Vec<GeneratedFile> {
     let mut modules = BTreeMap::<_, Vec<_>>::new();
     for function in functions {
         let spec = &function.entry.spec.functions[function.function_index];
-        let Some(file) = spec.verification_cases_file.as_deref() else {
+        let Some(_) = spec.verification_cases_file.as_deref() else {
             continue;
         };
         let slug = &function.entry.slug;
-        let module = format_ident!("{slug}");
-        let callback = format_ident!("{}", spec.name);
-        let options = crate::qrf::enabled(spec).then(|| quote!(, with_weights));
-        suites.entry(file).or_default().push(quote! {
-            function!(#module::#callback #options)
-        });
         modules
             .entry(slug)
             .or_default()
             .push(render_function(function, tolerances));
     }
 
-    let mut registry = format!(
-        "{}\nuse crate::suite::{{Suite, function}};\n\n",
-        super::HEADER
-    );
     let mut files = Vec::new();
     for (slug, callbacks) in modules {
-        registry.push_str(&format!("mod {slug};\n"));
         files.push(GeneratedFile::new(
             format!("verification/generated/{slug}.rs").into(),
             format!(
@@ -49,6 +47,31 @@ pub(in crate::targets) fn render(
         ));
     }
 
+    files
+}
+
+pub(in crate::targets) fn registry(sources: &[crate::targets::Source]) -> GeneratedFile {
+    let mut registry = format!(
+        "{}\nuse crate::suite::{{Suite, function}};\n\n",
+        super::HEADER
+    );
+    let mut suites = BTreeMap::<_, Vec<_>>::new();
+    for source in sources {
+        if source.callbacks.is_empty() {
+            continue;
+        }
+        let slug = &source.slug;
+        registry.push_str(&format!("mod {slug};\n"));
+        let module = format_ident!("{slug}");
+        for (file, name, weights) in &source.callbacks {
+            let callback = format_ident!("{name}");
+            let options = weights.then(|| quote!(, with_weights));
+            suites
+                .entry(file)
+                .or_default()
+                .push(quote! {function!(#module::#callback #options)});
+        }
+    }
     let suites = suites.into_iter().map(|(file, functions)| {
         quote! {
             Suite {
@@ -61,11 +84,7 @@ pub(in crate::targets) fn render(
         pub(super) const SUITES: &[Suite] = &[#(#suites),*];
     };
     registry.push_str(&format!("\n{declaration}\n"));
-    files.push(GeneratedFile::new(
-        "verification/generated/mod.rs".into(),
-        registry,
-    ));
-    files
+    GeneratedFile::new("verification/generated/mod.rs".into(), registry)
 }
 
 fn render_function(function: &CompiledFunction, tolerances: &Tolerances) -> String {
