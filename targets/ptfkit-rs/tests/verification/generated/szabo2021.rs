@@ -4,20 +4,19 @@ use crate::{Case, tolerances as tol};
 
 pub(super) fn calc_ptf_szabo2021_awc_2_ptf01(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
             case.input("depth_m")?,
         );
         let result = model
-            .prepare_awc2(ptfkit::szabo_weynants_weber2021::Awc2::Ptf01, &soil)
+            .prepare_awc2(ptfkit::szabo2021::Awc2::Ptf01, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -59,13 +58,12 @@ pub(super) fn calc_ptf_szabo2021_awc_2_ptf01(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_awc_2_ptf02(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -73,7 +71,7 @@ pub(super) fn calc_ptf_szabo2021_awc_2_ptf02(group: &mut crate::runner::Group) {
         )
         .with_oc(case.input("oc")?);
         let result = model
-            .prepare_awc2(ptfkit::szabo_weynants_weber2021::Awc2::Ptf02, &soil)
+            .prepare_awc2(ptfkit::szabo2021::Awc2::Ptf02, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -115,13 +113,12 @@ pub(super) fn calc_ptf_szabo2021_awc_2_ptf02(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_awc_2_ptf03(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -129,7 +126,7 @@ pub(super) fn calc_ptf_szabo2021_awc_2_ptf03(group: &mut crate::runner::Group) {
         )
         .with_bd(case.input("bd")?);
         let result = model
-            .prepare_awc2(ptfkit::szabo_weynants_weber2021::Awc2::Ptf03, &soil)
+            .prepare_awc2(ptfkit::szabo2021::Awc2::Ptf03, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -171,20 +168,19 @@ pub(super) fn calc_ptf_szabo2021_awc_2_ptf03(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_awc_ptf01(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
             case.input("depth_m")?,
         );
         let result = model
-            .prepare_awc(ptfkit::szabo_weynants_weber2021::Awc::Ptf01, &soil)
+            .prepare_awc(ptfkit::szabo2021::Awc::Ptf01, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -226,13 +222,12 @@ pub(super) fn calc_ptf_szabo2021_awc_ptf01(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_awc_ptf03(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -240,7 +235,7 @@ pub(super) fn calc_ptf_szabo2021_awc_ptf03(group: &mut crate::runner::Group) {
         )
         .with_bd(case.input("bd")?);
         let result = model
-            .prepare_awc(ptfkit::szabo_weynants_weber2021::Awc::Ptf03, &soil)
+            .prepare_awc(ptfkit::szabo2021::Awc::Ptf03, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -282,20 +277,19 @@ pub(super) fn calc_ptf_szabo2021_awc_ptf03(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_2_ptf01(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
             case.input("depth_m")?,
         );
         let result = model
-            .prepare_fc2(ptfkit::szabo_weynants_weber2021::Fc2::Ptf01, &soil)
+            .prepare_fc2(ptfkit::szabo2021::Fc2::Ptf01, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -337,13 +331,12 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf01(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_2_ptf02(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -351,7 +344,7 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf02(group: &mut crate::runner::Group) {
         )
         .with_oc(case.input("oc")?);
         let result = model
-            .prepare_fc2(ptfkit::szabo_weynants_weber2021::Fc2::Ptf02, &soil)
+            .prepare_fc2(ptfkit::szabo2021::Fc2::Ptf02, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -393,13 +386,12 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf02(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_2_ptf03(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -407,7 +399,7 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf03(group: &mut crate::runner::Group) {
         )
         .with_bd(case.input("bd")?);
         let result = model
-            .prepare_fc2(ptfkit::szabo_weynants_weber2021::Fc2::Ptf03, &soil)
+            .prepare_fc2(ptfkit::szabo2021::Fc2::Ptf03, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -449,13 +441,12 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf03(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_2_ptf04(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -463,7 +454,7 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf04(group: &mut crate::runner::Group) {
         )
         .with_caco3(case.input("caco3")?);
         let result = model
-            .prepare_fc2(ptfkit::szabo_weynants_weber2021::Fc2::Ptf04, &soil)
+            .prepare_fc2(ptfkit::szabo2021::Fc2::Ptf04, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -505,13 +496,12 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf04(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_2_ptf05(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -519,7 +509,7 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf05(group: &mut crate::runner::Group) {
         )
         .with_ph_h2o(case.input("ph_h2o")?);
         let result = model
-            .prepare_fc2(ptfkit::szabo_weynants_weber2021::Fc2::Ptf05, &soil)
+            .prepare_fc2(ptfkit::szabo2021::Fc2::Ptf05, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -561,13 +551,12 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf05(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_2_ptf06(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -575,7 +564,7 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf06(group: &mut crate::runner::Group) {
         )
         .with_cec(case.input("cec")?);
         let result = model
-            .prepare_fc2(ptfkit::szabo_weynants_weber2021::Fc2::Ptf06, &soil)
+            .prepare_fc2(ptfkit::szabo2021::Fc2::Ptf06, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -617,13 +606,12 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf06(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_2_ptf07(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -632,7 +620,7 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf07(group: &mut crate::runner::Group) {
         .with_oc(case.input("oc")?)
         .with_bd(case.input("bd")?);
         let result = model
-            .prepare_fc2(ptfkit::szabo_weynants_weber2021::Fc2::Ptf07, &soil)
+            .prepare_fc2(ptfkit::szabo2021::Fc2::Ptf07, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -674,13 +662,12 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf07(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_2_ptf08(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -689,7 +676,7 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf08(group: &mut crate::runner::Group) {
         .with_oc(case.input("oc")?)
         .with_caco3(case.input("caco3")?);
         let result = model
-            .prepare_fc2(ptfkit::szabo_weynants_weber2021::Fc2::Ptf08, &soil)
+            .prepare_fc2(ptfkit::szabo2021::Fc2::Ptf08, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -731,13 +718,12 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf08(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_2_ptf09(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -746,7 +732,7 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf09(group: &mut crate::runner::Group) {
         .with_oc(case.input("oc")?)
         .with_ph_h2o(case.input("ph_h2o")?);
         let result = model
-            .prepare_fc2(ptfkit::szabo_weynants_weber2021::Fc2::Ptf09, &soil)
+            .prepare_fc2(ptfkit::szabo2021::Fc2::Ptf09, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -788,13 +774,12 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf09(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_2_ptf11(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -803,7 +788,7 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf11(group: &mut crate::runner::Group) {
         .with_bd(case.input("bd")?)
         .with_caco3(case.input("caco3")?);
         let result = model
-            .prepare_fc2(ptfkit::szabo_weynants_weber2021::Fc2::Ptf11, &soil)
+            .prepare_fc2(ptfkit::szabo2021::Fc2::Ptf11, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -845,13 +830,12 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf11(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_2_ptf12(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -860,7 +844,7 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf12(group: &mut crate::runner::Group) {
         .with_bd(case.input("bd")?)
         .with_ph_h2o(case.input("ph_h2o")?);
         let result = model
-            .prepare_fc2(ptfkit::szabo_weynants_weber2021::Fc2::Ptf12, &soil)
+            .prepare_fc2(ptfkit::szabo2021::Fc2::Ptf12, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -902,13 +886,12 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf12(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_2_ptf13(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -917,7 +900,7 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf13(group: &mut crate::runner::Group) {
         .with_bd(case.input("bd")?)
         .with_cec(case.input("cec")?);
         let result = model
-            .prepare_fc2(ptfkit::szabo_weynants_weber2021::Fc2::Ptf13, &soil)
+            .prepare_fc2(ptfkit::szabo2021::Fc2::Ptf13, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -959,13 +942,12 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf13(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_2_ptf18(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -975,7 +957,7 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf18(group: &mut crate::runner::Group) {
         .with_bd(case.input("bd")?)
         .with_ph_h2o(case.input("ph_h2o")?);
         let result = model
-            .prepare_fc2(ptfkit::szabo_weynants_weber2021::Fc2::Ptf18, &soil)
+            .prepare_fc2(ptfkit::szabo2021::Fc2::Ptf18, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -1017,20 +999,19 @@ pub(super) fn calc_ptf_szabo2021_fc_2_ptf18(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_ptf01(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
             case.input("depth_m")?,
         );
         let result = model
-            .prepare_fc(ptfkit::szabo_weynants_weber2021::Fc::Ptf01, &soil)
+            .prepare_fc(ptfkit::szabo2021::Fc::Ptf01, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -1072,13 +1053,12 @@ pub(super) fn calc_ptf_szabo2021_fc_ptf01(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_ptf02(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -1086,7 +1066,7 @@ pub(super) fn calc_ptf_szabo2021_fc_ptf02(group: &mut crate::runner::Group) {
         )
         .with_oc(case.input("oc")?);
         let result = model
-            .prepare_fc(ptfkit::szabo_weynants_weber2021::Fc::Ptf02, &soil)
+            .prepare_fc(ptfkit::szabo2021::Fc::Ptf02, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -1128,13 +1108,12 @@ pub(super) fn calc_ptf_szabo2021_fc_ptf02(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_ptf03(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -1142,7 +1121,7 @@ pub(super) fn calc_ptf_szabo2021_fc_ptf03(group: &mut crate::runner::Group) {
         )
         .with_bd(case.input("bd")?);
         let result = model
-            .prepare_fc(ptfkit::szabo_weynants_weber2021::Fc::Ptf03, &soil)
+            .prepare_fc(ptfkit::szabo2021::Fc::Ptf03, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -1184,13 +1163,12 @@ pub(super) fn calc_ptf_szabo2021_fc_ptf03(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_ptf04(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -1198,7 +1176,7 @@ pub(super) fn calc_ptf_szabo2021_fc_ptf04(group: &mut crate::runner::Group) {
         )
         .with_caco3(case.input("caco3")?);
         let result = model
-            .prepare_fc(ptfkit::szabo_weynants_weber2021::Fc::Ptf04, &soil)
+            .prepare_fc(ptfkit::szabo2021::Fc::Ptf04, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -1240,13 +1218,12 @@ pub(super) fn calc_ptf_szabo2021_fc_ptf04(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_ptf06(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -1254,7 +1231,7 @@ pub(super) fn calc_ptf_szabo2021_fc_ptf06(group: &mut crate::runner::Group) {
         )
         .with_cec(case.input("cec")?);
         let result = model
-            .prepare_fc(ptfkit::szabo_weynants_weber2021::Fc::Ptf06, &soil)
+            .prepare_fc(ptfkit::szabo2021::Fc::Ptf06, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -1296,13 +1273,12 @@ pub(super) fn calc_ptf_szabo2021_fc_ptf06(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_ptf07(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -1311,7 +1287,7 @@ pub(super) fn calc_ptf_szabo2021_fc_ptf07(group: &mut crate::runner::Group) {
         .with_oc(case.input("oc")?)
         .with_bd(case.input("bd")?);
         let result = model
-            .prepare_fc(ptfkit::szabo_weynants_weber2021::Fc::Ptf07, &soil)
+            .prepare_fc(ptfkit::szabo2021::Fc::Ptf07, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -1353,13 +1329,12 @@ pub(super) fn calc_ptf_szabo2021_fc_ptf07(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_ptf08(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -1368,7 +1343,7 @@ pub(super) fn calc_ptf_szabo2021_fc_ptf08(group: &mut crate::runner::Group) {
         .with_oc(case.input("oc")?)
         .with_caco3(case.input("caco3")?);
         let result = model
-            .prepare_fc(ptfkit::szabo_weynants_weber2021::Fc::Ptf08, &soil)
+            .prepare_fc(ptfkit::szabo2021::Fc::Ptf08, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -1410,13 +1385,12 @@ pub(super) fn calc_ptf_szabo2021_fc_ptf08(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_ptf09(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -1425,7 +1399,7 @@ pub(super) fn calc_ptf_szabo2021_fc_ptf09(group: &mut crate::runner::Group) {
         .with_oc(case.input("oc")?)
         .with_ph_h2o(case.input("ph_h2o")?);
         let result = model
-            .prepare_fc(ptfkit::szabo_weynants_weber2021::Fc::Ptf09, &soil)
+            .prepare_fc(ptfkit::szabo2021::Fc::Ptf09, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -1467,13 +1441,12 @@ pub(super) fn calc_ptf_szabo2021_fc_ptf09(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_ptf11(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -1482,7 +1455,7 @@ pub(super) fn calc_ptf_szabo2021_fc_ptf11(group: &mut crate::runner::Group) {
         .with_bd(case.input("bd")?)
         .with_caco3(case.input("caco3")?);
         let result = model
-            .prepare_fc(ptfkit::szabo_weynants_weber2021::Fc::Ptf11, &soil)
+            .prepare_fc(ptfkit::szabo2021::Fc::Ptf11, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -1524,13 +1497,12 @@ pub(super) fn calc_ptf_szabo2021_fc_ptf11(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_fc_ptf14(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -1539,7 +1511,7 @@ pub(super) fn calc_ptf_szabo2021_fc_ptf14(group: &mut crate::runner::Group) {
         .with_caco3(case.input("caco3")?)
         .with_ph_h2o(case.input("ph_h2o")?);
         let result = model
-            .prepare_fc(ptfkit::szabo_weynants_weber2021::Fc::Ptf14, &soil)
+            .prepare_fc(ptfkit::szabo2021::Fc::Ptf14, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -1581,20 +1553,19 @@ pub(super) fn calc_ptf_szabo2021_fc_ptf14(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_ks_ptf01(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
             case.input("depth_m")?,
         );
         let result = model
-            .prepare_ks(ptfkit::szabo_weynants_weber2021::Ks::Ptf01, &soil)
+            .prepare_ks(ptfkit::szabo2021::Ks::Ptf01, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -1636,13 +1607,12 @@ pub(super) fn calc_ptf_szabo2021_ks_ptf01(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_ks_ptf02(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -1650,7 +1620,7 @@ pub(super) fn calc_ptf_szabo2021_ks_ptf02(group: &mut crate::runner::Group) {
         )
         .with_oc(case.input("oc")?);
         let result = model
-            .prepare_ks(ptfkit::szabo_weynants_weber2021::Ks::Ptf02, &soil)
+            .prepare_ks(ptfkit::szabo2021::Ks::Ptf02, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -1692,13 +1662,12 @@ pub(super) fn calc_ptf_szabo2021_ks_ptf02(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_ks_ptf05(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -1706,7 +1675,7 @@ pub(super) fn calc_ptf_szabo2021_ks_ptf05(group: &mut crate::runner::Group) {
         )
         .with_ph_h2o(case.input("ph_h2o")?);
         let result = model
-            .prepare_ks(ptfkit::szabo_weynants_weber2021::Ks::Ptf05, &soil)
+            .prepare_ks(ptfkit::szabo2021::Ks::Ptf05, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -1748,20 +1717,19 @@ pub(super) fn calc_ptf_szabo2021_ks_ptf05(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_mvg_ptf01(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
             case.input("depth_m")?,
         );
         let result = model
-            .prepare_mvg(ptfkit::szabo_weynants_weber2021::Mvg::Ptf01, &soil)
+            .prepare_mvg(ptfkit::szabo2021::Mvg::Ptf01, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -1958,13 +1926,12 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf01(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_mvg_ptf02(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -1972,7 +1939,7 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf02(group: &mut crate::runner::Group) {
         )
         .with_oc(case.input("oc")?);
         let result = model
-            .prepare_mvg(ptfkit::szabo_weynants_weber2021::Mvg::Ptf02, &soil)
+            .prepare_mvg(ptfkit::szabo2021::Mvg::Ptf02, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -2169,13 +2136,12 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf02(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_mvg_ptf04(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -2183,7 +2149,7 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf04(group: &mut crate::runner::Group) {
         )
         .with_caco3(case.input("caco3")?);
         let result = model
-            .prepare_mvg(ptfkit::szabo_weynants_weber2021::Mvg::Ptf04, &soil)
+            .prepare_mvg(ptfkit::szabo2021::Mvg::Ptf04, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -2380,13 +2346,12 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf04(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_mvg_ptf05(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -2394,7 +2359,7 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf05(group: &mut crate::runner::Group) {
         )
         .with_ph_h2o(case.input("ph_h2o")?);
         let result = model
-            .prepare_mvg(ptfkit::szabo_weynants_weber2021::Mvg::Ptf05, &soil)
+            .prepare_mvg(ptfkit::szabo2021::Mvg::Ptf05, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -2591,13 +2556,12 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf05(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_mvg_ptf06(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -2605,7 +2569,7 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf06(group: &mut crate::runner::Group) {
         )
         .with_cec(case.input("cec")?);
         let result = model
-            .prepare_mvg(ptfkit::szabo_weynants_weber2021::Mvg::Ptf06, &soil)
+            .prepare_mvg(ptfkit::szabo2021::Mvg::Ptf06, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -2802,13 +2766,12 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf06(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_mvg_ptf12(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -2817,7 +2780,7 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf12(group: &mut crate::runner::Group) {
         .with_bd(case.input("bd")?)
         .with_ph_h2o(case.input("ph_h2o")?);
         let result = model
-            .prepare_mvg(ptfkit::szabo_weynants_weber2021::Mvg::Ptf12, &soil)
+            .prepare_mvg(ptfkit::szabo2021::Mvg::Ptf12, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -3014,13 +2977,12 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf12(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_mvg_ptf13(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -3029,7 +2991,7 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf13(group: &mut crate::runner::Group) {
         .with_bd(case.input("bd")?)
         .with_cec(case.input("cec")?);
         let result = model
-            .prepare_mvg(ptfkit::szabo_weynants_weber2021::Mvg::Ptf13, &soil)
+            .prepare_mvg(ptfkit::szabo2021::Mvg::Ptf13, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -3226,13 +3188,12 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf13(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_mvg_ptf20(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -3242,7 +3203,7 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf20(group: &mut crate::runner::Group) {
         .with_caco3(case.input("caco3")?)
         .with_ph_h2o(case.input("ph_h2o")?);
         let result = model
-            .prepare_mvg(ptfkit::szabo_weynants_weber2021::Mvg::Ptf20, &soil)
+            .prepare_mvg(ptfkit::szabo2021::Mvg::Ptf20, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -3439,13 +3400,12 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf20(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_mvg_ptf21(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -3455,7 +3415,7 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf21(group: &mut crate::runner::Group) {
         .with_caco3(case.input("caco3")?)
         .with_cec(case.input("cec")?);
         let result = model
-            .prepare_mvg(ptfkit::szabo_weynants_weber2021::Mvg::Ptf21, &soil)
+            .prepare_mvg(ptfkit::szabo2021::Mvg::Ptf21, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -3652,13 +3612,12 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf21(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_mvg_ptf23(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -3668,7 +3627,7 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf23(group: &mut crate::runner::Group) {
         .with_caco3(case.input("caco3")?)
         .with_ph_h2o(case.input("ph_h2o")?);
         let result = model
-            .prepare_mvg(ptfkit::szabo_weynants_weber2021::Mvg::Ptf23, &soil)
+            .prepare_mvg(ptfkit::szabo2021::Mvg::Ptf23, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -3865,13 +3824,12 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf23(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_mvg_ptf27(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -3882,7 +3840,7 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf27(group: &mut crate::runner::Group) {
         .with_caco3(case.input("caco3")?)
         .with_ph_h2o(case.input("ph_h2o")?);
         let result = model
-            .prepare_mvg(ptfkit::szabo_weynants_weber2021::Mvg::Ptf27, &soil)
+            .prepare_mvg(ptfkit::szabo2021::Mvg::Ptf27, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -4079,13 +4037,12 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf27(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_mvg_ptf28(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -4096,7 +4053,7 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf28(group: &mut crate::runner::Group) {
         .with_caco3(case.input("caco3")?)
         .with_cec(case.input("cec")?);
         let result = model
-            .prepare_mvg(ptfkit::szabo_weynants_weber2021::Mvg::Ptf28, &soil)
+            .prepare_mvg(ptfkit::szabo2021::Mvg::Ptf28, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -4293,13 +4250,12 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf28(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_mvg_ptf29(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -4310,7 +4266,7 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf29(group: &mut crate::runner::Group) {
         .with_ph_h2o(case.input("ph_h2o")?)
         .with_cec(case.input("cec")?);
         let result = model
-            .prepare_mvg(ptfkit::szabo_weynants_weber2021::Mvg::Ptf29, &soil)
+            .prepare_mvg(ptfkit::szabo2021::Mvg::Ptf29, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -4507,20 +4463,19 @@ pub(super) fn calc_ptf_szabo2021_mvg_ptf29(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_ths_ptf01(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
             case.input("depth_m")?,
         );
         let result = model
-            .prepare_ths(ptfkit::szabo_weynants_weber2021::Ths::Ptf01, &soil)
+            .prepare_ths(ptfkit::szabo2021::Ths::Ptf01, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -4562,13 +4517,12 @@ pub(super) fn calc_ptf_szabo2021_ths_ptf01(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_ths_ptf02(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -4576,7 +4530,7 @@ pub(super) fn calc_ptf_szabo2021_ths_ptf02(group: &mut crate::runner::Group) {
         )
         .with_oc(case.input("oc")?);
         let result = model
-            .prepare_ths(ptfkit::szabo_weynants_weber2021::Ths::Ptf02, &soil)
+            .prepare_ths(ptfkit::szabo2021::Ths::Ptf02, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -4618,13 +4572,12 @@ pub(super) fn calc_ptf_szabo2021_ths_ptf02(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_ths_ptf03(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -4632,7 +4585,7 @@ pub(super) fn calc_ptf_szabo2021_ths_ptf03(group: &mut crate::runner::Group) {
         )
         .with_bd(case.input("bd")?);
         let result = model
-            .prepare_ths(ptfkit::szabo_weynants_weber2021::Ths::Ptf03, &soil)
+            .prepare_ths(ptfkit::szabo2021::Ths::Ptf03, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -4674,13 +4627,12 @@ pub(super) fn calc_ptf_szabo2021_ths_ptf03(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_ths_ptf04(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -4688,7 +4640,7 @@ pub(super) fn calc_ptf_szabo2021_ths_ptf04(group: &mut crate::runner::Group) {
         )
         .with_caco3(case.input("caco3")?);
         let result = model
-            .prepare_ths(ptfkit::szabo_weynants_weber2021::Ths::Ptf04, &soil)
+            .prepare_ths(ptfkit::szabo2021::Ths::Ptf04, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -4730,13 +4682,12 @@ pub(super) fn calc_ptf_szabo2021_ths_ptf04(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_ths_ptf05(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -4744,7 +4695,7 @@ pub(super) fn calc_ptf_szabo2021_ths_ptf05(group: &mut crate::runner::Group) {
         )
         .with_ph_h2o(case.input("ph_h2o")?);
         let result = model
-            .prepare_ths(ptfkit::szabo_weynants_weber2021::Ths::Ptf05, &soil)
+            .prepare_ths(ptfkit::szabo2021::Ths::Ptf05, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -4786,20 +4737,19 @@ pub(super) fn calc_ptf_szabo2021_ths_ptf05(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_vg_ptf01(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
             case.input("depth_m")?,
         );
         let result = model
-            .prepare_vg(ptfkit::szabo_weynants_weber2021::Vg::Ptf01, &soil)
+            .prepare_vg(ptfkit::szabo2021::Vg::Ptf01, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -4936,13 +4886,12 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf01(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_vg_ptf02(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -4950,7 +4899,7 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf02(group: &mut crate::runner::Group) {
         )
         .with_oc(case.input("oc")?);
         let result = model
-            .prepare_vg(ptfkit::szabo_weynants_weber2021::Vg::Ptf02, &soil)
+            .prepare_vg(ptfkit::szabo2021::Vg::Ptf02, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -5087,13 +5036,12 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf02(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_vg_ptf03(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -5101,7 +5049,7 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf03(group: &mut crate::runner::Group) {
         )
         .with_bd(case.input("bd")?);
         let result = model
-            .prepare_vg(ptfkit::szabo_weynants_weber2021::Vg::Ptf03, &soil)
+            .prepare_vg(ptfkit::szabo2021::Vg::Ptf03, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -5238,13 +5186,12 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf03(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_vg_ptf04(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -5252,7 +5199,7 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf04(group: &mut crate::runner::Group) {
         )
         .with_caco3(case.input("caco3")?);
         let result = model
-            .prepare_vg(ptfkit::szabo_weynants_weber2021::Vg::Ptf04, &soil)
+            .prepare_vg(ptfkit::szabo2021::Vg::Ptf04, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -5389,13 +5336,12 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf04(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_vg_ptf05(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -5403,7 +5349,7 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf05(group: &mut crate::runner::Group) {
         )
         .with_ph_h2o(case.input("ph_h2o")?);
         let result = model
-            .prepare_vg(ptfkit::szabo_weynants_weber2021::Vg::Ptf05, &soil)
+            .prepare_vg(ptfkit::szabo2021::Vg::Ptf05, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -5540,13 +5486,12 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf05(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_vg_ptf06(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -5554,7 +5499,7 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf06(group: &mut crate::runner::Group) {
         )
         .with_cec(case.input("cec")?);
         let result = model
-            .prepare_vg(ptfkit::szabo_weynants_weber2021::Vg::Ptf06, &soil)
+            .prepare_vg(ptfkit::szabo2021::Vg::Ptf06, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -5691,13 +5636,12 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf06(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_vg_ptf07(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -5706,7 +5650,7 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf07(group: &mut crate::runner::Group) {
         .with_oc(case.input("oc")?)
         .with_bd(case.input("bd")?);
         let result = model
-            .prepare_vg(ptfkit::szabo_weynants_weber2021::Vg::Ptf07, &soil)
+            .prepare_vg(ptfkit::szabo2021::Vg::Ptf07, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -5843,13 +5787,12 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf07(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_vg_ptf08(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -5858,7 +5801,7 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf08(group: &mut crate::runner::Group) {
         .with_oc(case.input("oc")?)
         .with_caco3(case.input("caco3")?);
         let result = model
-            .prepare_vg(ptfkit::szabo_weynants_weber2021::Vg::Ptf08, &soil)
+            .prepare_vg(ptfkit::szabo2021::Vg::Ptf08, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -5995,13 +5938,12 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf08(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_vg_ptf09(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -6010,7 +5952,7 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf09(group: &mut crate::runner::Group) {
         .with_oc(case.input("oc")?)
         .with_ph_h2o(case.input("ph_h2o")?);
         let result = model
-            .prepare_vg(ptfkit::szabo_weynants_weber2021::Vg::Ptf09, &soil)
+            .prepare_vg(ptfkit::szabo2021::Vg::Ptf09, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -6147,13 +6089,12 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf09(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_vg_ptf10(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -6162,7 +6103,7 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf10(group: &mut crate::runner::Group) {
         .with_oc(case.input("oc")?)
         .with_cec(case.input("cec")?);
         let result = model
-            .prepare_vg(ptfkit::szabo_weynants_weber2021::Vg::Ptf10, &soil)
+            .prepare_vg(ptfkit::szabo2021::Vg::Ptf10, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -6299,13 +6240,12 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf10(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_vg_ptf11(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -6314,7 +6254,7 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf11(group: &mut crate::runner::Group) {
         .with_bd(case.input("bd")?)
         .with_caco3(case.input("caco3")?);
         let result = model
-            .prepare_vg(ptfkit::szabo_weynants_weber2021::Vg::Ptf11, &soil)
+            .prepare_vg(ptfkit::szabo2021::Vg::Ptf11, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -6451,13 +6391,12 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf11(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_vg_ptf12(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -6466,7 +6405,7 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf12(group: &mut crate::runner::Group) {
         .with_bd(case.input("bd")?)
         .with_ph_h2o(case.input("ph_h2o")?);
         let result = model
-            .prepare_vg(ptfkit::szabo_weynants_weber2021::Vg::Ptf12, &soil)
+            .prepare_vg(ptfkit::szabo2021::Vg::Ptf12, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -6603,13 +6542,12 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf12(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_vg_ptf13(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -6618,7 +6556,7 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf13(group: &mut crate::runner::Group) {
         .with_bd(case.input("bd")?)
         .with_cec(case.input("cec")?);
         let result = model
-            .prepare_vg(ptfkit::szabo_weynants_weber2021::Vg::Ptf13, &soil)
+            .prepare_vg(ptfkit::szabo2021::Vg::Ptf13, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -6755,13 +6693,12 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf13(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_vg_ptf14(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -6770,7 +6707,7 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf14(group: &mut crate::runner::Group) {
         .with_caco3(case.input("caco3")?)
         .with_ph_h2o(case.input("ph_h2o")?);
         let result = model
-            .prepare_vg(ptfkit::szabo_weynants_weber2021::Vg::Ptf14, &soil)
+            .prepare_vg(ptfkit::szabo2021::Vg::Ptf14, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -6907,13 +6844,12 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf14(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_vg_ptf15(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -6922,7 +6858,7 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf15(group: &mut crate::runner::Group) {
         .with_caco3(case.input("caco3")?)
         .with_cec(case.input("cec")?);
         let result = model
-            .prepare_vg(ptfkit::szabo_weynants_weber2021::Vg::Ptf15, &soil)
+            .prepare_vg(ptfkit::szabo2021::Vg::Ptf15, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -7059,13 +6995,12 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf15(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_vg_ptf16(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -7074,7 +7009,7 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf16(group: &mut crate::runner::Group) {
         .with_ph_h2o(case.input("ph_h2o")?)
         .with_cec(case.input("cec")?);
         let result = model
-            .prepare_vg(ptfkit::szabo_weynants_weber2021::Vg::Ptf16, &soil)
+            .prepare_vg(ptfkit::szabo2021::Vg::Ptf16, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -7211,13 +7146,12 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf16(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_vg_ptf21(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -7227,7 +7161,7 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf21(group: &mut crate::runner::Group) {
         .with_caco3(case.input("caco3")?)
         .with_cec(case.input("cec")?);
         let result = model
-            .prepare_vg(ptfkit::szabo_weynants_weber2021::Vg::Ptf21, &soil)
+            .prepare_vg(ptfkit::szabo2021::Vg::Ptf21, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -7364,13 +7298,12 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf21(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_vg_ptf22(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -7380,7 +7313,7 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf22(group: &mut crate::runner::Group) {
         .with_ph_h2o(case.input("ph_h2o")?)
         .with_cec(case.input("cec")?);
         let result = model
-            .prepare_vg(ptfkit::szabo_weynants_weber2021::Vg::Ptf22, &soil)
+            .prepare_vg(ptfkit::szabo2021::Vg::Ptf22, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -7517,13 +7450,12 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf22(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_vg_ptf24(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -7533,7 +7465,7 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf24(group: &mut crate::runner::Group) {
         .with_caco3(case.input("caco3")?)
         .with_cec(case.input("cec")?);
         let result = model
-            .prepare_vg(ptfkit::szabo_weynants_weber2021::Vg::Ptf24, &soil)
+            .prepare_vg(ptfkit::szabo2021::Vg::Ptf24, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -7670,13 +7602,12 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf24(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_vg_ptf25(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -7686,7 +7617,7 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf25(group: &mut crate::runner::Group) {
         .with_ph_h2o(case.input("ph_h2o")?)
         .with_cec(case.input("cec")?);
         let result = model
-            .prepare_vg(ptfkit::szabo_weynants_weber2021::Vg::Ptf25, &soil)
+            .prepare_vg(ptfkit::szabo2021::Vg::Ptf25, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -7823,13 +7754,12 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf25(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_vg_ptf29(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -7840,7 +7770,7 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf29(group: &mut crate::runner::Group) {
         .with_ph_h2o(case.input("ph_h2o")?)
         .with_cec(case.input("cec")?);
         let result = model
-            .prepare_vg(ptfkit::szabo_weynants_weber2021::Vg::Ptf29, &soil)
+            .prepare_vg(ptfkit::szabo2021::Vg::Ptf29, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -7977,20 +7907,19 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf29(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_wp_ptf01(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
             case.input("depth_m")?,
         );
         let result = model
-            .prepare_wp(ptfkit::szabo_weynants_weber2021::Wp::Ptf01, &soil)
+            .prepare_wp(ptfkit::szabo2021::Wp::Ptf01, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -8032,13 +7961,12 @@ pub(super) fn calc_ptf_szabo2021_wp_ptf01(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_wp_ptf02(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -8046,7 +7974,7 @@ pub(super) fn calc_ptf_szabo2021_wp_ptf02(group: &mut crate::runner::Group) {
         )
         .with_oc(case.input("oc")?);
         let result = model
-            .prepare_wp(ptfkit::szabo_weynants_weber2021::Wp::Ptf02, &soil)
+            .prepare_wp(ptfkit::szabo2021::Wp::Ptf02, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -8088,13 +8016,12 @@ pub(super) fn calc_ptf_szabo2021_wp_ptf02(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_wp_ptf05(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -8102,7 +8029,7 @@ pub(super) fn calc_ptf_szabo2021_wp_ptf05(group: &mut crate::runner::Group) {
         )
         .with_ph_h2o(case.input("ph_h2o")?);
         let result = model
-            .prepare_wp(ptfkit::szabo_weynants_weber2021::Wp::Ptf05, &soil)
+            .prepare_wp(ptfkit::szabo2021::Wp::Ptf05, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -8144,13 +8071,12 @@ pub(super) fn calc_ptf_szabo2021_wp_ptf05(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_wp_ptf07(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -8159,7 +8085,7 @@ pub(super) fn calc_ptf_szabo2021_wp_ptf07(group: &mut crate::runner::Group) {
         .with_oc(case.input("oc")?)
         .with_bd(case.input("bd")?);
         let result = model
-            .prepare_wp(ptfkit::szabo_weynants_weber2021::Wp::Ptf07, &soil)
+            .prepare_wp(ptfkit::szabo2021::Wp::Ptf07, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -8201,13 +8127,12 @@ pub(super) fn calc_ptf_szabo2021_wp_ptf07(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_wp_ptf08(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -8216,7 +8141,7 @@ pub(super) fn calc_ptf_szabo2021_wp_ptf08(group: &mut crate::runner::Group) {
         .with_oc(case.input("oc")?)
         .with_caco3(case.input("caco3")?);
         let result = model
-            .prepare_wp(ptfkit::szabo_weynants_weber2021::Wp::Ptf08, &soil)
+            .prepare_wp(ptfkit::szabo2021::Wp::Ptf08, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -8258,13 +8183,12 @@ pub(super) fn calc_ptf_szabo2021_wp_ptf08(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_wp_ptf09(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -8273,7 +8197,7 @@ pub(super) fn calc_ptf_szabo2021_wp_ptf09(group: &mut crate::runner::Group) {
         .with_oc(case.input("oc")?)
         .with_ph_h2o(case.input("ph_h2o")?);
         let result = model
-            .prepare_wp(ptfkit::szabo_weynants_weber2021::Wp::Ptf09, &soil)
+            .prepare_wp(ptfkit::szabo2021::Wp::Ptf09, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -8315,13 +8239,12 @@ pub(super) fn calc_ptf_szabo2021_wp_ptf09(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_wp_ptf17(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -8331,7 +8254,7 @@ pub(super) fn calc_ptf_szabo2021_wp_ptf17(group: &mut crate::runner::Group) {
         .with_bd(case.input("bd")?)
         .with_caco3(case.input("caco3")?);
         let result = model
-            .prepare_wp(ptfkit::szabo_weynants_weber2021::Wp::Ptf17, &soil)
+            .prepare_wp(ptfkit::szabo2021::Wp::Ptf17, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;
@@ -8373,13 +8296,12 @@ pub(super) fn calc_ptf_szabo2021_wp_ptf17(group: &mut crate::runner::Group) {
 
 pub(super) fn calc_ptf_szabo2021_vg_ptf26(group: &mut crate::runner::Group) {
     let model = std::cell::LazyCell::new(|| {
-        crate::weights_directory("szabo_weynants_weber2021")
-            .map(ptfkit::szabo_weynants_weber2021::QrfCollection::from_dir)
+        crate::weights_directory("szabo2021").map(ptfkit::szabo2021::QrfCollection::from_dir)
     });
 
     group.run(|case: &Case| {
         let model = model.as_ref().map_err(|error| error.to_string())?;
-        let soil = ptfkit::szabo_weynants_weber2021::QrfInputs::new(
+        let soil = ptfkit::szabo2021::QrfInputs::new(
             case.input("ussand")?,
             case.input("ussilt")?,
             case.input("usclay")?,
@@ -8389,7 +8311,7 @@ pub(super) fn calc_ptf_szabo2021_vg_ptf26(group: &mut crate::runner::Group) {
         .with_ph_h2o(case.input("ph_h2o")?)
         .with_cec(case.input("cec")?);
         let result = model
-            .prepare_vg(ptfkit::szabo_weynants_weber2021::Vg::Ptf26, &soil)
+            .prepare_vg(ptfkit::szabo2021::Vg::Ptf26, &soil)
             .map_err(|error| error.to_string())?
             .calc()
             .map_err(|error| error.to_string())?;

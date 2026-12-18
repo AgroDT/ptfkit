@@ -2,7 +2,7 @@
 
 #include <cstdlib>
 
-import ptfkit.szabo_weynants_weber2021;
+import ptfkit.szabo2021;
 
 int main() {
     const char *directory = std::getenv("PTFKIT_EUPTF2_WEIGHTS_DIR");

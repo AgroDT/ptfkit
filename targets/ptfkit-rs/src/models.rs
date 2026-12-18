@@ -13,8 +13,8 @@ const NODE_DTYPE: &str =
     "[('left','<u4'),('right','<u4'),('feature','<u4'),('value','<f8'),('sample','<f8')]";
 
 /// Entry point for evaluating EU-PTF v2 pedotransfer functions.
-pub use crate::szabo_weynants_weber2021::QrfCollection as Euptf2;
-pub use crate::szabo_weynants_weber2021::{
+pub use crate::szabo2021::QrfCollection as Euptf2;
+pub use crate::szabo2021::{
     Awc, Awc2, Fc, Fc2, Ks, Mvg, QrfBatchInputs as Euptf2BatchInputs, QrfInputs as Euptf2Inputs,
     Ths, Vg, Wp,
 };
@@ -57,8 +57,8 @@ impl Euptf2 {
     /// Fetch the pinned set of forests into the standard Hugging Face Hub cache.
     #[cfg(feature = "hf")]
     pub fn download() -> io::Result<Self> {
-        let (repository, revision) = QRF_SZABO_WEYNANTS_WEBER2021_HF;
-        let files = QRF_SZABO_WEYNANTS_WEBER2021
+        let (repository, revision) = QRF_SZABO2021_HF;
+        let files = QRF_SZABO2021
             .iter()
             .map(|model| model.file)
             .chain(["LICENSE"]);

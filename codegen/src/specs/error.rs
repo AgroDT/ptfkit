@@ -34,8 +34,10 @@ pub(crate) enum SpecificationError {
     },
     #[error("{path}:\n  $:\n    specification filename must have a UTF-8 stem", path = .path.display())]
     NonUtf8Slug { path: PathBuf },
-    #[error("{path}:\n  $:\n    specification filename stem must be an APA-style slug matching ^[a-z][a-z0-9_]*$", path = .path.display())]
+    #[error("{path}:\n  $:\n    specification filename stem must match ^[a-z]+[0-9]{{4}}$ (first author and year)", path = .path.display())]
     InvalidSlug { path: PathBuf },
+    #[error("shared definition filename stem must match ^[a-z][a-z0-9_]*$ in {path}", path = .path.display())]
+    InvalidModule { path: PathBuf },
     #[error("{path} -> function {function} -> implementation: required for status `{status}`", path = .path.display())]
     MissingImplementation {
         path: PathBuf,

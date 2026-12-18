@@ -134,14 +134,14 @@ The shared model estimate parsers `ptfkit_estimate_from_string` and
 
 ## EU-PTF v2 usage
 
-In C++ import `ptfkit.szabo_weynants_weber2021` and prepare a calculation
+In C++ import `ptfkit.szabo2021` and prepare a calculation
 with the desired target and typed PTF. The `Auto` selector uses the published
 recommendation for the available predictors. Depth is in centimetres and
 organic carbon (`oc`) is a mass percentage. On Windows, pass the weights
 directory as a UTF-8 string to the C and C++ APIs.
 
 ```cpp
-import ptfkit.szabo_weynants_weber2021;
+import ptfkit.szabo2021;
 
 auto euptf2 = ptfkit::Euptf2::from_dir(weights_directory);
 ptfkit::Euptf2Inputs soil{
@@ -157,7 +157,7 @@ object keeps its forest alive independently of the collection. Keep the
 underlying batch columns alive and unchanged for the lifetime of the prepared
 object.
 
-In C include `<ptfkit/szabo_weynants_weber2021.h>` and use
+In C include `<ptfkit/szabo2021.h>` and use
 `ptfkit_euptf2_from_dir`, `ptfkit_euptf2_prepare_awc2` and
 `ptfkit_euptf2_awc2_prepared_calc`. Release the prepared handle with
 `ptfkit_euptf2_awc2_prepared_free` and the collection with

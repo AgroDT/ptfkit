@@ -8,7 +8,7 @@ title: C++ function index
 
 | Function | Summary | Module |
 | --- | --- | --- |
-| [`ptfkit::example2::calc_ptf_example2_record`](modules/example2.md#function-calc_ptf_example2_record) | Record example2. | [`ptfkit.example2`](modules/example2.md) |
-| [`ptfkit::example2::calc_ptf_example2_scalar`](modules/example2.md#function-calc_ptf_example2_scalar) | Scalar example2. | [`ptfkit.example2`](modules/example2.md) |
-| [`ptfkit::example10::calc_ptf_example10_record`](modules/example10.md#function-calc_ptf_example10_record) | Record example10. | [`ptfkit.example10`](modules/example10.md) |
-| [`ptfkit::example10::calc_ptf_example10_scalar`](modules/example10.md#function-calc_ptf_example10_scalar) | Scalar example10. | [`ptfkit.example10`](modules/example10.md) |
+| [`ptfkit::example1999::calc_ptf_example1999_record`](modules/example1999.md#function-calc_ptf_example1999_record) | Record example1999. | [`ptfkit.example1999`](modules/example1999.md) |
+| [`ptfkit::example1999::calc_ptf_example1999_scalar`](modules/example1999.md#function-calc_ptf_example1999_scalar) | Scalar example1999. | [`ptfkit.example1999`](modules/example1999.md) |
+| [`ptfkit::example2000::calc_ptf_example2000_record`](modules/example2000.md#function-calc_ptf_example2000_record) | Record example2000. | [`ptfkit.example2000`](modules/example2000.md) |
+| [`ptfkit::example2000::calc_ptf_example2000_scalar`](modules/example2000.md#function-calc_ptf_example2000_scalar) | Scalar example2000. | [`ptfkit.example2000`](modules/example2000.md) |

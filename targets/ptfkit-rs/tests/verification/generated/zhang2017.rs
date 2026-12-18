@@ -3,7 +3,7 @@
 use crate::{Case, tolerances as tol};
 
 pub(super) fn calc_ptf_zhang2017_mod2(case: &Case) -> Result<(), String> {
-    let model = ptfkit::zhang_schaap2017::Rosetta3::builtin().map_err(|error| error.to_string())?;
+    let model = ptfkit::zhang2017::Rosetta3::builtin().map_err(|error| error.to_string())?;
     let result = model
         .calc_ptf_zhang2017_mod2(
             case.input("sand")?,
@@ -72,7 +72,7 @@ pub(super) fn calc_ptf_zhang2017_mod2(case: &Case) -> Result<(), String> {
 }
 
 pub(super) fn calc_ptf_zhang2017_mod3(case: &Case) -> Result<(), String> {
-    let model = ptfkit::zhang_schaap2017::Rosetta3::builtin().map_err(|error| error.to_string())?;
+    let model = ptfkit::zhang2017::Rosetta3::builtin().map_err(|error| error.to_string())?;
     let result = model
         .calc_ptf_zhang2017_mod3(
             case.input("sand")?,
@@ -142,7 +142,7 @@ pub(super) fn calc_ptf_zhang2017_mod3(case: &Case) -> Result<(), String> {
 }
 
 pub(super) fn calc_ptf_zhang2017_mod4(case: &Case) -> Result<(), String> {
-    let model = ptfkit::zhang_schaap2017::Rosetta3::builtin().map_err(|error| error.to_string())?;
+    let model = ptfkit::zhang2017::Rosetta3::builtin().map_err(|error| error.to_string())?;
     let result = model
         .calc_ptf_zhang2017_mod4(
             case.input("sand")?,
@@ -213,7 +213,7 @@ pub(super) fn calc_ptf_zhang2017_mod4(case: &Case) -> Result<(), String> {
 }
 
 pub(super) fn calc_ptf_zhang2017_mod5(case: &Case) -> Result<(), String> {
-    let model = ptfkit::zhang_schaap2017::Rosetta3::builtin().map_err(|error| error.to_string())?;
+    let model = ptfkit::zhang2017::Rosetta3::builtin().map_err(|error| error.to_string())?;
     let result = model
         .calc_ptf_zhang2017_mod5(
             case.input("sand")?,

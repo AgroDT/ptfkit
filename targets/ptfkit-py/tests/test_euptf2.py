@@ -10,7 +10,7 @@ import pytest
 
 from _helpers import qrf_model
 from ptfkit.models import Awc, Awc2, Euptf2, Euptf2Inputs, Fc, ModelInputError
-from ptfkit.szabo_weynants_weber2021 import Euptf2Awc2Statistics, PreparedAwc2
+from ptfkit.szabo2021 import Euptf2Awc2Statistics, PreparedAwc2
 
 
 if TYPE_CHECKING:
@@ -65,7 +65,7 @@ def test_from_dir_loads_only_the_requested_forest(tmp_path: Path):
 
 @pytest.mark.qrf
 def test_auto_uses_the_published_model_for_each_target():
-    euptf2 = qrf_model(Euptf2, 'szabo_weynants_weber2021')
+    euptf2 = qrf_model(Euptf2, 'szabo2021')
     inputs = Euptf2Inputs(1.0, 53.0, 46.0, 60.0, oc=1.69)
 
     # Table 11 recommends different PTFs for these two targets with OC.

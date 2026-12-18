@@ -2,8 +2,8 @@
 //! Prepared quantile regression forest predictions and statistics.
 
 use crate::models::{
-    PreparedQrf, PreparedQrfBatch, QRF_SZABO_WEYNANTS_WEBER2021, QrfDirectory, QrfPrediction,
-    QrfVariant, select_variant,
+    PreparedQrf, PreparedQrfBatch, QRF_SZABO2021, QrfDirectory, QrfPrediction, QrfVariant,
+    select_variant,
 };
 use std::{io, path::Path};
 
@@ -289,14 +289,8 @@ impl QrfCollection {
         let inputs = inputs.values();
         let (ptf, variant) =
             select_variant(ptf as usize, &inputs, Awc::VARIANTS, AWC_SELECTION, "AWC")?;
-        self.0.prepare(
-            ptf,
-            variant,
-            QRF_SZABO_WEYNANTS_WEBER2021,
-            PREDICTORS,
-            &inputs,
-            map_awc,
-        )
+        self.0
+            .prepare(ptf, variant, QRF_SZABO2021, PREDICTORS, &inputs, map_awc)
     }
 
     /// Prepare `AWC` predictions using one model for the entire batch.
@@ -308,14 +302,8 @@ impl QrfCollection {
         let inputs = inputs.values();
         let (ptf, variant) =
             select_variant(ptf as usize, &inputs, Awc::VARIANTS, AWC_SELECTION, "AWC")?;
-        self.0.prepare_batch(
-            ptf,
-            variant,
-            QRF_SZABO_WEYNANTS_WEBER2021,
-            PREDICTORS,
-            &inputs,
-            map_awc,
-        )
+        self.0
+            .prepare_batch(ptf, variant, QRF_SZABO2021, PREDICTORS, &inputs, map_awc)
     }
 }
 
@@ -436,14 +424,8 @@ impl QrfCollection {
             AWC2_SELECTION,
             "AWC_2",
         )?;
-        self.0.prepare(
-            ptf,
-            variant,
-            QRF_SZABO_WEYNANTS_WEBER2021,
-            PREDICTORS,
-            &inputs,
-            map_awc2,
-        )
+        self.0
+            .prepare(ptf, variant, QRF_SZABO2021, PREDICTORS, &inputs, map_awc2)
     }
 
     /// Prepare `AWC_2` predictions using one model for the entire batch.
@@ -460,14 +442,8 @@ impl QrfCollection {
             AWC2_SELECTION,
             "AWC_2",
         )?;
-        self.0.prepare_batch(
-            ptf,
-            variant,
-            QRF_SZABO_WEYNANTS_WEBER2021,
-            PREDICTORS,
-            &inputs,
-            map_awc2,
-        )
+        self.0
+            .prepare_batch(ptf, variant, QRF_SZABO2021, PREDICTORS, &inputs, map_awc2)
     }
 }
 
@@ -654,14 +630,8 @@ impl QrfCollection {
         let inputs = inputs.values();
         let (ptf, variant) =
             select_variant(ptf as usize, &inputs, Fc::VARIANTS, FC_SELECTION, "FC")?;
-        self.0.prepare(
-            ptf,
-            variant,
-            QRF_SZABO_WEYNANTS_WEBER2021,
-            PREDICTORS,
-            &inputs,
-            map_fc,
-        )
+        self.0
+            .prepare(ptf, variant, QRF_SZABO2021, PREDICTORS, &inputs, map_fc)
     }
 
     /// Prepare `FC` predictions using one model for the entire batch.
@@ -673,14 +643,8 @@ impl QrfCollection {
         let inputs = inputs.values();
         let (ptf, variant) =
             select_variant(ptf as usize, &inputs, Fc::VARIANTS, FC_SELECTION, "FC")?;
-        self.0.prepare_batch(
-            ptf,
-            variant,
-            QRF_SZABO_WEYNANTS_WEBER2021,
-            PREDICTORS,
-            &inputs,
-            map_fc,
-        )
+        self.0
+            .prepare_batch(ptf, variant, QRF_SZABO2021, PREDICTORS, &inputs, map_fc)
     }
 }
 
@@ -898,14 +862,8 @@ impl QrfCollection {
         let inputs = inputs.values();
         let (ptf, variant) =
             select_variant(ptf as usize, &inputs, Fc2::VARIANTS, FC2_SELECTION, "FC_2")?;
-        self.0.prepare(
-            ptf,
-            variant,
-            QRF_SZABO_WEYNANTS_WEBER2021,
-            PREDICTORS,
-            &inputs,
-            map_fc2,
-        )
+        self.0
+            .prepare(ptf, variant, QRF_SZABO2021, PREDICTORS, &inputs, map_fc2)
     }
 
     /// Prepare `FC_2` predictions using one model for the entire batch.
@@ -917,14 +875,8 @@ impl QrfCollection {
         let inputs = inputs.values();
         let (ptf, variant) =
             select_variant(ptf as usize, &inputs, Fc2::VARIANTS, FC2_SELECTION, "FC_2")?;
-        self.0.prepare_batch(
-            ptf,
-            variant,
-            QRF_SZABO_WEYNANTS_WEBER2021,
-            PREDICTORS,
-            &inputs,
-            map_fc2,
-        )
+        self.0
+            .prepare_batch(ptf, variant, QRF_SZABO2021, PREDICTORS, &inputs, map_fc2)
     }
 }
 
@@ -1040,14 +992,8 @@ impl QrfCollection {
         let inputs = inputs.values();
         let (ptf, variant) =
             select_variant(ptf as usize, &inputs, Ks::VARIANTS, KS_SELECTION, "KS")?;
-        self.0.prepare(
-            ptf,
-            variant,
-            QRF_SZABO_WEYNANTS_WEBER2021,
-            PREDICTORS,
-            &inputs,
-            map_ks,
-        )
+        self.0
+            .prepare(ptf, variant, QRF_SZABO2021, PREDICTORS, &inputs, map_ks)
     }
 
     /// Prepare `KS` predictions using one model for the entire batch.
@@ -1059,14 +1005,8 @@ impl QrfCollection {
         let inputs = inputs.values();
         let (ptf, variant) =
             select_variant(ptf as usize, &inputs, Ks::VARIANTS, KS_SELECTION, "KS")?;
-        self.0.prepare_batch(
-            ptf,
-            variant,
-            QRF_SZABO_WEYNANTS_WEBER2021,
-            PREDICTORS,
-            &inputs,
-            map_ks,
-        )
+        self.0
+            .prepare_batch(ptf, variant, QRF_SZABO2021, PREDICTORS, &inputs, map_ks)
     }
 }
 
@@ -1315,14 +1255,8 @@ impl QrfCollection {
         let inputs = inputs.values();
         let (ptf, variant) =
             select_variant(ptf as usize, &inputs, Mvg::VARIANTS, MVG_SELECTION, "MVG")?;
-        self.0.prepare(
-            ptf,
-            variant,
-            QRF_SZABO_WEYNANTS_WEBER2021,
-            PREDICTORS,
-            &inputs,
-            map_mvg,
-        )
+        self.0
+            .prepare(ptf, variant, QRF_SZABO2021, PREDICTORS, &inputs, map_mvg)
     }
 
     /// Prepare `MVG` predictions using one model for the entire batch.
@@ -1334,14 +1268,8 @@ impl QrfCollection {
         let inputs = inputs.values();
         let (ptf, variant) =
             select_variant(ptf as usize, &inputs, Mvg::VARIANTS, MVG_SELECTION, "MVG")?;
-        self.0.prepare_batch(
-            ptf,
-            variant,
-            QRF_SZABO_WEYNANTS_WEBER2021,
-            PREDICTORS,
-            &inputs,
-            map_mvg,
-        )
+        self.0
+            .prepare_batch(ptf, variant, QRF_SZABO2021, PREDICTORS, &inputs, map_mvg)
     }
 }
 
@@ -1477,14 +1405,8 @@ impl QrfCollection {
         let inputs = inputs.values();
         let (ptf, variant) =
             select_variant(ptf as usize, &inputs, Ths::VARIANTS, THS_SELECTION, "THS")?;
-        self.0.prepare(
-            ptf,
-            variant,
-            QRF_SZABO_WEYNANTS_WEBER2021,
-            PREDICTORS,
-            &inputs,
-            map_ths,
-        )
+        self.0
+            .prepare(ptf, variant, QRF_SZABO2021, PREDICTORS, &inputs, map_ths)
     }
 
     /// Prepare `THS` predictions using one model for the entire batch.
@@ -1496,14 +1418,8 @@ impl QrfCollection {
         let inputs = inputs.values();
         let (ptf, variant) =
             select_variant(ptf as usize, &inputs, Ths::VARIANTS, THS_SELECTION, "THS")?;
-        self.0.prepare_batch(
-            ptf,
-            variant,
-            QRF_SZABO_WEYNANTS_WEBER2021,
-            PREDICTORS,
-            &inputs,
-            map_ths,
-        )
+        self.0
+            .prepare_batch(ptf, variant, QRF_SZABO2021, PREDICTORS, &inputs, map_ths)
     }
 }
 
@@ -1830,14 +1746,8 @@ impl QrfCollection {
         let inputs = inputs.values();
         let (ptf, variant) =
             select_variant(ptf as usize, &inputs, Vg::VARIANTS, VG_SELECTION, "VG")?;
-        self.0.prepare(
-            ptf,
-            variant,
-            QRF_SZABO_WEYNANTS_WEBER2021,
-            PREDICTORS,
-            &inputs,
-            map_vg,
-        )
+        self.0
+            .prepare(ptf, variant, QRF_SZABO2021, PREDICTORS, &inputs, map_vg)
     }
 
     /// Prepare `VG` predictions using one model for the entire batch.
@@ -1849,14 +1759,8 @@ impl QrfCollection {
         let inputs = inputs.values();
         let (ptf, variant) =
             select_variant(ptf as usize, &inputs, Vg::VARIANTS, VG_SELECTION, "VG")?;
-        self.0.prepare_batch(
-            ptf,
-            variant,
-            QRF_SZABO_WEYNANTS_WEBER2021,
-            PREDICTORS,
-            &inputs,
-            map_vg,
-        )
+        self.0
+            .prepare_batch(ptf, variant, QRF_SZABO2021, PREDICTORS, &inputs, map_vg)
     }
 }
 
@@ -2013,14 +1917,8 @@ impl QrfCollection {
         let inputs = inputs.values();
         let (ptf, variant) =
             select_variant(ptf as usize, &inputs, Wp::VARIANTS, WP_SELECTION, "WP")?;
-        self.0.prepare(
-            ptf,
-            variant,
-            QRF_SZABO_WEYNANTS_WEBER2021,
-            PREDICTORS,
-            &inputs,
-            map_wp,
-        )
+        self.0
+            .prepare(ptf, variant, QRF_SZABO2021, PREDICTORS, &inputs, map_wp)
     }
 
     /// Prepare `WP` predictions using one model for the entire batch.
@@ -2032,14 +1930,8 @@ impl QrfCollection {
         let inputs = inputs.values();
         let (ptf, variant) =
             select_variant(ptf as usize, &inputs, Wp::VARIANTS, WP_SELECTION, "WP")?;
-        self.0.prepare_batch(
-            ptf,
-            variant,
-            QRF_SZABO_WEYNANTS_WEBER2021,
-            PREDICTORS,
-            &inputs,
-            map_wp,
-        )
+        self.0
+            .prepare_batch(ptf, variant, QRF_SZABO2021, PREDICTORS, &inputs, map_wp)
     }
 }
 

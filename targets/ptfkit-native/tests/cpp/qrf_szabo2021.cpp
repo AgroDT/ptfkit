@@ -2,7 +2,7 @@
 #include "support/qrf.h"
 #include "support/verification_cases.h"
 #include "support/tolerances.h"
-import ptfkit.szabo_weynants_weber2021;
+import ptfkit.szabo2021;
 
 static int test_calc_ptf_szabo2021_awc_2_ptf01(ptfkit_test_case sample) {
     auto &collection = *static_cast<ptfkit::Euptf2 *>(sample.context);
@@ -3175,477 +3175,399 @@ static int test_calc_ptf_szabo2021_vg_ptf26(ptfkit_test_case sample) {
 
 int main(int argc, char **argv) {
     ptfkit_test_cases_start(argc, argv);
-    const char *directory = ptfkit_qrf_test_directory("szabo_weynants_weber2021");
+    const char *directory = ptfkit_qrf_test_directory("szabo2021");
     if (!directory) {
         return 77;
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_awc_2_ptf01")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_awc_2_ptf01,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_awc_2_ptf01, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_awc_2_ptf02")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_awc_2_ptf02,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_awc_2_ptf02, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_awc_2_ptf03")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_awc_2_ptf03,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_awc_2_ptf03, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_awc_ptf01")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_awc_ptf01,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_awc_ptf01, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_awc_ptf03")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_awc_ptf03,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_awc_ptf03, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_2_ptf01")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_2_ptf01,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_2_ptf01, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_2_ptf02")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_2_ptf02,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_2_ptf02, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_2_ptf03")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_2_ptf03,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_2_ptf03, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_2_ptf04")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_2_ptf04,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_2_ptf04, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_2_ptf05")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_2_ptf05,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_2_ptf05, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_2_ptf06")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_2_ptf06,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_2_ptf06, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_2_ptf07")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_2_ptf07,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_2_ptf07, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_2_ptf08")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_2_ptf08,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_2_ptf08, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_2_ptf09")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_2_ptf09,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_2_ptf09, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_2_ptf11")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_2_ptf11,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_2_ptf11, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_2_ptf12")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_2_ptf12,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_2_ptf12, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_2_ptf13")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_2_ptf13,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_2_ptf13, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_2_ptf18")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_2_ptf18,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_2_ptf18, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_ptf01")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_ptf01,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_ptf01, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_ptf02")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_ptf02,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_ptf02, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_ptf03")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_ptf03,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_ptf03, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_ptf04")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_ptf04,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_ptf04, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_ptf06")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_ptf06,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_ptf06, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_ptf07")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_ptf07,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_ptf07, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_ptf08")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_ptf08,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_ptf08, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_ptf09")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_ptf09,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_ptf09, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_ptf11")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_ptf11,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_ptf11, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_fc_ptf14")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_fc_ptf14,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_fc_ptf14, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_ks_ptf01")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_ks_ptf01,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_ks_ptf01, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_ks_ptf02")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_ks_ptf02,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_ks_ptf02, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_ks_ptf05")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_ks_ptf05,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_ks_ptf05, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_mvg_ptf01")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_mvg_ptf01,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_mvg_ptf01, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_mvg_ptf02")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_mvg_ptf02,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_mvg_ptf02, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_mvg_ptf04")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_mvg_ptf04,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_mvg_ptf04, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_mvg_ptf05")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_mvg_ptf05,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_mvg_ptf05, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_mvg_ptf06")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_mvg_ptf06,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_mvg_ptf06, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_mvg_ptf12")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_mvg_ptf12,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_mvg_ptf12, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_mvg_ptf13")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_mvg_ptf13,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_mvg_ptf13, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_mvg_ptf20")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_mvg_ptf20,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_mvg_ptf20, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_mvg_ptf21")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_mvg_ptf21,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_mvg_ptf21, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_mvg_ptf23")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_mvg_ptf23,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_mvg_ptf23, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_mvg_ptf27")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_mvg_ptf27,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_mvg_ptf27, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_mvg_ptf28")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_mvg_ptf28,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_mvg_ptf28, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_mvg_ptf29")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_mvg_ptf29,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_mvg_ptf29, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_ths_ptf01")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_ths_ptf01,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_ths_ptf01, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_ths_ptf02")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_ths_ptf02,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_ths_ptf02, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_ths_ptf03")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_ths_ptf03,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_ths_ptf03, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_ths_ptf04")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_ths_ptf04,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_ths_ptf04, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_ths_ptf05")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_ths_ptf05,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_ths_ptf05, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_vg_ptf01")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_vg_ptf01,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_vg_ptf01, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_vg_ptf02")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_vg_ptf02,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_vg_ptf02, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_vg_ptf03")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_vg_ptf03,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_vg_ptf03, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_vg_ptf04")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_vg_ptf04,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_vg_ptf04, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_vg_ptf05")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_vg_ptf05,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_vg_ptf05, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_vg_ptf06")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_vg_ptf06,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_vg_ptf06, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_vg_ptf07")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_vg_ptf07,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_vg_ptf07, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_vg_ptf08")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_vg_ptf08,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_vg_ptf08, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_vg_ptf09")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_vg_ptf09,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_vg_ptf09, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_vg_ptf10")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_vg_ptf10,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_vg_ptf10, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_vg_ptf11")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_vg_ptf11,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_vg_ptf11, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_vg_ptf12")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_vg_ptf12,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_vg_ptf12, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_vg_ptf13")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_vg_ptf13,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_vg_ptf13, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_vg_ptf14")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_vg_ptf14,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_vg_ptf14, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_vg_ptf15")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_vg_ptf15,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_vg_ptf15, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_vg_ptf16")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_vg_ptf16,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_vg_ptf16, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_vg_ptf21")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_vg_ptf21,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_vg_ptf21, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_vg_ptf22")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_vg_ptf22,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_vg_ptf22, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_vg_ptf24")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_vg_ptf24,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_vg_ptf24, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_vg_ptf25")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_vg_ptf25,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_vg_ptf25, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_vg_ptf29")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_vg_ptf29,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_vg_ptf29, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_wp_ptf01")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_wp_ptf01,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_wp_ptf01, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_wp_ptf02")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_wp_ptf02,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_wp_ptf02, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_wp_ptf05")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_wp_ptf05,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_wp_ptf05, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_wp_ptf07")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_wp_ptf07,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_wp_ptf07, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_wp_ptf08")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_wp_ptf08,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_wp_ptf08, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_wp_ptf09")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_wp_ptf09,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_wp_ptf09, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_wp_ptf17")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_wp_ptf17,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_wp_ptf17, &collection);
     }
 
     if (ptfkit_test_function_selected("calc_ptf_szabo2021_vg_ptf26")) {
         auto collection = ptfkit::Euptf2::from_dir(directory);
-        PTFKIT_TEST_CASES("szabo_weynants_weber2021.yaml", calc_ptf_szabo2021_vg_ptf26,
-                          &collection);
+        PTFKIT_TEST_CASES("szabo2021.yaml", calc_ptf_szabo2021_vg_ptf26, &collection);
     }
 
     return ptfkit_test_cases_finish();

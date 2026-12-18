@@ -14,7 +14,7 @@ ptfkit's C API is organized around installed headers.
 
 ## Source headers
 
-- [`<ptfkit/example10.h>`](headers/example10.md) — Synthetic rendering example10.
-- [`<ptfkit/example2.h>`](headers/example2.md) — Synthetic rendering example2.
+- [`<ptfkit/example1999.h>`](headers/example1999.md) — Synthetic rendering example1999.
+- [`<ptfkit/example2000.h>`](headers/example2000.md) — Synthetic rendering example2000.
 
 See the [function index](functions.md) for all public C functions.

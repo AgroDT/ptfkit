@@ -480,7 +480,7 @@ mod tests {
         assert!(index.contains("headers/soil.md"));
         assert!(index.find("## Umbrella header") < index.find("## Shared domain headers"));
         assert!(index.find("## Shared domain headers") < index.find("## Source headers"));
-        for source in ["first_source", "second_source"] {
+        for source in ["first2026", "second2026"] {
             let page = contents(&files, &format!("headers/{source}.md"));
             assert!(
                 page.contains(
@@ -496,7 +496,7 @@ mod tests {
     fn documents_headers_functions_and_record_fields_from_compiled_sources() {
         let files = rendered_files();
         let index = contents(&files, "index.md");
-        let page = contents(&files, "headers/example2.md");
+        let page = contents(&files, "headers/example2000.md");
         let function_index = contents(&files, "functions.md");
 
         snapbox::assert_data_eq!(
@@ -505,7 +505,7 @@ mod tests {
         );
         snapbox::assert_data_eq!(
             page,
-            snapbox::file!["../../fixtures/expected/reference/c/example2.md"]
+            snapbox::file!["../../fixtures/expected/reference/c/example2000.md"]
         );
         snapbox::assert_data_eq!(
             function_index,
@@ -523,8 +523,8 @@ mod tests {
                 .filter(|line| line.starts_with("- [`<ptfkit/"))
                 .collect::<Vec<_>>(),
             [
-                "- [`<ptfkit/example10.h>`](example10.md) — Synthetic rendering example10.",
-                "- [`<ptfkit/example2.h>`](example2.md) — Synthetic rendering example2."
+                "- [`<ptfkit/example1999.h>`](example1999.md) — Synthetic rendering example1999.",
+                "- [`<ptfkit/example2000.h>`](example2000.md) — Synthetic rendering example2000."
             ]
         );
     }
@@ -538,8 +538,8 @@ mod tests {
     #[test]
     fn function_anchors_are_stable() {
         assert_eq!(
-            function_anchor("calc_ptf_example2"),
-            "function-calc_ptf_example2"
+            function_anchor("calc_ptf_example2000"),
+            "function-calc_ptf_example2000"
         );
     }
 

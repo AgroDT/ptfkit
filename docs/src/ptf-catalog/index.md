@@ -30,8 +30,8 @@ provide complete examples.
 
 ## One file represents one source
 
-The filename is an APA-style slug derived from the source, such as
-`rawls1982.yaml`. It identifies the source throughout ptfkit and must remain
+The filename combines the first author’s surname in lowercase ASCII letters
+with the four-digit publication year, as in `rawls1982.yaml`. It identifies the source throughout ptfkit and must remain
 stable after publication.
 
 The top-level `source` section records:

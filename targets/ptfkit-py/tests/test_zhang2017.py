@@ -5,7 +5,7 @@ import pytest
 
 import _tolerances as tol
 from _helpers import VerificationCases
-from ptfkit.zhang_schaap2017 import Estimate, Rosetta3, Rosetta3Statistics
+from ptfkit.zhang2017 import Estimate, Rosetta3, Rosetta3Statistics
 
 
 TOLERANCES_CALC_PTF_ZHANG2017_MOD2 = {
@@ -26,7 +26,7 @@ TOLERANCES_CALC_PTF_ZHANG2017_MOD2 = {
 }
 
 CASES_CALC_PTF_ZHANG2017_MOD2 = VerificationCases(
-    'zhang_schaap2017.yaml',
+    'zhang2017.yaml',
     'calc_ptf_zhang2017_mod2',
     result_type=Rosetta3Statistics,
     tolerances=TOLERANCES_CALC_PTF_ZHANG2017_MOD2,
@@ -53,7 +53,7 @@ def test_calc_ptf_zhang2017_mod2_vector(*, use_out: bool):
 
 
 CASES_CALC_PTF_ZHANG2017_MOD3 = VerificationCases(
-    'zhang_schaap2017.yaml',
+    'zhang2017.yaml',
     'calc_ptf_zhang2017_mod3',
     result_type=Rosetta3Statistics,
     tolerances=TOLERANCES_CALC_PTF_ZHANG2017_MOD2,
@@ -80,7 +80,7 @@ def test_calc_ptf_zhang2017_mod3_vector(*, use_out: bool):
 
 
 CASES_CALC_PTF_ZHANG2017_MOD4 = VerificationCases(
-    'zhang_schaap2017.yaml',
+    'zhang2017.yaml',
     'calc_ptf_zhang2017_mod4',
     result_type=Rosetta3Statistics,
     tolerances=TOLERANCES_CALC_PTF_ZHANG2017_MOD2,
@@ -107,7 +107,7 @@ def test_calc_ptf_zhang2017_mod4_vector(*, use_out: bool):
 
 
 CASES_CALC_PTF_ZHANG2017_MOD5 = VerificationCases(
-    'zhang_schaap2017.yaml',
+    'zhang2017.yaml',
     'calc_ptf_zhang2017_mod5',
     result_type=Rosetta3Statistics,
     tolerances=TOLERANCES_CALC_PTF_ZHANG2017_MOD2,

@@ -10,7 +10,7 @@ include(GNUInstallDirs)
 option(PTFKIT_BUNDLE_EUPTF2_WEIGHTS "Install the pinned EU-PTF v2 weights with the SDK" OFF)
 set(PTFKIT_EUPTF2_WEIGHTS_DIR "" CACHE PATH "Directory with the pinned EU-PTF v2 weights and LICENSE")
 if(PTFKIT_BUNDLE_EUPTF2_WEIGHTS)
-    include(cmake/qrf_szabo_weynants_weber2021.cmake)
+    include(cmake/qrf_szabo2021.cmake)
     set(weights_stage "${CMAKE_CURRENT_BINARY_DIR}/euptf2/${PTFKIT_QRF_REVISION}")
     if(PTFKIT_EUPTF2_WEIGHTS_DIR)
         # A Hub snapshot may contain symlinks into its blob cache.

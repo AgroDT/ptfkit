@@ -1125,11 +1125,7 @@ values:
 
         // The local and shared types deliberately have the same Rust name.
         let parser = quote!(impl std::str::FromStr for SharedCategory).to_string();
-        for (path, count) in [
-            ("soil.rs", 1),
-            ("first_source.rs", 1),
-            ("second_source.rs", 0),
-        ] {
+        for (path, count) in [("soil.rs", 1), ("first2026.rs", 1), ("second2026.rs", 0)] {
             let file = files
                 .iter()
                 .find(|file| file.path == std::path::Path::new(path))
@@ -1162,7 +1158,7 @@ values:
             root.join("specs/definitions/water.yaml"),
         )
         .unwrap();
-        for source in ["first_source", "second_source"] {
+        for source in ["first2026", "second2026"] {
             let path = root.join(format!("specs/functions/{source}.yaml"));
             let contents = std::fs::read_to_string(&path).unwrap();
             std::fs::write(path, contents.replace("soil.yaml", "water.yaml")).unwrap();

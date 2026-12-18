@@ -14,7 +14,7 @@ ptfkit's C++ API is organized around C++23 modules.
 
 ## Source modules
 
-- [`ptfkit.example10`](modules/example10.md) — Synthetic rendering example10.
-- [`ptfkit.example2`](modules/example2.md) — Synthetic rendering example2.
+- [`ptfkit.example1999`](modules/example1999.md) — Synthetic rendering example1999.
+- [`ptfkit.example2000`](modules/example2000.md) — Synthetic rendering example2000.
 
 See the [function index](functions.md) for all public C++ functions.

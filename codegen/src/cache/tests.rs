@@ -8,11 +8,11 @@ fn fixture() -> PathBuf {
     test_support::copy_shared_definition_fixture(&root);
     test_support::write_cases(
         &root,
-        "example",
+        "example2026",
         include_str!("../fixtures/verification/source.yaml"),
     );
     fs::write(
-        root.join("specs/functions/example.yaml"),
+        root.join("specs/functions/example2026.yaml"),
         include_str!("../fixtures/source.yaml"),
     )
     .unwrap();
@@ -29,7 +29,7 @@ fn full_generation_and_check_preserve_unchanged_files() -> Result<()> {
     let root = fixture();
     let cache = root.join("cache.redb");
     generate(&root, false, &cache)?;
-    let module = root.join("targets/ptfkit-rs/src/example.rs");
+    let module = root.join("targets/ptfkit-rs/src/example2026.rs");
     let original = fs::read(&module)?;
     fs::File::options()
         .write(true)
@@ -62,7 +62,7 @@ fn incremental_generation_tracks_consumers_and_restores_old_snapshots() -> Resul
     let db = Database::create(root.join("cache.redb"))?;
     let generate = |force| generate_with(&root, &db, &Inputs::read(&root)?, force);
     assert_eq!(generate(false)?.specifications.rebuilt, 3);
-    let module = root.join("targets/ptfkit-rs/src/example.rs");
+    let module = root.join("targets/ptfkit-rs/src/example2026.rs");
     let index = root.join("targets/ptfkit-rs/src/lib.rs");
     let original = fs::read(&module)?;
     let timestamp = module.metadata()?.modified()?;
@@ -76,7 +76,7 @@ fn incremental_generation_tracks_consumers_and_restores_old_snapshots() -> Resul
     assert_eq!(report.specifications.rebuilt, 0);
     assert_eq!(report.files.written, 2);
     assert_eq!(fs::read(&module)?, original);
-    assert!(fs::read_to_string(&index)?.contains("pub mod example;"));
+    assert!(fs::read_to_string(&index)?.contains("pub mod example2026;"));
 
     let definition = root.join("specs/definitions/soil.yaml");
     fs::write(
@@ -91,7 +91,7 @@ fn incremental_generation_tracks_consumers_and_restores_old_snapshots() -> Resul
     assert_eq!(generate(true)?.specifications.rebuilt, 3);
     output::assert_unchanged(&root, before)?;
 
-    let spec = root.join("specs/functions/example.yaml");
+    let spec = root.join("specs/functions/example2026.yaml");
     let yaml = fs::read_to_string(&spec)?;
     fs::write(
         &spec,
@@ -109,18 +109,18 @@ fn incremental_generation_tracks_consumers_and_restores_old_snapshots() -> Resul
     fs::remove_file(&spec)?;
     assert_eq!(generate(false)?.specifications.rebuilt, 0);
     assert!(!module.exists());
-    assert!(!fs::read_to_string(&index)?.contains("pub mod example;"));
+    assert!(!fs::read_to_string(&index)?.contains("pub mod example2026;"));
     fs::write(&spec, &yaml)?;
     assert_eq!(generate(false)?.specifications.rebuilt, 0);
     assert_eq!(fs::read(&module)?, original);
 
-    let invalid = yaml.replace("calc_ptf_example_scalar", "calc_ptf_first_source");
+    let invalid = yaml.replace("calc_ptf_example_scalar", "calc_ptf_first2026");
     fs::write(&spec, invalid)?;
     test_support::write_cases(
         &root,
-        "example",
+        "example2026",
         &include_str!("../fixtures/verification/source.yaml")
-            .replace("calc_ptf_example_scalar", "calc_ptf_first_source"),
+            .replace("calc_ptf_example_scalar", "calc_ptf_first2026"),
     );
     let error = generate(false).unwrap_err();
     assert!(
@@ -139,9 +139,9 @@ fn trimming_keeps_latest_snapshot_and_shared_blobs_even_above_budget() -> Result
     let db = Database::create(root.join("cache.redb"))?;
     let first = Inputs::read(&root)?;
     generate_with(&root, &db, &first, false)?;
-    let removed = root.join("targets/ptfkit-rs/src/example.rs");
+    let removed = root.join("targets/ptfkit-rs/src/example2026.rs");
     let obsolete: Hash = blake3::hash(&fs::read(&removed)?).into();
-    fs::remove_file(root.join("specs/functions/example.yaml"))?;
+    fs::remove_file(root.join("specs/functions/example2026.yaml"))?;
     let latest = Inputs::read(&root)?;
     generate_with(&root, &db, &latest, false)?;
     let tx = db.begin_write()?;
@@ -151,7 +151,7 @@ fn trimming_keeps_latest_snapshot_and_shared_blobs_even_above_budget() -> Result
     assert!(tx.open_table(SNAPSHOTS)?.get(first.state)?.is_none());
     assert_eq!(tx.open_table(SOURCES)?.len()?, 2);
     tx.commit()?;
-    let shared = root.join("targets/ptfkit-rs/src/first_source.rs");
+    let shared = root.join("targets/ptfkit-rs/src/first2026.rs");
     let expected = fs::read(&shared)?;
     fs::remove_file(&shared)?;
     let report = generate_with(&root, &db, &latest, false)?;
@@ -210,9 +210,9 @@ fn failed_formatting_preserves_the_tree_and_does_not_publish_a_snapshot() -> Res
     let db = Database::create(root.join("cache.redb"))?;
     let original = Inputs::read(&root)?;
     generate_with(&root, &db, &original, false)?;
-    let module = root.join("targets/ptfkit-rs/src/example.rs");
+    let module = root.join("targets/ptfkit-rs/src/example2026.rs");
     let expected = fs::read(&module)?;
-    let spec = root.join("specs/functions/example.yaml");
+    let spec = root.join("specs/functions/example2026.yaml");
     let yaml = fs::read_to_string(&spec)?;
     fs::write(
         &spec,
@@ -282,12 +282,12 @@ fn formatter_configuration_changes_invalidate_formatted_outputs() -> Result<()> 
         (
             "targets/ptfkit-rs/rustfmt.toml",
             "max_width = 45",
-            "targets/ptfkit-rs/src/example.rs",
+            "targets/ptfkit-rs/src/example2026.rs",
         ),
         (
             "targets/ptfkit-native/include/ptfkit/.clang-format",
             "IndentWidth: 8",
-            "targets/ptfkit-native/include/ptfkit/example.h",
+            "targets/ptfkit-native/include/ptfkit/example2026.h",
         ),
     ] {
         let path = root.join(output);
@@ -311,10 +311,10 @@ fn formatter_configuration_changes_invalidate_formatted_outputs() -> Result<()> 
 fn info_reports_empty_after_first_generation_fails_validation() -> Result<()> {
     let root = fixture();
     let path = root.join("cache.redb");
-    let source = root.join("specs/functions/example.yaml");
+    let source = root.join("specs/functions/example2026.yaml");
     fs::write(&source, "invalid: [")?;
     let error = generate(&root, false, &path).unwrap_err();
-    assert!(format!("{error:#}").contains("example.yaml"));
+    assert!(format!("{error:#}").contains("example2026.yaml"));
     assert!(path.is_file());
     assert!(matches!(
         Command::Info.run(path.clone())?,

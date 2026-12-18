@@ -212,7 +212,7 @@ pub(crate) fn load_selected(
     let definition_documents = definitions
         .into_iter()
         .map(|(path, value)| {
-            let module = source_slug(&path).expect("validated definition filename");
+            let module = definition_module(&path).expect("validated definition filename");
             let description = value["description"]
                 .as_str()
                 .expect("validated description")
@@ -257,7 +257,7 @@ fn load_definitions(
         if path.extension().is_none_or(|extension| extension != "yaml") {
             continue;
         }
-        let module = source_slug(&path)?;
+        let module = definition_module(&path)?;
         if matches!(
             module.as_str(),
             "enums" | "lib" | "mod" | "ptfkit" | "test_support" | "models" | "dense_models"
@@ -419,7 +419,7 @@ fn resolve_external_references(
             EnumType {
                 document: target.clone(),
                 name: name.to_owned(),
-                shared_module: Some(source_slug(&target)?),
+                shared_module: Some(definition_module(&target)?),
             },
         );
         replace_reference(value, &reference, &format!("#/$defs/{alias}"));
@@ -482,12 +482,31 @@ fn load_quantities(root: &Path) -> Result<Arc<QuantityRegistry>> {
     Ok(Arc::new(QuantityRegistry { quantities, units }))
 }
 
-fn source_slug(path: &Path) -> Result<String, SpecificationError> {
-    let Some(stem) = path.file_stem().and_then(|stem| stem.to_str()) else {
-        return Err(SpecificationError::NonUtf8Slug {
+fn filename_stem(path: &Path) -> Result<&str, SpecificationError> {
+    path.file_stem()
+        .and_then(|stem| stem.to_str())
+        .ok_or_else(|| SpecificationError::NonUtf8Slug {
             path: path.to_owned(),
-        });
-    };
+        })
+}
+
+fn source_slug(path: &Path) -> Result<String, SpecificationError> {
+    let stem = filename_stem(path)?;
+    if let Some((author, year)) = stem.as_bytes().split_last_chunk::<4>()
+        && !author.is_empty()
+        && author.iter().all(u8::is_ascii_lowercase)
+        && year.iter().all(u8::is_ascii_digit)
+    {
+        Ok(stem.to_owned())
+    } else {
+        Err(SpecificationError::InvalidSlug {
+            path: path.to_owned(),
+        })
+    }
+}
+
+fn definition_module(path: &Path) -> Result<String, SpecificationError> {
+    let stem = filename_stem(path)?;
     let valid = stem
         .chars()
         .enumerate()
@@ -498,7 +517,7 @@ fn source_slug(path: &Path) -> Result<String, SpecificationError> {
     if !stem.is_empty() && valid {
         Ok(stem.to_owned())
     } else {
-        Err(SpecificationError::InvalidSlug {
+        Err(SpecificationError::InvalidModule {
             path: path.to_owned(),
         })
     }
@@ -966,7 +985,7 @@ functions:
 
         let root = fixture_root("typed-diagnostics");
         // Creation order differs from the loader's filename order.
-        for (slug, expression) in [("c_semantic", "missing"), ("b_parse", "1e999")] {
+        for (slug, expression) in [("c2026", "missing"), ("b2026", "1e999")] {
             write(
                 &root,
                 slug,
@@ -976,7 +995,7 @@ functions:
                 "",
             );
         }
-        fs::write(root.join("specs/functions/a_invalid.yaml"), "[").unwrap();
+        fs::write(root.join("specs/functions/a2026.yaml"), "[").unwrap();
 
         let error = crate::load_validated_specifications(&root).unwrap_err();
         let report = error.downcast_ref::<ValidationReport>().unwrap();
@@ -995,10 +1014,10 @@ functions:
         else {
             panic!("expected malformed YAML diagnostic: {specification:?}");
         };
-        assert_eq!(path, &root.join("specs/functions/a_invalid.yaml"));
+        assert_eq!(path, &root.join("specs/functions/a2026.yaml"));
         let parse_location = format!(
-            "{} -> function calc_ptf_b_parse -> implementation.variables[0].expr",
-            root.join("specs/functions").join("b_parse.yaml").display()
+            "{} -> function calc_ptf_b2026 -> implementation.variables[0].expr",
+            root.join("specs/functions").join("b2026.yaml").display()
         );
         assert_eq!(parse.location, parse_location);
         assert_eq!(parse.span, Span { start: 0, end: 5 });
@@ -1008,7 +1027,7 @@ functions:
                 name: "missing".into()
             }
         );
-        assert_eq!(semantic.function, "calc_ptf_c_semantic");
+        assert_eq!(semantic.function, "calc_ptf_c2026");
         assert_eq!(
             semantic.implementation_path,
             "implementation.variables[0].expr"
@@ -1030,11 +1049,11 @@ functions:
         let root = fixture_root("mixed");
         write(
             &root,
-            "pilot",
+            "pilot2026",
             "    implementation:\n      variables: [{name: value, expr: x * 2}]\n",
             "",
         );
-        write(&root, "legacy", "", "");
+        write(&root, "legacy2026", "", "");
 
         let error = load(&root).unwrap_err().to_string();
         assert!(error.contains("implementation\" is a required property"));
@@ -1089,14 +1108,10 @@ functions:
 "#;
         write_cases(
             &root,
-            "record_lookup_expression",
+            "test2026",
             include_str!("fixtures/verification/record_lookup_expression.yaml"),
         );
-        fs::write(
-            root.join("specs/functions/record_lookup_expression.yaml"),
-            specification,
-        )
-        .unwrap();
+        fs::write(root.join("specs/functions/test2026.yaml"), specification).unwrap();
 
         let entries = load(&root).unwrap();
         let implementation = entries[0].implementations[0].as_ref().unwrap();
@@ -1112,7 +1127,7 @@ functions:
         let rust = crate::targets::render_rust_for_test(&compiled).unwrap();
         let rust = &rust
             .iter()
-            .find(|file| file.path.ends_with("record_lookup_expression.rs"))
+            .find(|file| file.path.ends_with("test2026.rs"))
             .unwrap()
             .contents;
         snapbox::assert_data_eq!(
@@ -1122,7 +1137,7 @@ functions:
         let (c_headers, cpp_modules) = crate::targets::render_native_for_test(&compiled).unwrap();
         let c = &c_headers
             .iter()
-            .find(|file| file.path.ends_with("record_lookup_expression.h"))
+            .find(|file| file.path.ends_with("test2026.h"))
             .unwrap()
             .contents;
         snapbox::assert_data_eq!(
@@ -1131,11 +1146,11 @@ functions:
         );
         let cpp = &cpp_modules
             .iter()
-            .find(|file| file.path.ends_with("record_lookup_expression.cppm"))
+            .find(|file| file.path.ends_with("test2026.cppm"))
             .unwrap()
             .contents;
-        assert!(cpp.contains("namespace ptfkit::record_lookup_expression {"));
-        assert!(!cpp.contains("export namespace ptfkit::record_lookup_expression"));
+        assert!(cpp.contains("namespace ptfkit::test2026 {"));
+        assert!(!cpp.contains("export namespace ptfkit::test2026"));
         assert!(cpp.contains("export enum class Texture"));
         assert!(cpp.contains("struct Parameters"));
         assert!(!cpp.contains("export struct Parameters"));
@@ -1152,7 +1167,7 @@ functions:
         let extension = crate::targets::render_python_extension_for_test(&compiled).unwrap();
         let extension = &extension
             .iter()
-            .find(|file| file.path.ends_with("record_lookup_expression.c"))
+            .find(|file| file.path.ends_with("test2026.c"))
             .unwrap()
             .contents;
         snapbox::assert_data_eq!(
@@ -1167,11 +1182,11 @@ functions:
         let root = fixture_root("tree-branch");
         write_cases(
             &root,
-            "tree_branch",
+            "test2026",
             include_str!("fixtures/verification/tree_branch.yaml"),
         );
         fs::write(
-            root.join("specs/functions/tree_branch.yaml"),
+            root.join("specs/functions/test2026.yaml"),
             scalar_tree_specification(),
         )
         .unwrap();
@@ -1185,7 +1200,7 @@ functions:
         let rust = crate::targets::render_rust_for_test(&compiled).unwrap();
         let rust = &rust
             .iter()
-            .find(|file| file.path.ends_with("tree_branch.rs"))
+            .find(|file| file.path.ends_with("test2026.rs"))
             .unwrap()
             .contents;
         assert!(
@@ -1209,11 +1224,11 @@ functions:
         let (c_headers, cpp_modules) = crate::targets::render_native_for_test(&compiled).unwrap();
         let c = &c_headers
             .iter()
-            .find(|file| file.path.ends_with("tree_branch.h"))
+            .find(|file| file.path.ends_with("test2026.h"))
             .unwrap()
             .contents;
         assert!(
-            c.contains("if (category == tree_branch_category_coarse)"),
+            c.contains("if (category == test2026_category_coarse)"),
             "{c}"
         );
         assert!(c.contains("if (predictor < 2.0)"), "{c}");
@@ -1224,18 +1239,18 @@ functions:
 
         let cpp = &cpp_modules
             .iter()
-            .find(|file| file.path.ends_with("tree_branch.cppm"))
+            .find(|file| file.path.ends_with("test2026.cppm"))
             .unwrap()
             .contents;
         assert!(cpp.contains("if (category == Category::Coarse)"), "{cpp}");
         assert!(cpp.contains("if (predictor < 2.0)"), "{cpp}");
-        assert_eq!(cpp.matches("namespace ptfkit::tree_branch {").count(), 1);
+        assert_eq!(cpp.matches("namespace ptfkit::test2026 {").count(), 1);
         snapbox::assert_data_eq!(cpp, snapbox::file!["fixtures/expected/tree/branch.cppm"]);
 
         let extension = crate::targets::render_python_extension_for_test(&compiled).unwrap();
         let extension = &extension
             .iter()
-            .find(|file| file.path.ends_with("tree_branch.c"))
+            .find(|file| file.path.ends_with("test2026.c"))
             .unwrap()
             .contents;
         assert!(
@@ -1278,11 +1293,11 @@ functions:
         .unwrap();
         write_cases(
             &root,
-            "random_forest",
+            "test2026",
             include_str!("fixtures/verification/random_forest.yaml"),
         );
         fs::write(
-            root.join("specs/functions/random_forest.yaml"),
+            root.join("specs/functions/test2026.yaml"),
             r#"source:
   summary: Test random forest.
   citation_apa: Test (2026).
@@ -1328,7 +1343,7 @@ functions:
         let rust = crate::targets::render_rust_for_test(&compiled).unwrap();
         let rust = &rust
             .iter()
-            .find(|file| file.path.ends_with("random_forest.rs"))
+            .find(|file| file.path.ends_with("test2026.rs"))
             .unwrap()
             .contents;
         snapbox::assert_data_eq!(
@@ -1338,7 +1353,7 @@ functions:
         let (c_headers, cpp_modules) = crate::targets::render_native_for_test(&compiled).unwrap();
         let c = &c_headers
             .iter()
-            .find(|file| file.path.ends_with("random_forest.h"))
+            .find(|file| file.path.ends_with("test2026.h"))
             .unwrap()
             .contents;
         snapbox::assert_data_eq!(
@@ -1347,7 +1362,7 @@ functions:
         );
         let cpp = &cpp_modules
             .iter()
-            .find(|file| file.path.ends_with("random_forest.cppm"))
+            .find(|file| file.path.ends_with("test2026.cppm"))
             .unwrap()
             .contents;
         snapbox::assert_data_eq!(
@@ -1374,18 +1389,14 @@ functions:
             .replace("expected: {value: 1.0}", "expected: {value: 10.0}")
             .replace("expected: {value: 2.0}", "expected: {value: 20.0}")
             .replace("expected: {value: 3.0}", "expected: {value: 30.0}");
-        write_cases(&root, "tree_variable", &cases);
-        fs::write(
-            root.join("specs/functions/tree_variable.yaml"),
-            specification,
-        )
-        .unwrap();
+        write_cases(&root, "test2026", &cases);
+        fs::write(root.join("specs/functions/test2026.yaml"), specification).unwrap();
 
         let compiled = crate::compile::functions(load(&root).unwrap()).unwrap();
         let rust = crate::targets::render_rust_for_test(&compiled).unwrap();
         let rust = &rust
             .iter()
-            .find(|file| file.path.ends_with("tree_variable.rs"))
+            .find(|file| file.path.ends_with("test2026.rs"))
             .unwrap()
             .contents;
         assert!(rust.contains("let branch_value = scalar_tree"), "{rust}");
@@ -1395,17 +1406,17 @@ functions:
         let (c_headers, cpp_modules) = crate::targets::render_native_for_test(&compiled).unwrap();
         let c = &c_headers
             .iter()
-            .find(|file| file.path.ends_with("tree_variable.h"))
+            .find(|file| file.path.ends_with("test2026.h"))
             .unwrap()
             .contents;
         assert!(c.contains("const double branch_value ="), "{c}");
-        assert!(c.contains("tree_variable_scalar_tree"), "{c}");
+        assert!(c.contains("test2026_scalar_tree"), "{c}");
         assert!(!c.contains(" ? "), "{c}");
         assert!(c.contains("branch_value * 10.0"), "{c}");
         snapbox::assert_data_eq!(c, snapbox::file!["fixtures/expected/tree/variable.h"]);
         let cpp = &cpp_modules
             .iter()
-            .find(|file| file.path.ends_with("tree_variable.cppm"))
+            .find(|file| file.path.ends_with("test2026.cppm"))
             .unwrap()
             .contents;
         assert!(cpp.contains("const double branch_value ="), "{cpp}");
@@ -1478,10 +1489,10 @@ functions:
         let specification = named_tree_specification().replacen(edit.0, edit.1, 1);
         write_cases(
             &root,
-            "named_tree",
+            "test2026",
             include_str!("fixtures/verification/named_tree.yaml"),
         );
-        fs::write(root.join("specs/functions/named_tree.yaml"), specification).unwrap();
+        fs::write(root.join("specs/functions/test2026.yaml"), specification).unwrap();
         let failure = load(&root).expect_err("invalid named tree must fail");
         if label == "tree-missing-argument" {
             let report = failure
@@ -1535,10 +1546,10 @@ functions:
         let text = scalar_tree_specification().replacen(edit.0, edit.1, 1);
         write_cases(
             &root,
-            "tree_branch",
+            "test2026",
             include_str!("fixtures/verification/tree_branch.yaml"),
         );
-        fs::write(root.join("specs/functions/tree_branch.yaml"), text).unwrap();
+        fs::write(root.join("specs/functions/test2026.yaml"), text).unwrap();
         let error = load(&root)
             .expect_err("invalid decision tree must fail")
             .to_string();
@@ -1549,11 +1560,7 @@ functions:
     #[test]
     fn validates_unused_lookup_definitions() {
         let root = fixture_root("unused-invalid-lookup");
-        write_cases(
-            &root,
-            "unused_invalid_lookup",
-            &identity_cases("unused_invalid_lookup"),
-        );
+        write_cases(&root, "test2026", &identity_cases("unused_invalid_lookup"));
         let specification = specification(
             "unused_invalid_lookup",
             IDENTITY,
@@ -1563,11 +1570,7 @@ functions:
             "functions:\n",
             "$defs:\n  Texture:\n    type: enum\n    description: Texture class.\n    values:\n      - {name: sand, value: sand}\n      - {name: clay, value: clay}\n  Parameters:\n    type: record\n    name: Parameters\n    fields:\n      - {name: factor, quantity: volumetric_water_content, symbol: f, unit: volume_fraction, reported_unit: '1', domain: null, description: Test factor.}\n  invalid_lookup:\n    type: lookup\n    input: {$ref: '#/$defs/Texture'}\n    output: {$ref: '#/$defs/Parameters'}\n    values:\n      - {key: sand, value: {factor: 2.0}}\nfunctions:\n",
         );
-        fs::write(
-            root.join("specs/functions/unused_invalid_lookup.yaml"),
-            specification,
-        )
-        .unwrap();
+        fs::write(root.join("specs/functions/test2026.yaml"), specification).unwrap();
 
         let error = load(&root).unwrap_err().to_string();
         assert!(error.contains("lookup `invalid_lookup` values must cover every member"));
@@ -1629,8 +1632,12 @@ functions:
 
         let root = fixture_root("shared-module-collision");
         crate::test_support::copy_shared_definition_fixture(&root);
-        let path = root.join("specs/functions/soil.yaml");
-        fs::rename(root.join("specs/functions/first_source.yaml"), &path).unwrap();
+        let path = root.join("specs/functions/first2026.yaml");
+        fs::copy(
+            root.join("specs/definitions/soil.yaml"),
+            root.join("specs/definitions/first2026.yaml"),
+        )
+        .unwrap();
         let error = crate::load_validated_specifications(&root).unwrap_err();
         let report = error.downcast_ref::<ValidationReport>().unwrap();
         let [Diagnostic::Specification(error)] = report.diagnostics.as_slice() else {
@@ -1644,10 +1651,10 @@ functions:
         else {
             panic!("expected a module collision: {error:?}");
         };
-        assert_eq!(module, "soil");
+        assert_eq!(module, "first2026");
         assert_eq!(
             definition,
-            &fs::canonicalize(root.join("specs/definitions/soil.yaml")).unwrap()
+            &fs::canonicalize(root.join("specs/definitions/first2026.yaml")).unwrap()
         );
         assert_eq!(actual, &path);
         fs::remove_dir_all(root).unwrap();
@@ -1697,7 +1704,7 @@ functions:
             let root = fixture_root(label);
             crate::test_support::copy_shared_definition_fixture(&root);
             fs::write(
-                root.join("specs/functions/example.yaml"),
+                root.join("specs/functions/example2026.yaml"),
                 format!(
                     r#"source: {{summary: Example., citation_apa: Test (2026)., doi: null}}
 functions:
@@ -1727,7 +1734,7 @@ functions:
             else {
                 panic!("expected reference error: {error:?}");
             };
-            assert_eq!(path, &root.join("specs/functions/example.yaml"));
+            assert_eq!(path, &root.join("specs/functions/example2026.yaml"));
             match (label, error) {
                 (
                     "missing-shared-definition",
@@ -1779,7 +1786,7 @@ functions:
     fn lookup_requires_definition_identity_not_just_its_name() {
         let root = fixture_root("shared-lookup-identity");
         crate::test_support::copy_shared_definition_fixture(&root);
-        let path = root.join("specs/functions/first_source.yaml");
+        let path = root.join("specs/functions/first2026.yaml");
         let text = fs::read_to_string(&path).unwrap().replace(
             "input: {$ref: '#/$defs/SharedCategory'}",
             "input: {$ref: '../definitions/soil.yaml#/$defs/SharedCategory'}",
@@ -1860,11 +1867,7 @@ functions:
             table: {$ref: '#/$defs/parameters_by_texture'}
             key: texture
 "#;
-        fs::write(
-            root.join("specs/functions/mismatched_record_lookup.yaml"),
-            specification,
-        )
-        .unwrap();
+        fs::write(root.join("specs/functions/test2026.yaml"), specification).unwrap();
 
         let error = load(&root).unwrap_err().to_string();
         assert!(
@@ -1888,14 +1891,10 @@ functions:
         );
         write_cases(
             &root,
-            "input_output",
+            "test2026",
             &identity_cases("input_output").replace("inputs: {x: 1.0}", "inputs: {value: 1.0}"),
         );
-        fs::write(
-            root.join("specs/functions/input_output.yaml"),
-            specification,
-        )
-        .unwrap();
+        fs::write(root.join("specs/functions/test2026.yaml"), specification).unwrap();
 
         let entries = load(&root).unwrap();
         assert!(entries[0].implementations[0].is_some());
@@ -1905,7 +1904,7 @@ functions:
     #[test]
     fn rejects_an_inline_record_without_a_name() {
         let root = fixture_root("unnamed-record");
-        write_cases(&root, "unnamed_record", &identity_cases("unnamed_record"));
+        write_cases(&root, "test2026", &identity_cases("unnamed_record"));
         let specification = specification(
             "unnamed_record",
             "    implementation:\n      variables: [{name: first, expr: x}, {name: second, expr: x}]\n",
@@ -1915,18 +1914,14 @@ functions:
             "outputs: {type: scalar, name: value, quantity: volumetric_water_content, symbol: y, unit: volume_fraction, reported_unit: '1', domain: null, description: Test output.}",
             "outputs:\n      type: record\n      fields:\n      - {name: first, quantity: volumetric_water_content, symbol: y_1, unit: volume_fraction, reported_unit: '1', domain: null, description: First output.}\n      - {name: second, quantity: volumetric_water_content, symbol: y_2, unit: volume_fraction, reported_unit: '1', domain: null, description: Second output.}",
         );
-        fs::write(
-            root.join("specs/functions/unnamed_record.yaml"),
-            &specification,
-        )
-        .unwrap();
+        fs::write(root.join("specs/functions/test2026.yaml"), &specification).unwrap();
 
         let error = load(&root)
             .expect_err("unnamed inline record must fail")
             .to_string();
         assert!(error.contains("functions.0.outputs"), "{error}");
         fs::write(
-            root.join("specs/functions/unnamed_record.yaml"),
+            root.join("specs/functions/test2026.yaml"),
             specification.replace(
                 "      type: record\n",
                 "      type: record\n      name: TestResult\n",
@@ -1940,11 +1935,7 @@ functions:
     #[test]
     fn rejects_a_non_pascal_case_record_name() {
         let root = fixture_root("non-pascal-case-record");
-        write_cases(
-            &root,
-            "non_pascal_case_record",
-            &identity_cases("non_pascal_case_record"),
-        );
+        write_cases(&root, "test2026", &identity_cases("non_pascal_case_record"));
         let specification = specification(
             "non_pascal_case_record",
             "    implementation:\n      variables: [{name: first, expr: x}, {name: second, expr: x}]\n",
@@ -1954,18 +1945,14 @@ functions:
             "outputs: {type: scalar, name: value, quantity: volumetric_water_content, symbol: y, unit: volume_fraction, reported_unit: '1', domain: null, description: Test output.}",
             "outputs:\n      type: record\n      name: result_record\n      fields:\n      - {name: first, quantity: volumetric_water_content, symbol: y_1, unit: volume_fraction, reported_unit: '1', domain: null, description: First output.}\n      - {name: second, quantity: volumetric_water_content, symbol: y_2, unit: volume_fraction, reported_unit: '1', domain: null, description: Second output.}",
         );
-        fs::write(
-            root.join("specs/functions/non_pascal_case_record.yaml"),
-            &specification,
-        )
-        .unwrap();
+        fs::write(root.join("specs/functions/test2026.yaml"), &specification).unwrap();
 
         let error = load(&root)
             .expect_err("non-PascalCase record name must fail")
             .to_string();
         assert!(error.contains("functions.0.outputs"), "{error}");
         fs::write(
-            root.join("specs/functions/non_pascal_case_record.yaml"),
+            root.join("specs/functions/test2026.yaml"),
             specification.replace("name: result_record", "name: TestResult"),
         )
         .unwrap();
@@ -1978,7 +1965,7 @@ functions:
         let root = fixture_root("unnamed-record-definition");
         write_cases(
             &root,
-            "unnamed_record_definition",
+            "test2026",
             &identity_cases("unnamed_record_definition"),
         );
         let specification = specification(
@@ -1994,18 +1981,14 @@ functions:
             "outputs: {type: scalar, name: value, quantity: volumetric_water_content, symbol: y, unit: volume_fraction, reported_unit: '1', domain: null, description: Test output.}",
             "outputs: {$ref: '#/$defs/ReusableResult'}",
         );
-        fs::write(
-            root.join("specs/functions/unnamed_record_definition.yaml"),
-            &specification,
-        )
-        .unwrap();
+        fs::write(root.join("specs/functions/test2026.yaml"), &specification).unwrap();
 
         let error = load(&root)
             .expect_err("unnamed record definition must fail")
             .to_string();
         assert!(error.contains("$defs.ReusableResult"), "{error}");
         fs::write(
-            root.join("specs/functions/unnamed_record_definition.yaml"),
+            root.join("specs/functions/test2026.yaml"),
             specification.replace(
                 "    type: record\n",
                 "    type: record\n    name: TestResult\n",
@@ -2019,24 +2002,24 @@ functions:
     #[test]
     fn reports_schema_formula_and_output_contract_errors() {
         let root = fixture_root("errors");
-        write(&root, "schema", "", "unknown: value\n");
+        write(&root, "schema2026", "", "unknown: value\n");
         let error = load(&root).expect_err("schema must fail").to_string();
         assert!(error.contains("Additional properties are not allowed"));
-        fs::remove_file(root.join("specs/functions/schema.yaml")).unwrap();
+        fs::remove_file(root.join("specs/functions/schema2026.yaml")).unwrap();
 
         write(
             &root,
-            "formula",
+            "formula2026",
             "    implementation:\n      variables: [{name: value, expr: '('}]\n",
             "",
         );
         let error = load(&root).expect_err("formula must fail").to_string();
         assert!(error.contains("implementation.variables[0].expr"));
-        fs::remove_file(root.join("specs/functions/formula.yaml")).unwrap();
+        fs::remove_file(root.join("specs/functions/formula2026.yaml")).unwrap();
 
         write(
             &root,
-            "output",
+            "output2026",
             "    implementation:\n      variables: [{name: other, expr: x}]\n",
             "",
         );
@@ -2049,10 +2032,10 @@ functions:
 
     #[test]
     fn parses_manual_public_python_policy() {
-        let root = fixture_root("manual");
+        let root = fixture_root("manual2026");
         write(
             &root,
-            "manual",
+            "manual2026",
             IDENTITY,
             "generation:\n  public_python: manual\n",
         );
@@ -2064,22 +2047,23 @@ functions:
         fs::remove_dir_all(root).unwrap();
     }
 
-    #[test]
-    fn rejects_a_non_slug_specification_filename() {
+    #[rstest::rstest]
+    #[case("Author2026")]
+    #[case("author_other2026")]
+    #[case("author")]
+    #[case("author026")]
+    #[case("author12026")]
+    #[case("2026")]
+    #[case("author2026a")]
+    fn rejects_invalid_source_filenames(#[case] slug: &str) {
         let root = fixture_root("invalid-slug");
-        write(
-            &root,
-            "Bad-Slug",
-            "    implementation:\n      variables: [{name: value, expr: x * 2}]\n",
-            "",
+        write(&root, slug, IDENTITY, "");
+        let error = load(&root).unwrap_err().to_string();
+        assert!(
+            error.contains("filename stem must match ^[a-z]+[0-9]{4}$"),
+            "{error}"
         );
-
-        let error = match load(&root) {
-            Ok(_) => panic!("non-slug filename unexpectedly loaded"),
-            Err(error) => error.to_string(),
-        };
-
-        assert!(error.contains("filename stem must be an APA-style slug"));
+        fs::remove_dir_all(root).unwrap();
     }
 
     fn verification_cases(slug: &str, case: &str) -> String {
@@ -2092,11 +2076,11 @@ functions:
     fn accepts_both_verification_case_kinds() {
         let cases = [
             (
-                "published",
+                "published2026",
                 "        expected: {value: 1.0}\n        kind: published\n        source_location: Table 1, row 1\n        notes: Source lookup.\n",
             ),
             (
-                "calculated",
+                "calculated2026",
                 "        expected: {value: 1.0}\n        kind: calculated\n        source_location: Table 1, input row\n        rationale: Interior representative input.\n",
             ),
         ];
@@ -2113,10 +2097,10 @@ functions:
     fn resolves_verification_groups_by_function() {
         let root = fixture_root("mixed_verification");
         let source = include_str!("fixtures/source.yaml");
-        fs::write(root.join("specs/functions/example.yaml"), source).unwrap();
+        fs::write(root.join("specs/functions/example2026.yaml"), source).unwrap();
         write_cases(
             &root,
-            "example",
+            "example2026",
             r#"calc_ptf_example_scalar:
   cases:
     - {id: sum, kind: calculated, inputs: {x: 1.0, y: 2.0}, expected: {value: 3.0}, rationale: Test addition.}
@@ -2172,10 +2156,10 @@ calc_ptf_example_record:
     #[test]
     fn rejects_empty_verification_groups() {
         let root = fixture_root("empty_cases");
-        write(&root, "example", IDENTITY, "");
-        write_cases(&root, "example", "calc_ptf_example: {cases: []}");
+        write(&root, "example2026", IDENTITY, "");
+        write_cases(&root, "example2026", "calc_ptf_example2026: {cases: []}");
         let error = load(&root).unwrap_err().to_string();
-        assert!(error.contains("/calc_ptf_example/cases"), "{error}");
+        assert!(error.contains("/calc_ptf_example2026/cases"), "{error}");
         fs::remove_dir_all(root).unwrap();
     }
 
@@ -2187,9 +2171,9 @@ calc_ptf_example_record:
             "draft",
             "blocked",
         ] {
-            let slug = status.replace('-', "_");
-            let root = fixture_root(&slug);
-            let text = specification(&slug, IDENTITY, "").replace(
+            let slug = "test2026";
+            let root = fixture_root(status);
+            let text = specification(slug, IDENTITY, "").replace(
                 "status: ready-for-implementation",
                 &format!("status: {status}"),
             );
@@ -2208,7 +2192,7 @@ calc_ptf_example_record:
                 }
             };
             check_status();
-            write_cases(&root, &slug, &identity_cases("other"));
+            write_cases(&root, slug, &identity_cases("other"));
             check_status();
             fs::remove_dir_all(root).unwrap();
         }
@@ -2216,13 +2200,13 @@ calc_ptf_example_record:
 
     #[test]
     fn rejects_duplicate_verification_case_ids_within_a_function() {
-        let root = fixture_root("duplicate_case_id");
+        let root = fixture_root("test2026");
         let text = verification_cases(
-            "duplicate_case_id",
+            "test2026",
             "        expected: {value: 1.0}\n        kind: calculated\n        rationale: First fixture.\n      - {id: reference, kind: calculated, inputs: {x: 2.0}, expected: {value: 2.0}, rationale: Second fixture.}\n",
         );
-        write(&root, "duplicate_case_id", IDENTITY, "");
-        write_cases(&root, "duplicate_case_id", &text);
+        write(&root, "test2026", IDENTITY, "");
+        write_cases(&root, "test2026", &text);
 
         let error =
             crate::load_validated_specifications(&root).expect_err("duplicate case IDs must fail");
@@ -2242,12 +2226,9 @@ calc_ptf_example_record:
         else {
             panic!("expected duplicate verification case ID: {error:?}");
         };
-        assert_eq!(
-            document,
-            &root.join("specs/verification/duplicate_case_id.yaml")
-        );
+        assert_eq!(document, &root.join("specs/verification/test2026.yaml"));
         assert_eq!(path, "cases");
-        assert_eq!(function.as_deref(), Some("calc_ptf_duplicate_case_id"));
+        assert_eq!(function.as_deref(), Some("calc_ptf_test2026"));
         assert_eq!(id, "reference");
         fs::remove_dir_all(root).unwrap();
     }
@@ -2267,10 +2248,10 @@ calc_ptf_example_record:
 
     #[test]
     fn rejects_absolute_tolerance_that_masks_a_nonzero_expected_value() {
-        let root = fixture_root("nondiscriminating_tolerance");
+        let root = fixture_root("test2026");
         write_with_tolerances(
             &root,
-            "nondiscriminating_tolerance",
+            "test2026",
             "\n    value: {absolute: 1.0, source_location: Test policy}\n",
         );
 
@@ -2289,7 +2270,7 @@ calc_ptf_example_record:
         else {
             panic!("unexpected error: {error:?}");
         };
-        assert_eq!(function, "calc_ptf_nondiscriminating_tolerance");
+        assert_eq!(function, "calc_ptf_test2026");
         assert_eq!(case_id, "reference");
         assert_eq!(output, "value");
         assert_eq!(
@@ -2301,10 +2282,10 @@ calc_ptf_example_record:
 
     #[test]
     fn rejects_relative_tolerance_that_masks_a_nonzero_expected_value() {
-        let root = fixture_root("nondiscriminating_relative_tolerance");
+        let root = fixture_root("test2026");
         write_with_tolerances(
             &root,
-            "nondiscriminating_relative_tolerance",
+            "test2026",
             "\n    value: {absolute: 0.001, relative: 1.0, source_location: Test policy}\n",
         );
 
@@ -2323,7 +2304,7 @@ calc_ptf_example_record:
         else {
             panic!("unexpected error: {error:?}");
         };
-        assert_eq!(function, "calc_ptf_nondiscriminating_relative_tolerance");
+        assert_eq!(function, "calc_ptf_test2026");
         assert_eq!(case_id, "reference");
         assert_eq!(output, "value");
         assert_eq!(
@@ -2335,26 +2316,20 @@ calc_ptf_example_record:
 
     #[rstest::rstest]
     #[case::unknown_kind(
-        "unknown_kind",
         "kind: calculated\n        rationale: Test input.",
         "kind: external\n        rationale: Test input."
     )]
     #[case::published_without_location(
-        "published_without_location",
         "kind: published\n        source_location: Table 1",
         "kind: published"
     )]
     #[case::calculated_without_rationale(
-        "calculated_without_rationale",
         "kind: calculated\n        rationale: Test input.",
         "kind: calculated"
     )]
-    fn rejects_invalid_verification_case_provenance(
-        #[case] slug: &str,
-        #[case] valid: &str,
-        #[case] invalid: &str,
-    ) {
-        let root = fixture_root(slug);
+    fn rejects_invalid_verification_case_provenance(#[case] valid: &str, #[case] invalid: &str) {
+        let slug = "test2026";
+        let root = fixture_root("invalid-provenance");
         write(&root, slug, IDENTITY, "");
         let path = root.join(format!("specs/verification/{slug}.yaml"));
         let text = verification_cases(
@@ -2395,10 +2370,10 @@ calc_ptf_example_record:
     #[test]
     fn resolves_registry_defaults_and_replacing_source_overrides() {
         let root = fixture_root("tolerance-resolution");
-        write(&root, "default_tolerance", IDENTITY, "");
+        write(&root, "default2026", IDENTITY, "");
         write_with_tolerances(
             &root,
-            "override_tolerance",
+            "override2026",
             "\n    value:\n        absolute: 0.005\n        relative: 0.01\n        source_location: Table 5\n",
         );
 
@@ -2427,12 +2402,12 @@ calc_ptf_example_record:
     fn rejects_unknown_verification_inputs() {
         let root = fixture_root("unknown-verification-input");
         let text = verification_cases(
-            "unknown_verification_input",
+            "test2026",
             "        expected: {value: 1.0}\n        kind: calculated\n        rationale: Interior input.\n",
         )
         .replace("inputs: {x: 1.0}", "inputs: {x: 1.0, stale: 2.0}");
-        write(&root, "unknown_verification_input", IDENTITY, "");
-        write_cases(&root, "unknown_verification_input", &text);
+        write(&root, "test2026", IDENTITY, "");
+        write_cases(&root, "test2026", &text);
         let entries = crate::load_validated_specifications(&root).unwrap();
         let error = crate::compile::functions(entries).expect_err("unknown input must fail");
         assert!(
@@ -2446,7 +2421,7 @@ calc_ptf_example_record:
         let root = fixture_root("missing-verification-input");
         write_cases(
             &root,
-            "missing_verification_input",
+            "test2026",
             &identity_cases("missing_verification_input"),
         );
         let text = specification("missing_verification_input",IDENTITY,"")
@@ -2454,11 +2429,7 @@ calc_ptf_example_record:
             "      - {name: x, symbol: x, unit: '1', domain: null, description: Test input.}",
             "      - {name: x, symbol: x, unit: '1', domain: null, description: Test input.}\n      - {name: y, symbol: y, unit: '1', domain: null, description: Missing test input.}",
         );
-        fs::write(
-            root.join("specs/functions/missing_verification_input.yaml"),
-            text,
-        )
-        .unwrap();
+        fs::write(root.join("specs/functions/test2026.yaml"), text).unwrap();
         let entries = crate::load_validated_specifications(&root).unwrap();
         let error = crate::compile::functions(entries).expect_err("missing input must fail");
         assert!(
@@ -2507,14 +2478,10 @@ functions:
 "#;
         write_cases(
             &root,
-            "shared_output_overrides",
+            "test2026",
             include_str!("fixtures/verification/shared_output_overrides.yaml"),
         );
-        fs::write(
-            root.join("specs/functions/shared_output_overrides.yaml"),
-            text,
-        )
-        .unwrap();
+        fs::write(root.join("specs/functions/test2026.yaml"), text).unwrap();
 
         let entries = crate::load_validated_specifications(&root).unwrap();
         let compiled =
@@ -2547,12 +2514,8 @@ functions:
         #[case] expected: &str,
     ) {
         let root = fixture_root(label);
-        write_cases(
-            &root,
-            &label.replace('-', "_"),
-            &identity_cases(&label.replace('-', "_")),
-        );
-        let mut text = specification(&label.replace('-', "_"), IDENTITY, "");
+        write_cases(&root, "test2026", &identity_cases("test2026"));
+        let mut text = specification("test2026", IDENTITY, "");
         text = match label {
             "missing-quantity" => text.replace(
                 "name: value, quantity: volumetric_water_content, symbol: y",
@@ -2561,11 +2524,7 @@ functions:
             "unknown-quantity" => text.replace("quantity: volumetric_water_content", replacement),
             _ => text.replace("unit: volume_fraction", replacement),
         };
-        fs::write(
-            root.join(format!("specs/functions/{}.yaml", label.replace('-', "_"))),
-            text,
-        )
-        .unwrap();
+        fs::write(root.join("specs/functions/test2026.yaml"), text).unwrap();
         let error = crate::load_validated_specifications(&root)
             .expect_err("invalid quantity contract must fail")
             .to_string();
@@ -2595,7 +2554,7 @@ functions:
         #[case] expected: &str,
     ) {
         let root = fixture_root(label);
-        write_with_tolerances(&root, &label.replace('-', "_"), tolerance);
+        write_with_tolerances(&root, "test2026", tolerance);
         let error = crate::load_validated_specifications(&root)
             .expect_err("invalid override must fail")
             .to_string();
@@ -2618,7 +2577,7 @@ functions:
         #[case] expected: &str,
     ) {
         let root = fixture_root(label);
-        write(&root, label, IDENTITY, "");
+        write(&root, "test2026", IDENTITY, "");
         let registry_path = root.join("specs/quantities.yaml");
         let mut registry = fs::read_to_string(&registry_path)
             .unwrap()
@@ -2662,14 +2621,14 @@ functions:
         let root = fixture_root("unit-alias");
         write_cases(
             &root,
-            "alias",
+            "test2026",
             &identity_cases("alias").replace("1.0", "42.0"),
         );
         let text = specification("alias", IDENTITY, "").replace(
             "unit: volume_fraction, reported_unit: '1'",
             &format!("unit: {unit}, reported_unit: '{notation}'"),
         );
-        fs::write(root.join("specs/functions/alias.yaml"), text).unwrap();
+        fs::write(root.join("specs/functions/test2026.yaml"), text).unwrap();
         let entries = crate::load_validated_specifications(&root).unwrap();
         let compiled = crate::compile::functions(entries).unwrap();
         assert_eq!(
@@ -2695,12 +2654,12 @@ functions:
         #[case] expected: &str,
     ) {
         let root = fixture_root("invalid-unit");
-        write_cases(&root, "invalid_unit", &identity_cases("invalid_unit"));
+        write_cases(&root, "test2026", &identity_cases("invalid_unit"));
         let text = specification("invalid_unit", IDENTITY, "").replace(
             "unit: volume_fraction, reported_unit: '1'",
             &format!("unit: {unit}, reported_unit: '{notation}'"),
         );
-        fs::write(root.join("specs/functions/invalid_unit.yaml"), text).unwrap();
+        fs::write(root.join("specs/functions/test2026.yaml"), text).unwrap();
         let error = crate::load_validated_specifications(&root)
             .unwrap_err()
             .to_string();
@@ -2744,7 +2703,7 @@ functions:
         #[case] expected: &str,
     ) {
         let root = fixture_root(label);
-        write(&root, label, IDENTITY, "");
+        write(&root, "test2026", IDENTITY, "");
         let path = root.join("specs/units.yaml");
         let mut registry = fs::read_to_string(&path).unwrap();
         registry.push_str(extra);
@@ -2764,13 +2723,16 @@ functions:
         let mut registry = fs::read_to_string(&path).unwrap();
         registry.push_str("\nother_fraction:\n  description: Test distinct quantity.\n  units:\n    volume_fraction:\n      absolute: 0.25\n      rationale: Test quantity-specific resolution.\n");
         fs::write(path, registry).unwrap();
-        for quantity in ["volumetric_water_content", "other_fraction"] {
-            write_cases(&root, quantity, &identity_cases(quantity));
+        for (slug, quantity) in [
+            ("water2026", "volumetric_water_content"),
+            ("other2026", "other_fraction"),
+        ] {
+            write_cases(&root, slug, &identity_cases(quantity));
             let text = specification(quantity, IDENTITY, "").replace(
                 "quantity: volumetric_water_content",
                 &format!("quantity: {quantity}"),
             );
-            fs::write(root.join(format!("specs/functions/{quantity}.yaml")), text).unwrap();
+            fs::write(root.join(format!("specs/functions/{slug}.yaml")), text).unwrap();
         }
         let compiled =
             crate::compile::functions(crate::load_validated_specifications(&root).unwrap())
@@ -2798,7 +2760,7 @@ functions:
     #[test]
     fn rejects_ambiguous_notation_within_a_quantity() {
         let root = fixture_root("ambiguous-notation");
-        write(&root, "ambiguous", IDENTITY, "");
+        write(&root, "ambiguous2026", IDENTITY, "");
         let path = root.join("specs/units.yaml");
         let registry = fs::read_to_string(&path)
             .unwrap()
@@ -2817,9 +2779,9 @@ functions:
     #[case::reported("reported_unit: '1', ")]
     fn requires_normalized_and_reported_output_units(#[case] missing: &str) {
         let root = fixture_root("missing-unit-metadata");
-        write_cases(&root, "missing_unit", &identity_cases("missing_unit"));
+        write_cases(&root, "test2026", &identity_cases("missing_unit"));
         let text = specification("missing_unit", IDENTITY, "").replace(missing, "");
-        fs::write(root.join("specs/functions/missing_unit.yaml"), text).unwrap();
+        fs::write(root.join("specs/functions/test2026.yaml"), text).unwrap();
         assert!(
             load(&root)
                 .unwrap_err()

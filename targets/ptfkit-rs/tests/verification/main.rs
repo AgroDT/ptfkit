@@ -26,7 +26,7 @@ fn main() -> ExitCode {
 }
 
 fn weights_directory(source: &str) -> io::Result<std::ffi::OsString> {
-    if source == "szabo_weynants_weber2021"
+    if source == "szabo2021"
         && let Some(directory) = env::var_os("PTFKIT_EUPTF2_WEIGHTS_DIR")
     {
         return Ok(directory);

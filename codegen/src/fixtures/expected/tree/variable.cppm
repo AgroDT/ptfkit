@@ -6,7 +6,7 @@ module;
 #include <string_view>
 #include <cmath>
 
-export module ptfkit.tree_variable;
+export module ptfkit.test2026;
 
 /**
  * @brief Test source.
@@ -15,7 +15,7 @@ export module ptfkit.tree_variable;
  * Test (2026).
  */
 
-namespace ptfkit::tree_variable {
+namespace ptfkit::test2026 {
 
     export enum class Category {
         Coarse,
@@ -28,7 +28,7 @@ namespace ptfkit::tree_variable {
         return std::nullopt;
     }
 
-    [[nodiscard]] inline double tree_variable_scalar_tree(Category category, double predictor) {
+    [[nodiscard]] inline double test2026_scalar_tree(Category category, double predictor) {
         if (category == Category::Coarse) {
             if (predictor < 2.0) {
                 return 1.0;
@@ -51,9 +51,9 @@ namespace ptfkit::tree_variable {
      */
     export [[nodiscard]]
     inline double calc_ptf_tree_branch(Category category, double x) {
-        const double branch_value = tree_variable_scalar_tree(category, x);
+        const double branch_value = test2026_scalar_tree(category, x);
         return branch_value * 10.0;
     }
 
 
-}  // namespace ptfkit::tree_variable
+}  // namespace ptfkit::test2026

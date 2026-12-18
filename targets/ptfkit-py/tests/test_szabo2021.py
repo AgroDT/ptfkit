@@ -5,7 +5,7 @@ import pytest
 
 import _tolerances as tol
 from _helpers import VerificationCases, for_qrf_model, qrf_model
-from ptfkit.szabo_weynants_weber2021 import (
+from ptfkit.szabo2021 import (
     Awc,
     Awc2,
     Euptf2Awc2Statistics,
@@ -31,7 +31,7 @@ from ptfkit.szabo_weynants_weber2021 import (
 
 @pytest.fixture(scope='module', name='model')
 def _model() -> QrfCollection:
-    return qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+    return qrf_model(QrfCollection, 'szabo2021')
 
 
 TOLERANCES_CALC_PTF_SZABO2021_AWC_2_PTF01 = {
@@ -44,7 +44,7 @@ TOLERANCES_CALC_PTF_SZABO2021_AWC_2_PTF01 = {
 }
 
 CASES_CALC_PTF_SZABO2021_AWC_2_PTF01 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_awc_2_ptf01',
     result_type=Euptf2Awc2Statistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_AWC_2_PTF01,
@@ -74,7 +74,7 @@ def test_calc_ptf_szabo2021_awc_2_ptf01_vector(model: QrfCollection, *, use_out:
 
 
 CASES_CALC_PTF_SZABO2021_AWC_2_PTF02 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_awc_2_ptf02',
     result_type=Euptf2Awc2Statistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_AWC_2_PTF01,
@@ -104,7 +104,7 @@ def test_calc_ptf_szabo2021_awc_2_ptf02_vector(model: QrfCollection, *, use_out:
 
 
 CASES_CALC_PTF_SZABO2021_AWC_2_PTF03 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_awc_2_ptf03',
     result_type=Euptf2Awc2Statistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_AWC_2_PTF01,
@@ -134,7 +134,7 @@ def test_calc_ptf_szabo2021_awc_2_ptf03_vector(model: QrfCollection, *, use_out:
 
 
 CASES_CALC_PTF_SZABO2021_AWC_PTF01 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_awc_ptf01',
     result_type=Euptf2AwcStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_AWC_2_PTF01,
@@ -164,7 +164,7 @@ def test_calc_ptf_szabo2021_awc_ptf01_vector(model: QrfCollection, *, use_out: b
 
 
 CASES_CALC_PTF_SZABO2021_AWC_PTF03 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_awc_ptf03',
     result_type=Euptf2AwcStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_AWC_2_PTF01,
@@ -203,7 +203,7 @@ TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01 = {
 }
 
 CASES_CALC_PTF_SZABO2021_FC_2_PTF01 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_2_ptf01',
     result_type=Euptf2Fc2Statistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -233,7 +233,7 @@ def test_calc_ptf_szabo2021_fc_2_ptf01_vector(model: QrfCollection, *, use_out: 
 
 
 CASES_CALC_PTF_SZABO2021_FC_2_PTF02 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_2_ptf02',
     result_type=Euptf2Fc2Statistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -263,7 +263,7 @@ def test_calc_ptf_szabo2021_fc_2_ptf02_vector(model: QrfCollection, *, use_out: 
 
 
 CASES_CALC_PTF_SZABO2021_FC_2_PTF03 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_2_ptf03',
     result_type=Euptf2Fc2Statistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -293,7 +293,7 @@ def test_calc_ptf_szabo2021_fc_2_ptf03_vector(model: QrfCollection, *, use_out: 
 
 
 CASES_CALC_PTF_SZABO2021_FC_2_PTF04 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_2_ptf04',
     result_type=Euptf2Fc2Statistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -323,7 +323,7 @@ def test_calc_ptf_szabo2021_fc_2_ptf04_vector(model: QrfCollection, *, use_out: 
 
 
 CASES_CALC_PTF_SZABO2021_FC_2_PTF05 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_2_ptf05',
     result_type=Euptf2Fc2Statistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -353,7 +353,7 @@ def test_calc_ptf_szabo2021_fc_2_ptf05_vector(model: QrfCollection, *, use_out: 
 
 
 CASES_CALC_PTF_SZABO2021_FC_2_PTF06 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_2_ptf06',
     result_type=Euptf2Fc2Statistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -383,7 +383,7 @@ def test_calc_ptf_szabo2021_fc_2_ptf06_vector(model: QrfCollection, *, use_out: 
 
 
 CASES_CALC_PTF_SZABO2021_FC_2_PTF07 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_2_ptf07',
     result_type=Euptf2Fc2Statistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -413,7 +413,7 @@ def test_calc_ptf_szabo2021_fc_2_ptf07_vector(model: QrfCollection, *, use_out: 
 
 
 CASES_CALC_PTF_SZABO2021_FC_2_PTF08 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_2_ptf08',
     result_type=Euptf2Fc2Statistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -443,7 +443,7 @@ def test_calc_ptf_szabo2021_fc_2_ptf08_vector(model: QrfCollection, *, use_out: 
 
 
 CASES_CALC_PTF_SZABO2021_FC_2_PTF09 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_2_ptf09',
     result_type=Euptf2Fc2Statistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -473,7 +473,7 @@ def test_calc_ptf_szabo2021_fc_2_ptf09_vector(model: QrfCollection, *, use_out: 
 
 
 CASES_CALC_PTF_SZABO2021_FC_2_PTF11 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_2_ptf11',
     result_type=Euptf2Fc2Statistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -503,7 +503,7 @@ def test_calc_ptf_szabo2021_fc_2_ptf11_vector(model: QrfCollection, *, use_out: 
 
 
 CASES_CALC_PTF_SZABO2021_FC_2_PTF12 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_2_ptf12',
     result_type=Euptf2Fc2Statistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -533,7 +533,7 @@ def test_calc_ptf_szabo2021_fc_2_ptf12_vector(model: QrfCollection, *, use_out: 
 
 
 CASES_CALC_PTF_SZABO2021_FC_2_PTF13 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_2_ptf13',
     result_type=Euptf2Fc2Statistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -563,7 +563,7 @@ def test_calc_ptf_szabo2021_fc_2_ptf13_vector(model: QrfCollection, *, use_out: 
 
 
 CASES_CALC_PTF_SZABO2021_FC_2_PTF18 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_2_ptf18',
     result_type=Euptf2Fc2Statistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -593,7 +593,7 @@ def test_calc_ptf_szabo2021_fc_2_ptf18_vector(model: QrfCollection, *, use_out: 
 
 
 CASES_CALC_PTF_SZABO2021_FC_PTF01 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_ptf01',
     result_type=Euptf2FcStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -623,7 +623,7 @@ def test_calc_ptf_szabo2021_fc_ptf01_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_FC_PTF02 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_ptf02',
     result_type=Euptf2FcStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -653,7 +653,7 @@ def test_calc_ptf_szabo2021_fc_ptf02_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_FC_PTF03 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_ptf03',
     result_type=Euptf2FcStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -683,7 +683,7 @@ def test_calc_ptf_szabo2021_fc_ptf03_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_FC_PTF04 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_ptf04',
     result_type=Euptf2FcStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -713,7 +713,7 @@ def test_calc_ptf_szabo2021_fc_ptf04_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_FC_PTF06 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_ptf06',
     result_type=Euptf2FcStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -743,7 +743,7 @@ def test_calc_ptf_szabo2021_fc_ptf06_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_FC_PTF07 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_ptf07',
     result_type=Euptf2FcStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -773,7 +773,7 @@ def test_calc_ptf_szabo2021_fc_ptf07_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_FC_PTF08 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_ptf08',
     result_type=Euptf2FcStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -803,7 +803,7 @@ def test_calc_ptf_szabo2021_fc_ptf08_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_FC_PTF09 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_ptf09',
     result_type=Euptf2FcStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -833,7 +833,7 @@ def test_calc_ptf_szabo2021_fc_ptf09_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_FC_PTF11 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_ptf11',
     result_type=Euptf2FcStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -863,7 +863,7 @@ def test_calc_ptf_szabo2021_fc_ptf11_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_FC_PTF14 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_fc_ptf14',
     result_type=Euptf2FcStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -902,7 +902,7 @@ TOLERANCES_CALC_PTF_SZABO2021_KS_PTF01 = {
 }
 
 CASES_CALC_PTF_SZABO2021_KS_PTF01 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_ks_ptf01',
     result_type=Euptf2KsStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_KS_PTF01,
@@ -932,7 +932,7 @@ def test_calc_ptf_szabo2021_ks_ptf01_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_KS_PTF02 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_ks_ptf02',
     result_type=Euptf2KsStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_KS_PTF01,
@@ -962,7 +962,7 @@ def test_calc_ptf_szabo2021_ks_ptf02_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_KS_PTF05 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_ks_ptf05',
     result_type=Euptf2KsStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_KS_PTF01,
@@ -1032,7 +1032,7 @@ TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01 = {
 }
 
 CASES_CALC_PTF_SZABO2021_MVG_PTF01 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_mvg_ptf01',
     result_type=Euptf2MvgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
@@ -1062,7 +1062,7 @@ def test_calc_ptf_szabo2021_mvg_ptf01_vector(model: QrfCollection, *, use_out: b
 
 
 CASES_CALC_PTF_SZABO2021_MVG_PTF02 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_mvg_ptf02',
     result_type=Euptf2MvgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
@@ -1092,7 +1092,7 @@ def test_calc_ptf_szabo2021_mvg_ptf02_vector(model: QrfCollection, *, use_out: b
 
 
 CASES_CALC_PTF_SZABO2021_MVG_PTF04 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_mvg_ptf04',
     result_type=Euptf2MvgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
@@ -1122,7 +1122,7 @@ def test_calc_ptf_szabo2021_mvg_ptf04_vector(model: QrfCollection, *, use_out: b
 
 
 CASES_CALC_PTF_SZABO2021_MVG_PTF05 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_mvg_ptf05',
     result_type=Euptf2MvgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
@@ -1152,7 +1152,7 @@ def test_calc_ptf_szabo2021_mvg_ptf05_vector(model: QrfCollection, *, use_out: b
 
 
 CASES_CALC_PTF_SZABO2021_MVG_PTF06 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_mvg_ptf06',
     result_type=Euptf2MvgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
@@ -1182,7 +1182,7 @@ def test_calc_ptf_szabo2021_mvg_ptf06_vector(model: QrfCollection, *, use_out: b
 
 
 CASES_CALC_PTF_SZABO2021_MVG_PTF12 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_mvg_ptf12',
     result_type=Euptf2MvgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
@@ -1212,7 +1212,7 @@ def test_calc_ptf_szabo2021_mvg_ptf12_vector(model: QrfCollection, *, use_out: b
 
 
 CASES_CALC_PTF_SZABO2021_MVG_PTF13 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_mvg_ptf13',
     result_type=Euptf2MvgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
@@ -1242,7 +1242,7 @@ def test_calc_ptf_szabo2021_mvg_ptf13_vector(model: QrfCollection, *, use_out: b
 
 
 CASES_CALC_PTF_SZABO2021_MVG_PTF20 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_mvg_ptf20',
     result_type=Euptf2MvgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
@@ -1272,7 +1272,7 @@ def test_calc_ptf_szabo2021_mvg_ptf20_vector(model: QrfCollection, *, use_out: b
 
 
 CASES_CALC_PTF_SZABO2021_MVG_PTF21 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_mvg_ptf21',
     result_type=Euptf2MvgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
@@ -1302,7 +1302,7 @@ def test_calc_ptf_szabo2021_mvg_ptf21_vector(model: QrfCollection, *, use_out: b
 
 
 CASES_CALC_PTF_SZABO2021_MVG_PTF23 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_mvg_ptf23',
     result_type=Euptf2MvgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
@@ -1332,7 +1332,7 @@ def test_calc_ptf_szabo2021_mvg_ptf23_vector(model: QrfCollection, *, use_out: b
 
 
 CASES_CALC_PTF_SZABO2021_MVG_PTF27 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_mvg_ptf27',
     result_type=Euptf2MvgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
@@ -1362,7 +1362,7 @@ def test_calc_ptf_szabo2021_mvg_ptf27_vector(model: QrfCollection, *, use_out: b
 
 
 CASES_CALC_PTF_SZABO2021_MVG_PTF28 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_mvg_ptf28',
     result_type=Euptf2MvgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
@@ -1392,7 +1392,7 @@ def test_calc_ptf_szabo2021_mvg_ptf28_vector(model: QrfCollection, *, use_out: b
 
 
 CASES_CALC_PTF_SZABO2021_MVG_PTF29 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_mvg_ptf29',
     result_type=Euptf2MvgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
@@ -1422,7 +1422,7 @@ def test_calc_ptf_szabo2021_mvg_ptf29_vector(model: QrfCollection, *, use_out: b
 
 
 CASES_CALC_PTF_SZABO2021_THS_PTF01 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_ths_ptf01',
     result_type=Euptf2ThsStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -1452,7 +1452,7 @@ def test_calc_ptf_szabo2021_ths_ptf01_vector(model: QrfCollection, *, use_out: b
 
 
 CASES_CALC_PTF_SZABO2021_THS_PTF02 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_ths_ptf02',
     result_type=Euptf2ThsStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -1482,7 +1482,7 @@ def test_calc_ptf_szabo2021_ths_ptf02_vector(model: QrfCollection, *, use_out: b
 
 
 CASES_CALC_PTF_SZABO2021_THS_PTF03 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_ths_ptf03',
     result_type=Euptf2ThsStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -1512,7 +1512,7 @@ def test_calc_ptf_szabo2021_ths_ptf03_vector(model: QrfCollection, *, use_out: b
 
 
 CASES_CALC_PTF_SZABO2021_THS_PTF04 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_ths_ptf04',
     result_type=Euptf2ThsStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -1542,7 +1542,7 @@ def test_calc_ptf_szabo2021_ths_ptf04_vector(model: QrfCollection, *, use_out: b
 
 
 CASES_CALC_PTF_SZABO2021_THS_PTF05 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_ths_ptf05',
     result_type=Euptf2ThsStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -1600,7 +1600,7 @@ TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01 = {
 }
 
 CASES_CALC_PTF_SZABO2021_VG_PTF01 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_vg_ptf01',
     result_type=Euptf2VgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
@@ -1630,7 +1630,7 @@ def test_calc_ptf_szabo2021_vg_ptf01_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_VG_PTF02 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_vg_ptf02',
     result_type=Euptf2VgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
@@ -1660,7 +1660,7 @@ def test_calc_ptf_szabo2021_vg_ptf02_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_VG_PTF03 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_vg_ptf03',
     result_type=Euptf2VgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
@@ -1690,7 +1690,7 @@ def test_calc_ptf_szabo2021_vg_ptf03_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_VG_PTF04 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_vg_ptf04',
     result_type=Euptf2VgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
@@ -1720,7 +1720,7 @@ def test_calc_ptf_szabo2021_vg_ptf04_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_VG_PTF05 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_vg_ptf05',
     result_type=Euptf2VgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
@@ -1750,7 +1750,7 @@ def test_calc_ptf_szabo2021_vg_ptf05_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_VG_PTF06 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_vg_ptf06',
     result_type=Euptf2VgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
@@ -1780,7 +1780,7 @@ def test_calc_ptf_szabo2021_vg_ptf06_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_VG_PTF07 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_vg_ptf07',
     result_type=Euptf2VgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
@@ -1810,7 +1810,7 @@ def test_calc_ptf_szabo2021_vg_ptf07_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_VG_PTF08 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_vg_ptf08',
     result_type=Euptf2VgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
@@ -1840,7 +1840,7 @@ def test_calc_ptf_szabo2021_vg_ptf08_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_VG_PTF09 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_vg_ptf09',
     result_type=Euptf2VgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
@@ -1870,7 +1870,7 @@ def test_calc_ptf_szabo2021_vg_ptf09_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_VG_PTF10 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_vg_ptf10',
     result_type=Euptf2VgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
@@ -1900,7 +1900,7 @@ def test_calc_ptf_szabo2021_vg_ptf10_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_VG_PTF11 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_vg_ptf11',
     result_type=Euptf2VgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
@@ -1930,7 +1930,7 @@ def test_calc_ptf_szabo2021_vg_ptf11_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_VG_PTF12 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_vg_ptf12',
     result_type=Euptf2VgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
@@ -1960,7 +1960,7 @@ def test_calc_ptf_szabo2021_vg_ptf12_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_VG_PTF13 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_vg_ptf13',
     result_type=Euptf2VgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
@@ -1990,7 +1990,7 @@ def test_calc_ptf_szabo2021_vg_ptf13_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_VG_PTF14 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_vg_ptf14',
     result_type=Euptf2VgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
@@ -2020,7 +2020,7 @@ def test_calc_ptf_szabo2021_vg_ptf14_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_VG_PTF15 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_vg_ptf15',
     result_type=Euptf2VgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
@@ -2050,7 +2050,7 @@ def test_calc_ptf_szabo2021_vg_ptf15_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_VG_PTF16 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_vg_ptf16',
     result_type=Euptf2VgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
@@ -2080,7 +2080,7 @@ def test_calc_ptf_szabo2021_vg_ptf16_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_VG_PTF21 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_vg_ptf21',
     result_type=Euptf2VgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
@@ -2110,7 +2110,7 @@ def test_calc_ptf_szabo2021_vg_ptf21_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_VG_PTF22 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_vg_ptf22',
     result_type=Euptf2VgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
@@ -2140,7 +2140,7 @@ def test_calc_ptf_szabo2021_vg_ptf22_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_VG_PTF24 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_vg_ptf24',
     result_type=Euptf2VgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
@@ -2170,7 +2170,7 @@ def test_calc_ptf_szabo2021_vg_ptf24_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_VG_PTF25 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_vg_ptf25',
     result_type=Euptf2VgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
@@ -2200,7 +2200,7 @@ def test_calc_ptf_szabo2021_vg_ptf25_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_VG_PTF29 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_vg_ptf29',
     result_type=Euptf2VgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
@@ -2230,7 +2230,7 @@ def test_calc_ptf_szabo2021_vg_ptf29_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_WP_PTF01 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_wp_ptf01',
     result_type=Euptf2WpStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -2260,7 +2260,7 @@ def test_calc_ptf_szabo2021_wp_ptf01_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_WP_PTF02 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_wp_ptf02',
     result_type=Euptf2WpStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -2290,7 +2290,7 @@ def test_calc_ptf_szabo2021_wp_ptf02_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_WP_PTF05 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_wp_ptf05',
     result_type=Euptf2WpStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -2320,7 +2320,7 @@ def test_calc_ptf_szabo2021_wp_ptf05_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_WP_PTF07 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_wp_ptf07',
     result_type=Euptf2WpStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -2350,7 +2350,7 @@ def test_calc_ptf_szabo2021_wp_ptf07_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_WP_PTF08 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_wp_ptf08',
     result_type=Euptf2WpStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -2380,7 +2380,7 @@ def test_calc_ptf_szabo2021_wp_ptf08_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_WP_PTF09 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_wp_ptf09',
     result_type=Euptf2WpStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -2410,7 +2410,7 @@ def test_calc_ptf_szabo2021_wp_ptf09_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_WP_PTF17 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_wp_ptf17',
     result_type=Euptf2WpStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
@@ -2440,7 +2440,7 @@ def test_calc_ptf_szabo2021_wp_ptf17_vector(model: QrfCollection, *, use_out: bo
 
 
 CASES_CALC_PTF_SZABO2021_VG_PTF26 = VerificationCases(
-    'szabo_weynants_weber2021.yaml',
+    'szabo2021.yaml',
     'calc_ptf_szabo2021_vg_ptf26',
     result_type=Euptf2VgStatistics,
     tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,

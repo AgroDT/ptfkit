@@ -6,8 +6,8 @@
 #include <numpy/arrayobject.h>
 #include <numpy/ufuncobject.h>
 
-#include "example10.c"
-#include "example2.c"
+#include "example1999.c"
+#include "example2000.c"
 
 
 static struct PyModuleDef module_def = { PyModuleDef_HEAD_INIT, "_ptfkit", NULL, -1, NULL };
@@ -17,7 +17,7 @@ PyMODINIT_FUNC PyInit__ptfkit(void) {
     if (module == NULL) return NULL;
     import_array();
     import_ufunc();
-    if (ptfkit_register_example10(module) < 0) { Py_DECREF(module); return NULL; }
-    if (ptfkit_register_example2(module) < 0) { Py_DECREF(module); return NULL; }
+    if (ptfkit_register_example1999(module) < 0) { Py_DECREF(module); return NULL; }
+    if (ptfkit_register_example2000(module) < 0) { Py_DECREF(module); return NULL; }
     return module;
 }

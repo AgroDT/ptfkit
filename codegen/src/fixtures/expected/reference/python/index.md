@@ -10,5 +10,5 @@ ptfkit's Python API is organized around public modules.
 
 ## Source modules
 
-- [`ptfkit.example2`](example2.md) — Synthetic rendering example2.
-- [`ptfkit.example10`](example10.md) — Synthetic rendering example10.
+- [`ptfkit.example1999`](example1999.md) — Synthetic rendering example1999.
+- [`ptfkit.example2000`](example2000.md) — Synthetic rendering example2000.
