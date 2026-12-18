@@ -97,6 +97,54 @@ CALC_PTF_WOSTEN2001_HYDRAULIC_CONDUCTIVITY = Tolerance(
     source='source override: Table 4, conductivity values reported to displayed precision',
 )
 
+CALC_PTF_ZHANG2017_MOD2_ALPHA_MEAN = Tolerance(
+    absolute=1e-11,
+    relative=1e-12,
+    quantity='van_genuchten_alpha',
+    unit='inverse_centimeter',
+    source='source override: Binary64 comparison with upstream rosetta-soil',
+)
+
+CALC_PTF_ZHANG2017_MOD2_K_0_MEAN = Tolerance(
+    absolute=1e-11,
+    relative=1e-12,
+    quantity='unsaturated_hydraulic_conductivity',
+    unit='centimeter_per_day',
+    source='source override: Binary64 comparison with upstream rosetta-soil',
+)
+
+CALC_PTF_ZHANG2017_MOD2_K_SAT_MEAN = Tolerance(
+    absolute=1e-11,
+    relative=1e-12,
+    quantity='saturated_hydraulic_conductivity',
+    unit='centimeter_per_day',
+    source='source override: Binary64 comparison with upstream rosetta-soil',
+)
+
+CALC_PTF_ZHANG2017_MOD2_L_MEAN = Tolerance(
+    absolute=1e-11,
+    relative=1e-12,
+    quantity='conductivity_shape_parameter',
+    unit='dimensionless',
+    source='source override: Binary64 comparison with upstream rosetta-soil',
+)
+
+CALC_PTF_ZHANG2017_MOD2_N_MEAN = Tolerance(
+    absolute=1e-11,
+    relative=1e-12,
+    quantity='van_genuchten_n',
+    unit='dimensionless',
+    source='source override: Binary64 comparison with upstream rosetta-soil',
+)
+
+CALC_PTF_ZHANG2017_MOD2_THETA_R_MEAN = Tolerance(
+    absolute=1e-11,
+    relative=1e-12,
+    quantity='volumetric_water_content',
+    unit='volume_fraction',
+    source='source override: Binary64 comparison with upstream rosetta-soil',
+)
+
 CAMPBELL_B_DIMENSIONLESS = Tolerance(
     absolute=0.001, relative=0.0, quantity='campbell_b', unit='dimensionless', source='registry'
 )

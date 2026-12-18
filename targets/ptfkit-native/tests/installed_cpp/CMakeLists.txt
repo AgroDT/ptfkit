@@ -3,8 +3,7 @@ project(ptfkit_installed_cpp_test LANGUAGES CXX)
 
 find_package(ptfkit CONFIG REQUIRED COMPONENTS cpp)
 
-add_executable(rosetta ../cpp/zhang_schaap2017.cpp)
-target_include_directories(rosetta PRIVATE ..)
+add_executable(rosetta rosetta.cpp)
 target_link_libraries(rosetta PRIVATE ptfkit::cpp)
 
 enable_testing()
