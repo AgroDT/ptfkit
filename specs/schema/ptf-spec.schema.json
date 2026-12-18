@@ -998,16 +998,6 @@
         "description": { "type": "string", "minLength": 1 }
       }
     },
-    "verificationToleranceOverride": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["absolute", "source_location"],
-      "properties": {
-        "absolute": { "type": "number", "exclusiveMinimum": 0 },
-        "relative": { "type": "number", "minimum": 0 },
-        "source_location": { "type": "string", "minLength": 1 }
-      }
-    },
     "inputReference": {
       "type": "object",
       "additionalProperties": false,
@@ -1100,39 +1090,6 @@
         }
       ]
     },
-    "verificationCase": {
-      "oneOf": [
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["id", "kind", "inputs", "expected", "source_location"],
-          "properties": {
-            "id": { "type": "string", "minLength": 1 },
-            "kind": { "const": "published" },
-            "estimate": { "enum": ["arithmetic", "log10", "geometric"] },
-            "inputs": { "type": "object", "minProperties": 1 },
-            "expected": { "type": "object", "minProperties": 1 },
-            "source_location": { "type": "string", "minLength": 1 },
-            "notes": { "type": "string" }
-          }
-        },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["id", "kind", "inputs", "expected", "rationale"],
-          "properties": {
-            "id": { "type": "string", "minLength": 1 },
-            "kind": { "const": "calculated" },
-            "estimate": { "enum": ["arithmetic", "log10", "geometric"] },
-            "inputs": { "type": "object", "minProperties": 1 },
-            "expected": { "type": "object", "minProperties": 1 },
-            "source_location": { "type": "string", "minLength": 1 },
-            "rationale": { "type": "string", "minLength": 1 },
-            "notes": { "type": "string" }
-          }
-        }
-      ]
-    },
     "edgeCase": {
       "type": "object",
       "additionalProperties": false,
@@ -1163,10 +1120,7 @@
             }
           },
           "then": {
-            "required": ["implementation"],
-            "properties": {
-              "verification_cases": { "minItems": 1 }
-            }
+            "required": ["implementation"]
           }
         }
       ],
@@ -1210,15 +1164,6 @@
             { "$ref": "#/$defs/outputs" },
             { "$ref": "#/$defs/localReference" }
           ]
-        },
-        "verification_tolerances": {
-          "type": "object",
-          "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" },
-          "additionalProperties": { "$ref": "#/$defs/verificationToleranceOverride" }
-        },
-        "verification_cases": {
-          "type": "array",
-          "items": { "$ref": "#/$defs/verificationCase" }
         },
         "edge_cases": {
           "type": "array",

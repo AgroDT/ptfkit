@@ -30,10 +30,6 @@ pub(crate) fn float_literal(lexeme: &str) -> String {
     }
 }
 
-pub(crate) fn test_float_literal(value: f64) -> String {
-    float_literal(&value.to_string())
-}
-
 pub(crate) fn requires_math(expression: &Expr) -> bool {
     match expression {
         Expr::Number(_) | Expr::Reference(_) | Expr::Field { .. } => false,

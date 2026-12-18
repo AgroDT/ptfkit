@@ -30,10 +30,10 @@ pub(crate) fn render(
         );
         let mut cpp_main = c_main.clone();
         let entry = &functions[0].entry;
+        let case_file = format!("{slug}.yaml");
         for resolved in functions {
             let function = &entry.spec.functions[resolved.function_index];
             let name = &function.name;
-            let file = function.verification_cases_file.as_deref().unwrap();
             let binding = super::computation::model(entry, resolved.function_index)?;
             let model = &binding.name;
             let result = c_result_name(function.result_class().unwrap());
@@ -54,13 +54,13 @@ pub(crate) fn render(
                     c_main,
                     "ptfkit_{api} *collection;\n\
                      if (ptfkit_{api}_from_dir(directory, &collection) != PTFKIT_MODEL_OK) {{\nreturn 1;\n}}\n\n\
-                     PTFKIT_TEST_CASES({file:?}, {name}, collection);\n\
+                     PTFKIT_TEST_CASES({case_file:?}, {name}, collection);\n\
                      ptfkit_{api}_free(collection);\n}}"
                 )?;
                 writeln!(
                     cpp_main,
                     "auto collection = ptfkit::{class}::from_dir(directory);\n\
-                     PTFKIT_TEST_CASES({file:?}, {name}, &collection);\n}}"
+                     PTFKIT_TEST_CASES({case_file:?}, {name}, &collection);\n}}"
                 )?;
                 native::external_callback(&mut c_body, resolved, tolerances, |writer| {
                     writer.line(format_args!(
@@ -107,13 +107,13 @@ pub(crate) fn render(
                     c_main,
                     "ptfkit_qrf_model *model;\n\
                      if (ptfkit_qrf_from_dir(directory, {slug:?}, {model:?}, &model) != PTFKIT_MODEL_OK) {{\nreturn 1;\n}}\n\n\
-                     PTFKIT_TEST_CASES({file:?}, {name}, model);\n\
+                     PTFKIT_TEST_CASES({case_file:?}, {name}, model);\n\
                      ptfkit_qrf_free(model);\n}}"
                 )?;
                 writeln!(
                     cpp_main,
                     "auto model = ptfkit::{slug}_qrf::Model::from_dir(directory, {model:?});\n\
-                     PTFKIT_TEST_CASES({file:?}, {name}, &model);\n}}"
+                     PTFKIT_TEST_CASES({case_file:?}, {name}, &model);\n}}"
                 )?;
                 native::external_callback(&mut c_body, resolved, tolerances, |writer| {
                     writer.line(

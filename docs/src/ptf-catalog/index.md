@@ -180,7 +180,7 @@ Specifications retain more than executable formulas:
 - `scientific_notes` records derivations, source notation, numerical policy,
   and review decisions that apply to the source;
 - documentation notes and warnings communicate function-specific limitations;
-- `verification_cases` preserve representative inputs and fixed expected
+- `cases` in `specs/verification/<slug>.yaml` preserve representative inputs and fixed expected
   outputs with `published` or `calculated` provenance; comparison is defined by
   the [verification policy](../contributing/verification.md), with reviewed
   function-output overrides recorded in YAML when the source supports them;
@@ -194,11 +194,8 @@ can prevent a function from advancing beyond `draft` or `blocked`.
 ## Implementation data
 
 Functions marked `ready-for-implementation` or `implemented` include an
-`implementation` and at least one verification case. Verification-case IDs are
-required to be unique within each function and valid as Rust test function
-names; descriptive lowercase `snake_case` is recommended, avoiding Rust keywords.
-Specification validation checks uniqueness, not Rust identifier syntax; invalid
-names may fail during Rust code generation or compilation. See the
+`implementation` and at least one verification case. Each case ID must be unique
+within its function. Prefer descriptive lowercase `snake_case` names. See the
 [verification policy](../contributing/verification.md) for details.
 
 Implementations express ordered variables used to reproduce the published PTF.

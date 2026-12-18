@@ -49,12 +49,7 @@ int ptfkit_test_function_selected(const char *function) {
     return !selected_function || strcmp(function, selected_function) == 0;
 }
 
-int ptfkit_test_case_selected(const char *function, const char *id) {
-    return ptfkit_test_function_selected(function) &&
-           (!selected_id || strcmp(id, selected_id) == 0);
-}
-
-void ptfkit_test_report(const char *function, const char *id, int passed) {
+static void ptfkit_test_report(const char *function, const char *id, int passed) {
     if (passed) {
         ++passed_count;
         printf("test %s::%s ... ok\n", function, id);

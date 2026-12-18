@@ -7,7 +7,7 @@ use quote::{format_ident, quote};
 
 use crate::{
     documentation::{self as docs, FunctionDocument, Returns, SourceDocument},
-    model::{CompiledFunction, CompiledInput, EnumDefinition, EnumType, Output},
+    model::{CompiledFunction, EnumDefinition, EnumType, Output},
     semantic::{
         self, BinaryOp, DecisionTree, DecisionTreeLeaf, DecisionTreePredicate, Expr, MathFunction,
         Number, RandomForestCall, RandomForestDefinition, RecordLookup, Reference, ResultBinding,
@@ -91,7 +91,6 @@ pub(super) fn local(functions: &[CompiledFunction]) -> Result<Vec<GeneratedFile>
                 let path = format!("detail/{slug}.rs");
                 quote!(#[path = #path] mod neural; pub use neural::*;)
             });
-            let unique_test_modules = functions.len() > 1;
             let mut enum_names = BTreeSet::new();
             let enum_definitions = functions
                 .iter()
@@ -127,21 +126,21 @@ pub(super) fn local(functions: &[CompiledFunction]) -> Result<Vec<GeneratedFile>
                 .map(forest_definition_tokens)
                 .collect::<Vec<_>>();
             let mut defined_result_classes = BTreeSet::new();
-            let (definitions, tests) = functions
+            let definitions = functions
                 .into_iter()
                 .map(|resolved| {
                     let function = &resolved.entry.spec.functions[resolved.function_index];
                     let define_output = function
                         .result_class()
                         .is_some_and(|name| defined_result_classes.insert(name));
-                    module_tokens(resolved, &resolved.ir, unique_test_modules, define_output)
+                    module_tokens(resolved, &resolved.ir, define_output)
                 })
-                .collect::<Result<(TokenStream, TokenStream)>>()?;
+                .collect::<Result<TokenStream>>()?;
             Ok(GeneratedFile::new(
                 PathBuf::from(format!("{slug}.rs")),
                 render_tokens(
                     module_docs,
-                    quote!(#neural #(#enum_definitions)* #(#internal_record_definitions)* #(#lookup_conversions)* #(#tree_definitions)* #(#forest_definitions)* #definitions #tests),
+                    quote!(#neural #(#enum_definitions)* #(#internal_record_definitions)* #(#lookup_conversions)* #(#tree_definitions)* #(#forest_definitions)* #definitions),
                 ),
             ))
         })
@@ -182,9 +181,8 @@ fn enum_type_tokens(enum_type: &EnumType) -> TokenStream {
 fn module_tokens(
     resolved: &CompiledFunction,
     ir: &semantic::Function,
-    unique_test_module: bool,
     define_output: bool,
-) -> Result<(TokenStream, TokenStream)> {
+) -> Result<TokenStream> {
     let function = &resolved.core;
     let specification = &resolved.entry.spec.functions[resolved.function_index];
     let function_docs = function_doc_tokens(docs::for_function(specification));
@@ -274,7 +272,6 @@ fn module_tokens(
         &ir.variables,
         define_output,
     )?;
-    let tests = verification_test_tokens(resolved, unique_test_module, &input_types);
     let items = quote! {
         #definition
 
@@ -287,7 +284,7 @@ fn module_tokens(
             #expression
         }
     };
-    Ok((items, tests))
+    Ok(items)
 }
 
 fn enum_tokens(definition: &EnumDefinition) -> TokenStream {
@@ -1067,92 +1064,6 @@ fn power_tokens(
         primary_tokens(quote!(#base.powi(#exponent)))
     } else {
         primary_tokens(quote!(#base.powf(#exponent)))
-    }
-}
-
-pub(crate) fn verification_case_label(id: &str) -> String {
-    let description: String = id
-        .chars()
-        .map(|ch| {
-            if ch.is_ascii_alphanumeric() {
-                ch.to_ascii_lowercase()
-            } else {
-                '_'
-            }
-        })
-        .collect();
-    format!("yaml_{description}")
-}
-
-fn verification_test_tokens(
-    resolved: &CompiledFunction,
-    unique_test_module: bool,
-    input_types: &[TokenStream],
-) -> TokenStream {
-    let spec = &resolved.entry.spec.functions[resolved.function_index];
-    if resolved.verification_cases.is_empty() || spec.verification_cases_file.is_some() {
-        return TokenStream::new();
-    }
-    let function = format_ident!("{}", resolved.core.name);
-    let module = if unique_test_module {
-        format_ident!("{}_tests", resolved.core.name)
-    } else {
-        format_ident!("tests")
-    };
-    let cases = resolved.verification_cases.iter().map(|case| {
-        let label = format_ident!("{}", verification_case_label(&case.id));
-        let values = case.inputs.iter().map(|value| match value {
-            CompiledInput::Number(value) => {
-                let value = Literal::f64_suffixed(*value);
-                quote!(#value)
-            }
-            CompiledInput::Enum {
-                enum_type,
-                member_name,
-                ..
-            } => {
-                let enum_name = enum_type_tokens(enum_type);
-                let member_name = format_ident!("{}", member_name.to_case(Case::Pascal));
-                quote!(#enum_name::#member_name)
-            }
-        });
-        let expected = case.expected.iter().map(|v| Literal::f64_suffixed(*v));
-        quote!(#[case::#label((#(#values,)*), [#(#expected),*])])
-    });
-    let args = (0..input_types.len()).map(Literal::usize_unsuffixed);
-    let output_count = Literal::usize_unsuffixed(resolved.output_tolerances.len());
-    let assertions = resolved.output_tolerances.iter().enumerate().map(|(i, tolerance)| {
-        let actual = match &resolved.core.output {
-            Output::Scalar => quote!(result),
-            Output::Struct(fields) => {
-                let field = format_ident!("{}", fields[i]);
-                quote!(result.#field)
-            }
-        };
-        let index = Literal::usize_unsuffixed(i);
-        let absolute = Literal::f64_suffixed(tolerance.absolute);
-        let relative = Literal::f64_suffixed(tolerance.relative);
-        quote! {
-            assertables::assert_in_delta!(
-                #actual, expected[#index], resolved_tolerance(expected[#index], #absolute, #relative)
-            );
-        }
-    });
-    quote! {
-        #[cfg(test)]
-        mod #module {
-            use super::*;
-            use crate::test_support::resolved_tolerance;
-
-            type Inputs = (#(#input_types,)*);
-
-            #[rstest::rstest]
-            #(#cases)*
-            fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; #output_count]) {
-                let result = #function(#(inputs.#args),*);
-                #(#assertions)*
-            }
-        }
     }
 }
 

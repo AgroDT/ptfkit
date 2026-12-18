@@ -192,9 +192,8 @@ the YAML rather than adding them to generated files.
 
 ### Test infrastructure
 
-Codegen reads inline cases from `specs/functions/<slug>.yaml` and looks up
-functions without an inline list in `specs/verification/<slug>.yaml`.
-QRF functions always use the external file.
+Codegen reads verification cases and output tolerance overrides from
+`specs/verification/<slug>.yaml` for every calculation backend.
 See [external case files](verification.md#external-case-files) for the format
 and rules for missing cases. Shared test
 helpers and their comparator tests are maintained by hand in each target:

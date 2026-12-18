@@ -6,6 +6,11 @@ fn fixture() -> PathBuf {
         .canonicalize()
         .unwrap();
     test_support::copy_shared_definition_fixture(&root);
+    test_support::write_cases(
+        &root,
+        "example",
+        include_str!("../fixtures/verification/source.yaml"),
+    );
     fs::write(
         root.join("specs/functions/example.yaml"),
         include_str!("../fixtures/source.yaml"),
@@ -111,6 +116,12 @@ fn incremental_generation_tracks_consumers_and_restores_old_snapshots() -> Resul
 
     let invalid = yaml.replace("calc_ptf_example_scalar", "calc_ptf_first_source");
     fs::write(&spec, invalid)?;
+    test_support::write_cases(
+        &root,
+        "example",
+        &include_str!("../fixtures/verification/source.yaml")
+            .replace("calc_ptf_example_scalar", "calc_ptf_first_source"),
+    );
     let error = generate(false).unwrap_err();
     assert!(
         error.to_string().contains("duplicate function"),
@@ -270,7 +281,7 @@ fn formatter_configuration_changes_invalidate_formatted_outputs() -> Result<()> 
     for (config, settings, output) in [
         (
             "targets/ptfkit-rs/rustfmt.toml",
-            "max_width = 60",
+            "max_width = 45",
             "targets/ptfkit-rs/src/example.rs",
         ),
         (

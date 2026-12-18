@@ -23,6 +23,6 @@ The NPZ metadata uses pickle; run the importer only on a trusted checkout.
 
 Use `mise run generate` and `mise run models:prepare`, followed by
 `mise run verify`. Explicit model initialization shares immutable bundled
-weights. Each function’s `verification_cases` in
-`specs/functions/zhang_schaap2017.yaml` records upstream predictions and their
-estimate mode for the Rust, C, C++, and Python tests.
+weights. The file `specs/verification/zhang_schaap2017.yaml` records each
+function’s upstream predictions and estimate modes for the Rust, C, C++,
+and Python tests.

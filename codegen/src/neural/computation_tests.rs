@@ -8,6 +8,11 @@ use std::{
 
 fn fixture() -> (PathBuf, Entry) {
     let root = crate::test_support::fixture_root("neural-computation");
+    crate::test_support::write_cases(
+        &root,
+        "example2026",
+        include_str!("../fixtures/verification/neural.yaml"),
+    );
     fs::write(
         root.join("specs/functions/example2026.yaml"),
         include_str!("../fixtures/neural.yaml"),
@@ -117,6 +122,12 @@ fn emits_neural_operations_resolved_by_the_shared_semantic_pipeline() {
 #[test]
 fn generated_c_and_rust_execute_independent_composition_and_uncertainty_example() {
     let (root, _) = fixture();
+    crate::test_support::write_cases(
+        &root,
+        "other2026",
+        &include_str!("../fixtures/verification/neural.yaml")
+            .replace("calc_ptf_example2026", "calc_ptf_other2026"),
+    );
     fs::write(
         root.join("specs/functions/other2026.yaml"),
         include_str!("../fixtures/neural.yaml")
@@ -238,6 +249,11 @@ fn semantic_resolution_rejects_invalid_neural_references_dimensions_and_modes() 
         assert_ne!(
             changed, source,
             "mutation {change} did not reach the fixture"
+        );
+        crate::test_support::write_cases(
+            &root,
+            "example2026",
+            include_str!("../fixtures/verification/neural.yaml"),
         );
         fs::write(root.join("specs/functions/example2026.yaml"), changed).unwrap();
         let error = crate::specs::load(&root).expect_err("invalid neural implementation accepted");

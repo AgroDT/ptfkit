@@ -24,10 +24,6 @@ pub(in crate::targets) fn local(
 ) -> Vec<GeneratedFile> {
     let mut modules = BTreeMap::<_, Vec<_>>::new();
     for function in functions {
-        let spec = &function.entry.spec.functions[function.function_index];
-        let Some(_) = spec.verification_cases_file.as_deref() else {
-            continue;
-        };
         let slug = &function.entry.slug;
         modules
             .entry(slug)
@@ -55,7 +51,7 @@ pub(in crate::targets) fn registry(sources: &[crate::targets::Source]) -> Genera
         "{}\nuse crate::suite::{{Suite, function}};\n\n",
         super::HEADER
     );
-    let mut suites = BTreeMap::<_, Vec<_>>::new();
+    let mut suites = Vec::new();
     for source in sources {
         if source.callbacks.is_empty() {
             continue;
@@ -63,23 +59,19 @@ pub(in crate::targets) fn registry(sources: &[crate::targets::Source]) -> Genera
         let slug = &source.slug;
         registry.push_str(&format!("mod {slug};\n"));
         let module = format_ident!("{slug}");
-        for (file, name, weights) in &source.callbacks {
+        let file = format!("{slug}.yaml");
+        let functions = source.callbacks.iter().map(|(name, weights)| {
             let callback = format_ident!("{name}");
             let options = weights.then(|| quote!(, with_weights));
-            suites
-                .entry(file)
-                .or_default()
-                .push(quote! {function!(#module::#callback #options)});
-        }
-    }
-    let suites = suites.into_iter().map(|(file, functions)| {
-        quote! {
+            quote! {function!(#module::#callback #options)}
+        });
+        suites.push(quote! {
             Suite {
                 file: #file,
                 functions: &[#(#functions),*],
             }
-        }
-    });
+        });
+    }
     let declaration = quote! {
         pub(super) const SUITES: &[Suite] = &[#(#suites),*];
     };

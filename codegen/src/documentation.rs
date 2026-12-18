@@ -219,11 +219,9 @@ mod tests {
             outputs: Outputs::Scalar {
                 field: output("result"),
             },
-            verification_tolerances: Default::default(),
+            verification: Default::default(),
             documentation: Documentation::default(),
             implementation: None,
-            verification_cases: Vec::new(),
-            verification_cases_file: None,
             edge_cases: Vec::new(),
         };
 
@@ -259,14 +257,12 @@ mod tests {
                 name: "TestResult".into(),
                 fields: vec![output("theta_33"), output("theta_1500")],
             },
-            verification_tolerances: Default::default(),
+            verification: Default::default(),
             documentation: Documentation {
                 notes: vec!["A note.".into()],
                 warnings: vec!["A warning.".into()],
             },
             implementation: None,
-            verification_cases: Vec::new(),
-            verification_cases_file: None,
             edge_cases: Vec::new(),
         };
 

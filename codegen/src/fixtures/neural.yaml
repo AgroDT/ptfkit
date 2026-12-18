@@ -168,18 +168,6 @@ functions:
       expr: summary.value_std
     - name: shifted
       expr: secondary_mean + 7
-  verification_cases:
-  - id: hand_calculated
-    kind: calculated
-    inputs:
-      x: 2.0
-    expected:
-      mean: 50.5
-      std: 70.0035713374682
-      secondary_mean: 75.75
-      secondary_std: 35.70889244992065
-      shifted: 82.75
-    rationale: Two primary members 0 and 2; transformed mean 50.5; secondary members v and 2v.
 - name: calc_ptf_example2026_scalar
   status: implemented
   public_api: {name: calc_ptf_example2026_scalar, summary: Scalar example.}
@@ -190,5 +178,3 @@ functions:
   outputs: {type: scalar, name: value, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Scalar value.}
   implementation:
     variables: [{name: value, expr: x + y}]
-  verification_cases:
-    - {id: sum, kind: calculated, inputs: {x: 1.0, y: 2.0}, expected: {value: 3.0}, rationale: Test addition.}

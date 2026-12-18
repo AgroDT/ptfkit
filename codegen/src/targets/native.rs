@@ -6,8 +6,7 @@ use convert_case::{Boundary, Case, Casing};
 use crate::{
     documentation::{self as docs, FunctionDocument, SourceDocument},
     model::{
-        CompiledFunction, CompiledInput, EnumDefinition, EnumType, Function, Output, OutputField,
-        Scope, Source,
+        CompiledFunction, EnumDefinition, EnumType, Function, Output, OutputField, Scope, Source,
     },
     render::{Render, Writer},
     semantic::{
@@ -1455,21 +1454,9 @@ fn c_test(slug: &str, functions: &[&CompiledFunction], tolerances: &Tolerances) 
     writer.write(format_args!(
         "{HEADER}\n\n#include <ptfkit/{slug}.h>\n#include \"support/close_enough.h\"\n"
     ));
-    let external = functions
-        .iter()
-        .any(|function| case_file(function).is_some());
-    if external {
-        writer.line("#include \"support/verification_cases.h\"\n#include \"support/tolerances.h\"");
-    }
+    writer.line("#include \"support/verification_cases.h\"\n#include \"support/tolerances.h\"");
     writer.blank_line();
-    formula_tests(
-        &mut writer,
-        functions,
-        slug,
-        NativeDialect::C,
-        external,
-        tolerances,
-    );
+    formula_tests(&mut writer, functions, slug, NativeDialect::C, tolerances);
     Ok(writer.into_string())
 }
 
@@ -1478,18 +1465,12 @@ fn cpp_test(
     functions: &[&CompiledFunction],
     tolerances: &Tolerances,
 ) -> Result<String> {
-    let external = functions
-        .iter()
-        .any(|function| case_file(function).is_some());
     let type_traits = functions
         .iter()
         .any(|function| matches!(function.core.output, Output::Struct(_)));
     let mut includes = String::from("#include \"support/close_enough.h\"");
-    if external {
-        includes.push_str(
-            "\n#include \"support/verification_cases.h\"\n#include \"support/tolerances.h\"",
-        );
-    }
+    includes
+        .push_str("\n#include \"support/verification_cases.h\"\n#include \"support/tolerances.h\"");
     if type_traits {
         includes.push_str("\n#include <type_traits>");
     }
@@ -1502,14 +1483,7 @@ fn cpp_test(
     };
     let mut writer = Writer::new();
     writer.line(format_args!("{HEADER}\n{first}\n\n{second}\n"));
-    formula_tests(
-        &mut writer,
-        functions,
-        slug,
-        NativeDialect::Cpp,
-        external,
-        tolerances,
-    );
+    formula_tests(&mut writer, functions, slug, NativeDialect::Cpp, tolerances);
     Ok(writer.into_string())
 }
 
@@ -1518,106 +1492,25 @@ fn formula_tests(
     functions: &[&CompiledFunction],
     slug: &str,
     dialect: NativeDialect,
-    external: bool,
     tolerances: &Tolerances,
 ) {
     for function in functions {
-        if case_file(function).is_some() {
-            external_formula_test(writer, function, slug, dialect, tolerances);
-            writer.blank_line();
-        }
+        external_formula_test(writer, function, slug, dialect, tolerances);
+        writer.blank_line();
     }
 
-    test_main(writer, external);
+    writer.line("int main(int argc, char **argv) {");
+    let file = format!("{slug}.yaml");
     writer.indented(|writer| {
+        writer.line("ptfkit_test_cases_start(argc, argv);");
         for function in functions {
             let spec = &function.entry.spec.functions[function.function_index];
             let name = &spec.name;
-            if let Some(file) = case_file(function) {
-                writer.line(format_args!("PTFKIT_TEST_CASES({file:?}, {name}, NULL);"));
-                continue;
-            }
-
-            for case in &function.verification_cases {
-                let id = &case.id;
-                if external {
-                    writer.line(format_args!(
-                        "if (ptfkit_test_case_selected({name:?}, {id:?})) {{"
-                    ));
-                } else {
-                    writer.line("{");
-                }
-                writer.indented(|writer| {
-                    let result_type = match (dialect, spec.result_class()) {
-                        (NativeDialect::C, Some(name)) => c_result_name(name),
-                        (NativeDialect::C, None) => "double".to_owned(),
-                        (NativeDialect::Cpp, _) => "auto".to_owned(),
-                    };
-                    writer.write(format_args!("const {result_type} result = "));
-                    if matches!(dialect, NativeDialect::Cpp) {
-                        writer.write(format_args!("ptfkit::{slug}::"));
-                    }
-                    writer.write(format_args!("{}(", function.core.name));
-                    render_literals(writer, &case.inputs, dialect, Some(slug));
-                    writer.line(");");
-                    if let (NativeDialect::Cpp, Some(result)) = (dialect, spec.result_class()) {
-                        writer.line(format_args!("static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>, ptfkit::{slug}::{result}>);"));
-                    }
-                    if external {
-                        writer.line("int passed = 1;");
-                    }
-                    for ((field, expected), tolerance) in spec
-                        .outputs
-                        .fields()
-                        .iter()
-                        .zip(&case.expected)
-                        .zip(&function.output_tolerances)
-                    {
-                        writer.write(if external { "passed &= check_close(" } else { "assert_close(" });
-                        if matches!(function.core.output, Output::Scalar) {
-                            writer.write("result");
-                        } else {
-                            writer.write(format_args!("result.{}", field.name));
-                        }
-                        writer.write(", ");
-                        writer.write(c::test_float_literal(*expected));
-                        writer.write(", ");
-                        write_tolerance_arguments(writer, tolerance);
-                        writer.line(format_args!(", {id:?});"));
-                    }
-                    if external {
-                        writer.line(format_args!("ptfkit_test_report({name:?}, {id:?}, passed);"));
-                    }
-                });
-                writer.line("}");
-            }
+            writer.line(format_args!("PTFKIT_TEST_CASES({file:?}, {name}, NULL);"));
         }
-        test_return(writer, external);
+        writer.line("return ptfkit_test_cases_finish();");
     });
     writer.line("}");
-}
-
-fn case_file(function: &CompiledFunction) -> Option<&str> {
-    function.entry.spec.functions[function.function_index]
-        .verification_cases_file
-        .as_deref()
-}
-
-fn test_main(writer: &mut Writer, external: bool) {
-    if external {
-        writer.line("int main(int argc, char **argv) {");
-        writer.indented(|writer| writer.line("ptfkit_test_cases_start(argc, argv);"));
-    } else {
-        writer.line("int main() {");
-    }
-}
-
-fn test_return(writer: &mut Writer, external: bool) {
-    writer.line(if external {
-        "return ptfkit_test_cases_finish();"
-    } else {
-        "return 0;"
-    });
 }
 
 pub(crate) fn external_callback(
@@ -1716,57 +1609,6 @@ fn external_assertions(writer: &mut Writer, function: &CompiledFunction, toleran
     }
     if !single {
         writer.line("return passed;");
-    }
-}
-
-fn write_tolerance_arguments(writer: &mut Writer, tolerance: &crate::model::CompiledTolerance) {
-    let source = match &tolerance.source {
-        crate::model::ToleranceSource::Registry => "registry",
-        crate::model::ToleranceSource::SourceOverride(_) => "source override",
-    };
-    writer.write(c::test_float_literal(tolerance.absolute));
-    writer.write(", ");
-    writer.write(c::test_float_literal(tolerance.relative));
-    writer.write(format_args!(
-        ", \"{}\", \"{}\", \"{}\"",
-        tolerance.quantity, tolerance.unit, source
-    ));
-}
-
-fn render_literals(
-    writer: &mut Writer,
-    values: &[CompiledInput],
-    dialect: NativeDialect,
-    cpp_slug: Option<&str>,
-) {
-    for (index, value) in values.iter().enumerate() {
-        if index > 0 {
-            writer.write(", ");
-        }
-        match value {
-            CompiledInput::Number(value) => writer.write(c::test_float_literal(*value)),
-            CompiledInput::Enum {
-                enum_type,
-                member_name,
-            } => {
-                let slug = cpp_slug.expect("native test literals have a source module");
-                match dialect {
-                    NativeDialect::C => writer.write(c_enum_member(
-                        &c_enum_module(enum_type, slug),
-                        &enum_type.name,
-                        member_name,
-                    )),
-                    NativeDialect::Cpp => {
-                        let name = if enum_type.shared_module.is_some() {
-                            enum_type_name(enum_type, slug, dialect)
-                        } else {
-                            format!("ptfkit::{slug}::{}", enum_type.name)
-                        };
-                        writer.write(format!("{name}::{}", member_name.to_case(Case::Pascal)));
-                    }
-                }
-            }
-        }
     }
 }
 

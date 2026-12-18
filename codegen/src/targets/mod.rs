@@ -140,7 +140,7 @@ pub(crate) struct Source {
     names: Vec<String>,
     formulas: Vec<(String, String)>,
     enums: Vec<(String, String)>,
-    callbacks: Vec<(String, String, bool)>,
+    callbacks: Vec<(String, bool)>,
     policies: Vec<tolerances::Policy>,
     python: bool,
     dense: bool,
@@ -188,13 +188,9 @@ impl Source {
             })
             .collect();
         let callbacks = local()
-            .filter_map(|f| {
+            .map(|f| {
                 let spec = &f.entry.spec.functions[f.function_index];
-                Some((
-                    spec.verification_cases_file.clone()?,
-                    spec.name.clone(),
-                    crate::qrf::enabled(spec),
-                ))
+                (spec.name.clone(), crate::qrf::enabled(spec))
             })
             .collect();
         Self {
@@ -462,7 +458,7 @@ mod tests {
     fn external_case_values_do_not_change_rendered_tests() {
         let mut function = crate::test_support::functions().remove(0);
         let index = function.function_index;
-        function.entry.spec.functions[index].verification_cases_file = Some("tests.yaml".into());
+        let file = format!("{}.yaml", function.entry.slug);
         let render_tests = |function: &CompiledFunction| {
             let functions = std::slice::from_ref(function);
             let tolerances = Tolerances::new(functions);
@@ -481,50 +477,42 @@ mod tests {
             (rust, other)
         };
         let original = render_tests(&function);
-        assert!(original.0[Path::new("verification/generated/mod.rs")].contains("tests.yaml"));
+        assert!(original.0[Path::new("verification/generated/mod.rs")].contains(&file));
         assert_eq!(original.1.len(), 3);
-        assert!(original.1.iter().all(|test| test.contains("tests.yaml")));
+        assert!(original.1.iter().all(|test| test.contains(&file)));
 
-        function.verification_cases[0].inputs[0] = crate::model::CompiledInput::Number(42.0);
-        function.verification_cases[0].expected[0] = 123.0;
         let source = &mut function.entry.spec.functions[index];
         let input = source.inputs[0].name();
-        source.verification_cases[0].inputs.insert(
+        source.verification.cases[0].inputs.insert(
             input.to_owned(),
             crate::model::VerificationInput::Number(42.0),
         );
-        *source.verification_cases[0]
+        *source.verification.cases[0]
             .expected
             .values_mut()
             .next()
             .unwrap() = 123.0;
         assert_eq!(render_tests(&function), original);
 
-        let mut extra = function.verification_cases[0].clone();
-        extra.id = "additional_case".into();
-        function.verification_cases.push(extra);
         let source = &mut function.entry.spec.functions[index];
-        let mut extra = source.verification_cases[0].clone();
+        let mut extra = source.verification.cases[0].clone();
         extra.id = "additional_case".into();
-        source.verification_cases.push(extra);
+        source.verification.cases.push(extra);
         assert_eq!(render_tests(&function), original);
     }
 
     #[test]
     fn rust_verification_groups_callbacks_by_source_and_suites_by_file() {
-        let mut functions = crate::test_support::functions();
-        for function in &mut functions {
-            function.entry.spec.functions[function.function_index].verification_cases_file =
-                Some("shared.yaml".into());
-        }
+        let functions = crate::test_support::functions();
         let files = rust::verification::render(&functions, &Tolerances::new(&functions))
             .into_iter()
             .map(|file| (file.path, file.contents))
             .collect::<BTreeMap<_, _>>();
         let registry = &files[Path::new("verification/generated/mod.rs")];
-        assert_eq!(registry.matches("shared.yaml").count(), 1);
+
         let compact = registry.split_whitespace().collect::<String>();
         for slug in ["example2", "example10"] {
+            assert_eq!(registry.matches(&format!("{slug}.yaml")).count(), 1);
             let path = format!("verification/generated/{slug}.rs");
             let module = &files[Path::new(&path)];
             assert!(registry.contains(&format!("mod {slug};")));
@@ -647,9 +635,6 @@ mod tests {
         let mut entries = crate::load_validated_specifications(&root).unwrap();
         std::fs::remove_dir_all(root).unwrap();
         entries.retain(|entry| entry.slug == "first_source");
-        for function in &mut entries[0].spec.functions {
-            function.verification_cases_file = Some("cases.yaml".into());
-        }
 
         let functions = compile::functions(entries).unwrap();
         let native = native::render(&functions).unwrap();

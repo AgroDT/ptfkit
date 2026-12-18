@@ -66,20 +66,27 @@ $defs:
       - key: coarse
         value: {coefficient: 1.25}
 functions:
-  - implementation:
+  - name: calc_ptf_example
+    implementation:
       variables:
         - name: parameters
           lookup:
             table:
               $ref: "#/$defs/parameters_by_texture"
             key: texture
-    verification_cases:
-      - id: coarse_table_row
-        kind: published
-        inputs: {texture: coarse}
-        expected: {coefficient: 1.25}
-        source_location: "Published parameter table, coarse row"
-        notes: Direct published table row.
+```
+
+In `specs/verification/example.yaml` use the same function name.
+
+```yaml
+calc_ptf_example:
+  cases:
+    - id: coarse_table_row
+      kind: published
+      inputs: {texture: coarse}
+      expected: {coefficient: 1.25}
+      source_location: "Published parameter table, coarse row"
+      notes: Direct published table row.
 ```
 
 Treat a missing category, ambiguous label, incomplete row, unexplained numeric

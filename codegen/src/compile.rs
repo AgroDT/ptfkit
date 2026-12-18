@@ -4,8 +4,8 @@ pub(crate) use error::CompileError;
 type Result<T> = std::result::Result<T, CompileError>;
 
 use crate::model::{
-    CompiledFunction, CompiledInput, CompiledTolerance, CompiledVerificationCase, CoreFunction,
-    Entry, Function, Output, Outputs, ToleranceSource, VerificationInput,
+    CompiledFunction, CompiledTolerance, CoreFunction, Entry, Function, Output, Outputs,
+    ToleranceSource, VerificationInput,
 };
 
 pub(super) fn functions(entries: Vec<Entry>) -> Result<Vec<CompiledFunction>> {
@@ -38,11 +38,9 @@ pub(super) fn functions(entries: Vec<Entry>) -> Result<Vec<CompiledFunction>> {
                     .collect(),
                 output,
             };
-            let verification_cases = verification_cases(function)?;
             let output_tolerances = output_tolerances(&entry, function)?;
-            validate_discriminating_tolerances(function, &verification_cases, &output_tolerances)?;
+            validate_cases(function, &output_tolerances)?;
             compiled.push(CompiledFunction {
-                verification_cases,
                 output_tolerances,
                 core,
                 entry: entry.clone(),
@@ -54,121 +52,80 @@ pub(super) fn functions(entries: Vec<Entry>) -> Result<Vec<CompiledFunction>> {
     Ok(compiled)
 }
 
-fn verification_cases(function: &Function) -> Result<Vec<CompiledVerificationCase>> {
-    function
-        .verification_cases
-        .iter()
-        .map(|case| {
-            for name in case.inputs.keys() {
-                if !function.inputs.iter().any(|input| input.name() == name) {
-                    return Err(CompileError::UnknownInput {
-                        case_id: case.id.clone(),
-                        name: name.clone(),
-                    });
-                }
+fn validate_cases(function: &Function, tolerances: &[CompiledTolerance]) -> Result<()> {
+    for case in &function.verification.cases {
+        for name in case.inputs.keys() {
+            if !function.inputs.iter().any(|input| input.name() == name) {
+                return Err(CompileError::UnknownInput {
+                    case_id: case.id.clone(),
+                    name: name.clone(),
+                });
             }
-            let inputs = function
+        }
+        for input in &function.inputs {
+            let input_name = input.name();
+            let value = case
                 .inputs
-                .iter()
-                .map(|input| {
-                    let input_name = input.name();
-                    let value =
-                        case.inputs
-                            .get(input_name)
-                            .ok_or_else(|| CompileError::MissingInput {
-                                case_id: case.id.clone(),
-                                name: input_name.to_owned(),
-                            })?;
-                    match (input.enum_type(), value) {
-                        (None, VerificationInput::Number(value)) => {
-                            Ok(CompiledInput::Number(*value))
-                        }
-                        (Some(enum_type), VerificationInput::Enum(member_name)) => {
-                            enum_type
-                                .values
-                                .iter()
-                                .find(|member| member.name == *member_name)
-                                .ok_or_else(|| CompileError::UnknownEnumMember {
-                                    case_id: case.id.clone(),
-                                    input: input_name.to_owned(),
-                                    member_name: member_name.clone(),
-                                    enum_name: enum_type.enum_type.name.clone(),
-                                })?;
-                            Ok(CompiledInput::Enum {
-                                enum_type: enum_type.enum_type.clone(),
-                                member_name: member_name.clone(),
-                            })
-                        }
-                        (None, VerificationInput::Enum(_)) => {
-                            Err(CompileError::NumericInputRequired {
-                                case_id: case.id.clone(),
-                                input: input_name.to_owned(),
-                            })
-                        }
-                        (Some(enum_type), VerificationInput::Number(_)) => {
-                            Err(CompileError::EnumInputRequired {
-                                case_id: case.id.clone(),
-                                input: input_name.to_owned(),
-                                enum_name: enum_type.enum_type.name.clone(),
-                            })
-                        }
-                    }
-                })
-                .collect::<Result<Vec<_>>>()?;
-            for name in case.expected.keys() {
-                if !function
-                    .outputs
-                    .fields()
-                    .iter()
-                    .any(|field| field.name == *name)
-                {
-                    return Err(CompileError::UnknownOutput {
+                .get(input_name)
+                .ok_or_else(|| CompileError::MissingInput {
+                    case_id: case.id.clone(),
+                    name: input_name.to_owned(),
+                })?;
+            match (input.enum_type(), value) {
+                (None, VerificationInput::Number(_)) => {}
+                (Some(enum_type), VerificationInput::Enum(member_name)) => {
+                    enum_type
+                        .values
+                        .iter()
+                        .find(|member| member.name == *member_name)
+                        .ok_or_else(|| CompileError::UnknownEnumMember {
+                            case_id: case.id.clone(),
+                            input: input_name.to_owned(),
+                            member_name: member_name.clone(),
+                            enum_name: enum_type.enum_type.name.clone(),
+                        })?;
+                }
+                (None, VerificationInput::Enum(_)) => {
+                    return Err(CompileError::NumericInputRequired {
                         case_id: case.id.clone(),
-                        name: name.clone(),
+                        input: input_name.to_owned(),
+                    });
+                }
+                (Some(enum_type), VerificationInput::Number(_)) => {
+                    return Err(CompileError::EnumInputRequired {
+                        case_id: case.id.clone(),
+                        input: input_name.to_owned(),
+                        enum_name: enum_type.enum_type.name.clone(),
                     });
                 }
             }
-            let expected = function
+        }
+        for name in case.expected.keys() {
+            if !function
                 .outputs
                 .fields()
                 .iter()
-                .map(|field| {
-                    case.expected.get(&field.name).copied().ok_or_else(|| {
-                        CompileError::MissingOutput {
-                            case_id: case.id.clone(),
-                            name: field.name.clone(),
-                        }
-                    })
-                })
-                .collect::<Result<Vec<_>>>()?;
-            if case.estimate.is_some() && !crate::neural::public::enabled(function) {
-                return Err(CompileError::UnexpectedEstimate {
+                .any(|field| field.name == *name)
+            {
+                return Err(CompileError::UnknownOutput {
                     case_id: case.id.clone(),
+                    name: name.clone(),
                 });
             }
-            Ok(CompiledVerificationCase {
-                estimate: case.estimate,
-                id: case.id.clone(),
-                inputs,
-                expected,
-            })
-        })
-        .collect()
-}
-
-fn validate_discriminating_tolerances(
-    function: &Function,
-    cases: &[CompiledVerificationCase],
-    tolerances: &[CompiledTolerance],
-) -> Result<()> {
-    for case in cases {
-        for ((field, expected), tolerance) in function
-            .outputs
-            .fields()
-            .iter()
-            .zip(&case.expected)
-            .zip(tolerances)
-        {
+        }
+        if case.estimate.is_some() && !crate::neural::public::enabled(function) {
+            return Err(CompileError::UnexpectedEstimate {
+                case_id: case.id.clone(),
+            });
+        }
+        for (field, tolerance) in function.outputs.fields().iter().zip(tolerances) {
+            let expected =
+                case.expected
+                    .get(&field.name)
+                    .ok_or_else(|| CompileError::MissingOutput {
+                        case_id: case.id.clone(),
+                        name: field.name.clone(),
+                    })?;
             let magnitude = expected.abs();
             let resolved = tolerance.absolute.max(tolerance.relative * magnitude);
             if *expected != 0.0 && resolved >= magnitude {
@@ -187,7 +144,7 @@ fn output_tolerances(entry: &Entry, function: &Function) -> Result<Vec<CompiledT
         .fields()
         .iter()
         .map(|field| {
-            if let Some(override_) = function.verification_tolerances.get(&field.name) {
+            if let Some(override_) = function.verification.tolerances.get(&field.name) {
                 return Ok(CompiledTolerance {
                     absolute: override_.absolute,
                     relative: override_.relative.unwrap_or_default(),

@@ -44,9 +44,6 @@ functions:
     implementation:
       variables:
         - {name: parameters, lookup: {table: {$ref: '#/$defs/shared_values'}, key: category}}
-    verification_cases:
-      - {id: first, kind: calculated, inputs: {category: first}, expected: {value: 0.1, other: 0.5}, rationale: First table row.}
-      - {id: second, kind: calculated, inputs: {category: second}, expected: {value: 0.2, other: 0.5}, rationale: Second table row.}
   - name: calc_ptf_local
     status: implemented
     public_api: {name: calc_ptf_local, summary: Calculate the fixture value.}
@@ -59,6 +56,3 @@ functions:
     implementation:
       variables:
         - {name: parameters, lookup: {table: {$ref: '#/$defs/local_values'}, key: category}}
-    verification_cases:
-      - {id: first, kind: calculated, inputs: {category: first}, expected: {value: 0.9, other: 0.5}, rationale: First table row.}
-      - {id: second, kind: calculated, inputs: {category: second}, expected: {value: 0.7, other: 0.5}, rationale: Second table row.}
