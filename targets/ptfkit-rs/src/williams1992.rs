@@ -592,35 +592,3 @@ The tabulated values are rounded predictions from Function 7."]
 pub fn calc_ptf_williams1992_table5(soil_group: Table5SoilGroup) -> Williams1992Table5Parameters {
     soil_group.into()
 }
-#[cfg(test)]
-mod calc_ptf_williams1992_table5_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (Table5SoilGroup,);
-    #[rstest::rstest]
-    # [case :: yaml_table_5_massive_class_1 ((Table5SoilGroup :: MassiveClass1 ,) , [4.1f64 , 4.5f64])]
-    # [case :: yaml_table_5_massive_class_2 ((Table5SoilGroup :: MassiveClass2 ,) , [5.2f64 , 4.2f64])]
-    # [case :: yaml_table_5_massive_class_3 ((Table5SoilGroup :: MassiveClass3 ,) , [6.3f64 , 4.6f64])]
-    # [case :: yaml_table_5_massive_class_4 ((Table5SoilGroup :: MassiveClass4 ,) , [7.3f64 , 5.6f64])]
-    # [case :: yaml_table_5_massive_class_5 ((Table5SoilGroup :: MassiveClass5 ,) , [8.4f64 , 7.6f64])]
-    # [case :: yaml_table_5_massive_class_6 ((Table5SoilGroup :: MassiveClass6 ,) , [9.5f64 , 11.7f64])]
-    # [case :: yaml_table_5_structured_class_1 ((Table5SoilGroup :: StructuredClass1 ,) , [5f64 , 5.3f64])]
-    # [case :: yaml_table_5_structured_class_2 ((Table5SoilGroup :: StructuredClass2 ,) , [6.8f64 , 5.1f64])]
-    # [case :: yaml_table_5_structured_class_3 ((Table5SoilGroup :: StructuredClass3 ,) , [8.7f64 , 6f64])]
-    # [case :: yaml_table_5_structured_class_4 ((Table5SoilGroup :: StructuredClass4 ,) , [10.9f64 , 8.7f64])]
-    # [case :: yaml_table_5_structured_class_5 ((Table5SoilGroup :: StructuredClass5 ,) , [13.4f64 , 15.8f64])]
-    # [case :: yaml_table_5_structured_class_6 ((Table5SoilGroup :: StructuredClass6 ,) , [16.6f64 , 39.8f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 2]) {
-        let result = calc_ptf_williams1992_table5(inputs.0);
-        assertables::assert_in_delta!(
-            result.b,
-            expected[0],
-            resolved_tolerance(expected[0], 0.001f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.air_entry_head,
-            expected[1],
-            resolved_tolerance(expected[1], 0.01f64, 0f64)
-        );
-    }
-}

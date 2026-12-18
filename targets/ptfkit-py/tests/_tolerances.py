@@ -89,6 +89,14 @@ CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN = Tolerance(
     'ptf2-collection.md#independent-verification.',
 )
 
+CALC_PTF_WOSTEN2001_HYDRAULIC_CONDUCTIVITY = Tolerance(
+    absolute=0.005,
+    relative=0.01,
+    quantity='unsaturated_hydraulic_conductivity',
+    unit='centimeter_per_day',
+    source='source override: Table 4, conductivity values reported to displayed precision',
+)
+
 CAMPBELL_B_DIMENSIONLESS = Tolerance(
     absolute=0.001, relative=0.0, quantity='campbell_b', unit='dimensionless', source='registry'
 )
@@ -106,6 +114,30 @@ DRY_BULK_DENSITY_GRAM_PER_CUBIC_CENTIMETER = Tolerance(
     relative=0.0,
     quantity='dry_bulk_density',
     unit='gram_per_cubic_centimeter',
+    source='registry',
+)
+
+FREDLUND_XING_ALPHA_INVERSE_CENTIMETER = Tolerance(
+    absolute=1e-5,
+    relative=0.0,
+    quantity='fredlund_xing_alpha',
+    unit='inverse_centimeter',
+    source='registry',
+)
+
+FREDLUND_XING_M_DIMENSIONLESS = Tolerance(
+    absolute=0.001,
+    relative=0.0,
+    quantity='fredlund_xing_m',
+    unit='dimensionless',
+    source='registry',
+)
+
+FREDLUND_XING_N_DIMENSIONLESS = Tolerance(
+    absolute=0.001,
+    relative=0.0,
+    quantity='fredlund_xing_n',
+    unit='dimensionless',
     source='registry',
 )
 
@@ -249,6 +281,14 @@ SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_MINUTE = Tolerance(
     source='registry',
 )
 
+SOIL_HYDRAULIC_SLOPE_PARAMETER_DIMENSIONLESS = Tolerance(
+    absolute=0.001,
+    relative=0.0,
+    quantity='soil_hydraulic_slope_parameter',
+    unit='dimensionless',
+    source='registry',
+)
+
 SORPTIVITY_CENTIMETER_PER_SQUARE_ROOT_MINUTE = Tolerance(
     absolute=0.0001,
     relative=0.01,
@@ -278,6 +318,14 @@ VAN_GENUCHTEN_ALPHA_INVERSE_KILOPASCAL = Tolerance(
     relative=0.0,
     quantity='van_genuchten_alpha',
     unit='inverse_kilopascal',
+    source='registry',
+)
+
+VAN_GENUCHTEN_M_DIMENSIONLESS = Tolerance(
+    absolute=0.001,
+    relative=0.0,
+    quantity='van_genuchten_m',
+    unit='dimensionless',
     source='registry',
 )
 

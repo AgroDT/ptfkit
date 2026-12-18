@@ -209,43 +209,6 @@ functions:
         $ref: "#/$defs/Wosten2001SoilClass"
     outputs:
       $ref: "#/$defs/Wosten2001ClassParameters"
-    verification_cases:
-      - {id: table_3_b1, kind: published, inputs: {soil_class: b1}, expected: {theta_r: 0.02, theta_s: 0.43, saturated_conductivity: 23.41, alpha: 0.0234, conductivity_shape_parameter: 0.000, n: 1.801}, source_location: "Table 3, B1 row"}
-      - {id: table_3_b2, kind: published, inputs: {soil_class: b2}, expected: {theta_r: 0.02, theta_s: 0.42, saturated_conductivity: 12.52, alpha: 0.0276, conductivity_shape_parameter: -1.060, n: 1.491}, source_location: "Table 3, B2 row"}
-      - {id: table_3_b3, kind: published, inputs: {soil_class: b3}, expected: {theta_r: 0.02, theta_s: 0.46, saturated_conductivity: 15.42, alpha: 0.0144, conductivity_shape_parameter: -0.215, n: 1.534}, source_location: "Table 3, B3 row"}
-      - {id: table_3_b4, kind: published, inputs: {soil_class: b4}, expected: {theta_r: 0.02, theta_s: 0.46, saturated_conductivity: 29.22, alpha: 0.0156, conductivity_shape_parameter: 0.000, n: 1.406}, source_location: "Table 3, B4 row"}
-      - {id: table_3_b5, kind: published, inputs: {soil_class: b5}, expected: {theta_r: 0.01, theta_s: 0.36, saturated_conductivity: 52.91, alpha: 0.0452, conductivity_shape_parameter: -0.359, n: 1.933}, source_location: "Table 3, B5 row"}
-      - {id: table_3_b6, kind: published, inputs: {soil_class: b6}, expected: {theta_r: 0.01, theta_s: 0.38, saturated_conductivity: 100.69, alpha: 0.0222, conductivity_shape_parameter: -1.747, n: 1.238}, source_location: "Table 3, B6 row"}
-      - {id: table_3_b7, kind: published, inputs: {soil_class: b7}, expected: {theta_r: 0.00, theta_s: 0.40, saturated_conductivity: 14.07, alpha: 0.0194, conductivity_shape_parameter: -0.802, n: 1.250}, source_location: "Table 3, B7 row"}
-      - {id: table_3_b8, kind: published, inputs: {soil_class: b8}, expected: {theta_r: 0.01, theta_s: 0.43, saturated_conductivity: 2.36, alpha: 0.0099, conductivity_shape_parameter: -2.244, n: 1.288}, source_location: "Table 3, B8 row"}
-      - {id: table_3_b9, kind: published, inputs: {soil_class: b9}, expected: {theta_r: 0.00, theta_s: 0.43, saturated_conductivity: 1.54, alpha: 0.0065, conductivity_shape_parameter: -2.161, n: 1.325}, source_location: "Table 3, B9 row"}
-      - {id: table_3_b10, kind: published, inputs: {soil_class: b10}, expected: {theta_r: 0.01, theta_s: 0.43, saturated_conductivity: 0.70, alpha: 0.0064, conductivity_shape_parameter: -3.884, n: 1.210}, source_location: "Table 3, B10 row"}
-      - {id: table_3_b11, kind: published, inputs: {soil_class: b11}, expected: {theta_r: 0.01, theta_s: 0.59, saturated_conductivity: 4.53, alpha: 0.0195, conductivity_shape_parameter: -5.901, n: 1.109}, source_location: "Table 3, B11 row"}
-      - {id: table_3_b12, kind: published, inputs: {soil_class: b12}, expected: {theta_r: 0.01, theta_s: 0.54, saturated_conductivity: 5.37, alpha: 0.0239, conductivity_shape_parameter: -5.681, n: 1.094}, source_location: "Table 3, B12 row"}
-      - {id: table_3_b13, kind: published, inputs: {soil_class: b13}, expected: {theta_r: 0.01, theta_s: 0.42, saturated_conductivity: 12.98, alpha: 0.0084, conductivity_shape_parameter: -1.497, n: 1.441}, source_location: "Table 3, B13 row"}
-      - {id: table_3_b14, kind: published, inputs: {soil_class: b14}, expected: {theta_r: 0.01, theta_s: 0.42, saturated_conductivity: 0.80, alpha: 0.0051, conductivity_shape_parameter: 0.000, n: 1.305}, source_location: "Table 3, B14 row"}
-      - {id: table_3_b15, kind: published, inputs: {soil_class: b15}, expected: {theta_r: 0.01, theta_s: 0.53, saturated_conductivity: 81.28, alpha: 0.0242, conductivity_shape_parameter: -1.476, n: 1.280}, source_location: "Table 3, B15 row"}
-      - {id: table_3_b16, kind: published, inputs: {soil_class: b16}, expected: {theta_r: 0.01, theta_s: 0.80, saturated_conductivity: 6.79, alpha: 0.0176, conductivity_shape_parameter: -2.259, n: 1.293}, source_location: "Table 3, B16 row"}
-      - {id: table_3_b17, kind: published, inputs: {soil_class: b17}, expected: {theta_r: 0.00, theta_s: 0.72, saturated_conductivity: 4.46, alpha: 0.0180, conductivity_shape_parameter: -0.350, n: 1.140}, source_location: "Table 3, B17 row"}
-      - {id: table_3_b18, kind: published, inputs: {soil_class: b18}, expected: {theta_r: 0.00, theta_s: 0.77, saturated_conductivity: 6.67, alpha: 0.0197, conductivity_shape_parameter: -1.845, n: 1.154}, source_location: "Table 3, B18 row"}
-      - {id: table_3_o1, kind: published, inputs: {soil_class: o1}, expected: {theta_r: 0.01, theta_s: 0.36, saturated_conductivity: 15.22, alpha: 0.0224, conductivity_shape_parameter: 0.000, n: 2.286}, source_location: "Table 3, O1 row"}
-      - {id: table_3_o2, kind: published, inputs: {soil_class: o2}, expected: {theta_r: 0.02, theta_s: 0.38, saturated_conductivity: 12.68, alpha: 0.0213, conductivity_shape_parameter: 0.168, n: 1.951}, source_location: "Table 3, O2 row"}
-      - {id: table_3_o3, kind: published, inputs: {soil_class: o3}, expected: {theta_r: 0.01, theta_s: 0.34, saturated_conductivity: 10.87, alpha: 0.0170, conductivity_shape_parameter: 0.000, n: 1.717}, source_location: "Table 3, O3 row"}
-      - {id: table_3_o4, kind: published, inputs: {soil_class: o4}, expected: {theta_r: 0.01, theta_s: 0.35, saturated_conductivity: 9.86, alpha: 0.0155, conductivity_shape_parameter: 0.000, n: 1.525}, source_location: "Table 3, O4 row"}
-      - {id: table_3_o5, kind: published, inputs: {soil_class: o5}, expected: {theta_r: 0.01, theta_s: 0.32, saturated_conductivity: 25.00, alpha: 0.0521, conductivity_shape_parameter: 0.000, n: 2.374}, source_location: "Table 3, O5 row"}
-      - {id: table_3_o6, kind: published, inputs: {soil_class: o6}, expected: {theta_r: 0.01, theta_s: 0.33, saturated_conductivity: 33.92, alpha: 0.0162, conductivity_shape_parameter: -1.330, n: 1.311}, source_location: "Table 3, O6 row"}
-      - {id: table_3_o7, kind: published, inputs: {soil_class: o7}, expected: {theta_r: 0.01, theta_s: 0.51, saturated_conductivity: 39.10, alpha: 0.0123, conductivity_shape_parameter: -2.023, n: 1.152}, source_location: "Table 3, O7 row"}
-      - {id: table_3_o8, kind: published, inputs: {soil_class: o8}, expected: {theta_r: 0.00, theta_s: 0.47, saturated_conductivity: 9.08, alpha: 0.0136, conductivity_shape_parameter: -0.803, n: 1.342}, source_location: "Table 3, O8 row"}
-      - {id: table_3_o9, kind: published, inputs: {soil_class: o9}, expected: {theta_r: 0.00, theta_s: 0.46, saturated_conductivity: 2.23, alpha: 0.0094, conductivity_shape_parameter: -1.382, n: 1.400}, source_location: "Table 3, O9 row"}
-      - {id: table_3_o10, kind: published, inputs: {soil_class: o10}, expected: {theta_r: 0.01, theta_s: 0.48, saturated_conductivity: 2.12, alpha: 0.0097, conductivity_shape_parameter: -1.879, n: 1.257}, source_location: "Table 3, O10 row"}
-      - {id: table_3_o11, kind: published, inputs: {soil_class: o11}, expected: {theta_r: 0.00, theta_s: 0.42, saturated_conductivity: 13.79, alpha: 0.0191, conductivity_shape_parameter: -1.384, n: 1.152}, source_location: "Table 3, O11 row"}
-      - {id: table_3_o12, kind: published, inputs: {soil_class: o12}, expected: {theta_r: 0.01, theta_s: 0.56, saturated_conductivity: 1.02, alpha: 0.0095, conductivity_shape_parameter: -4.295, n: 1.158}, source_location: "Table 3, O12 row"}
-      - {id: table_3_o13, kind: published, inputs: {soil_class: o13}, expected: {theta_r: 0.01, theta_s: 0.57, saturated_conductivity: 4.37, alpha: 0.0194, conductivity_shape_parameter: -5.955, n: 1.089}, source_location: "Table 3, O13 row"}
-      - {id: table_3_o14, kind: published, inputs: {soil_class: o14}, expected: {theta_r: 0.01, theta_s: 0.38, saturated_conductivity: 1.51, alpha: 0.0030, conductivity_shape_parameter: -0.292, n: 1.728}, source_location: "Table 3, O14 row"}
-      - {id: table_3_o15, kind: published, inputs: {soil_class: o15}, expected: {theta_r: 0.01, theta_s: 0.41, saturated_conductivity: 3.70, alpha: 0.0071, conductivity_shape_parameter: 0.912, n: 1.298}, source_location: "Table 3, O15 row"}
-      - {id: table_3_o16, kind: published, inputs: {soil_class: o16}, expected: {theta_r: 0.00, theta_s: 0.89, saturated_conductivity: 1.07, alpha: 0.0103, conductivity_shape_parameter: -1.411, n: 1.376}, source_location: "Table 3, O16 row"}
-      - {id: table_3_o17, kind: published, inputs: {soil_class: o17}, expected: {theta_r: 0.01, theta_s: 0.86, saturated_conductivity: 2.93, alpha: 0.0123, conductivity_shape_parameter: -1.592, n: 1.276}, source_location: "Table 3, O17 row"}
-      - {id: table_3_o18, kind: published, inputs: {soil_class: o18}, expected: {theta_r: 0.01, theta_s: 0.57, saturated_conductivity: 34.45, alpha: 0.0138, conductivity_shape_parameter: -1.204, n: 1.323}, source_location: "Table 3, O18 row"}
     edge_cases: []
     documentation:
       notes:
@@ -305,44 +268,6 @@ functions:
           reported_unit: cm/day
           domain: value >= 0
           description: Hydraulic conductivity at the supplied pressure-head magnitude.
-    verification_tolerances:
-      conductivity:
-        absolute: 0.005
-        relative: 0.01
-        source_location: "Table 4, conductivity values reported to displayed precision"
-    verification_cases:
-      - id: table_4_b1_topsoil_mineral_h100
-        kind: published
-        inputs: {theta_r: 0.02, theta_s: 0.43, saturated_conductivity: 23.41, alpha: 0.0234, conductivity_shape_parameter: 0.000, n: 1.801, pressure_head_magnitude: 100}
-        expected: {water_content: 0.210, conductivity: 0.16}
-        source_location: "Tables 3 and 4, B1 at h = 100 cm"
-        notes: Published rounded values for a mineral topsoil class.
-      - id: table_4_o1_subsoil_mineral_h100
-        kind: published
-        inputs: {theta_r: 0.01, theta_s: 0.36, saturated_conductivity: 15.22, alpha: 0.0224, conductivity_shape_parameter: 0.000, n: 2.286, pressure_head_magnitude: 100}
-        expected: {water_content: 0.124, conductivity: 0.096}
-        source_location: "Tables 3 and 4, O1 at h = 100 cm"
-        notes: Published rounded values for a mineral subsoil class.
-      - id: table_4_b16_topsoil_organic_h100
-        kind: published
-        inputs: {theta_r: 0.01, theta_s: 0.80, saturated_conductivity: 6.79, alpha: 0.0176, conductivity_shape_parameter: -2.259, n: 1.293, pressure_head_magnitude: 100}
-        expected: {water_content: 0.622, conductivity: 0.088}
-        source_location: "Tables 3 and 4, B16 at h = 100 cm"
-        notes: Published rounded values for an organic topsoil class.
-      - id: table_4_o18_subsoil_organic_h100
-        kind: published
-        inputs: {theta_r: 0.01, theta_s: 0.57, saturated_conductivity: 34.45, alpha: 0.0138, conductivity_shape_parameter: -1.204, n: 1.323, pressure_head_magnitude: 100}
-        expected: {water_content: 0.456, conductivity: 0.60}
-        source_location: "Tables 3 and 4, O18 at h = 100 cm"
-        notes: Published rounded values for an organic subsoil class.
-      - id: b3_h100_full_precision
-        kind: calculated
-        inputs: {theta_r: 0.02, theta_s: 0.46, saturated_conductivity: 15.42, alpha: 0.0144, conductivity_shape_parameter: -0.215, n: 1.534, pressure_head_magnitude: 100}
-        expected: {water_content: 0.3294148460516339, conductivity: 0.3526692308873073}
-        source_location: "Table 3, B3 row; Table 4, B3 at h = 100 cm"
-        rationale: >-
-          Independently calculated at an interior tabulated pressure head from
-          the published B3 parameters; Table 4 prints 0.329 and 3.5E-1.
     edge_cases:
       - id: saturation_limit
         inputs: {theta_r: 0.02, theta_s: 0.46, saturated_conductivity: 15.42, alpha: 0.0144, conductivity_shape_parameter: -0.215, n: 1.534, pressure_head_magnitude: 0}
@@ -385,16 +310,6 @@ functions:
       - {name: median_sand_size, symbol: M50, unit: µm, domain: "value > 0", description: Median particle size of the sand fraction.}
     outputs:
       $ref: "#/$defs/Wosten2001Table5Parameters"
-    verification_cases:
-      - id: figure_1_predictors_as_topsoil
-        kind: calculated
-        inputs: {silt: 24.0, organic_matter: 2.0, median_sand_size: 160.0}
-        expected: {bulk_density: 1.469860509980007, theta_s: 0.4611829739101765, saturated_conductivity: 44.64230473213631, alpha: 0.017492180519232788, conductivity_shape_parameter: 1.999999478489978, n: 1.5261145383023824}
-        source_location: "Table 5 sandy-soil equations; Figure 1 predictor values"
-        rationale: >-
-          Uses the complete positive predictor row printed in Figure 1 with the
-          source topsoil indicator set to 1 and calculates every output directly
-          from the rounded Table 5 coefficients.
     edge_cases: []
     documentation:
       notes:
@@ -457,15 +372,6 @@ functions:
       - {name: median_sand_size, symbol: M50, unit: µm, domain: "value > 0", description: Median particle size of the sand fraction.}
     outputs:
       $ref: "#/$defs/Wosten2001Table5Parameters"
-    verification_cases:
-      - id: figure_1_subsoil_predictors
-        kind: calculated
-        inputs: {silt: 24.0, organic_matter: 2.0, median_sand_size: 160.0}
-        expected: {bulk_density: 1.5438372586842584, theta_s: 0.447549059123979, saturated_conductivity: 37.877428084848056, alpha: 0.019769994693243722, conductivity_shape_parameter: 1.9999995187508137, n: 1.541904034937096}
-        source_location: "Table 5 sandy-soil equations; Figure 1 predictor values"
-        rationale: >-
-          Uses the complete positive subsoil predictor row printed in Figure 1
-          and calculates every output directly from the rounded Table 5 coefficients.
     edge_cases: []
     documentation:
       notes:
@@ -527,16 +433,6 @@ functions:
       - {name: organic_matter, symbol: HUMUS, unit: "%", domain: "value > 0", description: Soil organic-matter mass percentage.}
     outputs:
       $ref: "#/$defs/Wosten2001Table5Parameters"
-    verification_cases:
-      - id: interior_mineral_loam
-        kind: calculated
-        inputs: {clay: 20.0, organic_matter: 2.0}
-        expected: {bulk_density: 1.4198586200084602, theta_s: 0.44529807370986707, saturated_conductivity: 55.79484942214282, alpha: 0.06962286410058446, conductivity_shape_parameter: -3.252787330870209, n: 1.1501521612949224}
-        source_location: "Table 5 loam-and-clay equations"
-        rationale: >-
-          Uses positive interior mineral-soil inputs that satisfy every printed
-          reciprocal and logarithmic precondition and calculates all outputs from
-          the rounded Table 5 coefficients.
     edge_cases: []
     documentation:
       notes:

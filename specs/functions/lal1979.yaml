@@ -283,7 +283,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Gravimetric moisture retention at 0.1 bar suction", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/water_0bar"}]
     outputs: {"type": "scalar", "name": "water_01bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at 0.1 bar suction expressed per unit dry soil mass."}
-    verification_cases: []
     edge_cases: []
     documentation: {"notes": ["Table VIII, Group I, water_0bar predictor, water_01bar response.", "Printed regression slope m = 1.00; intercept b = 0.20."], "warnings": ["Blocked: the printed dependent/independent labels and coefficients predict increasing water content with increasing suction. Confirm regression direction and intercept sign from authoritative evidence; no reversal or sign correction is assumed."]}
   - name: calc_ptf_lal1979_group_i_water_03bar_from_water_0bar
@@ -292,7 +291,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Gravimetric moisture retention at 0.3 bar suction", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/water_0bar"}]
     outputs: {"type": "scalar", "name": "water_03bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at 0.3 bar suction expressed per unit dry soil mass."}
-    verification_cases: []
     edge_cases: []
     documentation: {"notes": ["Table VIII, Group I, water_0bar predictor, water_03bar response.", "Printed regression slope m = 1.05; intercept b = 0.22."], "warnings": ["Blocked: the printed dependent/independent labels and coefficients predict increasing water content with increasing suction. Confirm regression direction and intercept sign from authoritative evidence; no reversal or sign correction is assumed."]}
   - name: calc_ptf_lal1979_group_i_water_15bar_from_water_0bar
@@ -301,7 +299,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Gravimetric moisture retention at 15 bar suction", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/water_0bar"}]
     outputs: {"type": "scalar", "name": "water_15bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at 15 bar suction expressed per unit dry soil mass."}
-    verification_cases: []
     edge_cases: []
     documentation: {"notes": ["Table VIII, Group I, water_0bar predictor, water_15bar response.", "Printed regression slope m = 1.19; intercept b = 0.28."], "warnings": ["Blocked: the printed dependent/independent labels and coefficients predict increasing water content with increasing suction. Confirm regression direction and intercept sign from authoritative evidence; no reversal or sign correction is assumed."]}
   - name: calc_ptf_lal1979_group_i_water_03bar_from_water_01bar
@@ -310,7 +307,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Gravimetric moisture retention at 0.3 bar suction", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/water_01bar"}]
     outputs: {"type": "scalar", "name": "water_03bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at 0.3 bar suction expressed per unit dry soil mass."}
-    verification_cases: []
     edge_cases: []
     documentation: {"notes": ["Table VIII, Group I, water_01bar predictor, water_03bar response.", "Printed regression slope m = 1.05; intercept b = 0.10."], "warnings": ["Blocked: the printed dependent/independent labels and coefficients predict increasing water content with increasing suction. Confirm regression direction and intercept sign from authoritative evidence; no reversal or sign correction is assumed."]}
   - name: calc_ptf_lal1979_group_ii_water_01bar_from_water_0bar
@@ -319,7 +315,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Gravimetric moisture retention at 0.1 bar suction", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/water_0bar"}]
     outputs: {"type": "scalar", "name": "water_01bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at 0.1 bar suction expressed per unit dry soil mass."}
-    verification_cases: []
     edge_cases: []
     documentation: {"notes": ["Table VIII, Group II, water_0bar predictor, water_01bar response.", "Printed regression slope m = 0.94; intercept b = 0.238."], "warnings": ["Blocked: the printed dependent/independent labels and coefficients predict increasing water content with increasing suction. Confirm regression direction and intercept sign from authoritative evidence; no reversal or sign correction is assumed."]}
   - name: calc_ptf_lal1979_group_ii_water_03bar_from_water_0bar
@@ -328,7 +323,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Gravimetric moisture retention at 0.3 bar suction", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/water_0bar"}]
     outputs: {"type": "scalar", "name": "water_03bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at 0.3 bar suction expressed per unit dry soil mass."}
-    verification_cases: []
     edge_cases: []
     documentation: {"notes": ["Table VIII, Group II, water_0bar predictor, water_03bar response.", "Printed regression slope m = 0.91; intercept b = 0.281."], "warnings": ["Blocked: the printed dependent/independent labels and coefficients predict increasing water content with increasing suction. Confirm regression direction and intercept sign from authoritative evidence; no reversal or sign correction is assumed."]}
   - name: calc_ptf_lal1979_group_ii_water_15bar_from_water_0bar
@@ -337,7 +331,6 @@ functions:
     scope: {"territory": "Group II: 12 profiles in Nigeria developed from arenaceous sedimentary rocks, partly Cretaceous and partly Lower Pleistocene.", "prediction_target": "Gravimetric moisture retention at 15 bar suction", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/water_0bar"}]
     outputs: {"type": "scalar", "name": "water_15bar", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_fraction", "reported_unit": "g g⁻¹", "domain": null, "description": "Gravimetric moisture retention at 15 bar suction expressed per unit dry soil mass."}
-    verification_cases: []
     edge_cases: []
     documentation: {"notes": ["Table VIII, Group II, water_0bar predictor, water_15bar response.", "Printed regression slope m = 1.45; intercept b = 0.277."], "warnings": ["Blocked: the printed dependent/independent labels and coefficients predict increasing water content with increasing suction. Confirm regression direction and intercept sign from authoritative evidence; no reversal or sign correction is assumed."]}
   - name: calc_ptf_lal1979_group_ii_water_03bar_from_water_01bar
@@ -442,7 +435,6 @@ functions:
     scope: {"territory": "Group I: 11 well-drained upland profiles in western Nigeria developed over pre-Cambrian basement complex rocks, mainly biotite-muscovite paragneisses.", "prediction_target": "Upper plastic limit", "models": {"h_theta": null, "k_h": null}}
     inputs: [{"$ref": "#/$defs/sand"}]
     outputs: {"type": "scalar", "name": "upper_plastic_limit", "quantity": "gravimetric_water_content", "symbol": null, "unit": "mass_percent", "reported_unit": "%", "domain": null, "description": "Upper plastic limit expressed as percentage of oven-dry soil mass."}
-    verification_cases: []
     edge_cases: []
     documentation: {"notes": ["Table IX, Group I, sand predictor, upper_plastic_limit response.", "Printed regression slope m = -0.40; intercept b = -46.20."], "warnings": ["Blocked: printed intercept -46.20 with slope -0.40 produces a negative upper plastic limit for nonnegative sand. Confirm the intercept sign; no correction is assumed."]}
   - name: calc_ptf_lal1979_group_i_lower_plastic_limit_from_sand

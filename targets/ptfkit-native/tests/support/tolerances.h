@@ -50,6 +50,10 @@ static const ptfkit_test_tolerance CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN = {
     "source override: Binary64 upstream reproduction policy: "
     "docs/src/contributing/euptf2-collection.md#independent-verification."};
 
+static const ptfkit_test_tolerance CALC_PTF_WOSTEN2001_HYDRAULIC_CONDUCTIVITY = {
+    0.005, 0.01, "unsaturated_hydraulic_conductivity", "centimeter_per_day",
+    "source override: Table 4, conductivity values reported to displayed precision"};
+
 static const ptfkit_test_tolerance CAMPBELL_B_DIMENSIONLESS = {0.001, 0.0, "campbell_b",
                                                                "dimensionless", "registry"};
 
@@ -58,6 +62,15 @@ static const ptfkit_test_tolerance CONDUCTIVITY_SHAPE_PARAMETER_DIMENSIONLESS = 
 
 static const ptfkit_test_tolerance DRY_BULK_DENSITY_GRAM_PER_CUBIC_CENTIMETER = {
     0.001, 0.0, "dry_bulk_density", "gram_per_cubic_centimeter", "registry"};
+
+static const ptfkit_test_tolerance FREDLUND_XING_ALPHA_INVERSE_CENTIMETER = {
+    1e-5, 0.0, "fredlund_xing_alpha", "inverse_centimeter", "registry"};
+
+static const ptfkit_test_tolerance FREDLUND_XING_M_DIMENSIONLESS = {0.001, 0.0, "fredlund_xing_m",
+                                                                    "dimensionless", "registry"};
+
+static const ptfkit_test_tolerance FREDLUND_XING_N_DIMENSIONLESS = {0.001, 0.0, "fredlund_xing_n",
+                                                                    "dimensionless", "registry"};
 
 static const ptfkit_test_tolerance GRAVEL_VOLUME_FRACTION_VOLUME_FRACTION = {
     0.001, 0.0, "gravel_volume_fraction", "volume_fraction", "registry"};
@@ -116,6 +129,9 @@ static const ptfkit_test_tolerance SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_P
 static const ptfkit_test_tolerance SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_MINUTE = {
     0.0001, 0.01, "saturated_hydraulic_conductivity", "millimeter_per_minute", "registry"};
 
+static const ptfkit_test_tolerance SOIL_HYDRAULIC_SLOPE_PARAMETER_DIMENSIONLESS = {
+    0.001, 0.0, "soil_hydraulic_slope_parameter", "dimensionless", "registry"};
+
 static const ptfkit_test_tolerance SORPTIVITY_CENTIMETER_PER_SQUARE_ROOT_MINUTE = {
     0.0001, 0.01, "sorptivity", "centimeter_per_square_root_minute", "registry"};
 
@@ -127,6 +143,9 @@ static const ptfkit_test_tolerance VAN_GENUCHTEN_ALPHA_INVERSE_CENTIMETER = {
 
 static const ptfkit_test_tolerance VAN_GENUCHTEN_ALPHA_INVERSE_KILOPASCAL = {
     1e-5, 0.0, "van_genuchten_alpha", "inverse_kilopascal", "registry"};
+
+static const ptfkit_test_tolerance VAN_GENUCHTEN_M_DIMENSIONLESS = {0.001, 0.0, "van_genuchten_m",
+                                                                    "dimensionless", "registry"};
 
 static const ptfkit_test_tolerance VAN_GENUCHTEN_N_DIMENSIONLESS = {0.001, 0.0, "van_genuchten_n",
                                                                     "dimensionless", "registry"};

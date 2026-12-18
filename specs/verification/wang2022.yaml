@@ -1,0 +1,49 @@
+calc_ptf_wang2022_h2:
+  cases:
+    - id: official_workbook_row_1
+      kind: published
+      inputs:
+        sand: 91.5
+        silt: 4.5
+        clay: 4.0
+      expected:
+        alpha: 0.04672305218475889
+        n: 2.9739608834375892
+        m: 0.84428460592148913
+        theta_s: 0.35271984260044448
+        k_sat: 130.13546772434788
+        sl: 99.953875367172699
+      source_location: >-
+        Official H2 example workbook row 1 and direct execution of the twelve
+        original serialized estimators in the documented compatible Python
+        environment; workbook texture fractions 0.915, 0.045, and 0.040 are
+        expressed here as percentage inputs under the proposed public contract.
+      notes: >-
+        Full-precision predictions come from the official artifact probe, not
+        the workbook's five-decimal display values.
+
+calc_ptf_wang2022_h3:
+  cases:
+    - id: typical_sandy_soil_with_bulk_density
+      kind: calculated
+      inputs:
+        sand: 91.5
+        silt: 4.5
+        clay: 4.0
+        bulk_density: 1.5
+      expected:
+        alpha: 0.045579274786619876
+        n: 3.324218274405845
+        m: 0.8469166621126708
+        theta_s: 0.3667741442688739
+        k_sat: 133.97812239745727
+        sl: 107.33272261055596
+      source_location: >-
+        Frozen H3 estimators executed in the documented Python 3.9,
+        scikit-learn 0.24.2 environment.
+      rationale: >-
+        The official H2 workbook row 1 supplies a physically valid texture
+        composition. A dry bulk density of 1.5 g/cm^3 is an expert-selected
+        positive, physically typical value because the source does not publish
+        a complete H3 predictor row or a fitted-domain range. The fixed outputs
+        check computational transcription and are not evidence of model accuracy.

@@ -1,0 +1,147 @@
+calc_ptf_rudiyanto2021_sscbd:
+  cases:
+    - id: supplementary_grid_interior_1
+      kind: calculated
+      inputs: {sand: 0.4, silt: 0.4, clay: 0.2, bulk_density: 1.3}
+      expected: {theta_s: 0.5027197622352826, alpha: 0.10173785014587847, n: 1.137427106472391, m: 0.26042209910111946, k_sat: 137.74901843564234, tortuosity: 3.029799268158129}
+      source_location: >-
+        Supplementary Material 1, sscbd.RData, neuro and the four weight arrays;
+        evaluate_nnet_grid.R and krigedsscbd.txt.
+      rationale: >-
+        Use a complete interior texture row from the author's supplied grid
+        with fractions summing to one and its paired bulk density.
+        Expected values were calculated with scalar dot products and math.tanh
+        from the RData weights, averaging all 50 transformed predictions
+        before backtransformation. This is a calculated formula check, not
+        a published prediction or evidence of model accuracy.
+    - id: supplementary_grid_interior_2
+      kind: calculated
+      inputs: {sand: 0.6, silt: 0.2, clay: 0.2, bulk_density: 1.38}
+      expected: {theta_s: 0.43075881091024226, alpha: 0.10872851822757343, n: 1.3564179521379245, m: 0.24341272424512878, k_sat: 157.96206622634435, tortuosity: 2.9838755248163222}
+      source_location: >-
+        Supplementary Material 1, sscbd.RData, neuro and the four weight arrays;
+        evaluate_nnet_grid.R and krigedsscbd.txt.
+      rationale: >-
+        Use a complete interior texture row from the author's supplied grid
+        with fractions summing to one and its paired bulk density.
+        Expected values were calculated with scalar dot products and math.tanh
+        from the RData weights, averaging all 50 transformed predictions
+        before backtransformation. This is a calculated formula check, not
+        a published prediction or evidence of model accuracy.
+    - id: supplementary_grid_interior_3
+      kind: calculated
+      inputs: {sand: 0.2, silt: 0.4, clay: 0.4, bulk_density: 1.27}
+      expected: {theta_s: 0.5276977260189039, alpha: 0.1503023055865966, n: 1.0774474515878412, m: 0.13588651786215242, k_sat: 344.2553994176192, tortuosity: 3.067488216331624}
+      source_location: >-
+        Supplementary Material 1, sscbd.RData, neuro and the four weight arrays;
+        evaluate_nnet_grid.R and krigedsscbd.txt.
+      rationale: >-
+        Use a complete interior texture row from the author's supplied grid
+        with fractions summing to one and its paired bulk density.
+        Expected values were calculated with scalar dot products and math.tanh
+        from the RData weights, averaging all 50 transformed predictions
+        before backtransformation. This is a calculated formula check, not
+        a published prediction or evidence of model accuracy.
+
+calc_ptf_rudiyanto2021_ssc:
+  cases:
+    - id: supplementary_grid_interior_1
+      kind: calculated
+      inputs: {sand: 0.4, silt: 0.4, clay: 0.2}
+      expected: {theta_s: 0.5200499275170891, alpha: 0.058766316457723865, n: 1.130957465749847, m: 0.2760382563773228, k_sat: 108.61206972683756, tortuosity: 3.1185147518010767}
+      source_location: >-
+        Supplementary Material 1, ssc.RData, neuro and the four weight arrays;
+        evaluate_nnet_grid.R and krigedsscbd.txt.
+      rationale: >-
+        Use a complete interior texture row from the author's supplied grid
+        with fractions summing to one; bulk density is omitted for SSC.
+        Expected values were calculated with scalar dot products and math.tanh
+        from the RData weights, averaging all 50 transformed predictions
+        before backtransformation. This is a calculated formula check, not
+        a published prediction or evidence of model accuracy.
+    - id: supplementary_grid_interior_2
+      kind: calculated
+      inputs: {sand: 0.6, silt: 0.2, clay: 0.2}
+      expected: {theta_s: 0.4586127168232324, alpha: 0.07375295288663096, n: 3.4923570171206464, m: 0.30385311567522616, k_sat: 63.841572071479725, tortuosity: 2.317574831458068}
+      source_location: >-
+        Supplementary Material 1, ssc.RData, neuro and the four weight arrays;
+        evaluate_nnet_grid.R and krigedsscbd.txt.
+      rationale: >-
+        Use a complete interior texture row from the author's supplied grid
+        with fractions summing to one; bulk density is omitted for SSC.
+        Expected values were calculated with scalar dot products and math.tanh
+        from the RData weights, averaging all 50 transformed predictions
+        before backtransformation. This is a calculated formula check, not
+        a published prediction or evidence of model accuracy.
+    - id: supplementary_grid_interior_3
+      kind: calculated
+      inputs: {sand: 0.2, silt: 0.4, clay: 0.4}
+      expected: {theta_s: 0.5718136967542563, alpha: 0.09879079868183584, n: 1.565898971520277, m: 0.166026973406822, k_sat: 47.63639242718038, tortuosity: 2.7590178799251306}
+      source_location: >-
+        Supplementary Material 1, ssc.RData, neuro and the four weight arrays;
+        evaluate_nnet_grid.R and krigedsscbd.txt.
+      rationale: >-
+        Use a complete interior texture row from the author's supplied grid
+        with fractions summing to one; bulk density is omitted for SSC.
+        Expected values were calculated with scalar dot products and math.tanh
+        from the RData weights, averaging all 50 transformed predictions
+        before backtransformation. This is a calculated formula check, not
+        a published prediction or evidence of model accuracy.
+
+calc_ptf_rudiyanto2021_texture:
+  cases:
+    - id: table_1_clay_medians
+      kind: published
+      inputs: {soil_texture: clay}
+      expected: {theta_s: 0.521, alpha: 0.027, n: 1.100, m: 0.128, k_sat: 13.703, tortuosity: 5.078}
+      source_location: Table 1, page 3, Clay, Median row; sections 2.3.1 and 3.3.3.
+    - id: table_1_clay_loam_medians
+      kind: published
+      inputs: {soil_texture: clay_loam}
+      expected: {theta_s: 0.536, alpha: 0.068, n: 1.311, m: 0.261, k_sat: 171.747, tortuosity: 1.000}
+      source_location: Table 1, page 3, Clay loam, Median row; sections 2.3.1 and 3.3.3.
+    - id: table_1_loam_medians
+      kind: published
+      inputs: {soil_texture: loam}
+      expected: {theta_s: 0.491, alpha: 0.073, n: 1.158, m: 0.233, k_sat: 40.876, tortuosity: 2.760}
+      source_location: Table 1, page 3, Loam, Median row; sections 2.3.1 and 3.3.3.
+    - id: table_1_loamy_sand_medians
+      kind: published
+      inputs: {soil_texture: loamy_sand}
+      expected: {theta_s: 0.376, alpha: 0.025, n: 3.576, m: 0.620, k_sat: 82.551, tortuosity: 2.994}
+      source_location: Table 1, page 3, Loamy sand, Median row; sections 2.3.1 and 3.3.3.
+    - id: table_1_sand_medians
+      kind: published
+      inputs: {soil_texture: sand}
+      expected: {theta_s: 0.376, alpha: 0.036, n: 10.000, m: 0.836, k_sat: 669.753, tortuosity: 2.980}
+      source_location: Table 1, page 3, Sand, Median row; sections 2.3.1 and 3.3.3.
+    - id: table_1_sandy_clay_loam_medians
+      kind: published
+      inputs: {soil_texture: sandy_clay_loam}
+      expected: {theta_s: 0.483, alpha: 0.043, n: 2.460, m: 0.225, k_sat: 741.395, tortuosity: 6.452}
+      source_location: Table 1, page 3, Sandy clay loam, Median row; sections 2.3.1 and 3.3.3.
+    - id: table_1_sandy_loam_medians
+      kind: published
+      inputs: {soil_texture: sandy_loam}
+      expected: {theta_s: 0.414, alpha: 0.025, n: 1.100, m: 0.550, k_sat: 29.782, tortuosity: 3.527}
+      source_location: Table 1, page 3, Sandy loam, Median row; sections 2.3.1 and 3.3.3.
+    - id: table_1_silt_medians
+      kind: published
+      inputs: {soil_texture: silt}
+      expected: {theta_s: 0.406, alpha: 0.003, n: 1.100, m: 0.812, k_sat: 36.411, tortuosity: 4.073}
+      source_location: Table 1, page 3, Silt, Median row; sections 2.3.1 and 3.3.3.
+    - id: table_1_silt_loam_medians
+      kind: published
+      inputs: {soil_texture: silt_loam}
+      expected: {theta_s: 0.405, alpha: 0.010, n: 1.100, m: 0.458, k_sat: 9.194, tortuosity: 3.466}
+      source_location: Table 1, page 3, Silt loam, Median row; sections 2.3.1 and 3.3.3.
+    - id: table_1_silty_clay_medians
+      kind: published
+      inputs: {soil_texture: silty_clay}
+      expected: {theta_s: 0.457, alpha: 0.042, n: 1.100, m: 0.126, k_sat: 37.726, tortuosity: 2.764}
+      source_location: Table 1, page 3, Silty clay, Median row; sections 2.3.1 and 3.3.3.
+    - id: table_1_silty_clay_loam_medians
+      kind: published
+      inputs: {soil_texture: silty_clay_loam}
+      expected: {theta_s: 0.569, alpha: 0.032, n: 1.331, m: 0.350, k_sat: 2.325, tortuosity: 1.000}
+      source_location: Table 1, page 4 continuation, Silty clay loam, Median row; sections 2.3.1 and 3.3.3.
