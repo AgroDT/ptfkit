@@ -42,6 +42,7 @@ mod weber2020;
 mod weynants2009;
 mod williams1992;
 mod wosten2001;
+mod zhang_schaap2017;
 mod zhao2016;
 
 pub(super) const SUITES: &[Suite] = &[
@@ -770,6 +771,15 @@ pub(super) const SUITES: &[Suite] = &[
             function!(wosten2001::calc_ptf_wosten2001_sand_topsoil_table5),
             function!(wosten2001::calc_ptf_wosten2001_sand_subsoil_table5),
             function!(wosten2001::calc_ptf_wosten2001_loam_clay_table5),
+        ],
+    },
+    Suite {
+        file: "zhang_schaap2017.yaml",
+        functions: &[
+            function!(zhang_schaap2017::calc_ptf_zhang2017_mod2),
+            function!(zhang_schaap2017::calc_ptf_zhang2017_mod3),
+            function!(zhang_schaap2017::calc_ptf_zhang2017_mod4),
+            function!(zhang_schaap2017::calc_ptf_zhang2017_mod5),
         ],
     },
     Suite {

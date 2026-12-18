@@ -54,6 +54,30 @@ static const ptfkit_test_tolerance CALC_PTF_WOSTEN2001_HYDRAULIC_CONDUCTIVITY = 
     0.005, 0.01, "unsaturated_hydraulic_conductivity", "centimeter_per_day",
     "source override: Table 4, conductivity values reported to displayed precision"};
 
+static const ptfkit_test_tolerance CALC_PTF_ZHANG2017_MOD2_ALPHA_MEAN = {
+    1e-11, 1e-12, "van_genuchten_alpha", "inverse_centimeter",
+    "source override: Binary64 comparison with upstream rosetta-soil"};
+
+static const ptfkit_test_tolerance CALC_PTF_ZHANG2017_MOD2_K_0_MEAN = {
+    1e-11, 1e-12, "unsaturated_hydraulic_conductivity", "centimeter_per_day",
+    "source override: Binary64 comparison with upstream rosetta-soil"};
+
+static const ptfkit_test_tolerance CALC_PTF_ZHANG2017_MOD2_K_SAT_MEAN = {
+    1e-11, 1e-12, "saturated_hydraulic_conductivity", "centimeter_per_day",
+    "source override: Binary64 comparison with upstream rosetta-soil"};
+
+static const ptfkit_test_tolerance CALC_PTF_ZHANG2017_MOD2_L_MEAN = {
+    1e-11, 1e-12, "conductivity_shape_parameter", "dimensionless",
+    "source override: Binary64 comparison with upstream rosetta-soil"};
+
+static const ptfkit_test_tolerance CALC_PTF_ZHANG2017_MOD2_N_MEAN = {
+    1e-11, 1e-12, "van_genuchten_n", "dimensionless",
+    "source override: Binary64 comparison with upstream rosetta-soil"};
+
+static const ptfkit_test_tolerance CALC_PTF_ZHANG2017_MOD2_THETA_R_MEAN = {
+    1e-11, 1e-12, "volumetric_water_content", "volume_fraction",
+    "source override: Binary64 comparison with upstream rosetta-soil"};
+
 static const ptfkit_test_tolerance CAMPBELL_B_DIMENSIONLESS = {0.001, 0.0, "campbell_b",
                                                                "dimensionless", "registry"};
 
