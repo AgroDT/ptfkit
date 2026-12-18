@@ -70,6 +70,31 @@ fn execute_with_include(
 }
 
 #[test]
+fn preparing_unchanged_model_arrays_preserves_modification_times() {
+    let (root, entry) = fixture();
+    let entries = [entry];
+    super::parameters::prepare(&root, &entries).unwrap();
+    let paths = [
+        root.join("targets/ptfkit-native/model_data/controlled.c"),
+        root.join("targets/ptfkit-rs/src/model_data/controlled.rs"),
+    ];
+    let timestamp = std::time::UNIX_EPOCH + std::time::Duration::from_secs(1_600_000_000);
+    for path in &paths {
+        fs::File::options()
+            .write(true)
+            .open(path)
+            .unwrap()
+            .set_modified(timestamp)
+            .unwrap();
+    }
+
+    super::parameters::prepare(&root, &entries).unwrap();
+    for path in paths {
+        assert_eq!(fs::metadata(path).unwrap().modified().unwrap(), timestamp);
+    }
+}
+
+#[test]
 fn emits_neural_operations_resolved_by_the_shared_semantic_pipeline() {
     let (_, entry) = fixture();
     let ir = entry.implementations[0].as_ref().unwrap();
