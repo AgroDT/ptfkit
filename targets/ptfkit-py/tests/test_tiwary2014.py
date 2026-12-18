@@ -4,7 +4,7 @@ from __future__ import annotations
 import pytest
 
 import _tolerances as tol
-from _helpers import VerificationCases, assert_close, prepare_vector_case
+from _helpers import VerificationCases
 from ptfkit.tiwary2014 import Tiwary2014PTFResult, calc_ptf_tiwary2014_bsr, calc_ptf_tiwary2014_igp
 
 
@@ -31,147 +31,32 @@ def test_calc_ptf_tiwary2014_igp_vector(*, use_out: bool):
     CASES_CALC_PTF_TIWARY2014_IGP.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_TIWARY2014_BSR = [
-    (
-        {
-            'cation_exchange_capacity': 61.6,
-            'clay': 54.9,
-            'emp': 21.4,
-            'esp': 7.3,
-            'excm': 3.32,
-            'ph': 7.6,
-        },
-        {'w_33': 41.1729, 'w_100': 36.8273, 'w_1500': 21.6976, 'k_sat': 5.373367e-6},
-    ),
-]
-CASES_CALC_PTF_TIWARY2014_BSR_IDS = [
-    'black_soil_compatibility_case',
-]
+TOLERANCES_CALC_PTF_TIWARY2014_BSR = {
+    'w_33': tol.GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT,
+    'w_100': tol.GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT,
+    'w_1500': tol.GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT,
+    'k_sat': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_METER_PER_SECOND,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_TIWARY2014_BSR, ids=CASES_CALC_PTF_TIWARY2014_BSR_IDS
+CASES_CALC_PTF_TIWARY2014_BSR = VerificationCases(
+    'tiwary2014.yaml',
+    'calc_ptf_tiwary2014_bsr',
+    result_type=Tiwary2014PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_TIWARY2014_BSR,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_TIWARY2014_BSR.params())
 def test_calc_ptf_tiwary2014_bsr_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_tiwary2014_bsr(**inputs)
 
-    assert_close(
-        result.w_33,
-        expected['w_33'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.w_100,
-        expected['w_100'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.w_1500,
-        expected['w_1500'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.k_sat,
-        expected['k_sat'],
-        absolute=1e-10,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='meter_per_second',
-        source='registry',
-    )
+    CASES_CALC_PTF_TIWARY2014_BSR.assert_result(result, expected)
 
 
-def test_calc_ptf_tiwary2014_bsr_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_TIWARY2014_BSR, Tiwary2014PTFResult)
-    result = calc_ptf_tiwary2014_bsr(**inputs, out=None)
-    assert_close(
-        result.w_33[0],
-        expected['w_33'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.w_100[0],
-        expected['w_100'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.w_1500[0],
-        expected['w_1500'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.k_sat[0],
-        expected['k_sat'],
-        absolute=1e-10,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='meter_per_second',
-        source='registry',
-    )
-
-
-def test_calc_ptf_tiwary2014_bsr_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_TIWARY2014_BSR, Tiwary2014PTFResult)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_tiwary2014_bsr_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_TIWARY2014_BSR.vector(use_out=use_out)
     result = calc_ptf_tiwary2014_bsr(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.w_33[0],
-        expected['w_33'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.w_100[0],
-        expected['w_100'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.w_1500[0],
-        expected['w_1500'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.k_sat[0],
-        expected['k_sat'],
-        absolute=1e-10,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='meter_per_second',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_TIWARY2014_BSR.assert_vector_result(result, expected, out)

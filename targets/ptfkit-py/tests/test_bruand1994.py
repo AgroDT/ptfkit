@@ -4,7 +4,7 @@ from __future__ import annotations
 import pytest
 
 import _tolerances as tol
-from _helpers import VerificationCases, assert_close, prepare_vector_case
+from _helpers import VerificationCases
 from ptfkit.bruand1994 import (
     Bruand1994BulkVolumeWaterContents,
     Bruand1994ClayWaterContents,
@@ -15,186 +15,68 @@ from ptfkit.bruand1994 import (
 )
 
 
-CASES_CALC_PTF_BRUAND1994_CLAY_WATER_RETENTION = [
-    ({'clay_content': 62.1}, {'water_content_30_kpa': 0.2914, 'water_content_1500_kpa': 0.235907}),
-]
-CASES_CALC_PTF_BRUAND1994_CLAY_WATER_RETENTION_IDS = [
-    'table_1_oxfordian_horizon_1',
-]
+TOLERANCES_CALC_PTF_BRUAND1994_CLAY_WATER_RETENTION = {
+    'water_content_30_kpa': tol.GRAVIMETRIC_WATER_CONTENT_CUBIC_CENTIMETER_PER_GRAM,
+    'water_content_1500_kpa': tol.GRAVIMETRIC_WATER_CONTENT_CUBIC_CENTIMETER_PER_GRAM,
+}
+
+CASES_CALC_PTF_BRUAND1994_CLAY_WATER_RETENTION = VerificationCases(
+    'bruand1994.yaml',
+    'calc_ptf_bruand1994_clay_water_retention',
+    result_type=Bruand1994ClayWaterContents,
+    tolerances=TOLERANCES_CALC_PTF_BRUAND1994_CLAY_WATER_RETENTION,
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_BRUAND1994_CLAY_WATER_RETENTION,
-    ids=CASES_CALC_PTF_BRUAND1994_CLAY_WATER_RETENTION_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_BRUAND1994_CLAY_WATER_RETENTION.params()
 )
 def test_calc_ptf_bruand1994_clay_water_retention_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_bruand1994_clay_water_retention(**inputs)
 
-    assert_close(
-        result.water_content_30_kpa,
-        expected['water_content_30_kpa'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='cubic_centimeter_per_gram',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500_kpa,
-        expected['water_content_1500_kpa'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='cubic_centimeter_per_gram',
-        source='registry',
-    )
+    CASES_CALC_PTF_BRUAND1994_CLAY_WATER_RETENTION.assert_result(result, expected)
 
 
-def test_calc_ptf_bruand1994_clay_water_retention_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_BRUAND1994_CLAY_WATER_RETENTION, Bruand1994ClayWaterContents
-    )
-    result = calc_ptf_bruand1994_clay_water_retention(**inputs, out=None)
-    assert_close(
-        result.water_content_30_kpa[0],
-        expected['water_content_30_kpa'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='cubic_centimeter_per_gram',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500_kpa[0],
-        expected['water_content_1500_kpa'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='cubic_centimeter_per_gram',
-        source='registry',
-    )
-
-
-def test_calc_ptf_bruand1994_clay_water_retention_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_BRUAND1994_CLAY_WATER_RETENTION, Bruand1994ClayWaterContents
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_bruand1994_clay_water_retention_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_BRUAND1994_CLAY_WATER_RETENTION.vector(use_out=use_out)
     result = calc_ptf_bruand1994_clay_water_retention(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.water_content_30_kpa[0],
-        expected['water_content_30_kpa'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='cubic_centimeter_per_gram',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500_kpa[0],
-        expected['water_content_1500_kpa'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='cubic_centimeter_per_gram',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_BRUAND1994_CLAY_WATER_RETENTION.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_BRUAND1994_BULK_VOLUME_WATER_RETENTION = [
-    (
-        {'bulk_volume': 0.695},
-        {'water_content_30_kpa': 0.261315, 'water_content_1500_kpa': 0.208595},
-    ),
-]
-CASES_CALC_PTF_BRUAND1994_BULK_VOLUME_WATER_RETENTION_IDS = [
-    'table_1_oxfordian_horizon_1',
-]
+CASES_CALC_PTF_BRUAND1994_BULK_VOLUME_WATER_RETENTION = VerificationCases(
+    'bruand1994.yaml',
+    'calc_ptf_bruand1994_bulk_volume_water_retention',
+    result_type=Bruand1994BulkVolumeWaterContents,
+    tolerances=TOLERANCES_CALC_PTF_BRUAND1994_CLAY_WATER_RETENTION,
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_BRUAND1994_BULK_VOLUME_WATER_RETENTION,
-    ids=CASES_CALC_PTF_BRUAND1994_BULK_VOLUME_WATER_RETENTION_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_BRUAND1994_BULK_VOLUME_WATER_RETENTION.params()
 )
 def test_calc_ptf_bruand1994_bulk_volume_water_retention_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_bruand1994_bulk_volume_water_retention(**inputs)
 
-    assert_close(
-        result.water_content_30_kpa,
-        expected['water_content_30_kpa'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='cubic_centimeter_per_gram',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500_kpa,
-        expected['water_content_1500_kpa'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='cubic_centimeter_per_gram',
-        source='registry',
-    )
+    CASES_CALC_PTF_BRUAND1994_BULK_VOLUME_WATER_RETENTION.assert_result(result, expected)
 
 
-def test_calc_ptf_bruand1994_bulk_volume_water_retention_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_BRUAND1994_BULK_VOLUME_WATER_RETENTION, Bruand1994BulkVolumeWaterContents
-    )
-    result = calc_ptf_bruand1994_bulk_volume_water_retention(**inputs, out=None)
-    assert_close(
-        result.water_content_30_kpa[0],
-        expected['water_content_30_kpa'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='cubic_centimeter_per_gram',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500_kpa[0],
-        expected['water_content_1500_kpa'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='cubic_centimeter_per_gram',
-        source='registry',
-    )
-
-
-def test_calc_ptf_bruand1994_bulk_volume_water_retention_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_BRUAND1994_BULK_VOLUME_WATER_RETENTION, Bruand1994BulkVolumeWaterContents
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_bruand1994_bulk_volume_water_retention_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_BRUAND1994_BULK_VOLUME_WATER_RETENTION.vector(
+        use_out=use_out
     )
     result = calc_ptf_bruand1994_bulk_volume_water_retention(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.water_content_30_kpa[0],
-        expected['water_content_30_kpa'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='cubic_centimeter_per_gram',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_1500_kpa[0],
-        expected['water_content_1500_kpa'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='cubic_centimeter_per_gram',
-        source='registry',
+
+    CASES_CALC_PTF_BRUAND1994_BULK_VOLUME_WATER_RETENTION.assert_vector_result(
+        result, expected, out
     )
 
 

@@ -2,47 +2,32 @@
 
 #include <ptfkit/cosby1984.h>
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 
-int main() {
-    {
-        const cosby1984_univariate_ptf_result result =
-            calc_ptf_cosby1984_univariate(50.0, 30.0, 20.0);
-        assert_close(result.mean_b, 6.09, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                     "scalar_mid_texture");
-        assert_close(result.mean_log_psi_s, 1.225, 0.001, 0.0, "log_saturation_potential",
-                     "reported_log_value", "registry", "scalar_mid_texture");
-        assert_close(result.mean_log_k_sat, -0.119, 0.001, 0.0,
-                     "log_saturated_hydraulic_conductivity", "reported_log_value", "registry",
-                     "scalar_mid_texture");
-        assert_close(result.mean_theta_s, 42.6, 0.1, 0.0, "volumetric_water_content",
-                     "volume_percent", "registry", "scalar_mid_texture");
-        assert_close(result.sd_b, 2.34, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                     "scalar_mid_texture");
-        assert_close(result.sd_log_k_sat, 0.5553, 0.001, 0.0,
-                     "log_saturated_hydraulic_conductivity", "reported_log_value", "registry",
-                     "scalar_mid_texture");
-        assert_close(result.sd_theta_s, 6.27, 0.1, 0.0, "volumetric_water_content",
-                     "volume_percent", "registry", "scalar_mid_texture");
-    }
-    {
-        const cosby1984_univariate_ptf_result result =
-            calc_ptf_cosby1984_univariate(80.0, 15.0, 5.0);
-        assert_close(result.mean_b, 3.705, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                     "scalar_sandy_texture");
-        assert_close(result.mean_log_psi_s, 0.832, 0.001, 0.0, "log_saturation_potential",
-                     "reported_log_value", "registry", "scalar_sandy_texture");
-        assert_close(result.mean_log_k_sat, 0.34, 0.001, 0.0,
-                     "log_saturated_hydraulic_conductivity", "reported_log_value", "registry",
-                     "scalar_sandy_texture");
-        assert_close(result.mean_theta_s, 38.82, 0.1, 0.0, "volumetric_water_content",
-                     "volume_percent", "registry", "scalar_sandy_texture");
-        assert_close(result.sd_b, 1.59, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                     "scalar_sandy_texture");
-        assert_close(result.sd_log_k_sat, 0.50715, 0.001, 0.0,
-                     "log_saturated_hydraulic_conductivity", "reported_log_value", "registry",
-                     "scalar_sandy_texture");
-        assert_close(result.sd_theta_s, 7.365, 0.1, 0.0, "volumetric_water_content",
-                     "volume_percent", "registry", "scalar_sandy_texture");
-    }
-    return 0;
+static int test_calc_ptf_cosby1984_univariate(ptfkit_test_case sample) {
+    const cosby1984_univariate_ptf_result result = calc_ptf_cosby1984_univariate(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "silt"),
+        ptfkit_test_case_input(sample, "clay"));
+
+    int passed = 1;
+    passed &= check_expected(sample, "mean_b", result.mean_b, CAMPBELL_B_DIMENSIONLESS);
+    passed &= check_expected(sample, "mean_log_psi_s", result.mean_log_psi_s,
+                             LOG_SATURATION_POTENTIAL_REPORTED_LOG_VALUE);
+    passed &= check_expected(sample, "mean_log_k_sat", result.mean_log_k_sat,
+                             LOG_SATURATED_HYDRAULIC_CONDUCTIVITY_REPORTED_LOG_VALUE);
+    passed &= check_expected(sample, "mean_theta_s", result.mean_theta_s,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT);
+    passed &= check_expected(sample, "sd_b", result.sd_b, CAMPBELL_B_DIMENSIONLESS);
+    passed &= check_expected(sample, "sd_log_k_sat", result.sd_log_k_sat,
+                             LOG_SATURATED_HYDRAULIC_CONDUCTIVITY_REPORTED_LOG_VALUE);
+    passed &= check_expected(sample, "sd_theta_s", result.sd_theta_s,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT);
+    return passed;
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("cosby1984.yaml", calc_ptf_cosby1984_univariate, NULL);
+    return ptfkit_test_cases_finish();
 }

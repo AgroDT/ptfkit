@@ -3,36 +3,46 @@
 import ptfkit.puckett1985;
 
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 #include <type_traits>
 
-int main() {
-    {
-        const auto result = ptfkit::puckett1985::calc_ptf_puckett1985(70.9, 36.4, 11.8, 1.67, 0.38);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::puckett1985::Puckett1985PTFResult>);
-        assert_close(result.theta_0, 0.34288, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "cahaba_ap");
-        assert_close(result.theta_1, 0.33926, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "cahaba_ap");
-        assert_close(result.theta_5, 0.3938615, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "cahaba_ap");
-        assert_close(result.theta_10, 0.39330438, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "cahaba_ap");
-        assert_close(result.theta_30, 0.34432936, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "cahaba_ap");
-        assert_close(result.theta_60, 0.31153562, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "cahaba_ap");
-        assert_close(result.theta_100, 0.29292896, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "cahaba_ap");
-        assert_close(result.theta_500, 0.2513588, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "cahaba_ap");
-        assert_close(result.theta_1000, 0.25187788, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "cahaba_ap");
-        assert_close(result.theta_1500, 0.22746346, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "cahaba_ap");
-        assert_close(result.k_sat, 0.0000042399741, 0.0000000001, 0.01,
-                     "saturated_hydraulic_conductivity", "meter_per_second", "registry",
-                     "cahaba_ap");
-    }
-    return 0;
+static int test_calc_ptf_puckett1985(ptfkit_test_case sample) {
+    const auto result = ptfkit::puckett1985::calc_ptf_puckett1985(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "fine_sand"),
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "bulk_density"),
+        ptfkit_test_case_input(sample, "porosity"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::puckett1985::Puckett1985PTFResult>);
+
+    int passed = 1;
+    passed &=
+        check_expected(sample, "theta_0", result.theta_0, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &=
+        check_expected(sample, "theta_1", result.theta_1, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &=
+        check_expected(sample, "theta_5", result.theta_5, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "theta_10", result.theta_10,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "theta_30", result.theta_30,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "theta_60", result.theta_60,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "theta_100", result.theta_100,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "theta_500", result.theta_500,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "theta_1000", result.theta_1000,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "theta_1500", result.theta_1500,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "k_sat", result.k_sat,
+                             SATURATED_HYDRAULIC_CONDUCTIVITY_METER_PER_SECOND);
+    return passed;
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("puckett1985.yaml", calc_ptf_puckett1985, NULL);
+    return ptfkit_test_cases_finish();
 }

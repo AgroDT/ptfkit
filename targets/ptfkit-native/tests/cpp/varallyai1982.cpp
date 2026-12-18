@@ -3,52 +3,76 @@
 import ptfkit.varallyai1982;
 
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 #include <type_traits>
 
-int main() {
-    {
-        const auto result = ptfkit::varallyai1982::calc_ptf_varallyai1982_meadow(1.4, 0.3, 0.25);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::varallyai1982::Varallyai1982Parameters>);
-        assert_close(result.theta_0, 46.54495, 0.1, 0.0, "volumetric_water_content",
-                     "volume_percent", "registry", "representative_review_case");
-        assert_close(result.m, 0.10029, 0.001, 0.0, "varallyai_m", "dimensionless", "registry",
-                     "representative_review_case");
-        assert_close(result.pf_star, 3.62445, 0.001, 0.0, "varallyai_pf_star", "dimensionless",
-                     "registry", "representative_review_case");
-    }
-    {
-        const auto result = ptfkit::varallyai1982::calc_ptf_varallyai1982_chernozem_a(1.4, 0.35);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::varallyai1982::Varallyai1982Parameters>);
-        assert_close(result.theta_0, 52.005, 0.1, 0.0, "volumetric_water_content", "volume_percent",
-                     "registry", "representative_review_case");
-        assert_close(result.m, 0.4174, 0.001, 0.0, "varallyai_m", "dimensionless", "registry",
-                     "representative_review_case");
-        assert_close(result.pf_star, 4.00469, 0.001, 0.0, "varallyai_pf_star", "dimensionless",
-                     "registry", "representative_review_case");
-    }
-    {
-        const auto result = ptfkit::varallyai1982::calc_ptf_varallyai1982_chernozem_b(1.4, 0.35);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::varallyai1982::Varallyai1982Parameters>);
-        assert_close(result.theta_0, 47.60035, 0.1, 0.0, "volumetric_water_content",
-                     "volume_percent", "registry", "representative_review_case");
-        assert_close(result.m, 0.407, 0.001, 0.0, "varallyai_m", "dimensionless", "registry",
-                     "representative_review_case");
-        assert_close(result.pf_star, 3.9299, 0.001, 0.0, "varallyai_pf_star", "dimensionless",
-                     "registry", "representative_review_case");
-    }
-    {
-        const auto result = ptfkit::varallyai1982::calc_ptf_varallyai1982_chernozem_c(1.4, 0.35);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::varallyai1982::Varallyai1982Parameters>);
-        assert_close(result.theta_0, 49.87, 0.1, 0.0, "volumetric_water_content", "volume_percent",
-                     "registry", "representative_review_case");
-        assert_close(result.m, 0.84011, 0.001, 0.0, "varallyai_m", "dimensionless", "registry",
-                     "representative_review_case");
-        assert_close(result.pf_star, 3.59772, 0.001, 0.0, "varallyai_pf_star", "dimensionless",
-                     "registry", "representative_review_case");
-    }
-    return 0;
+static int test_calc_ptf_varallyai1982_meadow(ptfkit_test_case sample) {
+    const auto result = ptfkit::varallyai1982::calc_ptf_varallyai1982_meadow(
+        ptfkit_test_case_input(sample, "bulk_density"),
+        ptfkit_test_case_input(sample, "fine_sand_fraction"),
+        ptfkit_test_case_input(sample, "fine_fraction"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::varallyai1982::Varallyai1982Parameters>);
+
+    int passed = 1;
+    passed &=
+        check_expected(sample, "theta_0", result.theta_0, VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT);
+    passed &= check_expected(sample, "m", result.m, VARALLYAI_M_DIMENSIONLESS);
+    passed &= check_expected(sample, "pf_star", result.pf_star, VARALLYAI_PF_STAR_DIMENSIONLESS);
+    return passed;
+}
+
+static int test_calc_ptf_varallyai1982_chernozem_a(ptfkit_test_case sample) {
+    const auto result = ptfkit::varallyai1982::calc_ptf_varallyai1982_chernozem_a(
+        ptfkit_test_case_input(sample, "bulk_density"),
+        ptfkit_test_case_input(sample, "fine_fraction"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::varallyai1982::Varallyai1982Parameters>);
+
+    int passed = 1;
+    passed &=
+        check_expected(sample, "theta_0", result.theta_0, VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT);
+    passed &= check_expected(sample, "m", result.m, VARALLYAI_M_DIMENSIONLESS);
+    passed &= check_expected(sample, "pf_star", result.pf_star, VARALLYAI_PF_STAR_DIMENSIONLESS);
+    return passed;
+}
+
+static int test_calc_ptf_varallyai1982_chernozem_b(ptfkit_test_case sample) {
+    const auto result = ptfkit::varallyai1982::calc_ptf_varallyai1982_chernozem_b(
+        ptfkit_test_case_input(sample, "bulk_density"),
+        ptfkit_test_case_input(sample, "fine_fraction"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::varallyai1982::Varallyai1982Parameters>);
+
+    int passed = 1;
+    passed &=
+        check_expected(sample, "theta_0", result.theta_0, VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT);
+    passed &= check_expected(sample, "m", result.m, VARALLYAI_M_DIMENSIONLESS);
+    passed &= check_expected(sample, "pf_star", result.pf_star, VARALLYAI_PF_STAR_DIMENSIONLESS);
+    return passed;
+}
+
+static int test_calc_ptf_varallyai1982_chernozem_c(ptfkit_test_case sample) {
+    const auto result = ptfkit::varallyai1982::calc_ptf_varallyai1982_chernozem_c(
+        ptfkit_test_case_input(sample, "bulk_density"),
+        ptfkit_test_case_input(sample, "fine_fraction"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::varallyai1982::Varallyai1982Parameters>);
+
+    int passed = 1;
+    passed &=
+        check_expected(sample, "theta_0", result.theta_0, VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT);
+    passed &= check_expected(sample, "m", result.m, VARALLYAI_M_DIMENSIONLESS);
+    passed &= check_expected(sample, "pf_star", result.pf_star, VARALLYAI_PF_STAR_DIMENSIONLESS);
+    return passed;
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("varallyai1982.yaml", calc_ptf_varallyai1982_meadow, NULL);
+    PTFKIT_TEST_CASES("varallyai1982.yaml", calc_ptf_varallyai1982_chernozem_a, NULL);
+    PTFKIT_TEST_CASES("varallyai1982.yaml", calc_ptf_varallyai1982_chernozem_b, NULL);
+    PTFKIT_TEST_CASES("varallyai1982.yaml", calc_ptf_varallyai1982_chernozem_c, NULL);
+    return ptfkit_test_cases_finish();
 }

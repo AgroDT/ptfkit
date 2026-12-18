@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.varallyai1982 import (
     Varallyai1982Parameters,
     calc_ptf_varallyai1982_chernozem_a,
@@ -13,481 +14,111 @@ from ptfkit.varallyai1982 import (
 )
 
 
-CASES_CALC_PTF_VARALLYAI1982_MEADOW = [
-    (
-        {'bulk_density': 1.4, 'fine_fraction': 0.25, 'fine_sand_fraction': 0.3},
-        {'theta_0': 46.54495, 'm': 0.10029, 'pf_star': 3.62445},
-    ),
-]
-CASES_CALC_PTF_VARALLYAI1982_MEADOW_IDS = [
-    'representative_review_case',
-]
+TOLERANCES_CALC_PTF_VARALLYAI1982_MEADOW = {
+    'theta_0': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT,
+    'm': tol.VARALLYAI_M_DIMENSIONLESS,
+    'pf_star': tol.VARALLYAI_PF_STAR_DIMENSIONLESS,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_VARALLYAI1982_MEADOW,
-    ids=CASES_CALC_PTF_VARALLYAI1982_MEADOW_IDS,
+CASES_CALC_PTF_VARALLYAI1982_MEADOW = VerificationCases(
+    'varallyai1982.yaml',
+    'calc_ptf_varallyai1982_meadow',
+    result_type=Varallyai1982Parameters,
+    tolerances=TOLERANCES_CALC_PTF_VARALLYAI1982_MEADOW,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_VARALLYAI1982_MEADOW.params())
 def test_calc_ptf_varallyai1982_meadow_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_varallyai1982_meadow(**inputs)
 
-    assert_close(
-        result.theta_0,
-        expected['theta_0'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-    assert_close(
-        result.m,
-        expected['m'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_m',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.pf_star,
-        expected['pf_star'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_pf_star',
-        unit='dimensionless',
-        source='registry',
-    )
+    CASES_CALC_PTF_VARALLYAI1982_MEADOW.assert_result(result, expected)
 
 
-def test_calc_ptf_varallyai1982_meadow_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_VARALLYAI1982_MEADOW, Varallyai1982Parameters
-    )
-    result = calc_ptf_varallyai1982_meadow(**inputs, out=None)
-    assert_close(
-        result.theta_0[0],
-        expected['theta_0'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-    assert_close(
-        result.m[0],
-        expected['m'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_m',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.pf_star[0],
-        expected['pf_star'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_pf_star',
-        unit='dimensionless',
-        source='registry',
-    )
-
-
-def test_calc_ptf_varallyai1982_meadow_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_VARALLYAI1982_MEADOW, Varallyai1982Parameters
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_varallyai1982_meadow_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_VARALLYAI1982_MEADOW.vector(use_out=use_out)
     result = calc_ptf_varallyai1982_meadow(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.theta_0[0],
-        expected['theta_0'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-    assert_close(
-        result.m[0],
-        expected['m'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_m',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.pf_star[0],
-        expected['pf_star'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_pf_star',
-        unit='dimensionless',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_VARALLYAI1982_MEADOW.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_A = [
-    (
-        {'bulk_density': 1.4, 'fine_fraction': 0.35},
-        {'theta_0': 52.005, 'm': 0.4174, 'pf_star': 4.00469},
-    ),
-]
-CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_A_IDS = [
-    'representative_review_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_A,
-    ids=CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_A_IDS,
+CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_A = VerificationCases(
+    'varallyai1982.yaml',
+    'calc_ptf_varallyai1982_chernozem_a',
+    result_type=Varallyai1982Parameters,
+    tolerances=TOLERANCES_CALC_PTF_VARALLYAI1982_MEADOW,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_A.params())
 def test_calc_ptf_varallyai1982_chernozem_a_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_varallyai1982_chernozem_a(**inputs)
 
-    assert_close(
-        result.theta_0,
-        expected['theta_0'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-    assert_close(
-        result.m,
-        expected['m'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_m',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.pf_star,
-        expected['pf_star'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_pf_star',
-        unit='dimensionless',
-        source='registry',
-    )
+    CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_A.assert_result(result, expected)
 
 
-def test_calc_ptf_varallyai1982_chernozem_a_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_A, Varallyai1982Parameters
-    )
-    result = calc_ptf_varallyai1982_chernozem_a(**inputs, out=None)
-    assert_close(
-        result.theta_0[0],
-        expected['theta_0'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-    assert_close(
-        result.m[0],
-        expected['m'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_m',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.pf_star[0],
-        expected['pf_star'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_pf_star',
-        unit='dimensionless',
-        source='registry',
-    )
-
-
-def test_calc_ptf_varallyai1982_chernozem_a_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_A, Varallyai1982Parameters
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_varallyai1982_chernozem_a_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_A.vector(use_out=use_out)
     result = calc_ptf_varallyai1982_chernozem_a(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.theta_0[0],
-        expected['theta_0'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-    assert_close(
-        result.m[0],
-        expected['m'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_m',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.pf_star[0],
-        expected['pf_star'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_pf_star',
-        unit='dimensionless',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_A.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_B = [
-    (
-        {'bulk_density': 1.4, 'fine_fraction': 0.35},
-        {'theta_0': 47.60035, 'm': 0.407, 'pf_star': 3.9299},
-    ),
-]
-CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_B_IDS = [
-    'representative_review_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_B,
-    ids=CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_B_IDS,
+CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_B = VerificationCases(
+    'varallyai1982.yaml',
+    'calc_ptf_varallyai1982_chernozem_b',
+    result_type=Varallyai1982Parameters,
+    tolerances=TOLERANCES_CALC_PTF_VARALLYAI1982_MEADOW,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_B.params())
 def test_calc_ptf_varallyai1982_chernozem_b_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_varallyai1982_chernozem_b(**inputs)
 
-    assert_close(
-        result.theta_0,
-        expected['theta_0'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-    assert_close(
-        result.m,
-        expected['m'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_m',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.pf_star,
-        expected['pf_star'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_pf_star',
-        unit='dimensionless',
-        source='registry',
-    )
+    CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_B.assert_result(result, expected)
 
 
-def test_calc_ptf_varallyai1982_chernozem_b_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_B, Varallyai1982Parameters
-    )
-    result = calc_ptf_varallyai1982_chernozem_b(**inputs, out=None)
-    assert_close(
-        result.theta_0[0],
-        expected['theta_0'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-    assert_close(
-        result.m[0],
-        expected['m'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_m',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.pf_star[0],
-        expected['pf_star'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_pf_star',
-        unit='dimensionless',
-        source='registry',
-    )
-
-
-def test_calc_ptf_varallyai1982_chernozem_b_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_B, Varallyai1982Parameters
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_varallyai1982_chernozem_b_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_B.vector(use_out=use_out)
     result = calc_ptf_varallyai1982_chernozem_b(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.theta_0[0],
-        expected['theta_0'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-    assert_close(
-        result.m[0],
-        expected['m'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_m',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.pf_star[0],
-        expected['pf_star'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_pf_star',
-        unit='dimensionless',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_B.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_C = [
-    (
-        {'bulk_density': 1.4, 'fine_fraction': 0.35},
-        {'theta_0': 49.87, 'm': 0.84011, 'pf_star': 3.59772},
-    ),
-]
-CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_C_IDS = [
-    'representative_review_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_C,
-    ids=CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_C_IDS,
+CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_C = VerificationCases(
+    'varallyai1982.yaml',
+    'calc_ptf_varallyai1982_chernozem_c',
+    result_type=Varallyai1982Parameters,
+    tolerances=TOLERANCES_CALC_PTF_VARALLYAI1982_MEADOW,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_C.params())
 def test_calc_ptf_varallyai1982_chernozem_c_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_varallyai1982_chernozem_c(**inputs)
 
-    assert_close(
-        result.theta_0,
-        expected['theta_0'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-    assert_close(
-        result.m,
-        expected['m'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_m',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.pf_star,
-        expected['pf_star'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_pf_star',
-        unit='dimensionless',
-        source='registry',
-    )
+    CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_C.assert_result(result, expected)
 
 
-def test_calc_ptf_varallyai1982_chernozem_c_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_C, Varallyai1982Parameters
-    )
-    result = calc_ptf_varallyai1982_chernozem_c(**inputs, out=None)
-    assert_close(
-        result.theta_0[0],
-        expected['theta_0'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-    assert_close(
-        result.m[0],
-        expected['m'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_m',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.pf_star[0],
-        expected['pf_star'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_pf_star',
-        unit='dimensionless',
-        source='registry',
-    )
-
-
-def test_calc_ptf_varallyai1982_chernozem_c_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_C, Varallyai1982Parameters
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_varallyai1982_chernozem_c_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_C.vector(use_out=use_out)
     result = calc_ptf_varallyai1982_chernozem_c(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.theta_0[0],
-        expected['theta_0'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-    assert_close(
-        result.m[0],
-        expected['m'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_m',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.pf_star[0],
-        expected['pf_star'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='varallyai_pf_star',
-        unit='dimensionless',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_VARALLYAI1982_CHERNOZEM_C.assert_vector_result(result, expected, out)

@@ -32,3 +32,76 @@ pub(super) fn calc_ptf_rawls1982_theta_33(case: &Case) -> Result<(), String> {
 
     Ok(())
 }
+
+pub(super) fn calc_ptf_rawls1982_full_wrc(case: &Case) -> Result<(), String> {
+    let result = ptfkit::rawls1982::calc_ptf_rawls1982_full_wrc(
+        case.input("sand")?,
+        case.input("organic_matter")?,
+        case.input("bulk_density")?,
+        case.input("theta_33")?,
+        case.input("theta_1500")?,
+    );
+
+    case.check_expected(
+        "theta_4",
+        result.theta_4,
+        tol::VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    )?;
+    case.check_expected(
+        "theta_7",
+        result.theta_7,
+        tol::VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    )?;
+    case.check_expected(
+        "theta_10",
+        result.theta_10,
+        tol::VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    )?;
+    case.check_expected(
+        "theta_20",
+        result.theta_20,
+        tol::VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    )?;
+    case.check_expected(
+        "theta_33",
+        result.theta_33,
+        tol::VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    )?;
+    case.check_expected(
+        "theta_60",
+        result.theta_60,
+        tol::VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    )?;
+    case.check_expected(
+        "theta_100",
+        result.theta_100,
+        tol::VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    )?;
+    case.check_expected(
+        "theta_200",
+        result.theta_200,
+        tol::VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    )?;
+    case.check_expected(
+        "theta_400",
+        result.theta_400,
+        tol::VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    )?;
+    case.check_expected(
+        "theta_700",
+        result.theta_700,
+        tol::VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    )?;
+    case.check_expected(
+        "theta_1000",
+        result.theta_1000,
+        tol::VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    )?;
+    case.check_expected(
+        "theta_1500",
+        result.theta_1500,
+        tol::VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    )?;
+
+    Ok(())
+}

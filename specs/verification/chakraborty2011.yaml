@@ -1,0 +1,90 @@
+calc_ptf_chakraborty2011_eq1:
+  cases:
+    - id: representative_case
+      kind: calculated
+      inputs:
+        clay: 20.0
+        silt: 30.0
+      expected:
+        water_content_33: 0.2488
+        water_content_100: 0.19758
+        water_content_500: 0.13528
+        water_content_1500: 0.11702
+      rationale: Calculated directly from Table 3 and divided by 100.
+
+calc_ptf_chakraborty2011_eq2:
+  cases:
+    - id: representative_case
+      kind: calculated
+      inputs:
+        sand: 50.0
+        bulk_density: 1.5
+      expected:
+        water_content_33: 0.219415
+        water_content_100: 0.175765
+        water_content_500: 0.141025
+        water_content_1500: 0.118315
+      rationale: Calculated directly from Table 3 and divided by 100.
+
+calc_ptf_chakraborty2011_eq3:
+  cases:
+    - id: representative_case
+      kind: calculated
+      inputs:
+        clay: 20.0
+        silt: 30.0
+        bulk_density: 1.5
+      expected:
+        water_content_33: 0.25776
+        water_content_100: 0.201085
+        water_content_500: 0.139175
+        water_content_1500: 0.117865
+      rationale: Calculated directly from Table 3 and divided by 100.
+
+calc_ptf_chakraborty2011_eq4:
+  cases:
+    - id: representative_case
+      kind: calculated
+      inputs:
+        clay: 20.0
+        silt: 30.0
+        sand: 50.0
+      expected:
+        water_content_33: 0.24397
+        water_content_100: 0.19235
+        water_content_500: 0.13116
+        water_content_1500: 0.11325
+      rationale: Calculated directly from Table 3 and divided by 100.
+
+calc_ptf_chakraborty2011_eq5:
+  cases:
+    - id: representative_case
+      kind: calculated
+      inputs:
+        clay: 20.0
+        silt: 30.0
+        sand: 50.0
+        bulk_density: 1.5
+      expected:
+        water_content_33: 0.249785
+        water_content_100: 0.19166
+        water_content_500: 0.131065
+        water_content_1500: 0.110595
+      rationale: Calculated directly from Table 3 and divided by 100.
+
+calc_ptf_chakraborty2011_eq6:
+  cases:
+    - id: representative_case
+      kind: calculated
+      inputs:
+        clay: 20.0
+        silt: 30.0
+        sand: 50.0
+        organic_carbon: 0.5
+        bulk_density: 1.5
+      expected:
+        water_content_33: 0.25207
+        water_content_100: 0.19695
+        water_content_500: 0.13364
+        water_content_1500: 0.113175
+      rationale: Calculated directly from Table 3 and divided by 100.

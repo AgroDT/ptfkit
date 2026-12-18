@@ -3,254 +3,42 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.cosby1984 import Cosby1984UnivariatePTFResult, calc_ptf_cosby1984_univariate
 
 
-CASES_CALC_PTF_COSBY1984_UNIVARIATE = [
-    (
-        {'clay': 20.0, 'sand': 50.0, 'silt': 30.0},
-        {
-            'mean_b': 6.09,
-            'mean_log_psi_s': 1.225,
-            'mean_log_k_sat': -0.119,
-            'mean_theta_s': 42.6,
-            'sd_b': 2.34,
-            'sd_log_k_sat': 0.5553,
-            'sd_theta_s': 6.27,
-        },
-    ),
-    (
-        {'clay': 5.0, 'sand': 80.0, 'silt': 15.0},
-        {
-            'mean_b': 3.705,
-            'mean_log_psi_s': 0.832,
-            'mean_log_k_sat': 0.34,
-            'mean_theta_s': 38.82,
-            'sd_b': 1.59,
-            'sd_log_k_sat': 0.50715,
-            'sd_theta_s': 7.365,
-        },
-    ),
-]
-CASES_CALC_PTF_COSBY1984_UNIVARIATE_IDS = [
-    'scalar_mid_texture',
-    'scalar_sandy_texture',
-]
+TOLERANCES_CALC_PTF_COSBY1984_UNIVARIATE = {
+    'mean_b': tol.CAMPBELL_B_DIMENSIONLESS,
+    'mean_log_psi_s': tol.LOG_SATURATION_POTENTIAL_REPORTED_LOG_VALUE,
+    'mean_log_k_sat': tol.LOG_SATURATED_HYDRAULIC_CONDUCTIVITY_REPORTED_LOG_VALUE,
+    'mean_theta_s': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT,
+    'sd_b': tol.CAMPBELL_B_DIMENSIONLESS,
+    'sd_log_k_sat': tol.LOG_SATURATED_HYDRAULIC_CONDUCTIVITY_REPORTED_LOG_VALUE,
+    'sd_theta_s': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_COSBY1984_UNIVARIATE,
-    ids=CASES_CALC_PTF_COSBY1984_UNIVARIATE_IDS,
+CASES_CALC_PTF_COSBY1984_UNIVARIATE = VerificationCases(
+    'cosby1984.yaml',
+    'calc_ptf_cosby1984_univariate',
+    result_type=Cosby1984UnivariatePTFResult,
+    tolerances=TOLERANCES_CALC_PTF_COSBY1984_UNIVARIATE,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_COSBY1984_UNIVARIATE.params())
 def test_calc_ptf_cosby1984_univariate_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_cosby1984_univariate(**inputs)
 
-    assert_close(
-        result.mean_b,
-        expected['mean_b'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='campbell_b',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.mean_log_psi_s,
-        expected['mean_log_psi_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='log_saturation_potential',
-        unit='reported_log_value',
-        source='registry',
-    )
-    assert_close(
-        result.mean_log_k_sat,
-        expected['mean_log_k_sat'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='log_saturated_hydraulic_conductivity',
-        unit='reported_log_value',
-        source='registry',
-    )
-    assert_close(
-        result.mean_theta_s,
-        expected['mean_theta_s'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-    assert_close(
-        result.sd_b,
-        expected['sd_b'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='campbell_b',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.sd_log_k_sat,
-        expected['sd_log_k_sat'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='log_saturated_hydraulic_conductivity',
-        unit='reported_log_value',
-        source='registry',
-    )
-    assert_close(
-        result.sd_theta_s,
-        expected['sd_theta_s'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_COSBY1984_UNIVARIATE.assert_result(result, expected)
 
 
-def test_calc_ptf_cosby1984_univariate_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_COSBY1984_UNIVARIATE, Cosby1984UnivariatePTFResult
-    )
-    result = calc_ptf_cosby1984_univariate(**inputs, out=None)
-    assert_close(
-        result.mean_b[0],
-        expected['mean_b'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='campbell_b',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.mean_log_psi_s[0],
-        expected['mean_log_psi_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='log_saturation_potential',
-        unit='reported_log_value',
-        source='registry',
-    )
-    assert_close(
-        result.mean_log_k_sat[0],
-        expected['mean_log_k_sat'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='log_saturated_hydraulic_conductivity',
-        unit='reported_log_value',
-        source='registry',
-    )
-    assert_close(
-        result.mean_theta_s[0],
-        expected['mean_theta_s'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-    assert_close(
-        result.sd_b[0],
-        expected['sd_b'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='campbell_b',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.sd_log_k_sat[0],
-        expected['sd_log_k_sat'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='log_saturated_hydraulic_conductivity',
-        unit='reported_log_value',
-        source='registry',
-    )
-    assert_close(
-        result.sd_theta_s[0],
-        expected['sd_theta_s'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_cosby1984_univariate_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_COSBY1984_UNIVARIATE, Cosby1984UnivariatePTFResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_cosby1984_univariate_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_COSBY1984_UNIVARIATE.vector(use_out=use_out)
     result = calc_ptf_cosby1984_univariate(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.mean_b[0],
-        expected['mean_b'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='campbell_b',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.mean_log_psi_s[0],
-        expected['mean_log_psi_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='log_saturation_potential',
-        unit='reported_log_value',
-        source='registry',
-    )
-    assert_close(
-        result.mean_log_k_sat[0],
-        expected['mean_log_k_sat'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='log_saturated_hydraulic_conductivity',
-        unit='reported_log_value',
-        source='registry',
-    )
-    assert_close(
-        result.mean_theta_s[0],
-        expected['mean_theta_s'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
-    assert_close(
-        result.sd_b[0],
-        expected['sd_b'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='campbell_b',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.sd_log_k_sat[0],
-        expected['sd_log_k_sat'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='log_saturated_hydraulic_conductivity',
-        unit='reported_log_value',
-        source='registry',
-    )
-    assert_close(
-        result.sd_theta_s[0],
-        expected['sd_theta_s'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_COSBY1984_UNIVARIATE.assert_vector_result(result, expected, out)

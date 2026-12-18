@@ -9,3 +9,51 @@ calc_ptf_dharumarajan2019_infiltration:
       expected:
         infiltration_rate: 18.45
       rationale: Calculated directly from the reported equation for a texture summing to 100%.
+
+calc_ptf_dharumarajan2019_nkp:
+  cases:
+    - id: northern_study_mean_case
+      kind: calculated
+      inputs:
+        clay: 43.2
+        sand: 39.8
+        cation_exchange_capacity: 33.6
+      expected:
+        field_capacity: 29.7912
+        permanent_wilting_point: 18.9276
+      rationale: Calculated from the Table 3 coefficients at the Table 1 mean inputs.
+
+calc_ptf_dharumarajan2019_nkp_clay:
+  cases:
+    - id: northern_study_mean_clay_case
+      kind: calculated
+      inputs:
+        clay: 43.2
+      expected:
+        field_capacity: 30.2832
+        permanent_wilting_point: 19.157
+      rationale: Calculated from the Table 4 coefficients at the Table 1 mean clay content.
+
+calc_ptf_dharumarajan2019_skp:
+  cases:
+    - id: southern_study_mean_case
+      kind: calculated
+      inputs:
+        clay: 31.5
+        sand: 53.5
+        cation_exchange_capacity: 14.7
+      expected:
+        field_capacity: 21.8169
+        permanent_wilting_point: 11.3054
+      rationale: Calculated from the Table 5 coefficients at the Table 2 mean inputs.
+
+calc_ptf_dharumarajan2019_skp_clay:
+  cases:
+    - id: southern_study_mean_clay_case
+      kind: calculated
+      inputs:
+        clay: 31.5
+      expected:
+        field_capacity: 22.0255
+        permanent_wilting_point: 11.503
+      rationale: Calculated from the Table 7 coefficients at the Table 2 mean clay content.

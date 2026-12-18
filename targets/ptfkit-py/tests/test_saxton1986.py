@@ -3,152 +3,41 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.saxton1986 import Saxton1986CalcPTFParameters, calc_ptf_saxton1986_calcptf_parameters
 
 
-CASES_CALC_PTF_SAXTON1986_CALCPTF_PARAMETERS = [
-    (
-        {'bulk_density': 1.42, 'clay': 11.1, 'particle_density': 2.6, 'sand': 58.6},
-        {'theta_r': 0.0, 'theta_s': 0.45385, 'alpha': 0.11593, 'conductivity_lambda': 0.2109},
-    ),
-]
-CASES_CALC_PTF_SAXTON1986_CALCPTF_PARAMETERS_IDS = [
-    'calcptf_shipped_example',
-]
+TOLERANCES_CALC_PTF_SAXTON1986_CALCPTF_PARAMETERS = {
+    'theta_r': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_s': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'alpha': tol.BROOKS_COREY_ALPHA_INVERSE_CENTIMETER,
+    'conductivity_lambda': tol.CONDUCTIVITY_SHAPE_PARAMETER_DIMENSIONLESS,
+}
+
+CASES_CALC_PTF_SAXTON1986_CALCPTF_PARAMETERS = VerificationCases(
+    'saxton1986.yaml',
+    'calc_ptf_saxton1986_calcptf_parameters',
+    result_type=Saxton1986CalcPTFParameters,
+    tolerances=TOLERANCES_CALC_PTF_SAXTON1986_CALCPTF_PARAMETERS,
+    parsers={},
+)
 
 
 @pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SAXTON1986_CALCPTF_PARAMETERS,
-    ids=CASES_CALC_PTF_SAXTON1986_CALCPTF_PARAMETERS_IDS,
+    ('inputs', 'expected'), CASES_CALC_PTF_SAXTON1986_CALCPTF_PARAMETERS.params()
 )
 def test_calc_ptf_saxton1986_calcptf_parameters_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_saxton1986_calcptf_parameters(**inputs)
 
-    assert_close(
-        result.theta_r,
-        expected['theta_r'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s,
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.alpha,
-        expected['alpha'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='brooks_corey_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.conductivity_lambda,
-        expected['conductivity_lambda'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='conductivity_shape_parameter',
-        unit='dimensionless',
-        source='registry',
-    )
+    CASES_CALC_PTF_SAXTON1986_CALCPTF_PARAMETERS.assert_result(result, expected)
 
 
-def test_calc_ptf_saxton1986_calcptf_parameters_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SAXTON1986_CALCPTF_PARAMETERS, Saxton1986CalcPTFParameters
-    )
-    result = calc_ptf_saxton1986_calcptf_parameters(**inputs, out=None)
-    assert_close(
-        result.theta_r[0],
-        expected['theta_r'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s[0],
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.alpha[0],
-        expected['alpha'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='brooks_corey_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.conductivity_lambda[0],
-        expected['conductivity_lambda'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='conductivity_shape_parameter',
-        unit='dimensionless',
-        source='registry',
-    )
-
-
-def test_calc_ptf_saxton1986_calcptf_parameters_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SAXTON1986_CALCPTF_PARAMETERS, Saxton1986CalcPTFParameters
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_saxton1986_calcptf_parameters_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SAXTON1986_CALCPTF_PARAMETERS.vector(use_out=use_out)
     result = calc_ptf_saxton1986_calcptf_parameters(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.theta_r[0],
-        expected['theta_r'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s[0],
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.alpha[0],
-        expected['alpha'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='brooks_corey_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.conductivity_lambda[0],
-        expected['conductivity_lambda'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='conductivity_shape_parameter',
-        unit='dimensionless',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_SAXTON1986_CALCPTF_PARAMETERS.assert_vector_result(result, expected, out)

@@ -3,345 +3,44 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.puckett1985 import Puckett1985PTFResult, calc_ptf_puckett1985
 
 
-CASES_CALC_PTF_PUCKETT1985 = [
-    (
-        {'bulk_density': 1.67, 'clay': 11.8, 'fine_sand': 36.4, 'porosity': 0.38, 'sand': 70.9},
-        {
-            'theta_0': 0.34288,
-            'theta_1': 0.33926,
-            'theta_5': 0.3938615,
-            'theta_10': 0.39330438,
-            'theta_30': 0.34432936,
-            'theta_60': 0.31153562,
-            'theta_100': 0.29292896,
-            'theta_500': 0.2513588,
-            'theta_1000': 0.25187788,
-            'theta_1500': 0.22746346,
-            'k_sat': 4.2399741e-6,
-        },
-    ),
-]
-CASES_CALC_PTF_PUCKETT1985_IDS = [
-    'cahaba_ap',
-]
+TOLERANCES_CALC_PTF_PUCKETT1985 = {
+    'theta_0': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_1': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_5': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_10': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_30': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_60': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_100': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_500': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_1000': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_1500': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'k_sat': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_METER_PER_SECOND,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_PUCKETT1985, ids=CASES_CALC_PTF_PUCKETT1985_IDS
+CASES_CALC_PTF_PUCKETT1985 = VerificationCases(
+    'puckett1985.yaml',
+    'calc_ptf_puckett1985',
+    result_type=Puckett1985PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_PUCKETT1985,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_PUCKETT1985.params())
 def test_calc_ptf_puckett1985_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_puckett1985(**inputs)
 
-    assert_close(
-        result.theta_0,
-        expected['theta_0'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_1,
-        expected['theta_1'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_5,
-        expected['theta_5'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_10,
-        expected['theta_10'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_30,
-        expected['theta_30'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_60,
-        expected['theta_60'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_100,
-        expected['theta_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_500,
-        expected['theta_500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_1000,
-        expected['theta_1000'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_1500,
-        expected['theta_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.k_sat,
-        expected['k_sat'],
-        absolute=1e-10,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='meter_per_second',
-        source='registry',
-    )
+    CASES_CALC_PTF_PUCKETT1985.assert_result(result, expected)
 
 
-def test_calc_ptf_puckett1985_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_PUCKETT1985, Puckett1985PTFResult)
-    result = calc_ptf_puckett1985(**inputs, out=None)
-    assert_close(
-        result.theta_0[0],
-        expected['theta_0'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_1[0],
-        expected['theta_1'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_5[0],
-        expected['theta_5'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_10[0],
-        expected['theta_10'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_30[0],
-        expected['theta_30'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_60[0],
-        expected['theta_60'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_100[0],
-        expected['theta_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_500[0],
-        expected['theta_500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_1000[0],
-        expected['theta_1000'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_1500[0],
-        expected['theta_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.k_sat[0],
-        expected['k_sat'],
-        absolute=1e-10,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='meter_per_second',
-        source='registry',
-    )
-
-
-def test_calc_ptf_puckett1985_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_PUCKETT1985, Puckett1985PTFResult)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_puckett1985_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_PUCKETT1985.vector(use_out=use_out)
     result = calc_ptf_puckett1985(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.theta_0[0],
-        expected['theta_0'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_1[0],
-        expected['theta_1'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_5[0],
-        expected['theta_5'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_10[0],
-        expected['theta_10'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_30[0],
-        expected['theta_30'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_60[0],
-        expected['theta_60'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_100[0],
-        expected['theta_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_500[0],
-        expected['theta_500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_1000[0],
-        expected['theta_1000'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_1500[0],
-        expected['theta_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.k_sat[0],
-        expected['k_sat'],
-        absolute=1e-10,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='meter_per_second',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_PUCKETT1985.assert_vector_result(result, expected, out)

@@ -108,35 +108,3 @@ pub fn calc_ptf_tiwary2014_bsr(
         k_sat,
     }
 }
-#[cfg(test)]
-mod calc_ptf_tiwary2014_bsr_tests {
-    use super::*;
-    use crate::test_support::resolved_tolerance;
-    type Inputs = (f64, f64, f64, f64, f64, f64);
-    #[rstest::rstest]
-    # [case :: yaml_black_soil_compatibility_case ((54.9f64 , 7.6f64 , 61.6f64 , 7.3f64 , 21.4f64 , 3.32f64 ,) , [41.1729f64 , 36.8273f64 , 21.6976f64 , 0.000005373367f64])]
-    fn verification_cases(#[case] inputs: Inputs, #[case] expected: [f64; 4]) {
-        let result =
-            calc_ptf_tiwary2014_bsr(inputs.0, inputs.1, inputs.2, inputs.3, inputs.4, inputs.5);
-        assertables::assert_in_delta!(
-            result.w_33,
-            expected[0],
-            resolved_tolerance(expected[0], 0.1f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.w_100,
-            expected[1],
-            resolved_tolerance(expected[1], 0.1f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.w_1500,
-            expected[2],
-            resolved_tolerance(expected[2], 0.1f64, 0f64)
-        );
-        assertables::assert_in_delta!(
-            result.k_sat,
-            expected[3],
-            resolved_tolerance(expected[3], 0.0000000001f64, 0.01f64)
-        );
-    }
-}

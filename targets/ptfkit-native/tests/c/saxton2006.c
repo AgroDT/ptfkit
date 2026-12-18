@@ -5,6 +5,53 @@
 #include "support/verification_cases.h"
 #include "support/tolerances.h"
 
+static int test_calc_ptf_saxton2006(ptfkit_test_case sample) {
+    const saxton2006_ptf_result result = calc_ptf_saxton2006(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "clay"),
+        ptfkit_test_case_input(sample, "organic_matter"));
+
+    int passed = 1;
+    passed &= check_expected(sample, "theta_1500", result.theta_1500,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "theta_33", result.theta_33,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &=
+        check_expected(sample, "theta_s", result.theta_s, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "plant_available_water", result.plant_available_water,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "air_entry_tension", result.air_entry_tension,
+                             MATRIC_POTENTIAL_KILOPASCAL);
+    passed &= check_expected(sample, "retention_a", result.retention_a,
+                             RETENTION_COEFFICIENT_A_KILOPASCAL);
+    passed &= check_expected(sample, "retention_b", result.retention_b,
+                             RETENTION_COEFFICIENT_B_DIMENSIONLESS);
+    passed &= check_expected(sample, "conductivity_lambda", result.conductivity_lambda,
+                             CONDUCTIVITY_SHAPE_PARAMETER_DIMENSIONLESS);
+    passed &= check_expected(sample, "saturated_conductivity", result.saturated_conductivity,
+                             SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR);
+    passed &= check_expected(sample, "normal_density", result.normal_density,
+                             DRY_BULK_DENSITY_GRAM_PER_CUBIC_CENTIMETER);
+    return passed;
+}
+
+static int test_calc_ptf_saxton2006_density(ptfkit_test_case sample) {
+    const saxton2006_density_result result = calc_ptf_saxton2006_density(
+        ptfkit_test_case_input(sample, "normal_density"), ptfkit_test_case_input(sample, "theta_s"),
+        ptfkit_test_case_input(sample, "theta_33"),
+        ptfkit_test_case_input(sample, "density_factor"));
+
+    int passed = 1;
+    passed &= check_expected(sample, "adjusted_density", result.adjusted_density,
+                             DRY_BULK_DENSITY_GRAM_PER_CUBIC_CENTIMETER);
+    passed &= check_expected(sample, "adjusted_theta_s", result.adjusted_theta_s,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "adjusted_theta_33", result.adjusted_theta_33,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "adjusted_theta_s_minus_33", result.adjusted_theta_s_minus_33,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    return passed;
+}
+
 static int test_calc_ptf_saxton2006_tension_dry(ptfkit_test_case sample) {
     const double result = calc_ptf_saxton2006_tension_dry(
         ptfkit_test_case_input(sample, "theta"), ptfkit_test_case_input(sample, "theta_1500"),
@@ -32,92 +79,48 @@ static int test_calc_ptf_saxton2006_conductivity(ptfkit_test_case sample) {
                           UNSATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR);
 }
 
+static int test_calc_ptf_saxton2006_gravel(ptfkit_test_case sample) {
+    const saxton2006_gravel_result result =
+        calc_ptf_saxton2006_gravel(ptfkit_test_case_input(sample, "gravel_weight_fraction"),
+                                   ptfkit_test_case_input(sample, "matric_density"),
+                                   ptfkit_test_case_input(sample, "plant_available_water"),
+                                   ptfkit_test_case_input(sample, "saturated_conductivity"));
+
+    int passed = 1;
+    passed &= check_expected(sample, "gravel_volume_fraction", result.gravel_volume_fraction,
+                             GRAVEL_VOLUME_FRACTION_VOLUME_FRACTION);
+    passed &= check_expected(sample, "bulk_density", result.bulk_density,
+                             DRY_BULK_DENSITY_GRAM_PER_CUBIC_CENTIMETER);
+    passed &=
+        check_expected(sample, "bulk_plant_available_water", result.bulk_plant_available_water,
+                       VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &=
+        check_expected(sample, "bulk_saturated_conductivity", result.bulk_saturated_conductivity,
+                       SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR);
+    return passed;
+}
+
+static int test_calc_ptf_saxton2006_salinity(ptfkit_test_case sample) {
+    const saxton2006_salinity_result result = calc_ptf_saxton2006_salinity(
+        ptfkit_test_case_input(sample, "electrical_conductivity"),
+        ptfkit_test_case_input(sample, "theta"), ptfkit_test_case_input(sample, "theta_s"));
+
+    int passed = 1;
+    passed &= check_expected(sample, "saturated_osmotic_potential",
+                             result.saturated_osmotic_potential, OSMOTIC_POTENTIAL_KILOPASCAL);
+    passed &= check_expected(sample, "osmotic_potential", result.osmotic_potential,
+                             OSMOTIC_POTENTIAL_KILOPASCAL);
+    return passed;
+}
+
 int main(int argc, char **argv) {
     ptfkit_test_cases_start(argc, argv);
-    if (ptfkit_test_case_selected("calc_ptf_saxton2006", "table_3_sand")) {
-        const saxton2006_ptf_result result = calc_ptf_saxton2006(0.88, 0.05, 2.5);
-        int passed = 1;
-        passed &= check_close(result.theta_1500, 0.05022058, 0.001, 0.0, "volumetric_water_content",
-                              "volume_fraction", "registry", "table_3_sand");
-        passed &=
-            check_close(result.theta_33, 0.10282792364858702, 0.001, 0.0,
-                        "volumetric_water_content", "volume_fraction", "registry", "table_3_sand");
-        passed &=
-            check_close(result.theta_s, 0.46172240764858724, 0.001, 0.0, "volumetric_water_content",
-                        "volume_fraction", "registry", "table_3_sand");
-        passed &=
-            check_close(result.plant_available_water, 0.05260734364858702, 0.001, 0.0,
-                        "volumetric_water_content", "volume_fraction", "registry", "table_3_sand");
-        passed &= check_close(result.air_entry_tension, 0.5986789729513293, 0.01, 0.0,
-                              "matric_potential", "kilopascal", "registry", "table_3_sand");
-        passed &= check_close(result.retention_a, 0.00018076452552206025, 0.000000001, 0.01,
-                              "retention_coefficient_a", "kilopascal", "registry", "table_3_sand");
-        passed &=
-            check_close(result.retention_b, 5.325903100453899, 0.001, 0.0,
-                        "retention_coefficient_b", "dimensionless", "registry", "table_3_sand");
-        passed &= check_close(result.conductivity_lambda, 0.18776158355467926, 0.001, 0.0,
-                              "conductivity_shape_parameter", "dimensionless", "registry",
-                              "table_3_sand");
-        passed &= check_close(result.saturated_conductivity, 108.1478278507403, 0.0001, 0.01,
-                              "saturated_hydraulic_conductivity", "millimeter_per_hour", "registry",
-                              "table_3_sand");
-        passed &=
-            check_close(result.normal_density, 1.4264356197312436, 0.001, 0.0, "dry_bulk_density",
-                        "gram_per_cubic_centimeter", "registry", "table_3_sand");
-        ptfkit_test_report("calc_ptf_saxton2006", "table_3_sand", passed);
-    }
-    if (ptfkit_test_case_selected("calc_ptf_saxton2006_density", "table_3_sand_compacted")) {
-        const saxton2006_density_result result = calc_ptf_saxton2006_density(
-            1.4264356197312436, 0.46172240764858724, 0.10282792364858702, 1.1);
-        int passed = 1;
-        passed &=
-            check_close(result.adjusted_density, 1.569079181704368, 0.001, 0.0, "dry_bulk_density",
-                        "gram_per_cubic_centimeter", "registry", "table_3_sand_compacted");
-        passed &= check_close(result.adjusted_theta_s, 0.407894648413446, 0.001, 0.0,
-                              "volumetric_water_content", "volume_fraction", "registry",
-                              "table_3_sand_compacted");
-        passed &= check_close(result.adjusted_theta_33, 0.09206237180155877, 0.001, 0.0,
-                              "volumetric_water_content", "volume_fraction", "registry",
-                              "table_3_sand_compacted");
-        passed &= check_close(result.adjusted_theta_s_minus_33, 0.3158322766118873, 0.001, 0.0,
-                              "volumetric_water_content", "volume_fraction", "registry",
-                              "table_3_sand_compacted");
-        ptfkit_test_report("calc_ptf_saxton2006_density", "table_3_sand_compacted", passed);
-    }
+    PTFKIT_TEST_CASES("saxton2006.yaml", calc_ptf_saxton2006, NULL);
+    PTFKIT_TEST_CASES("saxton2006.yaml", calc_ptf_saxton2006_density, NULL);
     PTFKIT_TEST_CASES("saxton2006.yaml", calc_ptf_saxton2006_tension_dry, NULL);
     PTFKIT_TEST_CASES("saxton2006.yaml", calc_ptf_saxton2006_tension_wet, NULL);
     PTFKIT_TEST_CASES("saxton2006.yaml", calc_ptf_saxton2006_conductivity, NULL);
-    if (ptfkit_test_case_selected("calc_ptf_saxton2006_gravel",
-                                  "table_3_sand_twenty_percent_gravel")) {
-        const saxton2006_gravel_result result = calc_ptf_saxton2006_gravel(
-            0.2, 1.4264356197312436, 0.05260734364858702, 108.1478278507403);
-        int passed = 1;
-        passed &= check_close(result.gravel_volume_fraction, 0.11860834455314037, 0.001, 0.0,
-                              "gravel_volume_fraction", "volume_fraction", "registry",
-                              "table_3_sand_twenty_percent_gravel");
-        passed &= check_close(result.bulk_density, 1.5715605653291098, 0.001, 0.0,
-                              "dry_bulk_density", "gram_per_cubic_centimeter", "registry",
-                              "table_3_sand_twenty_percent_gravel");
-        passed &= check_close(result.bulk_plant_available_water, 0.04636767370708995, 0.001, 0.0,
-                              "volumetric_water_content", "volume_fraction", "registry",
-                              "table_3_sand_twenty_percent_gravel");
-        passed &= check_close(result.bulk_saturated_conductivity, 97.54880510583706, 0.0001, 0.01,
-                              "saturated_hydraulic_conductivity", "millimeter_per_hour", "registry",
-                              "table_3_sand_twenty_percent_gravel");
-        ptfkit_test_report("calc_ptf_saxton2006_gravel", "table_3_sand_twenty_percent_gravel",
-                           passed);
-    }
-    if (ptfkit_test_case_selected("calc_ptf_saxton2006_salinity", "saline_partly_saturated_soil")) {
-        const saxton2006_salinity_result result =
-            calc_ptf_saxton2006_salinity(4.0, 0.3, 0.46172240764858724);
-        int passed = 1;
-        passed &=
-            check_close(result.saturated_osmotic_potential, 144.0, 0.01, 0.0, "osmotic_potential",
-                        "kilopascal", "registry", "saline_partly_saturated_soil");
-        passed &=
-            check_close(result.osmotic_potential, 221.6267556713219, 0.01, 0.0, "osmotic_potential",
-                        "kilopascal", "registry", "saline_partly_saturated_soil");
-        ptfkit_test_report("calc_ptf_saxton2006_salinity", "saline_partly_saturated_soil", passed);
-    }
+    PTFKIT_TEST_CASES("saxton2006.yaml", calc_ptf_saxton2006_gravel, NULL);
+    PTFKIT_TEST_CASES("saxton2006.yaml", calc_ptf_saxton2006_salinity, NULL);
     return ptfkit_test_cases_finish();
 }

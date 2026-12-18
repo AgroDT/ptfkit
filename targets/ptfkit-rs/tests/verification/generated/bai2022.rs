@@ -17,3 +17,39 @@ pub(super) fn calc_ptf_bai2022_bulk_density(case: &Case) -> Result<(), String> {
 
     Ok(())
 }
+
+pub(super) fn calc_ptf_bai2022(case: &Case) -> Result<(), String> {
+    let result = ptfkit::bai2022::calc_ptf_bai2022(
+        case.input("sand")?,
+        case.input("silt")?,
+        case.input("clay")?,
+        case.input("depth")?,
+        case.input("precipitation")?,
+        case.input("slope")?,
+        case.input("altitude")?,
+    );
+
+    case.check_expected(
+        "alpha",
+        result.alpha,
+        tol::VAN_GENUCHTEN_ALPHA_INVERSE_CENTIMETER,
+    )?;
+    case.check_expected("n", result.n, tol::VAN_GENUCHTEN_N_DIMENSIONLESS)?;
+    case.check_expected(
+        "theta_r",
+        result.theta_r,
+        tol::VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    )?;
+    case.check_expected(
+        "theta_s",
+        result.theta_s,
+        tol::VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    )?;
+    case.check_expected(
+        "k_sat",
+        result.k_sat,
+        tol::SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_MINUTE,
+    )?;
+
+    Ok(())
+}

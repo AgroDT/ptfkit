@@ -5,24 +5,39 @@ use crate::suite::{Suite, function};
 mod ahuja1984;
 mod aimrun2009;
 mod bai2022;
+mod beniaich2023;
 mod bruand1994;
+mod chakraborty2011;
 mod clapp1978;
+mod cosby1984;
 mod dharumarajan2019;
 mod dijkerman1988;
 mod ferrerjulia2004;
 mod gunarathna2019;
+mod gupta1979;
+mod hodnett2002;
 mod jabro1992;
 mod kalumba2021;
 mod lal1979;
+mod li2007;
+mod mayr1999;
 mod myeni2021;
 mod oosterveld1980;
 mod ottoni2019;
 mod pidgeon1972;
+mod puckett1985;
 mod rawls1982;
 mod rawls2003;
+mod saxton1986;
 mod saxton2006;
 mod szabo_weynants_weber2021;
 mod tiwary2014;
+mod tomasella1998;
+mod varallyai1982;
+mod vereecken1989;
+mod wang2012;
+mod weber2020;
+mod weynants2009;
 mod williams1992;
 mod zhao2016;
 
@@ -37,13 +52,45 @@ pub(super) const SUITES: &[Suite] = &[
     },
     Suite {
         file: "bai2022.yaml",
-        functions: &[function!(bai2022::calc_ptf_bai2022_bulk_density)],
+        functions: &[
+            function!(bai2022::calc_ptf_bai2022_bulk_density),
+            function!(bai2022::calc_ptf_bai2022),
+        ],
+    },
+    Suite {
+        file: "beniaich2023.yaml",
+        functions: &[
+            function!(beniaich2023::calc_ptf_beniaich2023_slr1),
+            function!(beniaich2023::calc_ptf_beniaich2023_slr2),
+            function!(beniaich2023::calc_ptf_beniaich2023_slr3),
+            function!(beniaich2023::calc_ptf_beniaich2023_slr4),
+            function!(beniaich2023::calc_ptf_beniaich2023_slr5),
+            function!(beniaich2023::calc_ptf_beniaich2023_slr6),
+            function!(beniaich2023::calc_ptf_beniaich2023_mlr1),
+            function!(beniaich2023::calc_ptf_beniaich2023_mlr2),
+            function!(beniaich2023::calc_ptf_beniaich2023_mlr3),
+            function!(beniaich2023::calc_ptf_beniaich2023_mlr4),
+            function!(beniaich2023::calc_ptf_beniaich2023_mlr5),
+        ],
     },
     Suite {
         file: "bruand1994.yaml",
         functions: &[
+            function!(bruand1994::calc_ptf_bruand1994_clay_water_retention),
+            function!(bruand1994::calc_ptf_bruand1994_bulk_volume_water_retention),
             function!(bruand1994::calc_ptf_bruand1994_clay_available_water),
             function!(bruand1994::calc_ptf_bruand1994_bulk_volume_available_water),
+        ],
+    },
+    Suite {
+        file: "chakraborty2011.yaml",
+        functions: &[
+            function!(chakraborty2011::calc_ptf_chakraborty2011_eq1),
+            function!(chakraborty2011::calc_ptf_chakraborty2011_eq2),
+            function!(chakraborty2011::calc_ptf_chakraborty2011_eq3),
+            function!(chakraborty2011::calc_ptf_chakraborty2011_eq4),
+            function!(chakraborty2011::calc_ptf_chakraborty2011_eq5),
+            function!(chakraborty2011::calc_ptf_chakraborty2011_eq6),
         ],
     },
     Suite {
@@ -51,16 +98,25 @@ pub(super) const SUITES: &[Suite] = &[
         functions: &[function!(clapp1978::calc_ptf_clapp1978)],
     },
     Suite {
+        file: "cosby1984.yaml",
+        functions: &[function!(cosby1984::calc_ptf_cosby1984_univariate)],
+    },
+    Suite {
         file: "dharumarajan2019.yaml",
-        functions: &[function!(
-            dharumarajan2019::calc_ptf_dharumarajan2019_infiltration
-        )],
+        functions: &[
+            function!(dharumarajan2019::calc_ptf_dharumarajan2019_nkp),
+            function!(dharumarajan2019::calc_ptf_dharumarajan2019_nkp_clay),
+            function!(dharumarajan2019::calc_ptf_dharumarajan2019_skp),
+            function!(dharumarajan2019::calc_ptf_dharumarajan2019_skp_clay),
+            function!(dharumarajan2019::calc_ptf_dharumarajan2019_infiltration),
+        ],
     },
     Suite {
         file: "dijkerman1988.yaml",
-        functions: &[function!(
-            dijkerman1988::calc_ptf_dijkerman1988_available_water
-        )],
+        functions: &[
+            function!(dijkerman1988::calc_ptf_dijkerman1988),
+            function!(dijkerman1988::calc_ptf_dijkerman1988_available_water),
+        ],
     },
     Suite {
         file: "ferrerjulia2004.yaml",
@@ -155,6 +211,14 @@ pub(super) const SUITES: &[Suite] = &[
         ],
     },
     Suite {
+        file: "gupta1979.yaml",
+        functions: &[function!(gupta1979::calc_ptf_gupta1979)],
+    },
+    Suite {
+        file: "hodnett2002.yaml",
+        functions: &[function!(hodnett2002::calc_ptf_hodnett2002)],
+    },
+    Suite {
         file: "jabro1992.yaml",
         functions: &[function!(jabro1992::calc_ptf_jabro1992)],
     },
@@ -217,6 +281,14 @@ pub(super) const SUITES: &[Suite] = &[
         ],
     },
     Suite {
+        file: "li2007.yaml",
+        functions: &[function!(li2007::calc_ptf_li2007)],
+    },
+    Suite {
+        file: "mayr1999.yaml",
+        functions: &[function!(mayr1999::calc_ptf_mayr1999)],
+    },
+    Suite {
         file: "myeni2021.yaml",
         functions: &[
             function!(myeni2021::calc_ptf_myeni2021_fc),
@@ -264,10 +336,15 @@ pub(super) const SUITES: &[Suite] = &[
         ],
     },
     Suite {
+        file: "puckett1985.yaml",
+        functions: &[function!(puckett1985::calc_ptf_puckett1985)],
+    },
+    Suite {
         file: "rawls1982.yaml",
         functions: &[
             function!(rawls1982::calc_ptf_rawls1982_theta_1500),
             function!(rawls1982::calc_ptf_rawls1982_theta_33),
+            function!(rawls1982::calc_ptf_rawls1982_full_wrc),
         ],
     },
     Suite {
@@ -280,11 +357,21 @@ pub(super) const SUITES: &[Suite] = &[
         ],
     },
     Suite {
+        file: "saxton1986.yaml",
+        functions: &[function!(
+            saxton1986::calc_ptf_saxton1986_calcptf_parameters
+        )],
+    },
+    Suite {
         file: "saxton2006.yaml",
         functions: &[
+            function!(saxton2006::calc_ptf_saxton2006),
+            function!(saxton2006::calc_ptf_saxton2006_density),
             function!(saxton2006::calc_ptf_saxton2006_tension_dry),
             function!(saxton2006::calc_ptf_saxton2006_tension_wet),
             function!(saxton2006::calc_ptf_saxton2006_conductivity),
+            function!(saxton2006::calc_ptf_saxton2006_gravel),
+            function!(saxton2006::calc_ptf_saxton2006_salinity),
         ],
     },
     Suite {
@@ -606,7 +693,42 @@ pub(super) const SUITES: &[Suite] = &[
     },
     Suite {
         file: "tiwary2014.yaml",
-        functions: &[function!(tiwary2014::calc_ptf_tiwary2014_igp)],
+        functions: &[
+            function!(tiwary2014::calc_ptf_tiwary2014_igp),
+            function!(tiwary2014::calc_ptf_tiwary2014_bsr),
+        ],
+    },
+    Suite {
+        file: "tomasella1998.yaml",
+        functions: &[function!(tomasella1998::calc_ptf_tomasella1998)],
+    },
+    Suite {
+        file: "varallyai1982.yaml",
+        functions: &[
+            function!(varallyai1982::calc_ptf_varallyai1982_meadow),
+            function!(varallyai1982::calc_ptf_varallyai1982_chernozem_a),
+            function!(varallyai1982::calc_ptf_varallyai1982_chernozem_b),
+            function!(varallyai1982::calc_ptf_varallyai1982_chernozem_c),
+        ],
+    },
+    Suite {
+        file: "vereecken1989.yaml",
+        functions: &[
+            function!(vereecken1989::calc_ptf_vereecken1989),
+            function!(vereecken1989::calc_ptf_vereecken1989_detailed),
+        ],
+    },
+    Suite {
+        file: "wang2012.yaml",
+        functions: &[function!(wang2012::calc_ptf_wang2012)],
+    },
+    Suite {
+        file: "weber2020.yaml",
+        functions: &[function!(weber2020::calc_ptf_weber2020)],
+    },
+    Suite {
+        file: "weynants2009.yaml",
+        functions: &[function!(weynants2009::calc_ptf_weynants2009)],
     },
     Suite {
         file: "williams1992.yaml",

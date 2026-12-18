@@ -76,18 +76,6 @@ functions:
       - $ref: '#/$defs/fine_fraction'
     outputs:
       $ref: '#/$defs/Varallyai1982Parameters'
-    verification_cases:
-      - id: representative_review_case
-        kind: calculated
-        inputs:
-          bulk_density: 1.4
-          fine_sand_fraction: 0.3
-          fine_fraction: 0.25
-        expected:
-          theta_0: 46.54495
-          m: 0.10029
-          pf_star: 3.62445
-        rationale: Calculated directly from equation (14) during specification review.
     edge_cases:
       - id: nan_fine_fraction
         inputs:
@@ -129,17 +117,6 @@ functions:
       - $ref: '#/$defs/fine_fraction'
     outputs:
       $ref: '#/$defs/Varallyai1982Parameters'
-    verification_cases:
-      - id: representative_review_case
-        kind: calculated
-        inputs:
-          bulk_density: 1.4
-          fine_fraction: 0.35
-        expected:
-          theta_0: 52.005
-          m: 0.4174
-          pf_star: 4.00469
-        rationale: Calculated directly from equation (15) during specification review.
     edge_cases:
       - id: nan_bulk_density
         inputs:
@@ -179,17 +156,6 @@ functions:
       - $ref: '#/$defs/fine_fraction'
     outputs:
       $ref: '#/$defs/Varallyai1982Parameters'
-    verification_cases:
-      - id: representative_review_case
-        kind: calculated
-        inputs:
-          bulk_density: 1.4
-          fine_fraction: 0.35
-        expected:
-          theta_0: 47.60035
-          m: 0.407
-          pf_star: 3.9299
-        rationale: Calculated directly from equation (16) during specification review.
     edge_cases:
       - id: nan_bulk_density
         inputs:
@@ -229,17 +195,6 @@ functions:
       - $ref: '#/$defs/fine_fraction'
     outputs:
       $ref: '#/$defs/Varallyai1982Parameters'
-    verification_cases:
-      - id: representative_review_case
-        kind: calculated
-        inputs:
-          bulk_density: 1.4
-          fine_fraction: 0.35
-        expected:
-          theta_0: 49.87
-          m: 0.84011
-          pf_star: 3.59772
-        rationale: Calculated directly from equation (17) during specification review.
     edge_cases:
       - id: nan_bulk_density
         inputs:

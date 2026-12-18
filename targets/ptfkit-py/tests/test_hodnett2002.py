@@ -3,157 +3,37 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.hodnett2002 import Hodnett2002PTFResult, calc_ptf_hodnett2002
 
 
-CASES_CALC_PTF_HODNETT2002 = [
-    (
-        {
-            'bulk_density': 1.2,
-            'cation_exchange_capacity': 15.9,
-            'clay': 36.7,
-            'organic_carbon': 1.4,
-            'ph': 5.85,
-            'sand': 39.2,
-            'silt': 24.2,
-        },
-        {
-            'alpha': 0.245183615037873,
-            'n': 1.36739326352383,
-            'theta_s': 0.4993353,
-            'theta_r': 0.21344216,
-        },
-    ),
-]
-CASES_CALC_PTF_HODNETT2002_IDS = [
-    'calibration_dataset_mean_properties',
-]
+TOLERANCES_CALC_PTF_HODNETT2002 = {
+    'alpha': tol.VAN_GENUCHTEN_ALPHA_INVERSE_KILOPASCAL,
+    'n': tol.VAN_GENUCHTEN_N_DIMENSIONLESS,
+    'theta_s': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_r': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_HODNETT2002, ids=CASES_CALC_PTF_HODNETT2002_IDS
+CASES_CALC_PTF_HODNETT2002 = VerificationCases(
+    'hodnett2002.yaml',
+    'calc_ptf_hodnett2002',
+    result_type=Hodnett2002PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_HODNETT2002,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_HODNETT2002.params())
 def test_calc_ptf_hodnett2002_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_hodnett2002(**inputs)
 
-    assert_close(
-        result.alpha,
-        expected['alpha'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_kilopascal',
-        source='registry',
-    )
-    assert_close(
-        result.n,
-        expected['n'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_n',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s,
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_r,
-        expected['theta_r'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_HODNETT2002.assert_result(result, expected)
 
 
-def test_calc_ptf_hodnett2002_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_HODNETT2002, Hodnett2002PTFResult)
-    result = calc_ptf_hodnett2002(**inputs, out=None)
-    assert_close(
-        result.alpha[0],
-        expected['alpha'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_kilopascal',
-        source='registry',
-    )
-    assert_close(
-        result.n[0],
-        expected['n'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_n',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s[0],
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_r[0],
-        expected['theta_r'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_hodnett2002_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_HODNETT2002, Hodnett2002PTFResult)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_hodnett2002_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_HODNETT2002.vector(use_out=use_out)
     result = calc_ptf_hodnett2002(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.alpha[0],
-        expected['alpha'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_kilopascal',
-        source='registry',
-    )
-    assert_close(
-        result.n[0],
-        expected['n'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_n',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s[0],
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_r[0],
-        expected['theta_r'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_HODNETT2002.assert_vector_result(result, expected, out)

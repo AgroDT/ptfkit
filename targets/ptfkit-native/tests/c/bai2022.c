@@ -14,28 +14,28 @@ static int test_calc_ptf_bai2022_bulk_density(ptfkit_test_case sample) {
                           DRY_BULK_DENSITY_GRAM_PER_CUBIC_CENTIMETER);
 }
 
+static int test_calc_ptf_bai2022(ptfkit_test_case sample) {
+    const bai2022_ptf_result result = calc_ptf_bai2022(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "silt"),
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "depth"),
+        ptfkit_test_case_input(sample, "precipitation"), ptfkit_test_case_input(sample, "slope"),
+        ptfkit_test_case_input(sample, "altitude"));
+
+    int passed = 1;
+    passed &= check_expected(sample, "alpha", result.alpha, VAN_GENUCHTEN_ALPHA_INVERSE_CENTIMETER);
+    passed &= check_expected(sample, "n", result.n, VAN_GENUCHTEN_N_DIMENSIONLESS);
+    passed &=
+        check_expected(sample, "theta_r", result.theta_r, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &=
+        check_expected(sample, "theta_s", result.theta_s, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "k_sat", result.k_sat,
+                             SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_MINUTE);
+    return passed;
+}
+
 int main(int argc, char **argv) {
     ptfkit_test_cases_start(argc, argv);
     PTFKIT_TEST_CASES("bai2022.yaml", calc_ptf_bai2022_bulk_density, NULL);
-    if (ptfkit_test_case_selected("calc_ptf_bai2022", "mean_texture_positive_transforms")) {
-        const bai2022_ptf_result result =
-            calc_ptf_bai2022(18.13, 64.67, 17.2, 100.0, 500.0, 0.9, 1000.0);
-        int passed = 1;
-        passed &=
-            check_close(result.alpha, 0.011921759728631647, 0.00001, 0.0, "van_genuchten_alpha",
-                        "inverse_centimeter", "registry", "mean_texture_positive_transforms");
-        passed &= check_close(result.n, 1.7433930000000002, 0.001, 0.0, "van_genuchten_n",
-                              "dimensionless", "registry", "mean_texture_positive_transforms");
-        passed &=
-            check_close(result.theta_r, 0.09204291885824034, 0.001, 0.0, "volumetric_water_content",
-                        "volume_fraction", "registry", "mean_texture_positive_transforms");
-        passed &=
-            check_close(result.theta_s, 0.4984116325806734, 0.001, 0.0, "volumetric_water_content",
-                        "volume_fraction", "registry", "mean_texture_positive_transforms");
-        passed &= check_close(result.k_sat, 0.02655529995752791, 0.00001, 0.01,
-                              "saturated_hydraulic_conductivity", "centimeter_per_minute",
-                              "registry", "mean_texture_positive_transforms");
-        ptfkit_test_report("calc_ptf_bai2022", "mean_texture_positive_transforms", passed);
-    }
+    PTFKIT_TEST_CASES("bai2022.yaml", calc_ptf_bai2022, NULL);
     return ptfkit_test_cases_finish();
 }

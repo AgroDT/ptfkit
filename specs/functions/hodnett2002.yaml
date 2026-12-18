@@ -103,25 +103,6 @@ functions:
           reported_unit: m^3/m^3
           domain: null
           description: Residual volumetric soil water content.
-    verification_cases:
-      - id: calibration_dataset_mean_properties
-        kind: calculated
-        inputs:
-          sand: 39.2
-          silt: 24.2
-          clay: 36.7
-          organic_carbon: 1.4
-          bulk_density: 1.20
-          cation_exchange_capacity: 15.9
-          ph: 5.85
-        expected:
-          alpha: 0.245183615037873
-          n: 1.36739326352383
-          theta_s: 0.4993353
-          theta_r: 0.21344216
-        rationale: >-
-          Calculated from the reoptimised Step 3 coefficients in Table 8 using
-          the calibration-set means in Table 3 and the table's factor-of-100 note.
     edge_cases: []
     documentation:
       notes:

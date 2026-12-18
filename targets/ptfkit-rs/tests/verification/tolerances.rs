@@ -18,6 +18,30 @@ pub(crate) const AVAILABLE_WATER_CAPACITY_VOLUME_FRACTION: Tolerance = Tolerance
     source: "registry",
 };
 
+pub(crate) const BROOKS_COREY_ALPHA_INVERSE_CENTIMETER: Tolerance = Tolerance {
+    absolute: 1e-5,
+    relative: 0.0,
+    quantity: "brooks_corey_alpha",
+    unit: "inverse_centimeter",
+    source: "registry",
+};
+
+pub(crate) const BRUNSWICK_N_DIMENSIONLESS: Tolerance = Tolerance {
+    absolute: 0.001,
+    relative: 0.0,
+    quantity: "brunswick_n",
+    unit: "dimensionless",
+    source: "registry",
+};
+
+pub(crate) const BRUNSWICK_TAU_DIMENSIONLESS: Tolerance = Tolerance {
+    absolute: 0.001,
+    relative: 0.0,
+    quantity: "brunswick_tau",
+    unit: "dimensionless",
+    source: "registry",
+};
+
 pub(crate) const CALC_PTF_SZABO2021_MVG_PTF01_ALP_MEAN: Tolerance = Tolerance {
     absolute: 2e-14,
     relative: 2e-13,
@@ -74,11 +98,35 @@ pub(crate) const CAMPBELL_B_DIMENSIONLESS: Tolerance = Tolerance {
     source: "registry",
 };
 
+pub(crate) const CONDUCTIVITY_SHAPE_PARAMETER_DIMENSIONLESS: Tolerance = Tolerance {
+    absolute: 0.001,
+    relative: 0.0,
+    quantity: "conductivity_shape_parameter",
+    unit: "dimensionless",
+    source: "registry",
+};
+
 pub(crate) const DRY_BULK_DENSITY_GRAM_PER_CUBIC_CENTIMETER: Tolerance = Tolerance {
     absolute: 0.001,
     relative: 0.0,
     quantity: "dry_bulk_density",
     unit: "gram_per_cubic_centimeter",
+    source: "registry",
+};
+
+pub(crate) const GRAVEL_VOLUME_FRACTION_VOLUME_FRACTION: Tolerance = Tolerance {
+    absolute: 0.001,
+    relative: 0.0,
+    quantity: "gravel_volume_fraction",
+    unit: "volume_fraction",
+    source: "registry",
+};
+
+pub(crate) const GRAVIMETRIC_WATER_CONTENT_CUBIC_CENTIMETER_PER_GRAM: Tolerance = Tolerance {
+    absolute: 0.001,
+    relative: 0.0,
+    quantity: "gravimetric_water_content",
+    unit: "cubic_centimeter_per_gram",
     source: "registry",
 };
 
@@ -98,11 +146,35 @@ pub(crate) const GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT: Tolerance = Tolerance {
     source: "registry",
 };
 
+pub(crate) const HUTSON_CASS_B_DIMENSIONLESS: Tolerance = Tolerance {
+    absolute: 0.001,
+    relative: 0.0,
+    quantity: "hutson_cass_b",
+    unit: "dimensionless",
+    source: "registry",
+};
+
 pub(crate) const INFILTRATION_RATE_MILLIMETER_PER_HOUR: Tolerance = Tolerance {
     absolute: 0.0001,
     relative: 0.01,
     quantity: "infiltration_rate",
     unit: "millimeter_per_hour",
+    source: "registry",
+};
+
+pub(crate) const LOG_SATURATED_HYDRAULIC_CONDUCTIVITY_REPORTED_LOG_VALUE: Tolerance = Tolerance {
+    absolute: 0.001,
+    relative: 0.0,
+    quantity: "log_saturated_hydraulic_conductivity",
+    unit: "reported_log_value",
+    source: "registry",
+};
+
+pub(crate) const LOG_SATURATION_POTENTIAL_REPORTED_LOG_VALUE: Tolerance = Tolerance {
+    absolute: 0.001,
+    relative: 0.0,
+    quantity: "log_saturation_potential",
+    unit: "reported_log_value",
     source: "registry",
 };
 
@@ -119,6 +191,30 @@ pub(crate) const MATRIC_POTENTIAL_KILOPASCAL: Tolerance = Tolerance {
     relative: 0.0,
     quantity: "matric_potential",
     unit: "kilopascal",
+    source: "registry",
+};
+
+pub(crate) const OSMOTIC_POTENTIAL_KILOPASCAL: Tolerance = Tolerance {
+    absolute: 0.01,
+    relative: 0.0,
+    quantity: "osmotic_potential",
+    unit: "kilopascal",
+    source: "registry",
+};
+
+pub(crate) const RETENTION_COEFFICIENT_A_KILOPASCAL: Tolerance = Tolerance {
+    absolute: 1e-9,
+    relative: 0.01,
+    quantity: "retention_coefficient_a",
+    unit: "kilopascal",
+    source: "registry",
+};
+
+pub(crate) const RETENTION_COEFFICIENT_B_DIMENSIONLESS: Tolerance = Tolerance {
+    absolute: 0.001,
+    relative: 0.0,
+    quantity: "retention_coefficient_b",
+    unit: "dimensionless",
     source: "registry",
 };
 
@@ -183,6 +279,46 @@ pub(crate) const UNSATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR: Toleran
     relative: 0.01,
     quantity: "unsaturated_hydraulic_conductivity",
     unit: "millimeter_per_hour",
+    source: "registry",
+};
+
+pub(crate) const VAN_GENUCHTEN_ALPHA_INVERSE_CENTIMETER: Tolerance = Tolerance {
+    absolute: 1e-5,
+    relative: 0.0,
+    quantity: "van_genuchten_alpha",
+    unit: "inverse_centimeter",
+    source: "registry",
+};
+
+pub(crate) const VAN_GENUCHTEN_ALPHA_INVERSE_KILOPASCAL: Tolerance = Tolerance {
+    absolute: 1e-5,
+    relative: 0.0,
+    quantity: "van_genuchten_alpha",
+    unit: "inverse_kilopascal",
+    source: "registry",
+};
+
+pub(crate) const VAN_GENUCHTEN_N_DIMENSIONLESS: Tolerance = Tolerance {
+    absolute: 0.001,
+    relative: 0.0,
+    quantity: "van_genuchten_n",
+    unit: "dimensionless",
+    source: "registry",
+};
+
+pub(crate) const VARALLYAI_M_DIMENSIONLESS: Tolerance = Tolerance {
+    absolute: 0.001,
+    relative: 0.0,
+    quantity: "varallyai_m",
+    unit: "dimensionless",
+    source: "registry",
+};
+
+pub(crate) const VARALLYAI_PF_STAR_DIMENSIONLESS: Tolerance = Tolerance {
+    absolute: 0.001,
+    relative: 0.0,
+    quantity: "varallyai_pf_star",
+    unit: "dimensionless",
     source: "registry",
 };
 

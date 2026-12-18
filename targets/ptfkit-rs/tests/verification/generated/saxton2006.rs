@@ -2,6 +2,99 @@
 
 use crate::{Case, tolerances as tol};
 
+pub(super) fn calc_ptf_saxton2006(case: &Case) -> Result<(), String> {
+    let result = ptfkit::saxton2006::calc_ptf_saxton2006(
+        case.input("sand")?,
+        case.input("clay")?,
+        case.input("organic_matter")?,
+    );
+
+    case.check_expected(
+        "theta_1500",
+        result.theta_1500,
+        tol::VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    )?;
+    case.check_expected(
+        "theta_33",
+        result.theta_33,
+        tol::VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    )?;
+    case.check_expected(
+        "theta_s",
+        result.theta_s,
+        tol::VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    )?;
+    case.check_expected(
+        "plant_available_water",
+        result.plant_available_water,
+        tol::VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    )?;
+    case.check_expected(
+        "air_entry_tension",
+        result.air_entry_tension,
+        tol::MATRIC_POTENTIAL_KILOPASCAL,
+    )?;
+    case.check_expected(
+        "retention_a",
+        result.retention_a,
+        tol::RETENTION_COEFFICIENT_A_KILOPASCAL,
+    )?;
+    case.check_expected(
+        "retention_b",
+        result.retention_b,
+        tol::RETENTION_COEFFICIENT_B_DIMENSIONLESS,
+    )?;
+    case.check_expected(
+        "conductivity_lambda",
+        result.conductivity_lambda,
+        tol::CONDUCTIVITY_SHAPE_PARAMETER_DIMENSIONLESS,
+    )?;
+    case.check_expected(
+        "saturated_conductivity",
+        result.saturated_conductivity,
+        tol::SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR,
+    )?;
+    case.check_expected(
+        "normal_density",
+        result.normal_density,
+        tol::DRY_BULK_DENSITY_GRAM_PER_CUBIC_CENTIMETER,
+    )?;
+
+    Ok(())
+}
+
+pub(super) fn calc_ptf_saxton2006_density(case: &Case) -> Result<(), String> {
+    let result = ptfkit::saxton2006::calc_ptf_saxton2006_density(
+        case.input("normal_density")?,
+        case.input("theta_s")?,
+        case.input("theta_33")?,
+        case.input("density_factor")?,
+    );
+
+    case.check_expected(
+        "adjusted_density",
+        result.adjusted_density,
+        tol::DRY_BULK_DENSITY_GRAM_PER_CUBIC_CENTIMETER,
+    )?;
+    case.check_expected(
+        "adjusted_theta_s",
+        result.adjusted_theta_s,
+        tol::VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    )?;
+    case.check_expected(
+        "adjusted_theta_33",
+        result.adjusted_theta_33,
+        tol::VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    )?;
+    case.check_expected(
+        "adjusted_theta_s_minus_33",
+        result.adjusted_theta_s_minus_33,
+        tol::VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    )?;
+
+    Ok(())
+}
+
 pub(super) fn calc_ptf_saxton2006_tension_dry(case: &Case) -> Result<(), String> {
     let result = ptfkit::saxton2006::calc_ptf_saxton2006_tension_dry(
         case.input("theta")?,
@@ -39,6 +132,59 @@ pub(super) fn calc_ptf_saxton2006_conductivity(case: &Case) -> Result<(), String
         "conductivity",
         result,
         tol::UNSATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR,
+    )?;
+
+    Ok(())
+}
+
+pub(super) fn calc_ptf_saxton2006_gravel(case: &Case) -> Result<(), String> {
+    let result = ptfkit::saxton2006::calc_ptf_saxton2006_gravel(
+        case.input("gravel_weight_fraction")?,
+        case.input("matric_density")?,
+        case.input("plant_available_water")?,
+        case.input("saturated_conductivity")?,
+    );
+
+    case.check_expected(
+        "gravel_volume_fraction",
+        result.gravel_volume_fraction,
+        tol::GRAVEL_VOLUME_FRACTION_VOLUME_FRACTION,
+    )?;
+    case.check_expected(
+        "bulk_density",
+        result.bulk_density,
+        tol::DRY_BULK_DENSITY_GRAM_PER_CUBIC_CENTIMETER,
+    )?;
+    case.check_expected(
+        "bulk_plant_available_water",
+        result.bulk_plant_available_water,
+        tol::VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    )?;
+    case.check_expected(
+        "bulk_saturated_conductivity",
+        result.bulk_saturated_conductivity,
+        tol::SATURATED_HYDRAULIC_CONDUCTIVITY_MILLIMETER_PER_HOUR,
+    )?;
+
+    Ok(())
+}
+
+pub(super) fn calc_ptf_saxton2006_salinity(case: &Case) -> Result<(), String> {
+    let result = ptfkit::saxton2006::calc_ptf_saxton2006_salinity(
+        case.input("electrical_conductivity")?,
+        case.input("theta")?,
+        case.input("theta_s")?,
+    );
+
+    case.check_expected(
+        "saturated_osmotic_potential",
+        result.saturated_osmotic_potential,
+        tol::OSMOTIC_POTENTIAL_KILOPASCAL,
+    )?;
+    case.check_expected(
+        "osmotic_potential",
+        result.osmotic_potential,
+        tol::OSMOTIC_POTENTIAL_KILOPASCAL,
     )?;
 
     Ok(())

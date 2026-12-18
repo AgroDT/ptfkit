@@ -3,88 +3,130 @@
 import ptfkit.chakraborty2011;
 
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 #include <type_traits>
 
-int main() {
-    {
-        const auto result = ptfkit::chakraborty2011::calc_ptf_chakraborty2011_eq1(20.0, 30.0);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::chakraborty2011::Chakraborty2011PTFResult>);
-        assert_close(result.water_content_33, 0.2488, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_content_100, 0.19758, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_content_500, 0.13528, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_content_1500, 0.11702, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-    }
-    {
-        const auto result = ptfkit::chakraborty2011::calc_ptf_chakraborty2011_eq2(50.0, 1.5);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::chakraborty2011::Chakraborty2011PTFResult>);
-        assert_close(result.water_content_33, 0.219415, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_content_100, 0.175765, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_content_500, 0.141025, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_content_1500, 0.118315, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-    }
-    {
-        const auto result = ptfkit::chakraborty2011::calc_ptf_chakraborty2011_eq3(20.0, 30.0, 1.5);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::chakraborty2011::Chakraborty2011PTFResult>);
-        assert_close(result.water_content_33, 0.25776, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_content_100, 0.201085, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_content_500, 0.139175, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_content_1500, 0.117865, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-    }
-    {
-        const auto result = ptfkit::chakraborty2011::calc_ptf_chakraborty2011_eq4(20.0, 30.0, 50.0);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::chakraborty2011::Chakraborty2011PTFResult>);
-        assert_close(result.water_content_33, 0.24397, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_content_100, 0.19235, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_content_500, 0.13116, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_content_1500, 0.11325, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-    }
-    {
-        const auto result =
-            ptfkit::chakraborty2011::calc_ptf_chakraborty2011_eq5(20.0, 30.0, 50.0, 1.5);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::chakraborty2011::Chakraborty2011PTFResult>);
-        assert_close(result.water_content_33, 0.249785, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_content_100, 0.19166, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_content_500, 0.131065, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_content_1500, 0.110595, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-    }
-    {
-        const auto result =
-            ptfkit::chakraborty2011::calc_ptf_chakraborty2011_eq6(20.0, 30.0, 50.0, 0.5, 1.5);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::chakraborty2011::Chakraborty2011PTFResult>);
-        assert_close(result.water_content_33, 0.25207, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_content_100, 0.19695, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_content_500, 0.13364, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-        assert_close(result.water_content_1500, 0.113175, 0.001, 0.0, "gravimetric_water_content",
-                     "mass_fraction", "registry", "representative_case");
-    }
-    return 0;
+static int test_calc_ptf_chakraborty2011_eq1(ptfkit_test_case sample) {
+    const auto result = ptfkit::chakraborty2011::calc_ptf_chakraborty2011_eq1(
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "silt"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::chakraborty2011::Chakraborty2011PTFResult>);
+
+    int passed = 1;
+    passed &= check_expected(sample, "water_content_33", result.water_content_33,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_content_100", result.water_content_100,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_content_500", result.water_content_500,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_content_1500", result.water_content_1500,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    return passed;
+}
+
+static int test_calc_ptf_chakraborty2011_eq2(ptfkit_test_case sample) {
+    const auto result = ptfkit::chakraborty2011::calc_ptf_chakraborty2011_eq2(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "bulk_density"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::chakraborty2011::Chakraborty2011PTFResult>);
+
+    int passed = 1;
+    passed &= check_expected(sample, "water_content_33", result.water_content_33,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_content_100", result.water_content_100,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_content_500", result.water_content_500,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_content_1500", result.water_content_1500,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    return passed;
+}
+
+static int test_calc_ptf_chakraborty2011_eq3(ptfkit_test_case sample) {
+    const auto result = ptfkit::chakraborty2011::calc_ptf_chakraborty2011_eq3(
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "silt"),
+        ptfkit_test_case_input(sample, "bulk_density"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::chakraborty2011::Chakraborty2011PTFResult>);
+
+    int passed = 1;
+    passed &= check_expected(sample, "water_content_33", result.water_content_33,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_content_100", result.water_content_100,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_content_500", result.water_content_500,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_content_1500", result.water_content_1500,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    return passed;
+}
+
+static int test_calc_ptf_chakraborty2011_eq4(ptfkit_test_case sample) {
+    const auto result = ptfkit::chakraborty2011::calc_ptf_chakraborty2011_eq4(
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "silt"),
+        ptfkit_test_case_input(sample, "sand"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::chakraborty2011::Chakraborty2011PTFResult>);
+
+    int passed = 1;
+    passed &= check_expected(sample, "water_content_33", result.water_content_33,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_content_100", result.water_content_100,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_content_500", result.water_content_500,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_content_1500", result.water_content_1500,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    return passed;
+}
+
+static int test_calc_ptf_chakraborty2011_eq5(ptfkit_test_case sample) {
+    const auto result = ptfkit::chakraborty2011::calc_ptf_chakraborty2011_eq5(
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "silt"),
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "bulk_density"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::chakraborty2011::Chakraborty2011PTFResult>);
+
+    int passed = 1;
+    passed &= check_expected(sample, "water_content_33", result.water_content_33,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_content_100", result.water_content_100,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_content_500", result.water_content_500,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_content_1500", result.water_content_1500,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    return passed;
+}
+
+static int test_calc_ptf_chakraborty2011_eq6(ptfkit_test_case sample) {
+    const auto result = ptfkit::chakraborty2011::calc_ptf_chakraborty2011_eq6(
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "silt"),
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "organic_carbon"),
+        ptfkit_test_case_input(sample, "bulk_density"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::chakraborty2011::Chakraborty2011PTFResult>);
+
+    int passed = 1;
+    passed &= check_expected(sample, "water_content_33", result.water_content_33,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_content_100", result.water_content_100,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_content_500", result.water_content_500,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    passed &= check_expected(sample, "water_content_1500", result.water_content_1500,
+                             GRAVIMETRIC_WATER_CONTENT_MASS_FRACTION);
+    return passed;
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("chakraborty2011.yaml", calc_ptf_chakraborty2011_eq1, NULL);
+    PTFKIT_TEST_CASES("chakraborty2011.yaml", calc_ptf_chakraborty2011_eq2, NULL);
+    PTFKIT_TEST_CASES("chakraborty2011.yaml", calc_ptf_chakraborty2011_eq3, NULL);
+    PTFKIT_TEST_CASES("chakraborty2011.yaml", calc_ptf_chakraborty2011_eq4, NULL);
+    PTFKIT_TEST_CASES("chakraborty2011.yaml", calc_ptf_chakraborty2011_eq5, NULL);
+    PTFKIT_TEST_CASES("chakraborty2011.yaml", calc_ptf_chakraborty2011_eq6, NULL);
+    return ptfkit_test_cases_finish();
 }

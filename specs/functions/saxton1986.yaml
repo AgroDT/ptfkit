@@ -81,25 +81,6 @@ functions:
           reported_unit: dimensionless
           domain: value > 0
           description: Brooks-Corey pore-size distribution index.
-    verification_cases:
-      - id: calcptf_shipped_example
-        kind: published
-        inputs:
-          sand: 58.6
-          clay: 11.1
-          bulk_density: 1.42
-          particle_density: 2.6
-        expected:
-          theta_r: 0.00000
-          theta_s: 0.45385
-          alpha: 0.11593
-          conductivity_lambda: 0.21090
-        source_location: >-
-          USDA CalcPTF version 3.0 manual, Section 4.4, sample 1 and the
-          Saxton et al. (1986) row of WR.par
-        notes: >-
-          The CalcPTF WR.par heading labels its final Brooks-Corey column `n`;
-          the manual and parameter plot identify this value as lambda.
     edge_cases:
       - id: nan_sand
         inputs:

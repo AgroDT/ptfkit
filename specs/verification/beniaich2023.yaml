@@ -1,0 +1,140 @@
+calc_ptf_beniaich2023_slr1:
+  cases:
+    - id: representative_case
+      kind: calculated
+      inputs:
+        clay: 20.0
+      expected:
+        water_saturation: 0.57427
+        water_field_capacity: 0.17577
+        water_wilting_point: 0.09621
+      rationale: Calculated from Table 5 and divided by 100.
+
+calc_ptf_beniaich2023_slr2:
+  cases:
+    - id: representative_case
+      kind: calculated
+      inputs:
+        silt: 30.0
+      expected:
+        water_saturation: 0.68478
+        water_field_capacity: 0.24878
+        water_wilting_point: 0.16131
+      rationale: Calculated from Table 5 and divided by 100.
+
+calc_ptf_beniaich2023_slr3:
+  cases:
+    - id: representative_case
+      kind: calculated
+      inputs:
+        sand: 50.0
+      expected:
+        water_saturation: 0.6007
+        water_field_capacity: 0.1848
+        water_wilting_point: 0.11077
+      rationale: Calculated from Table 5 and divided by 100.
+
+calc_ptf_beniaich2023_slr4:
+  cases:
+    - id: representative_case
+      kind: calculated
+      inputs:
+        clay: 20.0
+        silt: 30.0
+      expected:
+        water_saturation: 0.74501
+        water_field_capacity: 0.30678
+        water_wilting_point: 0.19915
+      rationale: Calculated from Table 5 and divided by 100.
+
+calc_ptf_beniaich2023_slr5:
+  cases:
+    - id: representative_case
+      kind: calculated
+      inputs:
+        clay: 20.0
+        silt: 40.0
+      expected:
+        water_saturation: 0.68578
+        water_field_capacity: 0.241875
+        water_wilting_point: 0.16176
+      rationale: Calculated from Table 5 and divided by 100.
+
+calc_ptf_beniaich2023_slr6:
+  cases:
+    - id: representative_case
+      kind: calculated
+      inputs:
+        soil_organic_matter: 2.0
+      expected:
+        water_saturation: 0.66749
+        water_field_capacity: 0.24009
+        water_wilting_point: 0.15562
+      rationale: Calculated from Table 5 and divided by 100.
+
+calc_ptf_beniaich2023_mlr1:
+  cases:
+    - id: representative_case
+      kind: calculated
+      inputs:
+        silt: 30.0
+        sand: 50.0
+        soil_organic_matter: 2.0
+      expected:
+        water_saturation: 0.56266
+        water_field_capacity: 0.17238
+        water_wilting_point: 0.09366
+      rationale: Calculated from Table 6 and divided by 100.
+
+calc_ptf_beniaich2023_mlr2:
+  cases:
+    - id: representative_case
+      kind: calculated
+      inputs:
+        sand: 50.0
+        soil_organic_matter: 2.0
+      expected:
+        water_saturation: 0.58954
+        water_field_capacity: 0.18025
+        water_wilting_point: 0.10825
+      rationale: Calculated from Table 6 and divided by 100.
+
+calc_ptf_beniaich2023_mlr3:
+  cases:
+    - id: representative_case
+      kind: calculated
+      inputs:
+        silt: 30.0
+        soil_organic_matter: 2.0
+      expected:
+        water_saturation: 0.67031
+        water_field_capacity: 0.24275
+        water_wilting_point: 0.15755
+      rationale: Calculated from Table 6 and divided by 100.
+
+calc_ptf_beniaich2023_mlr4:
+  cases:
+    - id: representative_case
+      kind: calculated
+      inputs:
+        clay: 20.0
+        soil_organic_matter: 2.0
+      expected:
+        water_saturation: 0.5589
+        water_field_capacity: 0.16859
+        water_wilting_point: 0.09157
+      rationale: Calculated from Table 6 and divided by 100.
+
+calc_ptf_beniaich2023_mlr5:
+  cases:
+    - id: representative_case
+      kind: calculated
+      inputs:
+        clay: 20.0
+        silt: 30.0
+        soil_organic_matter: 2.0
+      expected:
+        water_saturation: 0.56229
+        water_field_capacity: 0.172
+        water_wilting_point: 0.09379
+      rationale: Calculated from Table 6 and divided by 100.

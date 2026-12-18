@@ -4,7 +4,7 @@ from __future__ import annotations
 import pytest
 
 import _tolerances as tol
-from _helpers import VerificationCases, assert_close, prepare_vector_case
+from _helpers import VerificationCases
 from ptfkit.dharumarajan2019 import (
     Dharumarajan2019WaterRetentionResult,
     calc_ptf_dharumarajan2019_infiltration,
@@ -15,370 +15,113 @@ from ptfkit.dharumarajan2019 import (
 )
 
 
-CASES_CALC_PTF_DHARUMARAJAN2019_NKP = [
-    (
-        {'cation_exchange_capacity': 33.6, 'clay': 43.2, 'sand': 39.8},
-        {'field_capacity': 29.7912, 'permanent_wilting_point': 18.9276},
-    ),
-]
-CASES_CALC_PTF_DHARUMARAJAN2019_NKP_IDS = [
-    'northern_study_mean_case',
-]
+TOLERANCES_CALC_PTF_DHARUMARAJAN2019_NKP = {
+    'field_capacity': tol.GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT,
+    'permanent_wilting_point': tol.GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_DHARUMARAJAN2019_NKP,
-    ids=CASES_CALC_PTF_DHARUMARAJAN2019_NKP_IDS,
+CASES_CALC_PTF_DHARUMARAJAN2019_NKP = VerificationCases(
+    'dharumarajan2019.yaml',
+    'calc_ptf_dharumarajan2019_nkp',
+    result_type=Dharumarajan2019WaterRetentionResult,
+    tolerances=TOLERANCES_CALC_PTF_DHARUMARAJAN2019_NKP,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_DHARUMARAJAN2019_NKP.params())
 def test_calc_ptf_dharumarajan2019_nkp_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_dharumarajan2019_nkp(**inputs)
 
-    assert_close(
-        result.field_capacity,
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.permanent_wilting_point,
-        expected['permanent_wilting_point'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_DHARUMARAJAN2019_NKP.assert_result(result, expected)
 
 
-def test_calc_ptf_dharumarajan2019_nkp_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_DHARUMARAJAN2019_NKP, Dharumarajan2019WaterRetentionResult
-    )
-    result = calc_ptf_dharumarajan2019_nkp(**inputs, out=None)
-    assert_close(
-        result.field_capacity[0],
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.permanent_wilting_point[0],
-        expected['permanent_wilting_point'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_dharumarajan2019_nkp_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_DHARUMARAJAN2019_NKP, Dharumarajan2019WaterRetentionResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_dharumarajan2019_nkp_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_DHARUMARAJAN2019_NKP.vector(use_out=use_out)
     result = calc_ptf_dharumarajan2019_nkp(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.field_capacity[0],
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.permanent_wilting_point[0],
-        expected['permanent_wilting_point'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_DHARUMARAJAN2019_NKP.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_DHARUMARAJAN2019_NKP_CLAY = [
-    ({'clay': 43.2}, {'field_capacity': 30.2832, 'permanent_wilting_point': 19.157}),
-]
-CASES_CALC_PTF_DHARUMARAJAN2019_NKP_CLAY_IDS = [
-    'northern_study_mean_clay_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_DHARUMARAJAN2019_NKP_CLAY,
-    ids=CASES_CALC_PTF_DHARUMARAJAN2019_NKP_CLAY_IDS,
+CASES_CALC_PTF_DHARUMARAJAN2019_NKP_CLAY = VerificationCases(
+    'dharumarajan2019.yaml',
+    'calc_ptf_dharumarajan2019_nkp_clay',
+    result_type=Dharumarajan2019WaterRetentionResult,
+    tolerances=TOLERANCES_CALC_PTF_DHARUMARAJAN2019_NKP,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_DHARUMARAJAN2019_NKP_CLAY.params())
 def test_calc_ptf_dharumarajan2019_nkp_clay_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_dharumarajan2019_nkp_clay(**inputs)
 
-    assert_close(
-        result.field_capacity,
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.permanent_wilting_point,
-        expected['permanent_wilting_point'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_DHARUMARAJAN2019_NKP_CLAY.assert_result(result, expected)
 
 
-def test_calc_ptf_dharumarajan2019_nkp_clay_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_DHARUMARAJAN2019_NKP_CLAY, Dharumarajan2019WaterRetentionResult
-    )
-    result = calc_ptf_dharumarajan2019_nkp_clay(**inputs, out=None)
-    assert_close(
-        result.field_capacity[0],
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.permanent_wilting_point[0],
-        expected['permanent_wilting_point'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_dharumarajan2019_nkp_clay_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_DHARUMARAJAN2019_NKP_CLAY, Dharumarajan2019WaterRetentionResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_dharumarajan2019_nkp_clay_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_DHARUMARAJAN2019_NKP_CLAY.vector(use_out=use_out)
     result = calc_ptf_dharumarajan2019_nkp_clay(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.field_capacity[0],
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.permanent_wilting_point[0],
-        expected['permanent_wilting_point'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_DHARUMARAJAN2019_NKP_CLAY.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_DHARUMARAJAN2019_SKP = [
-    (
-        {'cation_exchange_capacity': 14.7, 'clay': 31.5, 'sand': 53.5},
-        {'field_capacity': 21.8169, 'permanent_wilting_point': 11.3054},
-    ),
-]
-CASES_CALC_PTF_DHARUMARAJAN2019_SKP_IDS = [
-    'southern_study_mean_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_DHARUMARAJAN2019_SKP,
-    ids=CASES_CALC_PTF_DHARUMARAJAN2019_SKP_IDS,
+CASES_CALC_PTF_DHARUMARAJAN2019_SKP = VerificationCases(
+    'dharumarajan2019.yaml',
+    'calc_ptf_dharumarajan2019_skp',
+    result_type=Dharumarajan2019WaterRetentionResult,
+    tolerances=TOLERANCES_CALC_PTF_DHARUMARAJAN2019_NKP,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_DHARUMARAJAN2019_SKP.params())
 def test_calc_ptf_dharumarajan2019_skp_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_dharumarajan2019_skp(**inputs)
 
-    assert_close(
-        result.field_capacity,
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.permanent_wilting_point,
-        expected['permanent_wilting_point'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_DHARUMARAJAN2019_SKP.assert_result(result, expected)
 
 
-def test_calc_ptf_dharumarajan2019_skp_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_DHARUMARAJAN2019_SKP, Dharumarajan2019WaterRetentionResult
-    )
-    result = calc_ptf_dharumarajan2019_skp(**inputs, out=None)
-    assert_close(
-        result.field_capacity[0],
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.permanent_wilting_point[0],
-        expected['permanent_wilting_point'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_dharumarajan2019_skp_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_DHARUMARAJAN2019_SKP, Dharumarajan2019WaterRetentionResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_dharumarajan2019_skp_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_DHARUMARAJAN2019_SKP.vector(use_out=use_out)
     result = calc_ptf_dharumarajan2019_skp(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.field_capacity[0],
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.permanent_wilting_point[0],
-        expected['permanent_wilting_point'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_DHARUMARAJAN2019_SKP.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_DHARUMARAJAN2019_SKP_CLAY = [
-    ({'clay': 31.5}, {'field_capacity': 22.0255, 'permanent_wilting_point': 11.503}),
-]
-CASES_CALC_PTF_DHARUMARAJAN2019_SKP_CLAY_IDS = [
-    'southern_study_mean_clay_case',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_DHARUMARAJAN2019_SKP_CLAY,
-    ids=CASES_CALC_PTF_DHARUMARAJAN2019_SKP_CLAY_IDS,
+CASES_CALC_PTF_DHARUMARAJAN2019_SKP_CLAY = VerificationCases(
+    'dharumarajan2019.yaml',
+    'calc_ptf_dharumarajan2019_skp_clay',
+    result_type=Dharumarajan2019WaterRetentionResult,
+    tolerances=TOLERANCES_CALC_PTF_DHARUMARAJAN2019_NKP,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_DHARUMARAJAN2019_SKP_CLAY.params())
 def test_calc_ptf_dharumarajan2019_skp_clay_verification(
     inputs: dict[str, float], expected: dict[str, float]
 ):
     result = calc_ptf_dharumarajan2019_skp_clay(**inputs)
 
-    assert_close(
-        result.field_capacity,
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.permanent_wilting_point,
-        expected['permanent_wilting_point'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_DHARUMARAJAN2019_SKP_CLAY.assert_result(result, expected)
 
 
-def test_calc_ptf_dharumarajan2019_skp_clay_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_DHARUMARAJAN2019_SKP_CLAY, Dharumarajan2019WaterRetentionResult
-    )
-    result = calc_ptf_dharumarajan2019_skp_clay(**inputs, out=None)
-    assert_close(
-        result.field_capacity[0],
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.permanent_wilting_point[0],
-        expected['permanent_wilting_point'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_dharumarajan2019_skp_clay_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_DHARUMARAJAN2019_SKP_CLAY, Dharumarajan2019WaterRetentionResult
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_dharumarajan2019_skp_clay_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_DHARUMARAJAN2019_SKP_CLAY.vector(use_out=use_out)
     result = calc_ptf_dharumarajan2019_skp_clay(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.field_capacity[0],
-        expected['field_capacity'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.permanent_wilting_point[0],
-        expected['permanent_wilting_point'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_DHARUMARAJAN2019_SKP_CLAY.assert_vector_result(result, expected, out)
 
 
 CASES_CALC_PTF_DHARUMARAJAN2019_INFILTRATION = VerificationCases(

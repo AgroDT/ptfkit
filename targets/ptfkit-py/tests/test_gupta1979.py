@@ -3,373 +3,45 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.gupta1979 import Gupta1979WaterContents, calc_ptf_gupta1979
 
 
-CASES_CALC_PTF_GUPTA1979 = [
-    (
-        {'bulk_density': 1.42, 'clay': 11.1, 'organic_matter': 3.7928, 'sand': 58.6, 'silt': 30.3},
-        {
-            'theta_40_cm': 0.4033312024,
-            'theta_70_cm': 0.3540531584,
-            'theta_100_cm': 0.3258745448,
-            'theta_200_cm': 0.2793909176,
-            'theta_330_cm': 0.2525202024,
-            'theta_600_cm': 0.2263572248,
-            'theta_1000_cm': 0.2079666064,
-            'theta_2000_cm': 0.1872239376,
-            'theta_4000_cm': 0.16339464,
-            'theta_7000_cm': 0.157275044,
-            'theta_10000_cm': 0.1497972984,
-            'theta_15000_cm': 0.1415263584,
-        },
-    ),
-]
-CASES_CALC_PTF_GUPTA1979_IDS = [
-    'calcptf_predictors_point_regressions',
-]
+TOLERANCES_CALC_PTF_GUPTA1979 = {
+    'theta_40_cm': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_70_cm': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_100_cm': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_200_cm': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_330_cm': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_600_cm': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_1000_cm': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_2000_cm': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_4000_cm': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_7000_cm': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_10000_cm': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_15000_cm': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_GUPTA1979, ids=CASES_CALC_PTF_GUPTA1979_IDS
+CASES_CALC_PTF_GUPTA1979 = VerificationCases(
+    'gupta1979.yaml',
+    'calc_ptf_gupta1979',
+    result_type=Gupta1979WaterContents,
+    tolerances=TOLERANCES_CALC_PTF_GUPTA1979,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_GUPTA1979.params())
 def test_calc_ptf_gupta1979_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_gupta1979(**inputs)
 
-    assert_close(
-        result.theta_40_cm,
-        expected['theta_40_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_70_cm,
-        expected['theta_70_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_100_cm,
-        expected['theta_100_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_200_cm,
-        expected['theta_200_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_330_cm,
-        expected['theta_330_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_600_cm,
-        expected['theta_600_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_1000_cm,
-        expected['theta_1000_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_2000_cm,
-        expected['theta_2000_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_4000_cm,
-        expected['theta_4000_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_7000_cm,
-        expected['theta_7000_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_10000_cm,
-        expected['theta_10000_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_15000_cm,
-        expected['theta_15000_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_PTF_GUPTA1979.assert_result(result, expected)
 
 
-def test_calc_ptf_gupta1979_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_GUPTA1979, Gupta1979WaterContents)
-    result = calc_ptf_gupta1979(**inputs, out=None)
-    assert_close(
-        result.theta_40_cm[0],
-        expected['theta_40_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_70_cm[0],
-        expected['theta_70_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_100_cm[0],
-        expected['theta_100_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_200_cm[0],
-        expected['theta_200_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_330_cm[0],
-        expected['theta_330_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_600_cm[0],
-        expected['theta_600_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_1000_cm[0],
-        expected['theta_1000_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_2000_cm[0],
-        expected['theta_2000_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_4000_cm[0],
-        expected['theta_4000_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_7000_cm[0],
-        expected['theta_7000_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_10000_cm[0],
-        expected['theta_10000_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_15000_cm[0],
-        expected['theta_15000_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_ptf_gupta1979_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_GUPTA1979, Gupta1979WaterContents)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_gupta1979_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_GUPTA1979.vector(use_out=use_out)
     result = calc_ptf_gupta1979(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.theta_40_cm[0],
-        expected['theta_40_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_70_cm[0],
-        expected['theta_70_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_100_cm[0],
-        expected['theta_100_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_200_cm[0],
-        expected['theta_200_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_330_cm[0],
-        expected['theta_330_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_600_cm[0],
-        expected['theta_600_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_1000_cm[0],
-        expected['theta_1000_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_2000_cm[0],
-        expected['theta_2000_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_4000_cm[0],
-        expected['theta_4000_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_7000_cm[0],
-        expected['theta_7000_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_10000_cm[0],
-        expected['theta_10000_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_15000_cm[0],
-        expected['theta_15000_cm'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_GUPTA1979.assert_vector_result(result, expected, out)

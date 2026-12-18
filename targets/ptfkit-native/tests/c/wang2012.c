@@ -2,17 +2,28 @@
 
 #include <ptfkit/wang2012.h>
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 
-int main() {
-    {
-        const wang2012_ptf_result result = calc_ptf_wang2012(85.0, 10.0, 5.0, 1.22, 0.033, 1193.0);
-        assert_close(result.theta_s, 0.61540575, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "derivation_minimum_soc_case");
-        assert_close(result.theta_fc, 0.38491949, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "derivation_minimum_soc_case");
-        assert_close(result.k_sat, 0.00003872974, 0.0000000001, 0.01,
-                     "saturated_hydraulic_conductivity", "meter_per_second", "registry",
-                     "derivation_minimum_soc_case");
-    }
-    return 0;
+static int test_calc_ptf_wang2012(ptfkit_test_case sample) {
+    const wang2012_ptf_result result = calc_ptf_wang2012(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "silt"),
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "bulk_density"),
+        ptfkit_test_case_input(sample, "soil_organic_carbon"),
+        ptfkit_test_case_input(sample, "altitude"));
+
+    int passed = 1;
+    passed &=
+        check_expected(sample, "theta_s", result.theta_s, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "theta_fc", result.theta_fc,
+                             VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "k_sat", result.k_sat,
+                             SATURATED_HYDRAULIC_CONDUCTIVITY_METER_PER_SECOND);
+    return passed;
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("wang2012.yaml", calc_ptf_wang2012, NULL);
+    return ptfkit_test_cases_finish();
 }

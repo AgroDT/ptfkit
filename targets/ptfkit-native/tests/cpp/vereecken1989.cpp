@@ -3,36 +3,56 @@
 import ptfkit.vereecken1989;
 
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 #include <type_traits>
 
-int main() {
-    {
-        const auto result =
-            ptfkit::vereecken1989::calc_ptf_vereecken1989(52.14, 10.93, 1.03, 1.466);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::vereecken1989::Vereecken1989PTFResult>);
-        assert_close(result.theta_r, 0.08406999999999999, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "dataset_mean_properties");
-        assert_close(result.theta_s, 0.4060520000000001, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "dataset_mean_properties");
-        assert_close(result.alpha, 0.003581613076579849, 0.00001, 0.0, "van_genuchten_alpha",
-                     "inverse_centimeter", "registry", "dataset_mean_properties");
-        assert_close(result.n, 0.8602234826041976, 0.001, 0.0, "van_genuchten_n", "dimensionless",
-                     "registry", "dataset_mean_properties");
-    }
-    {
-        const auto result = ptfkit::vereecken1989::calc_ptf_vereecken1989_detailed(
-            0.25, 0.88, 13.53, 21.15, 16.3, 24.83, 7.0, 5.15, 10.93, 0.07, 4.07, 1.03, 1.466);
-        static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
-                                     ptfkit::vereecken1989::Vereecken1989DetailedPTFResult>);
-        assert_close(result.theta_r, 0.08277820000000001, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "dataset_mean_properties");
-        assert_close(result.theta_s, 0.4060520000000001, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "dataset_mean_properties");
-        assert_close(result.alpha, 0.02522115884641546, 0.00001, 0.0, "van_genuchten_alpha",
-                     "inverse_centimeter", "registry", "dataset_mean_properties");
-        assert_close(result.n, 0.517175605329397, 0.001, 0.0, "van_genuchten_n", "dimensionless",
-                     "registry", "dataset_mean_properties");
-    }
-    return 0;
+static int test_calc_ptf_vereecken1989(ptfkit_test_case sample) {
+    const auto result = ptfkit::vereecken1989::calc_ptf_vereecken1989(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "clay"),
+        ptfkit_test_case_input(sample, "carbon"), ptfkit_test_case_input(sample, "bulk_density"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::vereecken1989::Vereecken1989PTFResult>);
+
+    int passed = 1;
+    passed &=
+        check_expected(sample, "theta_r", result.theta_r, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &=
+        check_expected(sample, "theta_s", result.theta_s, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "alpha", result.alpha, VAN_GENUCHTEN_ALPHA_INVERSE_CENTIMETER);
+    passed &= check_expected(sample, "n", result.n, VAN_GENUCHTEN_N_DIMENSIONLESS);
+    return passed;
+}
+
+static int test_calc_ptf_vereecken1989_detailed(ptfkit_test_case sample) {
+    const auto result = ptfkit::vereecken1989::calc_ptf_vereecken1989_detailed(
+        ptfkit_test_case_input(sample, "particle_2000_1000"),
+        ptfkit_test_case_input(sample, "particle_1000_500"),
+        ptfkit_test_case_input(sample, "particle_500_200"),
+        ptfkit_test_case_input(sample, "particle_200_100"),
+        ptfkit_test_case_input(sample, "particle_100_50"),
+        ptfkit_test_case_input(sample, "particle_50_20"),
+        ptfkit_test_case_input(sample, "particle_20_10"),
+        ptfkit_test_case_input(sample, "particle_10_2"), ptfkit_test_case_input(sample, "clay"),
+        ptfkit_test_case_input(sample, "geometric_mean_particle_size"),
+        ptfkit_test_case_input(sample, "geometric_standard_deviation"),
+        ptfkit_test_case_input(sample, "carbon"), ptfkit_test_case_input(sample, "bulk_density"));
+    static_assert(std::is_same_v<std::remove_cv_t<decltype(result)>,
+                                 ptfkit::vereecken1989::Vereecken1989DetailedPTFResult>);
+
+    int passed = 1;
+    passed &=
+        check_expected(sample, "theta_r", result.theta_r, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &=
+        check_expected(sample, "theta_s", result.theta_s, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "alpha", result.alpha, VAN_GENUCHTEN_ALPHA_INVERSE_CENTIMETER);
+    passed &= check_expected(sample, "n", result.n, VAN_GENUCHTEN_N_DIMENSIONLESS);
+    return passed;
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("vereecken1989.yaml", calc_ptf_vereecken1989, NULL);
+    PTFKIT_TEST_CASES("vereecken1989.yaml", calc_ptf_vereecken1989_detailed, NULL);
+    return ptfkit_test_cases_finish();
 }

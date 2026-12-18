@@ -4,7 +4,7 @@ from __future__ import annotations
 import pytest
 
 import _tolerances as tol
-from _helpers import VerificationCases, assert_close, prepare_vector_case
+from _helpers import VerificationCases
 from ptfkit.rawls1982 import (
     Rawls1982PTFResult,
     calc_full_wrc_rawls1982,
@@ -61,375 +61,40 @@ def test_calc_theta_33_rawls1982_vector(*, use_out: bool):
     CASES_CALC_THETA_33_RAWLS1982.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_FULL_WRC_RAWLS1982 = [
-    (
-        {
-            'bulk_density': 1.22,
-            'organic_matter': 0.66,
-            'sand': 85.0,
-            'theta_1500': 0.033,
-            'theta_33': 0.091,
-        },
-        {
-            'theta_4': 0.247242,
-            'theta_7': 0.968738,
-            'theta_10': 0.145588,
-            'theta_20': 0.10483,
-            'theta_33': 0.091,
-            'theta_60': 0.075428,
-            'theta_100': 0.063192,
-            'theta_200': 0.052946,
-            'theta_400': 0.045826,
-            'theta_700': 0.041824,
-            'theta_1000': 0.038932,
-            'theta_1500': 0.033,
-        },
-    ),
-]
-CASES_CALC_FULL_WRC_RAWLS1982_IDS = [
-    'loamy_sand',
-]
+TOLERANCES_CALC_FULL_WRC_RAWLS1982 = {
+    'theta_4': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_7': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_10': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_20': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_33': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_60': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_100': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_200': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_400': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_700': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_1000': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'theta_1500': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_FULL_WRC_RAWLS1982, ids=CASES_CALC_FULL_WRC_RAWLS1982_IDS
+CASES_CALC_FULL_WRC_RAWLS1982 = VerificationCases(
+    'rawls1982.yaml',
+    'calc_ptf_rawls1982_full_wrc',
+    result_type=Rawls1982PTFResult,
+    tolerances=TOLERANCES_CALC_FULL_WRC_RAWLS1982,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_FULL_WRC_RAWLS1982.params())
 def test_calc_full_wrc_rawls1982_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_full_wrc_rawls1982(**inputs)
 
-    assert_close(
-        result.theta_4,
-        expected['theta_4'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_7,
-        expected['theta_7'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_10,
-        expected['theta_10'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_20,
-        expected['theta_20'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_33,
-        expected['theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_60,
-        expected['theta_60'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_100,
-        expected['theta_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_200,
-        expected['theta_200'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_400,
-        expected['theta_400'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_700,
-        expected['theta_700'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_1000,
-        expected['theta_1000'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_1500,
-        expected['theta_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+    CASES_CALC_FULL_WRC_RAWLS1982.assert_result(result, expected)
 
 
-def test_calc_full_wrc_rawls1982_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_FULL_WRC_RAWLS1982, Rawls1982PTFResult)
-    result = calc_full_wrc_rawls1982(**inputs, out=None)
-    assert_close(
-        result.theta_4[0],
-        expected['theta_4'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_7[0],
-        expected['theta_7'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_10[0],
-        expected['theta_10'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_20[0],
-        expected['theta_20'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_33[0],
-        expected['theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_60[0],
-        expected['theta_60'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_100[0],
-        expected['theta_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_200[0],
-        expected['theta_200'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_400[0],
-        expected['theta_400'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_700[0],
-        expected['theta_700'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_1000[0],
-        expected['theta_1000'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_1500[0],
-        expected['theta_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-
-
-def test_calc_full_wrc_rawls1982_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_FULL_WRC_RAWLS1982, Rawls1982PTFResult)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_full_wrc_rawls1982_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_FULL_WRC_RAWLS1982.vector(use_out=use_out)
     result = calc_full_wrc_rawls1982(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.theta_4[0],
-        expected['theta_4'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_7[0],
-        expected['theta_7'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_10[0],
-        expected['theta_10'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_20[0],
-        expected['theta_20'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_33[0],
-        expected['theta_33'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_60[0],
-        expected['theta_60'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_100[0],
-        expected['theta_100'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_200[0],
-        expected['theta_200'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_400[0],
-        expected['theta_400'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_700[0],
-        expected['theta_700'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_1000[0],
-        expected['theta_1000'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.theta_1500[0],
-        expected['theta_1500'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
+
+    CASES_CALC_FULL_WRC_RAWLS1982.assert_vector_result(result, expected, out)

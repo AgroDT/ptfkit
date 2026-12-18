@@ -135,22 +135,6 @@ functions:
       reported_unit: m/s
       domain: null
       description: Saturated hydraulic conductivity converted from mm/h.
-  verification_cases:
-  - id: black_soil_compatibility_case
-    kind: calculated
-    inputs:
-      clay: 54.9
-      ph: 7.6
-      cation_exchange_capacity: 61.6
-      esp: 7.3
-      emp: 21.4
-      excm: 3.32
-    expected:
-      w_33: 41.1729
-      w_100: 36.8273
-      w_1500: 21.6976
-      k_sat: 5.373367e-06
-    rationale: Calculated directly from equations 7-10 for BSR soils.
   edge_cases: []
   documentation:
     notes:

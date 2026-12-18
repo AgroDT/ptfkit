@@ -2,6 +2,43 @@
 
 use crate::{Case, tolerances as tol};
 
+pub(super) fn calc_ptf_bruand1994_clay_water_retention(case: &Case) -> Result<(), String> {
+    let result =
+        ptfkit::bruand1994::calc_ptf_bruand1994_clay_water_retention(case.input("clay_content")?);
+
+    case.check_expected(
+        "water_content_30_kpa",
+        result.water_content_30_kpa,
+        tol::GRAVIMETRIC_WATER_CONTENT_CUBIC_CENTIMETER_PER_GRAM,
+    )?;
+    case.check_expected(
+        "water_content_1500_kpa",
+        result.water_content_1500_kpa,
+        tol::GRAVIMETRIC_WATER_CONTENT_CUBIC_CENTIMETER_PER_GRAM,
+    )?;
+
+    Ok(())
+}
+
+pub(super) fn calc_ptf_bruand1994_bulk_volume_water_retention(case: &Case) -> Result<(), String> {
+    let result = ptfkit::bruand1994::calc_ptf_bruand1994_bulk_volume_water_retention(
+        case.input("bulk_volume")?,
+    );
+
+    case.check_expected(
+        "water_content_30_kpa",
+        result.water_content_30_kpa,
+        tol::GRAVIMETRIC_WATER_CONTENT_CUBIC_CENTIMETER_PER_GRAM,
+    )?;
+    case.check_expected(
+        "water_content_1500_kpa",
+        result.water_content_1500_kpa,
+        tol::GRAVIMETRIC_WATER_CONTENT_CUBIC_CENTIMETER_PER_GRAM,
+    )?;
+
+    Ok(())
+}
+
 pub(super) fn calc_ptf_bruand1994_clay_available_water(case: &Case) -> Result<(), String> {
     let result =
         ptfkit::bruand1994::calc_ptf_bruand1994_clay_available_water(case.input("clay_content")?);

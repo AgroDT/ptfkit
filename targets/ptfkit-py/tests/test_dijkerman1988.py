@@ -4,7 +4,7 @@ from __future__ import annotations
 import pytest
 
 import _tolerances as tol
-from _helpers import VerificationCases, assert_close, prepare_vector_case
+from _helpers import VerificationCases
 from ptfkit.dijkerman1988 import (
     Dijkerman1988WaterContent,
     calc_ptf_dijkerman1988,
@@ -12,123 +12,33 @@ from ptfkit.dijkerman1988 import (
 )
 
 
-CASES_CALC_PTF_DIJKERMAN1988 = [
-    (
-        {'clay': 5.0, 'sand': 92.5},
-        {'water_content_15_bar': 2.7, 'water_content_one_third_bar': 4.6},
-    ),
-    (
-        {'clay': 12.5, 'sand': 77.5},
-        {'water_content_15_bar': 5.6, 'water_content_one_third_bar': 9.8},
-    ),
-    (
-        {'clay': 10.0, 'sand': 60.0},
-        {'water_content_15_bar': 4.6, 'water_content_one_third_bar': 16.0},
-    ),
-    (
-        {'clay': 27.5, 'sand': 62.5},
-        {'water_content_15_bar': 11.5, 'water_content_one_third_bar': 15.1},
-    ),
-    (
-        {'clay': 42.5, 'sand': 10.0},
-        {'water_content_15_bar': 17.3, 'water_content_one_third_bar': 33.5},
-    ),
-    (
-        {'clay': 32.5, 'sand': 32.5},
-        {'water_content_15_bar': 13.4, 'water_content_one_third_bar': 25.6},
-    ),
-    (
-        {'clay': 17.5, 'sand': 38.5},
-        {'water_content_15_bar': 7.6, 'water_content_one_third_bar': 23.5},
-    ),
-]
-CASES_CALC_PTF_DIJKERMAN1988_IDS = [
-    'veeneklaas_table_2_2_a',
-    'veeneklaas_table_2_2_b',
-    'veeneklaas_table_2_2_c',
-    'veeneklaas_table_2_2_d',
-    'veeneklaas_table_2_2_e',
-    'veeneklaas_table_2_2_f',
-    'veeneklaas_table_2_2_g',
-]
+TOLERANCES_CALC_PTF_DIJKERMAN1988 = {
+    'water_content_15_bar': tol.GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT,
+    'water_content_one_third_bar': tol.GRAVIMETRIC_WATER_CONTENT_MASS_PERCENT,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_DIJKERMAN1988, ids=CASES_CALC_PTF_DIJKERMAN1988_IDS
+CASES_CALC_PTF_DIJKERMAN1988 = VerificationCases(
+    'dijkerman1988.yaml',
+    'calc_ptf_dijkerman1988',
+    result_type=Dijkerman1988WaterContent,
+    tolerances=TOLERANCES_CALC_PTF_DIJKERMAN1988,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_DIJKERMAN1988.params())
 def test_calc_ptf_dijkerman1988_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_dijkerman1988(**inputs)
 
-    assert_close(
-        result.water_content_15_bar,
-        expected['water_content_15_bar'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_one_third_bar,
-        expected['water_content_one_third_bar'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+    CASES_CALC_PTF_DIJKERMAN1988.assert_result(result, expected)
 
 
-def test_calc_ptf_dijkerman1988_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_DIJKERMAN1988, Dijkerman1988WaterContent
-    )
-    result = calc_ptf_dijkerman1988(**inputs, out=None)
-    assert_close(
-        result.water_content_15_bar[0],
-        expected['water_content_15_bar'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_one_third_bar[0],
-        expected['water_content_one_third_bar'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-
-
-def test_calc_ptf_dijkerman1988_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_DIJKERMAN1988, Dijkerman1988WaterContent
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_dijkerman1988_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_DIJKERMAN1988.vector(use_out=use_out)
     result = calc_ptf_dijkerman1988(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.water_content_15_bar[0],
-        expected['water_content_15_bar'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
-    assert_close(
-        result.water_content_one_third_bar[0],
-        expected['water_content_one_third_bar'],
-        absolute=0.1,
-        relative=0.0,
-        quantity='gravimetric_water_content',
-        unit='mass_percent',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_DIJKERMAN1988.assert_vector_result(result, expected, out)
 
 
 CASES_CALC_PTF_DIJKERMAN1988_AVAILABLE_WATER = VerificationCases(
