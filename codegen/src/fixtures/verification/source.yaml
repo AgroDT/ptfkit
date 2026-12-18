@@ -1,0 +1,6 @@
+calc_ptf_example_scalar:
+  cases:
+    - {id: sum, kind: calculated, inputs: {x: 1.0, y: 2.0}, expected: {value: 3.0}, rationale: Test addition.}
+calc_ptf_example_record:
+  cases:
+    - {id: record, kind: calculated, inputs: {x: 1.0}, expected: {first: 1.0, second: 2.0}, rationale: Test record.}

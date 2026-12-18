@@ -180,10 +180,6 @@ mod tests {
             .as_object_mut()
             .unwrap()
             .remove("implementation");
-        categorical_function
-            .as_object_mut()
-            .unwrap()
-            .remove("verification_cases");
         categorical_function["inputs"] =
             json!([{"name": "soil_class", "$ref": "#/$defs/Category"}]);
         document["functions"]
@@ -233,6 +229,11 @@ mod tests {
     #[test]
     fn validates_every_definition_kind_even_when_unused_by_functions() {
         let root = fixture_root("definition-naming");
+        crate::test_support::write_cases(
+            &root,
+            "example",
+            include_str!("../fixtures/verification/source.yaml"),
+        );
         let path = root.join("specs/functions/example.yaml");
         let valid = document();
         write(&path, &valid);
@@ -259,6 +260,11 @@ mod tests {
     #[test]
     fn validates_names_by_role_in_definitions_and_inline_declarations() {
         let root = fixture_root("declaration-naming");
+        crate::test_support::write_cases(
+            &root,
+            "example",
+            include_str!("../fixtures/verification/source.yaml"),
+        );
         let path = root.join("specs/functions/example.yaml");
         let valid = document();
         write(&path, &valid);
@@ -351,6 +357,11 @@ mod tests {
     #[test]
     fn rejects_malformed_snake_case_keys_without_restricting_acronyms_in_type_names() {
         let root = fixture_root("name-boundaries");
+        crate::test_support::write_cases(
+            &root,
+            "example",
+            include_str!("../fixtures/verification/source.yaml"),
+        );
         let path = root.join("specs/functions/example.yaml");
         let mut valid = document();
         valid["$defs"]["Result"]["name"] = json!("PTF2026Result");

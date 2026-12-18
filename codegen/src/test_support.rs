@@ -16,16 +16,15 @@ pub(crate) fn fixture_root(label: &str) -> PathBuf {
     fs::create_dir_all(root.join("specs/functions")).unwrap();
     fs::create_dir_all(root.join("specs/payloads")).unwrap();
     fs::create_dir_all(root.join("specs/schema")).unwrap();
-    fs::copy(
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("../specs/schema/ptf-spec.schema.json"),
-        root.join("specs/schema/ptf-spec.schema.json"),
-    )
-    .unwrap();
-    fs::copy(
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("../specs/schema/definitions.schema.json"),
-        root.join("specs/schema/definitions.schema.json"),
-    )
-    .unwrap();
+    fs::create_dir_all(root.join("specs/verification")).unwrap();
+    for schema in ["ptf-spec", "definitions", "verification"] {
+        let path = format!("specs/schema/{schema}.schema.json");
+        fs::copy(
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join(&path),
+            root.join(path),
+        )
+        .unwrap();
+    }
     fs::write(
         root.join("specs/quantities.yaml"),
         include_str!("fixtures/quantities.yaml"),
@@ -39,9 +38,18 @@ pub(crate) fn fixture_root(label: &str) -> PathBuf {
     root
 }
 
+pub(crate) fn write_cases(root: &Path, slug: &str, cases: &str) {
+    fs::write(root.join(format!("specs/verification/{slug}.yaml")), cases).unwrap();
+}
+
 pub(crate) fn entries() -> Vec<crate::model::Entry> {
     let root = fixture_root("renderers");
     for slug in ["example10", "example2"] {
+        write_cases(
+            &root,
+            slug,
+            &include_str!("fixtures/verification/source.yaml").replace("example", slug),
+        );
         fs::write(
             root.join(format!("specs/functions/{slug}.yaml")),
             include_str!("fixtures/source.yaml").replace("example", slug),
@@ -63,11 +71,10 @@ pub(crate) fn copy_shared_definition_fixture(root: &Path) {
     )
     .unwrap();
     for source in ["first_source", "second_source"] {
-        fs::copy(
-            fixture.join(format!("functions/{source}.yaml")),
-            root.join(format!("specs/functions/{source}.yaml")),
-        )
-        .unwrap();
+        for directory in ["functions", "verification"] {
+            let path = format!("{directory}/{source}.yaml");
+            fs::copy(fixture.join(&path), root.join("specs").join(path)).unwrap();
+        }
     }
 }
 

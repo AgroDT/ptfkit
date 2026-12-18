@@ -47,5 +47,3 @@ functions:
   outputs: {type: scalar, name: value, quantity: volumetric_water_content, unit: volume_fraction, reported_unit: '1', symbol: null, domain: null, description: Input fraction.}
   implementation:
     variables: [{name: value, expr: x}]
-  verification_cases:
-  - {id: identity, kind: calculated, inputs: {x: 0.5}, expected: {value: 0.5}, rationale: The identity function returns its input.}

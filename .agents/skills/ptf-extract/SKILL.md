@@ -18,6 +18,7 @@ input error.
 ## Procedure
 
 1. Read the supplied local paper, `specs/schema/ptf-spec.schema.json`,
+   `specs/schema/verification.schema.json`,
    `specs/quantities.yaml`, `specs/units.yaml`, and
    `references/extraction-quality-gate.md`.
    If the source defines a finite categorical input or a table selected by that
@@ -43,16 +44,11 @@ input error.
    verification case. If none exists, select physically meaningful
    inputs and calculate the expected outputs with simple reference code as
    described in `references/extraction-quality-gate.md`. Give each case an ID
-   that is unique within its function and valid as a Rust test function name.
-   Choose inline cases or the matching verification file per function using the
-   verification guidance in `references/extraction-quality-gate.md`.
-   Use descriptive lowercase `snake_case` identifiers and avoid Rust keywords.
-   Specification validation checks uniqueness but does not validate Rust
-   identifier syntax. Invalid names can cause Rust code generation or subsequent
-   compilation to fail even after specification validation succeeds.
+   that is unique within its function. Use descriptive lowercase `snake_case`
+   IDs. Store the cases in `specs/verification/<apa_article_key>.yaml`.
 5. If the publication explicitly states an applicable output accuracy or
-   resolution, optionally propose an override keyed by output name in external
-   `tolerances` or inline `verification_tolerances`. Cite its `source_location`. Do not
+   resolution, optionally propose an override keyed by output name in the
+   verification group’s `tolerances`. Cite its `source_location`. Do not
    search indefinitely for one, put an override in a verification case, or use
    model-performance statistics such as RMSE as implementation tolerances.
 6. Record missing or ambiguous computational-contract information as explicit

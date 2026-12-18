@@ -1,9 +1,8 @@
 # Extraction quality gate
 
-Read the active schema before extracting. A source is one standalone
-`specs/functions/<apa_article_key>.yaml` file. Its filename stem is the sole
-APA-style slug and identifies the generated public module, for example
-`cosby1984`.
+Read the source and verification schemas before extracting. Use the same
+APA-style slug for the files in `specs/functions/` and `specs/verification/`.
+The slug identifies the generated public module, for example `cosby1984`.
 
 ## Required facts
 
@@ -44,20 +43,14 @@ APA-style slug and identifies the generated public module, for example
 
 Every computationally complete function needs at least one verification case.
 
-Keep short examples inline when they help explain the function. For formulas
-and bundled models, consider an external file when long tables or repeated
-records obscure the computational contract. Keep QRF cases inline.
-
-To externalize cases, omit `verification_cases` from the function. An explicit
-list, even an empty one, takes precedence. In
-`specs/verification/<apa_article_key>.yaml`, key each group by the exact
-specification function `name`. Put the list in `cases` and move any
-`verification_tolerances` to the adjacent `tolerances` mapping. Keep anchors
+In `specs/verification/<apa_article_key>.yaml`, key each group by the exact
+specification function `name`. Put the nonempty list in `cases` and any
+output overrides in the adjacent `tolerances` mapping. Keep anchors
 and aliases in the same document. See `docs/src/contributing/verification.md`
 and the paired `specs/functions/clapp1978.yaml` and
 `specs/verification/clapp1978.yaml`.
 
-Apply the same provenance rules to both formats:
+Apply these provenance rules to all cases:
 
 - `published` when a complete input-output pair appears in the paper,
   supplementary material, official author software, or another authoritative

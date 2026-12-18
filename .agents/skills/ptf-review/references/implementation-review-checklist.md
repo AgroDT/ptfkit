@@ -29,16 +29,15 @@
   lookup conversion, record shape, and numeric computation from the semantic IR.
 - [ ] Generated native NumPy ufuncs use the same IR and private ordinal encoding
   only as a target implementation detail.
-- [ ] Generated target tests cover every inline and external verification case.
+- [ ] Generated target tests cover every verification case.
       Check inputs, all expected fields, provenance, and per-function ID
       uniqueness against the same rules in `docs/src/contributing/verification.md`.
 - [ ] The matching `specs/verification/<apa_article_key>.yaml` is tracked or
       included in the change when used. Check each group by specification
-      function `name`, including `cases` and optional `tolerances`. Inline
-      lists take precedence even when empty. QRF cases remain inline.
+      function `name`, including `cases` and optional `tolerances`.
 - [ ] Every `ready-for-implementation` or `implemented` function has at least
       one case. A missing file or group supplies no cases.
-- [ ] For external lists, compare YAML case IDs with Rust `verification` test
+- [ ] Compare YAML case IDs with Rust `verification` test
       names, C and C++ runner output, and pytest parameter IDs. Check the
       function and file binding in each target. CTest counts executables, so
       its summary alone cannot establish case coverage.

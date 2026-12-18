@@ -4,7 +4,7 @@ from enum import Enum
 from functools import lru_cache
 from os import environ
 from pathlib import Path
-from typing import TYPE_CHECKING, NamedTuple, TypeVar, overload
+from typing import TYPE_CHECKING, NamedTuple, TypeVar
 
 import numpy as np
 import pytest
@@ -14,7 +14,7 @@ from ptfkit.enums import EnumArray
 
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Mapping, Sequence
+    from collections.abc import Callable, Mapping
     from typing import Any
 
     from ptfkit._qrf import ForestCollection, ForestModel
@@ -23,9 +23,6 @@ if TYPE_CHECKING:
     T = TypeVar('T', bound=ForestCollection | ForestModel)
     Expected = dict[str, float]
     VerificationCase = tuple[Mapping[str, Any], Expected] | tuple[Mapping[str, Any], Expected, Enum]
-    VectorCasePart = tuple[dict[str, Any], Expected]
-    VectorCaseScalar = tuple[*VectorCasePart, np.ndarray]
-    VectorCaseTuple = tuple[*VectorCasePart, R]
 
 
 def for_qrf_model(name: str) -> pytest.MarkDecorator:
@@ -138,24 +135,6 @@ class VerificationCases:
                 for name in self._result_type._fields:
                     assert getattr(result, name) is getattr(out, name), f'{name} did not reuse out'
         self.assert_result(result, expected, vector=True)
-
-
-@overload
-def prepare_vector_case(cases: Sequence[VerificationCase]) -> VectorCaseScalar: ...
-
-
-@overload
-def prepare_vector_case(
-    cases: Sequence[VerificationCase], result_type: type[R]
-) -> VectorCaseTuple: ...
-
-
-def prepare_vector_case(
-    cases: Sequence[VerificationCase],
-    result_cls: type[R] | None = None,
-) -> VectorCaseScalar | VectorCaseTuple:
-    inputs, expected = cases[0][:2]
-    return _vector_inputs(inputs), expected, _allocate_out(result_cls)
 
 
 def _vector_inputs(inputs: Mapping[str, Any]) -> dict[str, Any]:

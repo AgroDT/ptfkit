@@ -227,7 +227,7 @@ impl Report {
                 for field in function.outputs.fields() {
                     increment(&mut output_fields, &field.name);
                     used_quantity_units.insert((field.quantity.clone(), field.unit.clone()));
-                    if function.verification_tolerances.contains_key(&field.name) {
+                    if function.verification.tolerances.contains_key(&field.name) {
                         source_overrides += 1;
                     } else {
                         registry_defaults += 1;
@@ -235,7 +235,7 @@ impl Report {
                 }
 
                 add_verification(&mut all_verification, function);
-                for case in &function.verification_cases {
+                for case in &function.verification.cases {
                     *verification_by_kind
                         .get_mut(case.kind.label())
                         .expect("all verification kinds are initialized") += 1;
@@ -541,10 +541,10 @@ fn publication_year(slug: &str) -> Option<u16> {
 
 fn add_verification(coverage: &mut VerificationCoverage, function: &crate::model::Function) {
     coverage.functions += 1;
-    coverage.verification_cases += function.verification_cases.len();
+    coverage.verification_cases += function.verification.cases.len();
     coverage.edge_cases += function.edge_cases.len();
     coverage.functions_with_verification_cases +=
-        usize::from(!function.verification_cases.is_empty());
+        usize::from(!function.verification.cases.is_empty());
     coverage.functions_with_edge_cases += usize::from(!function.edge_cases.is_empty());
 }
 
@@ -675,6 +675,7 @@ mod tests {
         let implementations = vec![None; spec.functions.len()];
         Entry {
             path: PathBuf::from(format!("specs/functions/{slug}.yaml")),
+            verification_path: PathBuf::from(format!("specs/verification/{slug}.yaml")),
             slug: slug.to_owned(),
             spec,
             implementations,
@@ -683,7 +684,7 @@ mod tests {
     }
 
     fn fixture() -> Entry {
-        entry(
+        let mut entry = entry(
             "tester2020",
             r##"
 source:
@@ -721,10 +722,6 @@ functions:
       - {$ref: '#/$defs/x'}
       - {$ref: '#/$defs/x'}
     outputs: {$ref: '#/$defs/Result'}
-    verification_cases:
-      - {id: one, kind: published, inputs: {x: 1.0}, expected: {alpha: 1.0, zeta: 2.0}, source_location: 'Table 1, row 1'}
-      - {id: two, kind: calculated, inputs: {x: 2.0}, expected: {alpha: 2.0, zeta: 3.0}, rationale: Interior input.}
-      - {id: three, kind: calculated, inputs: {x: 3.0}, expected: {alpha: 3.0, zeta: 4.0}, rationale: Another interior input.}
     edge_cases:
       - {id: edge, inputs: {x: 0.0}, expected_behavior: Finite., notes: Metadata only.}
   - name: calc_ptf_test_blocked
@@ -736,7 +733,6 @@ functions:
     inputs:
       - {$ref: '#/$defs/Category', name: category}
     outputs: {type: scalar, name: beta, symbol: b, unit: '1', domain: null, description: Beta.}
-    verification_cases: []
     edge_cases: []
     documentation:
       notes: [Known source limitation.]
@@ -758,7 +754,14 @@ functions:
     inputs: [{$ref: '#/$defs/x'}]
     outputs: {type: scalar, name: delta, symbol: d, unit: '1', domain: null, description: Delta.}
 "##,
-        )
+        );
+        entry.spec.functions[0].verification=serde_yaml::from_str(r#"
+    cases:
+      - {id: one, kind: published, inputs: {x: 1.0}, expected: {alpha: 1.0, zeta: 2.0}, source_location: 'Table 1, row 1'}
+      - {id: two, kind: calculated, inputs: {x: 2.0}, expected: {alpha: 2.0, zeta: 3.0}, rationale: Interior input.}
+      - {id: three, kind: calculated, inputs: {x: 3.0}, expected: {alpha: 3.0, zeta: 4.0}, rationale: Another interior input.}
+"#).unwrap();
+        entry
     }
 
     #[test]

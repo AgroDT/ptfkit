@@ -1,0 +1,3 @@
+calc_ptf_record_lookup_expression:
+  cases:
+    - {id: sand, kind: calculated, inputs: {texture: sand, x: 1.0}, expected: {value: 2.0}, rationale: Test fixture.}

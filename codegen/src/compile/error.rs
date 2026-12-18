@@ -1,4 +1,4 @@
-use crate::model::{CompiledTolerance, CompiledVerificationCase, Function, OutputField};
+use crate::model::{CompiledTolerance, Function, OutputField, VerificationCase};
 
 #[derive(Debug, thiserror::Error)]
 pub(crate) enum CompileError {
@@ -65,7 +65,7 @@ pub(crate) enum CompileError {
 impl CompileError {
     pub(crate) fn non_discriminating_tolerance(
         function: &Function,
-        case: &CompiledVerificationCase,
+        case: &VerificationCase,
         field: &OutputField,
         tolerance: &CompiledTolerance,
         resolved: f64,

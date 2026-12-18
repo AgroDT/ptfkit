@@ -186,7 +186,7 @@ fn validate_tolerance_overrides(
     function: &Function,
     errors: &mut Vec<ValidationError>,
 ) {
-    for (name, tolerance) in &function.verification_tolerances {
+    for (name, tolerance) in &function.verification.tolerances {
         let Some(field) = function
             .outputs
             .fields()
@@ -194,14 +194,14 @@ fn validate_tolerance_overrides(
             .find(|field| field.name == *name)
         else {
             errors.push(ValidationKind::unknown_override_output(name).in_function(
-                &entry.path,
+                &entry.verification_path,
                 &function.name,
-                "verification_tolerances",
+                "tolerances",
             ));
             continue;
         };
         validate_tolerance(
-            &entry.path.display().to_string(),
+            &entry.verification_path.display().to_string(),
             &field.quantity,
             &field.unit,
             tolerance.absolute,
@@ -210,9 +210,9 @@ fn validate_tolerance_overrides(
         );
         if tolerance.source_location.trim().is_empty() {
             errors.push(ValidationKind::missing_override_source(name).in_function(
-                &entry.path,
+                &entry.verification_path,
                 &function.name,
-                "verification_tolerances",
+                "tolerances",
             ));
         }
     }
@@ -265,12 +265,12 @@ fn duplicate_verification_case_ids(
     errors: &mut Vec<ValidationError>,
 ) {
     let mut seen = BTreeSet::new();
-    for case in &function.verification_cases {
+    for case in &function.verification.cases {
         if !seen.insert(&case.id) {
             errors.push(ValidationKind::duplicate_case(&case.id).in_function(
-                &entry.path,
+                &entry.verification_path,
                 &function.name,
-                "verification_cases",
+                "cases",
             ));
         }
     }

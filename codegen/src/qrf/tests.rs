@@ -14,26 +14,6 @@ fn copy_cases(root: &Path, slug: &str) {
 }
 
 #[test]
-fn rejects_inline_qrf_cases() {
-    let root = crate::test_support::fixture_root("inline-qrf");
-    let source = include_str!("../fixtures/qrf/alpha2026.yaml");
-    let cases = include_str!("../fixtures/qrf/verification/alpha2026.yaml");
-    let (_, rows) = cases.split_once("  cases:").unwrap();
-    fs::write(
-        root.join("specs/functions/alpha2026.yaml"),
-        format!("{source}  verification_cases:{rows}"),
-    )
-    .unwrap();
-    let error = crate::load_validated_all(&root).err().unwrap().to_string();
-    fs::remove_dir_all(root).unwrap();
-    assert!(
-        error.contains("inline QRF verification cases for `calc_ptf_alpha2026`"),
-        "{error}"
-    );
-    assert!(error.contains("alpha2026.yaml"), "{error}");
-}
-
-#[test]
 fn selection_rejects_a_model_from_a_different_target() {
     let root = crate::test_support::fixture_root("qrf-selection");
     copy_cases(&root, "mixed2026");
@@ -109,7 +89,7 @@ fn mixed_source_keeps_formula_and_forest_bindings() {
         fs::read_to_string(root.join("targets/ptfkit-rs/tests/verification/generated/mod.rs"))
             .unwrap();
     assert!(registry.contains("mixed2026::calc_ptf_scalar2026, with_weights"));
-    assert!(!registry.contains("calc_ptf_example_scalar"));
+    assert!(registry.contains("mixed2026::calc_ptf_example_scalar)"));
     for (path, symbol) in [
         ("targets/ptfkit-rs/src/mixed2026.rs", "pub use qrf::*"),
         (

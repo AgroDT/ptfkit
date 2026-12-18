@@ -1,3 +1,6 @@
 calc_ptf_scalar2026:
   cases:
   - {id: constant_leaf, kind: calculated, inputs: {depth: 30}, expected: {mean: 0.5, q50: 0.5}, rationale: A single leaf with response 0.5 predicts 0.5 for both statistics.}
+calc_ptf_example_scalar:
+  cases:
+    - {id: identity, kind: calculated, inputs: {x: 0.5}, expected: {value: 0.5}, rationale: The identity function returns its input.}

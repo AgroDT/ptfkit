@@ -1,0 +1,8 @@
+calc_ptf_first_source:
+  cases:
+    - {id: first, kind: calculated, inputs: {category: first}, expected: {value: 0.1, other: 0.5}, rationale: First table row.}
+    - {id: second, kind: calculated, inputs: {category: second}, expected: {value: 0.2, other: 0.5}, rationale: Second table row.}
+calc_ptf_local:
+  cases:
+    - {id: first, kind: calculated, inputs: {category: first}, expected: {value: 0.9, other: 0.5}, rationale: First table row.}
+    - {id: second, kind: calculated, inputs: {category: second}, expected: {value: 0.7, other: 0.5}, rationale: Second table row.}

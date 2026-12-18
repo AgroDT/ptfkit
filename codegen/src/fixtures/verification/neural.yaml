@@ -1,0 +1,16 @@
+calc_ptf_example2026:
+  cases:
+    - id: hand_calculated
+      kind: calculated
+      inputs:
+        x: 2.0
+      expected:
+        mean: 50.5
+        std: 70.0035713374682
+        secondary_mean: 75.75
+        secondary_std: 35.70889244992065
+        shifted: 82.75
+      rationale: Two primary members 0 and 2; transformed mean 50.5; secondary members v and 2v.
+calc_ptf_example2026_scalar:
+  cases:
+    - {id: sum, kind: calculated, inputs: {x: 1.0, y: 2.0}, expected: {value: 3.0}, rationale: Test addition.}

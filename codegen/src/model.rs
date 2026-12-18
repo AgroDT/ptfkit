@@ -67,11 +67,7 @@ struct FunctionReference {
     scope: FunctionScope,
     inputs: Vec<InputReference>,
     outputs: OutputReference,
-    #[serde(default)]
-    verification_tolerances: BTreeMap<String, VerificationToleranceOverride>,
     implementation: Option<Implementation>,
-    #[serde(default)]
-    verification_cases: Vec<VerificationCase>,
     #[serde(default)]
     edge_cases: Vec<serde_json::Value>,
     #[serde(default)]
@@ -245,10 +241,8 @@ impl<'de> Deserialize<'de> for Spec {
                     scope: function.scope,
                     inputs,
                     outputs,
-                    verification_tolerances: function.verification_tolerances,
+                    verification: Verification::default(),
                     implementation,
-                    verification_cases: function.verification_cases,
-                    verification_cases_file: None,
                     edge_cases: function.edge_cases,
                     documentation: function.documentation,
                 })
@@ -762,13 +756,8 @@ pub(crate) struct Function {
     pub(crate) scope: FunctionScope,
     pub(crate) inputs: Vec<Input>,
     pub(crate) outputs: Outputs,
-    #[serde(default)]
-    pub(crate) verification_tolerances: BTreeMap<String, VerificationToleranceOverride>,
+    pub(crate) verification: Verification,
     pub(crate) implementation: Option<Implementation>,
-    #[serde(default)]
-    pub(crate) verification_cases: Vec<VerificationCase>,
-    #[serde(skip)]
-    pub(crate) verification_cases_file: Option<String>,
     #[serde(default)]
     pub(crate) edge_cases: Vec<serde_json::Value>,
     #[serde(default)]
@@ -782,6 +771,13 @@ impl Function {
             Outputs::Record { name, .. } => Some(name),
         }
     }
+}
+
+#[derive(Clone, Debug, Default, Deserialize, Serialize)]
+pub(crate) struct Verification {
+    pub(crate) cases: Vec<VerificationCase>,
+    #[serde(default)]
+    pub(crate) tolerances: BTreeMap<String, VerificationToleranceOverride>,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -810,16 +806,6 @@ pub(crate) enum EstimateMode {
     Arithmetic,
     Log10,
     Geometric,
-}
-
-impl EstimateMode {
-    pub(crate) fn variant(self) -> &'static str {
-        match self {
-            Self::Arithmetic => "Arithmetic",
-            Self::Log10 => "Log10",
-            Self::Geometric => "Geometric",
-        }
-    }
 }
 
 impl VerificationKind {
@@ -1528,6 +1514,7 @@ pub(crate) struct QuantityRegistry {
 
 #[derive(Clone, Debug)]
 pub(crate) struct Entry {
+    pub(crate) verification_path: PathBuf,
     pub(crate) path: PathBuf,
     pub(crate) slug: String,
     pub(crate) spec: Spec,
@@ -1542,16 +1529,7 @@ pub(crate) struct CompiledFunction {
     pub(crate) function_index: usize,
     pub(crate) ir: crate::semantic::Function,
     pub(crate) core: CoreFunction,
-    pub(crate) verification_cases: Vec<CompiledVerificationCase>,
     pub(crate) output_tolerances: Vec<CompiledTolerance>,
-}
-
-#[derive(Clone, Debug)]
-pub(crate) struct CompiledVerificationCase {
-    pub(crate) estimate: Option<EstimateMode>,
-    pub(crate) id: String,
-    pub(crate) inputs: Vec<CompiledInput>,
-    pub(crate) expected: Vec<f64>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -1567,15 +1545,6 @@ pub(crate) struct CompiledTolerance {
 pub(crate) enum ToleranceSource {
     Registry,
     SourceOverride(String),
-}
-
-#[derive(Clone, Debug)]
-pub(crate) enum CompiledInput {
-    Number(f64),
-    Enum {
-        enum_type: EnumType,
-        member_name: String,
-    },
 }
 
 #[derive(Clone, Debug)]

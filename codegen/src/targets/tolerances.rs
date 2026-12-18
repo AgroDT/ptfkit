@@ -64,17 +64,10 @@ impl Tolerances {
 
     pub(super) fn new(functions: &[CompiledFunction]) -> Self {
         let mut table = Self::default();
-        let mut external = functions
-            .iter()
-            .filter(|f| {
-                f.entry.spec.functions[f.function_index]
-                    .verification_cases_file
-                    .is_some()
-            })
-            .collect::<Vec<_>>();
+        let mut ordered = functions.iter().collect::<Vec<_>>();
         // A shared override takes the name of its first function in lexical order.
-        external.sort_by_key(|f| &f.core.name);
-        for function in external {
+        ordered.sort_by_key(|f| &f.core.name);
+        for function in ordered {
             let spec = &function.entry.spec.functions[function.function_index];
             for (field, tolerance) in spec
                 .outputs
@@ -194,6 +187,11 @@ mod tests {
     #[test]
     fn external_model_reuses_policies_without_losing_source_locations() {
         let root = crate::test_support::fixture_root("external-model-tolerances");
+        crate::test_support::write_cases(
+            &root,
+            "example2026",
+            include_str!("../fixtures/verification/neural.yaml"),
+        );
         fs::write(
             root.join("specs/functions/example2026.yaml"),
             include_str!("../fixtures/neural.yaml"),
@@ -207,13 +205,12 @@ mod tests {
         let mut entries = crate::specs::load(&root).unwrap();
         fs::remove_dir_all(root).unwrap();
         let model = &mut entries[0].spec.functions[0];
-        model.verification_cases_file = Some("example2026.yaml".into());
         for (field, location) in [
             ("mean", "Table 1"),
             ("std", "Table 2 \"a\" (p.\u{a0}5)"),
             ("shifted", "Table 1"),
         ] {
-            model.verification_tolerances.insert(
+            model.verification.tolerances.insert(
                 field.to_owned(),
                 crate::model::VerificationToleranceOverride {
                     absolute: 0.001,
@@ -257,7 +254,7 @@ mod tests {
             .unwrap()
             .contents;
         let py = &python::render_tests(&functions, &table)[0].contents;
-        assert!(py.contains("assert_close(result, expected['value'], absolute="));
+        assert!(py.contains("CASES_CALC_PTF_EXAMPLE2026_SCALAR.assert_result(result, expected)"));
         assert!(py.contains("result_type=DenseStatistics"));
         assert!(py.contains("estimate=Estimate.from_string"));
         assert!(py.contains("CASES_CALC_PTF_EXAMPLE2026.assert_result(result, expected)"));

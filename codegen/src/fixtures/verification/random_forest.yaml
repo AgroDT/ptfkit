@@ -1,0 +1,9 @@
+calc_ptf_random_forest:
+  cases:
+    - id: inclusive_boundary_and_feature_order
+      kind: calculated
+      inputs: {x: 1.5, y: 2.0}
+      expected: {value: 6.0}
+      rationale: >-
+        The first tree takes its inclusive left branch and the second tree
+        takes its right branch; the expected value is their arithmetic mean.

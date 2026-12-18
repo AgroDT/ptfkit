@@ -470,7 +470,7 @@ scientific_notes: |
     NaN and infinities with NumPy-compatible arithmetic. In particular, retain
     negative results from the linear regressions rather than silently replacing
     them with zero.
-  - Use the synthetic finite-domain vectors recorded in `verification_cases` as
+  - Use the synthetic finite-domain vectors in `specs/verification/ferrerjulia2004.yaml` as
     implementation regression tests. Their expected values are direct formula
     evaluations and are not presented as observations from the article.
   - No separate edge-case vectors are required beyond input-domain validation

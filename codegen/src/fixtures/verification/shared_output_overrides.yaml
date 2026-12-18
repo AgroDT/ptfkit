@@ -1,0 +1,8 @@
+calc_ptf_shared_default:
+  cases:
+    - {id: default, kind: calculated, inputs: {x: 1.0}, expected: {value: 1.0, second: 1.0}, rationale: Test fixture.}
+calc_ptf_shared_override:
+  tolerances:
+    value: {absolute: 0.005, source_location: Table 5}
+  cases:
+    - {id: override, kind: calculated, inputs: {x: 1.0}, expected: {value: 1.0, second: 1.0}, rationale: Test fixture.}

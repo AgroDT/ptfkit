@@ -19,8 +19,7 @@ modifying repository state.
 
 1. Read `specs/schema/ptf-spec.schema.json`, the selected YAML specification,
    implementation diff, generated Rust, C, C++, and native NumPy targets,
-   verification tests, and relevant public wrapper. For functions without an inline
-   `verification_cases` list, review the corresponding `cases` and optional
+   verification tests, and relevant public wrapper. Review the corresponding `cases` and optional
    `tolerances` in `specs/verification/<apa_article_key>.yaml`, even when
    generated code is unchanged.
 2. Load `references/implementation-review-checklist.md`.
