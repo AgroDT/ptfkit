@@ -28,6 +28,7 @@ mod pidgeon1972;
 mod puckett1985;
 mod rawls1982;
 mod rawls2003;
+mod rudiyanto2021;
 mod saxton1986;
 mod saxton2006;
 mod szabo_weynants_weber2021;
@@ -36,9 +37,11 @@ mod tomasella1998;
 mod varallyai1982;
 mod vereecken1989;
 mod wang2012;
+mod wang2022;
 mod weber2020;
 mod weynants2009;
 mod williams1992;
+mod wosten2001;
 mod zhao2016;
 
 pub(super) const SUITES: &[Suite] = &[
@@ -354,6 +357,14 @@ pub(super) const SUITES: &[Suite] = &[
             function!(rawls2003::calc_ptf_rawls2003_soc_theta1500_tree),
             function!(rawls2003::calc_ptf_rawls2003_soc_theta33_gmdh),
             function!(rawls2003::calc_ptf_rawls2003_soc_theta1500_gmdh),
+        ],
+    },
+    Suite {
+        file: "rudiyanto2021.yaml",
+        functions: &[
+            function!(rudiyanto2021::calc_ptf_rudiyanto2021_sscbd),
+            function!(rudiyanto2021::calc_ptf_rudiyanto2021_ssc),
+            function!(rudiyanto2021::calc_ptf_rudiyanto2021_texture),
         ],
     },
     Suite {
@@ -723,6 +734,13 @@ pub(super) const SUITES: &[Suite] = &[
         functions: &[function!(wang2012::calc_ptf_wang2012)],
     },
     Suite {
+        file: "wang2022.yaml",
+        functions: &[
+            function!(wang2022::calc_ptf_wang2022_h2),
+            function!(wang2022::calc_ptf_wang2022_h3),
+        ],
+    },
+    Suite {
         file: "weber2020.yaml",
         functions: &[function!(weber2020::calc_ptf_weber2020)],
     },
@@ -741,6 +759,17 @@ pub(super) const SUITES: &[Suite] = &[
             function!(williams1992::calc_ptf_williams1992_function_6),
             function!(williams1992::calc_ptf_williams1992_function_7),
             function!(williams1992::calc_ptf_williams1992_function_8),
+            function!(williams1992::calc_ptf_williams1992_table5),
+        ],
+    },
+    Suite {
+        file: "wosten2001.yaml",
+        functions: &[
+            function!(wosten2001::calc_ptf_wosten2001_class_parameters),
+            function!(wosten2001::calc_ptf_wosten2001_hydraulic),
+            function!(wosten2001::calc_ptf_wosten2001_sand_topsoil_table5),
+            function!(wosten2001::calc_ptf_wosten2001_sand_subsoil_table5),
+            function!(wosten2001::calc_ptf_wosten2001_loam_clay_table5),
         ],
     },
     Suite {

@@ -2,39 +2,46 @@
 
 #include <ptfkit/wang2022.h>
 #include "support/close_enough.h"
+#include "support/verification_cases.h"
+#include "support/tolerances.h"
 
-int main() {
-    {
-        const wang2022_ptf_result result = calc_ptf_wang2022_h2(91.5, 4.5, 4.0);
-        assert_close(result.alpha, 0.04672305218475889, 0.00001, 0.0, "van_genuchten_alpha",
-                     "inverse_centimeter", "registry", "official_workbook_row_1");
-        assert_close(result.n, 2.9739608834375892, 0.001, 0.0, "van_genuchten_n", "dimensionless",
-                     "registry", "official_workbook_row_1");
-        assert_close(result.m, 0.8442846059214891, 0.001, 0.0, "van_genuchten_m", "dimensionless",
-                     "registry", "official_workbook_row_1");
-        assert_close(result.theta_s, 0.3527198426004445, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "official_workbook_row_1");
-        assert_close(result.k_sat, 130.13546772434788, 0.0001, 0.01,
-                     "saturated_hydraulic_conductivity", "centimeter_per_day", "registry",
-                     "official_workbook_row_1");
-        assert_close(result.sl, 99.9538753671727, 0.001, 0.0, "soil_hydraulic_slope_parameter",
-                     "dimensionless", "registry", "official_workbook_row_1");
-    }
-    {
-        const wang2022_ptf_result result = calc_ptf_wang2022_h3(91.5, 4.5, 4.0, 1.5);
-        assert_close(result.alpha, 0.045579274786619876, 0.00001, 0.0, "van_genuchten_alpha",
-                     "inverse_centimeter", "registry", "typical_sandy_soil_with_bulk_density");
-        assert_close(result.n, 3.324218274405845, 0.001, 0.0, "van_genuchten_n", "dimensionless",
-                     "registry", "typical_sandy_soil_with_bulk_density");
-        assert_close(result.m, 0.8469166621126708, 0.001, 0.0, "van_genuchten_m", "dimensionless",
-                     "registry", "typical_sandy_soil_with_bulk_density");
-        assert_close(result.theta_s, 0.3667741442688739, 0.001, 0.0, "volumetric_water_content",
-                     "volume_fraction", "registry", "typical_sandy_soil_with_bulk_density");
-        assert_close(result.k_sat, 133.97812239745727, 0.0001, 0.01,
-                     "saturated_hydraulic_conductivity", "centimeter_per_day", "registry",
-                     "typical_sandy_soil_with_bulk_density");
-        assert_close(result.sl, 107.33272261055596, 0.001, 0.0, "soil_hydraulic_slope_parameter",
-                     "dimensionless", "registry", "typical_sandy_soil_with_bulk_density");
-    }
-    return 0;
+static int test_calc_ptf_wang2022_h2(ptfkit_test_case sample) {
+    const wang2022_ptf_result result = calc_ptf_wang2022_h2(ptfkit_test_case_input(sample, "sand"),
+                                                            ptfkit_test_case_input(sample, "silt"),
+                                                            ptfkit_test_case_input(sample, "clay"));
+
+    int passed = 1;
+    passed &= check_expected(sample, "alpha", result.alpha, VAN_GENUCHTEN_ALPHA_INVERSE_CENTIMETER);
+    passed &= check_expected(sample, "n", result.n, VAN_GENUCHTEN_N_DIMENSIONLESS);
+    passed &= check_expected(sample, "m", result.m, VAN_GENUCHTEN_M_DIMENSIONLESS);
+    passed &=
+        check_expected(sample, "theta_s", result.theta_s, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "k_sat", result.k_sat,
+                             SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY);
+    passed &= check_expected(sample, "sl", result.sl, SOIL_HYDRAULIC_SLOPE_PARAMETER_DIMENSIONLESS);
+    return passed;
+}
+
+static int test_calc_ptf_wang2022_h3(ptfkit_test_case sample) {
+    const wang2022_ptf_result result = calc_ptf_wang2022_h3(
+        ptfkit_test_case_input(sample, "sand"), ptfkit_test_case_input(sample, "silt"),
+        ptfkit_test_case_input(sample, "clay"), ptfkit_test_case_input(sample, "bulk_density"));
+
+    int passed = 1;
+    passed &= check_expected(sample, "alpha", result.alpha, VAN_GENUCHTEN_ALPHA_INVERSE_CENTIMETER);
+    passed &= check_expected(sample, "n", result.n, VAN_GENUCHTEN_N_DIMENSIONLESS);
+    passed &= check_expected(sample, "m", result.m, VAN_GENUCHTEN_M_DIMENSIONLESS);
+    passed &=
+        check_expected(sample, "theta_s", result.theta_s, VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION);
+    passed &= check_expected(sample, "k_sat", result.k_sat,
+                             SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY);
+    passed &= check_expected(sample, "sl", result.sl, SOIL_HYDRAULIC_SLOPE_PARAMETER_DIMENSIONLESS);
+    return passed;
+}
+
+int main(int argc, char **argv) {
+    ptfkit_test_cases_start(argc, argv);
+    PTFKIT_TEST_CASES("wang2022.yaml", calc_ptf_wang2022_h2, NULL);
+    PTFKIT_TEST_CASES("wang2022.yaml", calc_ptf_wang2022_h3, NULL);
+    return ptfkit_test_cases_finish();
 }

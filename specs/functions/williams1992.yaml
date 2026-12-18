@@ -418,19 +418,6 @@ functions:
         $ref: "#/$defs/Table5SoilGroup"
     outputs:
       $ref: "#/$defs/Williams1992Table5Parameters"
-    verification_cases:
-      - {id: table_5_massive_class_1, kind: published, inputs: {soil_group: massive_class_1}, expected: {b: 4.1, air_entry_head: 4.5}, source_location: "Table 5"}
-      - {id: table_5_massive_class_2, kind: published, inputs: {soil_group: massive_class_2}, expected: {b: 5.2, air_entry_head: 4.2}, source_location: "Table 5"}
-      - {id: table_5_massive_class_3, kind: published, inputs: {soil_group: massive_class_3}, expected: {b: 6.3, air_entry_head: 4.6}, source_location: "Table 5"}
-      - {id: table_5_massive_class_4, kind: published, inputs: {soil_group: massive_class_4}, expected: {b: 7.3, air_entry_head: 5.6}, source_location: "Table 5"}
-      - {id: table_5_massive_class_5, kind: published, inputs: {soil_group: massive_class_5}, expected: {b: 8.4, air_entry_head: 7.6}, source_location: "Table 5"}
-      - {id: table_5_massive_class_6, kind: published, inputs: {soil_group: massive_class_6}, expected: {b: 9.5, air_entry_head: 11.7}, source_location: "Table 5"}
-      - {id: table_5_structured_class_1, kind: published, inputs: {soil_group: structured_class_1}, expected: {b: 5.0, air_entry_head: 5.3}, source_location: "Table 5"}
-      - {id: table_5_structured_class_2, kind: published, inputs: {soil_group: structured_class_2}, expected: {b: 6.8, air_entry_head: 5.1}, source_location: "Table 5"}
-      - {id: table_5_structured_class_3, kind: published, inputs: {soil_group: structured_class_3}, expected: {b: 8.7, air_entry_head: 6.0}, source_location: "Table 5"}
-      - {id: table_5_structured_class_4, kind: published, inputs: {soil_group: structured_class_4}, expected: {b: 10.9, air_entry_head: 8.7}, source_location: "Table 5"}
-      - {id: table_5_structured_class_5, kind: published, inputs: {soil_group: structured_class_5}, expected: {b: 13.4, air_entry_head: 15.8}, source_location: "Table 5"}
-      - {id: table_5_structured_class_6, kind: published, inputs: {soil_group: structured_class_6}, expected: {b: 16.6, air_entry_head: 39.8}, source_location: "Table 5"}
     edge_cases: []
     documentation:
       notes: [All rows use the source-fixed bulk density of 1.4 g/cm^3.]

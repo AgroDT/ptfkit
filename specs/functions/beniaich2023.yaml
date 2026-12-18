@@ -450,7 +450,6 @@ functions:
   - $ref: "#/$defs/soil_organic_matter"
   outputs:
     $ref: "#/$defs/Beniaich2023PTFResult"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:
@@ -475,7 +474,6 @@ functions:
   - $ref: "#/$defs/soil_organic_matter"
   outputs:
     $ref: "#/$defs/Beniaich2023PTFResult"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:
@@ -502,7 +500,6 @@ functions:
   - $ref: "#/$defs/soil_organic_matter"
   outputs:
     $ref: "#/$defs/Beniaich2023PTFResult"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:

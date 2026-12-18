@@ -4,7 +4,7 @@ from __future__ import annotations
 import pytest
 
 import _tolerances as tol
-from _helpers import VerificationCases, assert_close, prepare_vector_case
+from _helpers import VerificationCases
 from ptfkit.williams1992 import (
     SoilStructure,
     Table5SoilGroup,
@@ -222,113 +222,32 @@ def test_calc_ptf_williams1992_function_8_vector(*, use_out: bool):
     CASES_CALC_PTF_WILLIAMS1992_FUNCTION_8.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_WILLIAMS1992_TABLE5 = [
-    ({'soil_group': Table5SoilGroup.MASSIVE_CLASS_1}, {'b': 4.1, 'air_entry_head': 4.5}),
-    ({'soil_group': Table5SoilGroup.MASSIVE_CLASS_2}, {'b': 5.2, 'air_entry_head': 4.2}),
-    ({'soil_group': Table5SoilGroup.MASSIVE_CLASS_3}, {'b': 6.3, 'air_entry_head': 4.6}),
-    ({'soil_group': Table5SoilGroup.MASSIVE_CLASS_4}, {'b': 7.3, 'air_entry_head': 5.6}),
-    ({'soil_group': Table5SoilGroup.MASSIVE_CLASS_5}, {'b': 8.4, 'air_entry_head': 7.6}),
-    ({'soil_group': Table5SoilGroup.MASSIVE_CLASS_6}, {'b': 9.5, 'air_entry_head': 11.7}),
-    ({'soil_group': Table5SoilGroup.STRUCTURED_CLASS_1}, {'b': 5.0, 'air_entry_head': 5.3}),
-    ({'soil_group': Table5SoilGroup.STRUCTURED_CLASS_2}, {'b': 6.8, 'air_entry_head': 5.1}),
-    ({'soil_group': Table5SoilGroup.STRUCTURED_CLASS_3}, {'b': 8.7, 'air_entry_head': 6.0}),
-    ({'soil_group': Table5SoilGroup.STRUCTURED_CLASS_4}, {'b': 10.9, 'air_entry_head': 8.7}),
-    ({'soil_group': Table5SoilGroup.STRUCTURED_CLASS_5}, {'b': 13.4, 'air_entry_head': 15.8}),
-    ({'soil_group': Table5SoilGroup.STRUCTURED_CLASS_6}, {'b': 16.6, 'air_entry_head': 39.8}),
-]
-CASES_CALC_PTF_WILLIAMS1992_TABLE5_IDS = [
-    'table_5_massive_class_1',
-    'table_5_massive_class_2',
-    'table_5_massive_class_3',
-    'table_5_massive_class_4',
-    'table_5_massive_class_5',
-    'table_5_massive_class_6',
-    'table_5_structured_class_1',
-    'table_5_structured_class_2',
-    'table_5_structured_class_3',
-    'table_5_structured_class_4',
-    'table_5_structured_class_5',
-    'table_5_structured_class_6',
-]
+TOLERANCES_CALC_PTF_WILLIAMS1992_TABLE5 = {
+    'b': tol.CAMPBELL_B_DIMENSIONLESS,
+    'air_entry_head': tol.MATRIC_POTENTIAL_CENTIMETER_WATER_HEAD,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_WILLIAMS1992_TABLE5,
-    ids=CASES_CALC_PTF_WILLIAMS1992_TABLE5_IDS,
+CASES_CALC_PTF_WILLIAMS1992_TABLE5 = VerificationCases(
+    'williams1992.yaml',
+    'calc_ptf_williams1992_table5',
+    result_type=Williams1992Table5Parameters,
+    tolerances=TOLERANCES_CALC_PTF_WILLIAMS1992_TABLE5,
+    parsers={'soil_group': Table5SoilGroup.from_string},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_WILLIAMS1992_TABLE5.params())
 def test_calc_ptf_williams1992_table5_verification(
     inputs: dict[str, object], expected: dict[str, float]
 ):
     result = calc_ptf_williams1992_table5(**inputs)  # ty: ignore[no-matching-overload]
 
-    assert_close(
-        result.b,
-        expected['b'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='campbell_b',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.air_entry_head,
-        expected['air_entry_head'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='centimeter_water_head',
-        source='registry',
-    )
+    CASES_CALC_PTF_WILLIAMS1992_TABLE5.assert_result(result, expected)
 
 
-def test_calc_ptf_williams1992_table5_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_WILLIAMS1992_TABLE5, Williams1992Table5Parameters
-    )
-    result = calc_ptf_williams1992_table5(**inputs, out=None)
-    assert_close(
-        result.b[0],
-        expected['b'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='campbell_b',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.air_entry_head[0],
-        expected['air_entry_head'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='centimeter_water_head',
-        source='registry',
-    )
-
-
-def test_calc_ptf_williams1992_table5_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_WILLIAMS1992_TABLE5, Williams1992Table5Parameters
-    )
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_williams1992_table5_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_WILLIAMS1992_TABLE5.vector(use_out=use_out)
     result = calc_ptf_williams1992_table5(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.b[0],
-        expected['b'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='campbell_b',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.air_entry_head[0],
-        expected['air_entry_head'],
-        absolute=0.01,
-        relative=0.0,
-        quantity='matric_potential',
-        unit='centimeter_water_head',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_WILLIAMS1992_TABLE5.assert_vector_result(result, expected, out)

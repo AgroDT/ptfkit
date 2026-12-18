@@ -86,6 +86,17 @@ static int test_calc_ptf_williams1992_function_8(ptfkit_test_case sample) {
     return check_expected(sample, "water_content", result, VOLUMETRIC_WATER_CONTENT_VOLUME_PERCENT);
 }
 
+static int test_calc_ptf_williams1992_table5(ptfkit_test_case sample) {
+    PTFKIT_TEST_ENUM(sample, soil_group, williams1992_table_5_soil_group);
+    const williams1992_table5_parameters result = calc_ptf_williams1992_table5(input_soil_group);
+
+    int passed = 1;
+    passed &= check_expected(sample, "b", result.b, CAMPBELL_B_DIMENSIONLESS);
+    passed &= check_expected(sample, "air_entry_head", result.air_entry_head,
+                             MATRIC_POTENTIAL_CENTIMETER_WATER_HEAD);
+    return passed;
+}
+
 int main(int argc, char **argv) {
     ptfkit_test_cases_start(argc, argv);
     PTFKIT_TEST_CASES("williams1992.yaml", calc_ptf_williams1992_function_1, NULL);
@@ -96,125 +107,6 @@ int main(int argc, char **argv) {
     PTFKIT_TEST_CASES("williams1992.yaml", calc_ptf_williams1992_function_6, NULL);
     PTFKIT_TEST_CASES("williams1992.yaml", calc_ptf_williams1992_function_7, NULL);
     PTFKIT_TEST_CASES("williams1992.yaml", calc_ptf_williams1992_function_8, NULL);
-    if (ptfkit_test_case_selected("calc_ptf_williams1992_table5", "table_5_massive_class_1")) {
-        const williams1992_table5_parameters result =
-            calc_ptf_williams1992_table5(williams1992_table_5_soil_group_massive_class_1);
-        int passed = 1;
-        passed &= check_close(result.b, 4.1, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                              "table_5_massive_class_1");
-        passed &= check_close(result.air_entry_head, 4.5, 0.01, 0.0, "matric_potential",
-                              "centimeter_water_head", "registry", "table_5_massive_class_1");
-        ptfkit_test_report("calc_ptf_williams1992_table5", "table_5_massive_class_1", passed);
-    }
-    if (ptfkit_test_case_selected("calc_ptf_williams1992_table5", "table_5_massive_class_2")) {
-        const williams1992_table5_parameters result =
-            calc_ptf_williams1992_table5(williams1992_table_5_soil_group_massive_class_2);
-        int passed = 1;
-        passed &= check_close(result.b, 5.2, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                              "table_5_massive_class_2");
-        passed &= check_close(result.air_entry_head, 4.2, 0.01, 0.0, "matric_potential",
-                              "centimeter_water_head", "registry", "table_5_massive_class_2");
-        ptfkit_test_report("calc_ptf_williams1992_table5", "table_5_massive_class_2", passed);
-    }
-    if (ptfkit_test_case_selected("calc_ptf_williams1992_table5", "table_5_massive_class_3")) {
-        const williams1992_table5_parameters result =
-            calc_ptf_williams1992_table5(williams1992_table_5_soil_group_massive_class_3);
-        int passed = 1;
-        passed &= check_close(result.b, 6.3, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                              "table_5_massive_class_3");
-        passed &= check_close(result.air_entry_head, 4.6, 0.01, 0.0, "matric_potential",
-                              "centimeter_water_head", "registry", "table_5_massive_class_3");
-        ptfkit_test_report("calc_ptf_williams1992_table5", "table_5_massive_class_3", passed);
-    }
-    if (ptfkit_test_case_selected("calc_ptf_williams1992_table5", "table_5_massive_class_4")) {
-        const williams1992_table5_parameters result =
-            calc_ptf_williams1992_table5(williams1992_table_5_soil_group_massive_class_4);
-        int passed = 1;
-        passed &= check_close(result.b, 7.3, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                              "table_5_massive_class_4");
-        passed &= check_close(result.air_entry_head, 5.6, 0.01, 0.0, "matric_potential",
-                              "centimeter_water_head", "registry", "table_5_massive_class_4");
-        ptfkit_test_report("calc_ptf_williams1992_table5", "table_5_massive_class_4", passed);
-    }
-    if (ptfkit_test_case_selected("calc_ptf_williams1992_table5", "table_5_massive_class_5")) {
-        const williams1992_table5_parameters result =
-            calc_ptf_williams1992_table5(williams1992_table_5_soil_group_massive_class_5);
-        int passed = 1;
-        passed &= check_close(result.b, 8.4, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                              "table_5_massive_class_5");
-        passed &= check_close(result.air_entry_head, 7.6, 0.01, 0.0, "matric_potential",
-                              "centimeter_water_head", "registry", "table_5_massive_class_5");
-        ptfkit_test_report("calc_ptf_williams1992_table5", "table_5_massive_class_5", passed);
-    }
-    if (ptfkit_test_case_selected("calc_ptf_williams1992_table5", "table_5_massive_class_6")) {
-        const williams1992_table5_parameters result =
-            calc_ptf_williams1992_table5(williams1992_table_5_soil_group_massive_class_6);
-        int passed = 1;
-        passed &= check_close(result.b, 9.5, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                              "table_5_massive_class_6");
-        passed &= check_close(result.air_entry_head, 11.7, 0.01, 0.0, "matric_potential",
-                              "centimeter_water_head", "registry", "table_5_massive_class_6");
-        ptfkit_test_report("calc_ptf_williams1992_table5", "table_5_massive_class_6", passed);
-    }
-    if (ptfkit_test_case_selected("calc_ptf_williams1992_table5", "table_5_structured_class_1")) {
-        const williams1992_table5_parameters result =
-            calc_ptf_williams1992_table5(williams1992_table_5_soil_group_structured_class_1);
-        int passed = 1;
-        passed &= check_close(result.b, 5.0, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                              "table_5_structured_class_1");
-        passed &= check_close(result.air_entry_head, 5.3, 0.01, 0.0, "matric_potential",
-                              "centimeter_water_head", "registry", "table_5_structured_class_1");
-        ptfkit_test_report("calc_ptf_williams1992_table5", "table_5_structured_class_1", passed);
-    }
-    if (ptfkit_test_case_selected("calc_ptf_williams1992_table5", "table_5_structured_class_2")) {
-        const williams1992_table5_parameters result =
-            calc_ptf_williams1992_table5(williams1992_table_5_soil_group_structured_class_2);
-        int passed = 1;
-        passed &= check_close(result.b, 6.8, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                              "table_5_structured_class_2");
-        passed &= check_close(result.air_entry_head, 5.1, 0.01, 0.0, "matric_potential",
-                              "centimeter_water_head", "registry", "table_5_structured_class_2");
-        ptfkit_test_report("calc_ptf_williams1992_table5", "table_5_structured_class_2", passed);
-    }
-    if (ptfkit_test_case_selected("calc_ptf_williams1992_table5", "table_5_structured_class_3")) {
-        const williams1992_table5_parameters result =
-            calc_ptf_williams1992_table5(williams1992_table_5_soil_group_structured_class_3);
-        int passed = 1;
-        passed &= check_close(result.b, 8.7, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                              "table_5_structured_class_3");
-        passed &= check_close(result.air_entry_head, 6.0, 0.01, 0.0, "matric_potential",
-                              "centimeter_water_head", "registry", "table_5_structured_class_3");
-        ptfkit_test_report("calc_ptf_williams1992_table5", "table_5_structured_class_3", passed);
-    }
-    if (ptfkit_test_case_selected("calc_ptf_williams1992_table5", "table_5_structured_class_4")) {
-        const williams1992_table5_parameters result =
-            calc_ptf_williams1992_table5(williams1992_table_5_soil_group_structured_class_4);
-        int passed = 1;
-        passed &= check_close(result.b, 10.9, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                              "table_5_structured_class_4");
-        passed &= check_close(result.air_entry_head, 8.7, 0.01, 0.0, "matric_potential",
-                              "centimeter_water_head", "registry", "table_5_structured_class_4");
-        ptfkit_test_report("calc_ptf_williams1992_table5", "table_5_structured_class_4", passed);
-    }
-    if (ptfkit_test_case_selected("calc_ptf_williams1992_table5", "table_5_structured_class_5")) {
-        const williams1992_table5_parameters result =
-            calc_ptf_williams1992_table5(williams1992_table_5_soil_group_structured_class_5);
-        int passed = 1;
-        passed &= check_close(result.b, 13.4, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                              "table_5_structured_class_5");
-        passed &= check_close(result.air_entry_head, 15.8, 0.01, 0.0, "matric_potential",
-                              "centimeter_water_head", "registry", "table_5_structured_class_5");
-        ptfkit_test_report("calc_ptf_williams1992_table5", "table_5_structured_class_5", passed);
-    }
-    if (ptfkit_test_case_selected("calc_ptf_williams1992_table5", "table_5_structured_class_6")) {
-        const williams1992_table5_parameters result =
-            calc_ptf_williams1992_table5(williams1992_table_5_soil_group_structured_class_6);
-        int passed = 1;
-        passed &= check_close(result.b, 16.6, 0.001, 0.0, "campbell_b", "dimensionless", "registry",
-                              "table_5_structured_class_6");
-        passed &= check_close(result.air_entry_head, 39.8, 0.01, 0.0, "matric_potential",
-                              "centimeter_water_head", "registry", "table_5_structured_class_6");
-        ptfkit_test_report("calc_ptf_williams1992_table5", "table_5_structured_class_6", passed);
-    }
+    PTFKIT_TEST_CASES("williams1992.yaml", calc_ptf_williams1992_table5, NULL);
     return ptfkit_test_cases_finish();
 }

@@ -3,405 +3,63 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_close, prepare_vector_case
+import _tolerances as tol
+from _helpers import VerificationCases
 from ptfkit.wang2022 import Wang2022PTFResult, calc_ptf_wang2022_h2, calc_ptf_wang2022_h3
 
 
-CASES_CALC_PTF_WANG2022_H2 = [
-    (
-        {'clay': 4.0, 'sand': 91.5, 'silt': 4.5},
-        {
-            'alpha': 0.04672305218475889,
-            'n': 2.9739608834375892,
-            'm': 0.8442846059214891,
-            'theta_s': 0.3527198426004445,
-            'k_sat': 130.13546772434788,
-            'sl': 99.9538753671727,
-        },
-    ),
-]
-CASES_CALC_PTF_WANG2022_H2_IDS = [
-    'official_workbook_row_1',
-]
+TOLERANCES_CALC_PTF_WANG2022_H2 = {
+    'alpha': tol.VAN_GENUCHTEN_ALPHA_INVERSE_CENTIMETER,
+    'n': tol.VAN_GENUCHTEN_N_DIMENSIONLESS,
+    'm': tol.VAN_GENUCHTEN_M_DIMENSIONLESS,
+    'theta_s': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'k_sat': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY,
+    'sl': tol.SOIL_HYDRAULIC_SLOPE_PARAMETER_DIMENSIONLESS,
+}
 
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_WANG2022_H2, ids=CASES_CALC_PTF_WANG2022_H2_IDS
+CASES_CALC_PTF_WANG2022_H2 = VerificationCases(
+    'wang2022.yaml',
+    'calc_ptf_wang2022_h2',
+    result_type=Wang2022PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_WANG2022_H2,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_WANG2022_H2.params())
 def test_calc_ptf_wang2022_h2_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_wang2022_h2(**inputs)
 
-    assert_close(
-        result.alpha,
-        expected['alpha'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.n,
-        expected['n'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_n',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.m,
-        expected['m'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_m',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s,
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.k_sat,
-        expected['k_sat'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_day',
-        source='registry',
-    )
-    assert_close(
-        result.sl,
-        expected['sl'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='soil_hydraulic_slope_parameter',
-        unit='dimensionless',
-        source='registry',
-    )
+    CASES_CALC_PTF_WANG2022_H2.assert_result(result, expected)
 
 
-def test_calc_ptf_wang2022_h2_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_WANG2022_H2, Wang2022PTFResult)
-    result = calc_ptf_wang2022_h2(**inputs, out=None)
-    assert_close(
-        result.alpha[0],
-        expected['alpha'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.n[0],
-        expected['n'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_n',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.m[0],
-        expected['m'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_m',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s[0],
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.k_sat[0],
-        expected['k_sat'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_day',
-        source='registry',
-    )
-    assert_close(
-        result.sl[0],
-        expected['sl'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='soil_hydraulic_slope_parameter',
-        unit='dimensionless',
-        source='registry',
-    )
-
-
-def test_calc_ptf_wang2022_h2_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_WANG2022_H2, Wang2022PTFResult)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_wang2022_h2_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_WANG2022_H2.vector(use_out=use_out)
     result = calc_ptf_wang2022_h2(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.alpha[0],
-        expected['alpha'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.n[0],
-        expected['n'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_n',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.m[0],
-        expected['m'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_m',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s[0],
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.k_sat[0],
-        expected['k_sat'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_day',
-        source='registry',
-    )
-    assert_close(
-        result.sl[0],
-        expected['sl'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='soil_hydraulic_slope_parameter',
-        unit='dimensionless',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_WANG2022_H2.assert_vector_result(result, expected, out)
 
 
-CASES_CALC_PTF_WANG2022_H3 = [
-    (
-        {'bulk_density': 1.5, 'clay': 4.0, 'sand': 91.5, 'silt': 4.5},
-        {
-            'alpha': 0.045579274786619876,
-            'n': 3.324218274405845,
-            'm': 0.8469166621126708,
-            'theta_s': 0.3667741442688739,
-            'k_sat': 133.97812239745727,
-            'sl': 107.33272261055596,
-        },
-    ),
-]
-CASES_CALC_PTF_WANG2022_H3_IDS = [
-    'typical_sandy_soil_with_bulk_density',
-]
-
-
-@pytest.mark.parametrize(
-    ('inputs', 'expected'), CASES_CALC_PTF_WANG2022_H3, ids=CASES_CALC_PTF_WANG2022_H3_IDS
+CASES_CALC_PTF_WANG2022_H3 = VerificationCases(
+    'wang2022.yaml',
+    'calc_ptf_wang2022_h3',
+    result_type=Wang2022PTFResult,
+    tolerances=TOLERANCES_CALC_PTF_WANG2022_H2,
+    parsers={},
 )
+
+
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_WANG2022_H3.params())
 def test_calc_ptf_wang2022_h3_verification(inputs: dict[str, float], expected: dict[str, float]):
     result = calc_ptf_wang2022_h3(**inputs)
 
-    assert_close(
-        result.alpha,
-        expected['alpha'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.n,
-        expected['n'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_n',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.m,
-        expected['m'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_m',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s,
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.k_sat,
-        expected['k_sat'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_day',
-        source='registry',
-    )
-    assert_close(
-        result.sl,
-        expected['sl'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='soil_hydraulic_slope_parameter',
-        unit='dimensionless',
-        source='registry',
-    )
+    CASES_CALC_PTF_WANG2022_H3.assert_result(result, expected)
 
 
-def test_calc_ptf_wang2022_h3_array():
-    inputs, expected, _out = prepare_vector_case(CASES_CALC_PTF_WANG2022_H3, Wang2022PTFResult)
-    result = calc_ptf_wang2022_h3(**inputs, out=None)
-    assert_close(
-        result.alpha[0],
-        expected['alpha'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.n[0],
-        expected['n'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_n',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.m[0],
-        expected['m'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_m',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s[0],
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.k_sat[0],
-        expected['k_sat'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_day',
-        source='registry',
-    )
-    assert_close(
-        result.sl[0],
-        expected['sl'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='soil_hydraulic_slope_parameter',
-        unit='dimensionless',
-        source='registry',
-    )
-
-
-def test_calc_ptf_wang2022_h3_out():
-    inputs, expected, out = prepare_vector_case(CASES_CALC_PTF_WANG2022_H3, Wang2022PTFResult)
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_wang2022_h3_vector(*, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_WANG2022_H3.vector(use_out=use_out)
     result = calc_ptf_wang2022_h3(**inputs, out=out)
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_close(
-        result.alpha[0],
-        expected['alpha'],
-        absolute=1e-5,
-        relative=0.0,
-        quantity='van_genuchten_alpha',
-        unit='inverse_centimeter',
-        source='registry',
-    )
-    assert_close(
-        result.n[0],
-        expected['n'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_n',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.m[0],
-        expected['m'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='van_genuchten_m',
-        unit='dimensionless',
-        source='registry',
-    )
-    assert_close(
-        result.theta_s[0],
-        expected['theta_s'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='volumetric_water_content',
-        unit='volume_fraction',
-        source='registry',
-    )
-    assert_close(
-        result.k_sat[0],
-        expected['k_sat'],
-        absolute=0.0001,
-        relative=0.01,
-        quantity='saturated_hydraulic_conductivity',
-        unit='centimeter_per_day',
-        source='registry',
-    )
-    assert_close(
-        result.sl[0],
-        expected['sl'],
-        absolute=0.001,
-        relative=0.0,
-        quantity='soil_hydraulic_slope_parameter',
-        unit='dimensionless',
-        source='registry',
-    )
+
+    CASES_CALC_PTF_WANG2022_H3.assert_vector_result(result, expected, out)

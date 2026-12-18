@@ -387,7 +387,6 @@ functions:
   - $ref: "#/$defs/stoniness"
   outputs:
     $ref: "#/$defs/water_content_pf00"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:
@@ -416,7 +415,6 @@ functions:
   - $ref: "#/$defs/stoniness"
   outputs:
     $ref: "#/$defs/water_content_pf10"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:
@@ -447,7 +445,6 @@ functions:
   - $ref: "#/$defs/depth"
   outputs:
     $ref: "#/$defs/water_content_pf20"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:
@@ -478,7 +475,6 @@ functions:
   - $ref: "#/$defs/stoniness"
   outputs:
     $ref: "#/$defs/water_content_pf28"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:
@@ -509,7 +505,6 @@ functions:
   - $ref: "#/$defs/stoniness"
   outputs:
     $ref: "#/$defs/water_content_pf34"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:
@@ -539,7 +534,6 @@ functions:
   - $ref: "#/$defs/depth"
   outputs:
     $ref: "#/$defs/water_content_pf42"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:
@@ -564,7 +558,6 @@ functions:
   - $ref: "#/$defs/nitrogen"
   outputs:
     $ref: "#/$defs/saturated_hydraulic_conductivity"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:
@@ -593,7 +586,6 @@ functions:
   - $ref: "#/$defs/stoniness"
   outputs:
     $ref: "#/$defs/water_content_pf00"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:
@@ -622,7 +614,6 @@ functions:
   - $ref: "#/$defs/stoniness"
   outputs:
     $ref: "#/$defs/water_content_pf10"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:
@@ -653,7 +644,6 @@ functions:
   - $ref: "#/$defs/depth"
   outputs:
     $ref: "#/$defs/water_content_pf20"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:
@@ -684,7 +674,6 @@ functions:
   - $ref: "#/$defs/stoniness"
   outputs:
     $ref: "#/$defs/water_content_pf28"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:
@@ -715,7 +704,6 @@ functions:
   - $ref: "#/$defs/stoniness"
   outputs:
     $ref: "#/$defs/water_content_pf34"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:
@@ -745,7 +733,6 @@ functions:
   - $ref: "#/$defs/depth"
   outputs:
     $ref: "#/$defs/water_content_pf42"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:
@@ -770,7 +757,6 @@ functions:
   - $ref: "#/$defs/nitrogen"
   outputs:
     $ref: "#/$defs/saturated_hydraulic_conductivity"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:
@@ -799,7 +785,6 @@ functions:
   - $ref: "#/$defs/stoniness"
   outputs:
     $ref: "#/$defs/water_content_pf00"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:
@@ -828,7 +813,6 @@ functions:
   - $ref: "#/$defs/stoniness"
   outputs:
     $ref: "#/$defs/water_content_pf10"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:
@@ -859,7 +843,6 @@ functions:
   - $ref: "#/$defs/depth"
   outputs:
     $ref: "#/$defs/water_content_pf20"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:
@@ -890,7 +873,6 @@ functions:
   - $ref: "#/$defs/stoniness"
   outputs:
     $ref: "#/$defs/water_content_pf28"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:
@@ -921,7 +903,6 @@ functions:
   - $ref: "#/$defs/stoniness"
   outputs:
     $ref: "#/$defs/water_content_pf34"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:
@@ -951,7 +932,6 @@ functions:
   - $ref: "#/$defs/depth"
   outputs:
     $ref: "#/$defs/water_content_pf42"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:
@@ -976,7 +956,6 @@ functions:
   - $ref: "#/$defs/nitrogen"
   outputs:
     $ref: "#/$defs/saturated_hydraulic_conductivity"
-  verification_cases: []
   edge_cases: []
   documentation:
     notes:

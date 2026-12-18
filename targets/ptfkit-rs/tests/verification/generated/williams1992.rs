@@ -145,3 +145,16 @@ pub(super) fn calc_ptf_williams1992_function_8(case: &Case) -> Result<(), String
 
     Ok(())
 }
+
+pub(super) fn calc_ptf_williams1992_table5(case: &Case) -> Result<(), String> {
+    let result = ptfkit::williams1992::calc_ptf_williams1992_table5(case.choice("soil_group")?);
+
+    case.check_expected("b", result.b, tol::CAMPBELL_B_DIMENSIONLESS)?;
+    case.check_expected(
+        "air_entry_head",
+        result.air_entry_head,
+        tol::MATRIC_POTENTIAL_CENTIMETER_WATER_HEAD,
+    )?;
+
+    Ok(())
+}
