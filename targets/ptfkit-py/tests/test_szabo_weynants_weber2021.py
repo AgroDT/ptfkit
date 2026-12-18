@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import pytest
 
-from _helpers import assert_qrf_record, load_qrf_cases, prepare_vector_case, qrf_model
+import _tolerances as tol
+from _helpers import VerificationCases, for_qrf_model, qrf_model
 from ptfkit.szabo_weynants_weber2021 import (
     Awc,
     Awc2,
@@ -28,5450 +29,2441 @@ from ptfkit.szabo_weynants_weber2021 import (
 )
 
 
-QRF_TOLERANCES_0 = {
-    'mean': (0.0001, 0.01, 'saturated_hydraulic_conductivity', 'centimeter_per_day', ('registry')),
-    'q05': (0.0001, 0.01, 'saturated_hydraulic_conductivity', 'centimeter_per_day', ('registry')),
-    'q25': (0.0001, 0.01, 'saturated_hydraulic_conductivity', 'centimeter_per_day', ('registry')),
-    'q50': (0.0001, 0.01, 'saturated_hydraulic_conductivity', 'centimeter_per_day', ('registry')),
-    'q75': (0.0001, 0.01, 'saturated_hydraulic_conductivity', 'centimeter_per_day', ('registry')),
-    'q95': (0.0001, 0.01, 'saturated_hydraulic_conductivity', 'centimeter_per_day', ('registry')),
+@pytest.fixture(scope='module', name='model')
+def _model() -> QrfCollection:
+    return qrf_model(QrfCollection, 'szabo_weynants_weber2021')
+
+
+TOLERANCES_CALC_PTF_SZABO2021_AWC_2_PTF01 = {
+    'mean': tol.AVAILABLE_WATER_CAPACITY_VOLUME_FRACTION,
+    'q05': tol.AVAILABLE_WATER_CAPACITY_VOLUME_FRACTION,
+    'q25': tol.AVAILABLE_WATER_CAPACITY_VOLUME_FRACTION,
+    'q50': tol.AVAILABLE_WATER_CAPACITY_VOLUME_FRACTION,
+    'q75': tol.AVAILABLE_WATER_CAPACITY_VOLUME_FRACTION,
+    'q95': tol.AVAILABLE_WATER_CAPACITY_VOLUME_FRACTION,
 }
 
-
-QRF_TOLERANCES_1 = {
-    'mean': (0.001, 0.0, 'available_water_capacity', 'volume_fraction', ('registry')),
-    'q05': (0.001, 0.0, 'available_water_capacity', 'volume_fraction', ('registry')),
-    'q25': (0.001, 0.0, 'available_water_capacity', 'volume_fraction', ('registry')),
-    'q50': (0.001, 0.0, 'available_water_capacity', 'volume_fraction', ('registry')),
-    'q75': (0.001, 0.0, 'available_water_capacity', 'volume_fraction', ('registry')),
-    'q95': (0.001, 0.0, 'available_water_capacity', 'volume_fraction', ('registry')),
-}
-
-
-QRF_TOLERANCES_2 = {
-    'mean': (0.001, 0.0, 'volumetric_water_content', 'volume_fraction', ('registry')),
-    'q05': (0.001, 0.0, 'volumetric_water_content', 'volume_fraction', ('registry')),
-    'q25': (0.001, 0.0, 'volumetric_water_content', 'volume_fraction', ('registry')),
-    'q50': (0.001, 0.0, 'volumetric_water_content', 'volume_fraction', ('registry')),
-    'q75': (0.001, 0.0, 'volumetric_water_content', 'volume_fraction', ('registry')),
-    'q95': (0.001, 0.0, 'volumetric_water_content', 'volume_fraction', ('registry')),
-}
-
-
-QRF_TOLERANCES_3 = {
-    'ths_mean': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'thr_mean': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'alp_mean': (
-        2e-14,
-        2e-13,
-        'van_genuchten_alpha',
-        'inverse_centimeter',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'n_mean': (
-        2e-14,
-        2e-13,
-        'van_genuchten_n',
-        'dimensionless',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'k0_mean': (
-        2e-14,
-        2e-13,
-        'unsaturated_hydraulic_conductivity',
-        'centimeter_per_day',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'l_mean': (
-        2e-14,
-        2e-13,
-        'conductivity_shape_parameter',
-        'dimensionless',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'm_mean': (
-        2e-14,
-        2e-13,
-        'van_genuchten_m',
-        'dimensionless',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'ths_q05': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'ths_q25': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'ths_q50': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'ths_q75': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'ths_q95': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'thr_q05': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'thr_q25': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'thr_q50': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'thr_q75': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'thr_q95': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'alp_q05': (
-        2e-14,
-        2e-13,
-        'van_genuchten_alpha',
-        'inverse_centimeter',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'alp_q25': (
-        2e-14,
-        2e-13,
-        'van_genuchten_alpha',
-        'inverse_centimeter',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'alp_q50': (
-        2e-14,
-        2e-13,
-        'van_genuchten_alpha',
-        'inverse_centimeter',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'alp_q75': (
-        2e-14,
-        2e-13,
-        'van_genuchten_alpha',
-        'inverse_centimeter',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'alp_q95': (
-        2e-14,
-        2e-13,
-        'van_genuchten_alpha',
-        'inverse_centimeter',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'n_q05': (
-        2e-14,
-        2e-13,
-        'van_genuchten_n',
-        'dimensionless',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'n_q25': (
-        2e-14,
-        2e-13,
-        'van_genuchten_n',
-        'dimensionless',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'n_q50': (
-        2e-14,
-        2e-13,
-        'van_genuchten_n',
-        'dimensionless',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'n_q75': (
-        2e-14,
-        2e-13,
-        'van_genuchten_n',
-        'dimensionless',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'n_q95': (
-        2e-14,
-        2e-13,
-        'van_genuchten_n',
-        'dimensionless',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'k0_q05': (
-        2e-14,
-        2e-13,
-        'unsaturated_hydraulic_conductivity',
-        'centimeter_per_day',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'k0_q25': (
-        2e-14,
-        2e-13,
-        'unsaturated_hydraulic_conductivity',
-        'centimeter_per_day',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'k0_q50': (
-        2e-14,
-        2e-13,
-        'unsaturated_hydraulic_conductivity',
-        'centimeter_per_day',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'k0_q75': (
-        2e-14,
-        2e-13,
-        'unsaturated_hydraulic_conductivity',
-        'centimeter_per_day',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'k0_q95': (
-        2e-14,
-        2e-13,
-        'unsaturated_hydraulic_conductivity',
-        'centimeter_per_day',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'l_q05': (
-        2e-14,
-        2e-13,
-        'conductivity_shape_parameter',
-        'dimensionless',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'l_q25': (
-        2e-14,
-        2e-13,
-        'conductivity_shape_parameter',
-        'dimensionless',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'l_q50': (
-        2e-14,
-        2e-13,
-        'conductivity_shape_parameter',
-        'dimensionless',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'l_q75': (
-        2e-14,
-        2e-13,
-        'conductivity_shape_parameter',
-        'dimensionless',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'l_q95': (
-        2e-14,
-        2e-13,
-        'conductivity_shape_parameter',
-        'dimensionless',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-}
-
-
-QRF_TOLERANCES_4 = {
-    'ths_mean': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'thr_mean': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'alp_mean': (
-        2e-14,
-        2e-13,
-        'van_genuchten_alpha',
-        'inverse_centimeter',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'n_mean': (
-        2e-14,
-        2e-13,
-        'van_genuchten_n',
-        'dimensionless',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'm_mean': (
-        2e-14,
-        2e-13,
-        'van_genuchten_m',
-        'dimensionless',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'ths_q05': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'ths_q25': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'ths_q50': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'ths_q75': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'ths_q95': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'thr_q05': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'thr_q25': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'thr_q50': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'thr_q75': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'thr_q95': (
-        2e-14,
-        2e-13,
-        'volumetric_water_content',
-        'volume_fraction',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'alp_q05': (
-        2e-14,
-        2e-13,
-        'van_genuchten_alpha',
-        'inverse_centimeter',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'alp_q25': (
-        2e-14,
-        2e-13,
-        'van_genuchten_alpha',
-        'inverse_centimeter',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'alp_q50': (
-        2e-14,
-        2e-13,
-        'van_genuchten_alpha',
-        'inverse_centimeter',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'alp_q75': (
-        2e-14,
-        2e-13,
-        'van_genuchten_alpha',
-        'inverse_centimeter',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'alp_q95': (
-        2e-14,
-        2e-13,
-        'van_genuchten_alpha',
-        'inverse_centimeter',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'n_q05': (
-        2e-14,
-        2e-13,
-        'van_genuchten_n',
-        'dimensionless',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'n_q25': (
-        2e-14,
-        2e-13,
-        'van_genuchten_n',
-        'dimensionless',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'n_q50': (
-        2e-14,
-        2e-13,
-        'van_genuchten_n',
-        'dimensionless',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'n_q75': (
-        2e-14,
-        2e-13,
-        'van_genuchten_n',
-        'dimensionless',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-    'n_q95': (
-        2e-14,
-        2e-13,
-        'van_genuchten_n',
-        'dimensionless',
-        (
-            'source override: Binary64 upstream reproduction policy: docs'
-            '/src/contributing/euptf2-collection.md#independent-verificat'
-            'ion.'
-        ),
-    ),
-}
-
-
-CASES_CALC_PTF_SZABO2021_AWC_2_PTF01, CASES_CALC_PTF_SZABO2021_AWC_2_PTF01_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_awc_2_ptf01'
+CASES_CALC_PTF_SZABO2021_AWC_2_PTF01 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_awc_2_ptf01',
+    result_type=Euptf2Awc2Statistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_AWC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_AWC_2_PTF01,
-    ids=CASES_CALC_PTF_SZABO2021_AWC_2_PTF01_IDS,
-)
+@for_qrf_model('AWC_2_PTF01')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_AWC_2_PTF01.params())
 def test_calc_ptf_szabo2021_awc_2_ptf01_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_awc2(
-            Awc2.PTF01,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_awc2(Awc2.PTF01, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=None)
+    CASES_CALC_PTF_SZABO2021_AWC_2_PTF01.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_awc_2_ptf01_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_AWC_2_PTF01, Euptf2Awc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_awc2(Awc2.PTF01, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=0)
+@for_qrf_model('AWC_2_PTF01')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_awc_2_ptf01_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_AWC_2_PTF01.vector(use_out=use_out)
+    result = model.prepare_awc2(Awc2.PTF01, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_AWC_2_PTF01.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_awc_2_ptf01_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_AWC_2_PTF01, Euptf2Awc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_awc2(Awc2.PTF01, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_AWC_2_PTF02, CASES_CALC_PTF_SZABO2021_AWC_2_PTF02_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_awc_2_ptf02'
+CASES_CALC_PTF_SZABO2021_AWC_2_PTF02 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_awc_2_ptf02',
+    result_type=Euptf2Awc2Statistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_AWC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_AWC_2_PTF02,
-    ids=CASES_CALC_PTF_SZABO2021_AWC_2_PTF02_IDS,
-)
+@for_qrf_model('AWC_2_PTF02')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_AWC_2_PTF02.params())
 def test_calc_ptf_szabo2021_awc_2_ptf02_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_awc2(
-            Awc2.PTF02,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_awc2(Awc2.PTF02, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=None)
+    CASES_CALC_PTF_SZABO2021_AWC_2_PTF02.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_awc_2_ptf02_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_AWC_2_PTF02, Euptf2Awc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_awc2(Awc2.PTF02, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=0)
+@for_qrf_model('AWC_2_PTF02')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_awc_2_ptf02_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_AWC_2_PTF02.vector(use_out=use_out)
+    result = model.prepare_awc2(Awc2.PTF02, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_AWC_2_PTF02.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_awc_2_ptf02_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_AWC_2_PTF02, Euptf2Awc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_awc2(Awc2.PTF02, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_AWC_2_PTF03, CASES_CALC_PTF_SZABO2021_AWC_2_PTF03_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_awc_2_ptf03'
+CASES_CALC_PTF_SZABO2021_AWC_2_PTF03 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_awc_2_ptf03',
+    result_type=Euptf2Awc2Statistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_AWC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_AWC_2_PTF03,
-    ids=CASES_CALC_PTF_SZABO2021_AWC_2_PTF03_IDS,
-)
+@for_qrf_model('AWC_2_PTF03')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_AWC_2_PTF03.params())
 def test_calc_ptf_szabo2021_awc_2_ptf03_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_awc2(
-            Awc2.PTF03,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                bd=inputs['bd'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_awc2(Awc2.PTF03, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=None)
+    CASES_CALC_PTF_SZABO2021_AWC_2_PTF03.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_awc_2_ptf03_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_AWC_2_PTF03, Euptf2Awc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_awc2(Awc2.PTF03, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=0)
+@for_qrf_model('AWC_2_PTF03')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_awc_2_ptf03_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_AWC_2_PTF03.vector(use_out=use_out)
+    result = model.prepare_awc2(Awc2.PTF03, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_AWC_2_PTF03.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_awc_2_ptf03_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_AWC_2_PTF03, Euptf2Awc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_awc2(Awc2.PTF03, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_AWC_PTF01, CASES_CALC_PTF_SZABO2021_AWC_PTF01_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_awc_ptf01'
+CASES_CALC_PTF_SZABO2021_AWC_PTF01 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_awc_ptf01',
+    result_type=Euptf2AwcStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_AWC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_AWC_PTF01,
-    ids=CASES_CALC_PTF_SZABO2021_AWC_PTF01_IDS,
-)
+@for_qrf_model('AWC_PTF01')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_AWC_PTF01.params())
 def test_calc_ptf_szabo2021_awc_ptf01_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_awc(
-            Awc.PTF01,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_awc(Awc.PTF01, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=None)
+    CASES_CALC_PTF_SZABO2021_AWC_PTF01.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_awc_ptf01_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_AWC_PTF01, Euptf2AwcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_awc(Awc.PTF01, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=0)
+@for_qrf_model('AWC_PTF01')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_awc_ptf01_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_AWC_PTF01.vector(use_out=use_out)
+    result = model.prepare_awc(Awc.PTF01, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_AWC_PTF01.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_awc_ptf01_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_AWC_PTF01, Euptf2AwcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_awc(Awc.PTF01, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_AWC_PTF03, CASES_CALC_PTF_SZABO2021_AWC_PTF03_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_awc_ptf03'
+CASES_CALC_PTF_SZABO2021_AWC_PTF03 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_awc_ptf03',
+    result_type=Euptf2AwcStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_AWC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_AWC_PTF03,
-    ids=CASES_CALC_PTF_SZABO2021_AWC_PTF03_IDS,
-)
+@for_qrf_model('AWC_PTF03')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_AWC_PTF03.params())
 def test_calc_ptf_szabo2021_awc_ptf03_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_awc(
-            Awc.PTF03,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                bd=inputs['bd'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_awc(Awc.PTF03, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=None)
+    CASES_CALC_PTF_SZABO2021_AWC_PTF03.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_awc_ptf03_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_AWC_PTF03, Euptf2AwcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_awc(Awc.PTF03, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=0)
+@for_qrf_model('AWC_PTF03')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_awc_ptf03_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_AWC_PTF03.vector(use_out=use_out)
+    result = model.prepare_awc(Awc.PTF03, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_AWC_PTF03.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_awc_ptf03_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_AWC_PTF03, Euptf2AwcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_awc(Awc.PTF03, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_1, index=0)
+TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01 = {
+    'mean': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'q05': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'q25': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'q50': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'q75': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+    'q95': tol.VOLUMETRIC_WATER_CONTENT_VOLUME_FRACTION,
+}
 
-
-CASES_CALC_PTF_SZABO2021_FC_2_PTF01, CASES_CALC_PTF_SZABO2021_FC_2_PTF01_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_2_ptf01'
+CASES_CALC_PTF_SZABO2021_FC_2_PTF01 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_2_ptf01',
+    result_type=Euptf2Fc2Statistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_2_PTF01,
-    ids=CASES_CALC_PTF_SZABO2021_FC_2_PTF01_IDS,
-)
+@for_qrf_model('FC_2_PTF01')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_2_PTF01.params())
 def test_calc_ptf_szabo2021_fc_2_ptf01_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(
-            Fc2.PTF01,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc2(Fc2.PTF01, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF01.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf01_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF01, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF01, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_2_PTF01')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_2_ptf01_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_2_PTF01.vector(use_out=use_out)
+    result = model.prepare_fc2(Fc2.PTF01, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF01.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf01_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF01, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF01, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_FC_2_PTF02, CASES_CALC_PTF_SZABO2021_FC_2_PTF02_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_2_ptf02'
+CASES_CALC_PTF_SZABO2021_FC_2_PTF02 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_2_ptf02',
+    result_type=Euptf2Fc2Statistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_2_PTF02,
-    ids=CASES_CALC_PTF_SZABO2021_FC_2_PTF02_IDS,
-)
+@for_qrf_model('FC_2_PTF02')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_2_PTF02.params())
 def test_calc_ptf_szabo2021_fc_2_ptf02_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(
-            Fc2.PTF02,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc2(Fc2.PTF02, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF02.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf02_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF02, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF02, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_2_PTF02')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_2_ptf02_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_2_PTF02.vector(use_out=use_out)
+    result = model.prepare_fc2(Fc2.PTF02, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF02.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf02_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF02, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF02, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_FC_2_PTF03, CASES_CALC_PTF_SZABO2021_FC_2_PTF03_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_2_ptf03'
+CASES_CALC_PTF_SZABO2021_FC_2_PTF03 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_2_ptf03',
+    result_type=Euptf2Fc2Statistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_2_PTF03,
-    ids=CASES_CALC_PTF_SZABO2021_FC_2_PTF03_IDS,
-)
+@for_qrf_model('FC_2_PTF03')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_2_PTF03.params())
 def test_calc_ptf_szabo2021_fc_2_ptf03_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(
-            Fc2.PTF03,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                bd=inputs['bd'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc2(Fc2.PTF03, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF03.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf03_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF03, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF03, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_2_PTF03')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_2_ptf03_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_2_PTF03.vector(use_out=use_out)
+    result = model.prepare_fc2(Fc2.PTF03, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF03.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf03_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF03, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF03, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_FC_2_PTF04, CASES_CALC_PTF_SZABO2021_FC_2_PTF04_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_2_ptf04'
+CASES_CALC_PTF_SZABO2021_FC_2_PTF04 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_2_ptf04',
+    result_type=Euptf2Fc2Statistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_2_PTF04,
-    ids=CASES_CALC_PTF_SZABO2021_FC_2_PTF04_IDS,
-)
+@for_qrf_model('FC_2_PTF04')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_2_PTF04.params())
 def test_calc_ptf_szabo2021_fc_2_ptf04_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(
-            Fc2.PTF04,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                caco3=inputs['caco3'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc2(Fc2.PTF04, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF04.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf04_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF04, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF04, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_2_PTF04')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_2_ptf04_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_2_PTF04.vector(use_out=use_out)
+    result = model.prepare_fc2(Fc2.PTF04, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF04.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf04_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF04, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF04, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_FC_2_PTF05, CASES_CALC_PTF_SZABO2021_FC_2_PTF05_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_2_ptf05'
+CASES_CALC_PTF_SZABO2021_FC_2_PTF05 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_2_ptf05',
+    result_type=Euptf2Fc2Statistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_2_PTF05,
-    ids=CASES_CALC_PTF_SZABO2021_FC_2_PTF05_IDS,
-)
+@for_qrf_model('FC_2_PTF05')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_2_PTF05.params())
 def test_calc_ptf_szabo2021_fc_2_ptf05_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(
-            Fc2.PTF05,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                ph_h2o=inputs['ph_h2o'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc2(Fc2.PTF05, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF05.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf05_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF05, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF05, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_2_PTF05')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_2_ptf05_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_2_PTF05.vector(use_out=use_out)
+    result = model.prepare_fc2(Fc2.PTF05, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF05.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf05_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF05, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF05, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_FC_2_PTF06, CASES_CALC_PTF_SZABO2021_FC_2_PTF06_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_2_ptf06'
+CASES_CALC_PTF_SZABO2021_FC_2_PTF06 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_2_ptf06',
+    result_type=Euptf2Fc2Statistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_2_PTF06,
-    ids=CASES_CALC_PTF_SZABO2021_FC_2_PTF06_IDS,
-)
+@for_qrf_model('FC_2_PTF06')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_2_PTF06.params())
 def test_calc_ptf_szabo2021_fc_2_ptf06_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(
-            Fc2.PTF06,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                cec=inputs['cec'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc2(Fc2.PTF06, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF06.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf06_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF06, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF06, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_2_PTF06')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_2_ptf06_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_2_PTF06.vector(use_out=use_out)
+    result = model.prepare_fc2(Fc2.PTF06, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF06.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf06_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF06, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF06, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_FC_2_PTF07, CASES_CALC_PTF_SZABO2021_FC_2_PTF07_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_2_ptf07'
+CASES_CALC_PTF_SZABO2021_FC_2_PTF07 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_2_ptf07',
+    result_type=Euptf2Fc2Statistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_2_PTF07,
-    ids=CASES_CALC_PTF_SZABO2021_FC_2_PTF07_IDS,
-)
+@for_qrf_model('FC_2_PTF07')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_2_PTF07.params())
 def test_calc_ptf_szabo2021_fc_2_ptf07_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(
-            Fc2.PTF07,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                bd=inputs['bd'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc2(Fc2.PTF07, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF07.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf07_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF07, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF07, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_2_PTF07')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_2_ptf07_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_2_PTF07.vector(use_out=use_out)
+    result = model.prepare_fc2(Fc2.PTF07, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF07.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf07_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF07, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF07, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_FC_2_PTF08, CASES_CALC_PTF_SZABO2021_FC_2_PTF08_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_2_ptf08'
+CASES_CALC_PTF_SZABO2021_FC_2_PTF08 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_2_ptf08',
+    result_type=Euptf2Fc2Statistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_2_PTF08,
-    ids=CASES_CALC_PTF_SZABO2021_FC_2_PTF08_IDS,
-)
+@for_qrf_model('FC_2_PTF08')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_2_PTF08.params())
 def test_calc_ptf_szabo2021_fc_2_ptf08_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(
-            Fc2.PTF08,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                caco3=inputs['caco3'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc2(Fc2.PTF08, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF08.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf08_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF08, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF08, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_2_PTF08')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_2_ptf08_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_2_PTF08.vector(use_out=use_out)
+    result = model.prepare_fc2(Fc2.PTF08, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF08.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf08_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF08, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF08, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_FC_2_PTF09, CASES_CALC_PTF_SZABO2021_FC_2_PTF09_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_2_ptf09'
+CASES_CALC_PTF_SZABO2021_FC_2_PTF09 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_2_ptf09',
+    result_type=Euptf2Fc2Statistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_2_PTF09,
-    ids=CASES_CALC_PTF_SZABO2021_FC_2_PTF09_IDS,
-)
+@for_qrf_model('FC_2_PTF09')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_2_PTF09.params())
 def test_calc_ptf_szabo2021_fc_2_ptf09_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(
-            Fc2.PTF09,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                ph_h2o=inputs['ph_h2o'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc2(Fc2.PTF09, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF09.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf09_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF09, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF09, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_2_PTF09')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_2_ptf09_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_2_PTF09.vector(use_out=use_out)
+    result = model.prepare_fc2(Fc2.PTF09, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF09.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf09_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF09, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF09, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_FC_2_PTF11, CASES_CALC_PTF_SZABO2021_FC_2_PTF11_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_2_ptf11'
+CASES_CALC_PTF_SZABO2021_FC_2_PTF11 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_2_ptf11',
+    result_type=Euptf2Fc2Statistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_2_PTF11,
-    ids=CASES_CALC_PTF_SZABO2021_FC_2_PTF11_IDS,
-)
+@for_qrf_model('FC_2_PTF11')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_2_PTF11.params())
 def test_calc_ptf_szabo2021_fc_2_ptf11_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(
-            Fc2.PTF11,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                bd=inputs['bd'],
-                caco3=inputs['caco3'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc2(Fc2.PTF11, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF11.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf11_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF11, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF11, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_2_PTF11')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_2_ptf11_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_2_PTF11.vector(use_out=use_out)
+    result = model.prepare_fc2(Fc2.PTF11, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF11.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf11_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF11, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF11, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_FC_2_PTF12, CASES_CALC_PTF_SZABO2021_FC_2_PTF12_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_2_ptf12'
+CASES_CALC_PTF_SZABO2021_FC_2_PTF12 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_2_ptf12',
+    result_type=Euptf2Fc2Statistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_2_PTF12,
-    ids=CASES_CALC_PTF_SZABO2021_FC_2_PTF12_IDS,
-)
+@for_qrf_model('FC_2_PTF12')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_2_PTF12.params())
 def test_calc_ptf_szabo2021_fc_2_ptf12_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(
-            Fc2.PTF12,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                bd=inputs['bd'],
-                ph_h2o=inputs['ph_h2o'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc2(Fc2.PTF12, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF12.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf12_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF12, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF12, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_2_PTF12')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_2_ptf12_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_2_PTF12.vector(use_out=use_out)
+    result = model.prepare_fc2(Fc2.PTF12, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF12.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf12_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF12, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF12, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_FC_2_PTF13, CASES_CALC_PTF_SZABO2021_FC_2_PTF13_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_2_ptf13'
+CASES_CALC_PTF_SZABO2021_FC_2_PTF13 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_2_ptf13',
+    result_type=Euptf2Fc2Statistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_2_PTF13,
-    ids=CASES_CALC_PTF_SZABO2021_FC_2_PTF13_IDS,
-)
+@for_qrf_model('FC_2_PTF13')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_2_PTF13.params())
 def test_calc_ptf_szabo2021_fc_2_ptf13_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(
-            Fc2.PTF13,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                bd=inputs['bd'],
-                cec=inputs['cec'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc2(Fc2.PTF13, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF13.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf13_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF13, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF13, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_2_PTF13')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_2_ptf13_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_2_PTF13.vector(use_out=use_out)
+    result = model.prepare_fc2(Fc2.PTF13, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF13.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf13_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF13, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF13, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_FC_2_PTF18, CASES_CALC_PTF_SZABO2021_FC_2_PTF18_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_2_ptf18'
+CASES_CALC_PTF_SZABO2021_FC_2_PTF18 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_2_ptf18',
+    result_type=Euptf2Fc2Statistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_2_PTF18,
-    ids=CASES_CALC_PTF_SZABO2021_FC_2_PTF18_IDS,
-)
+@for_qrf_model('FC_2_PTF18')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_2_PTF18.params())
 def test_calc_ptf_szabo2021_fc_2_ptf18_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(
-            Fc2.PTF18,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                bd=inputs['bd'],
-                ph_h2o=inputs['ph_h2o'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc2(Fc2.PTF18, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF18.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf18_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF18, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF18, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_2_PTF18')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_2_ptf18_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_2_PTF18.vector(use_out=use_out)
+    result = model.prepare_fc2(Fc2.PTF18, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_2_PTF18.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_2_ptf18_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_2_PTF18, Euptf2Fc2Statistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc2(Fc2.PTF18, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_FC_PTF01, CASES_CALC_PTF_SZABO2021_FC_PTF01_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_ptf01'
+CASES_CALC_PTF_SZABO2021_FC_PTF01 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_ptf01',
+    result_type=Euptf2FcStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_PTF01,
-    ids=CASES_CALC_PTF_SZABO2021_FC_PTF01_IDS,
-)
+@for_qrf_model('FC_PTF01')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_PTF01.params())
 def test_calc_ptf_szabo2021_fc_ptf01_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(
-            Fc.PTF01,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc(Fc.PTF01, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_PTF01.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_ptf01_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_PTF01, Euptf2FcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(Fc.PTF01, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_PTF01')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_ptf01_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_PTF01.vector(use_out=use_out)
+    result = model.prepare_fc(Fc.PTF01, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_PTF01.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_ptf01_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_PTF01, Euptf2FcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(Fc.PTF01, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_FC_PTF02, CASES_CALC_PTF_SZABO2021_FC_PTF02_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_ptf02'
+CASES_CALC_PTF_SZABO2021_FC_PTF02 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_ptf02',
+    result_type=Euptf2FcStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_PTF02,
-    ids=CASES_CALC_PTF_SZABO2021_FC_PTF02_IDS,
-)
+@for_qrf_model('FC_PTF02')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_PTF02.params())
 def test_calc_ptf_szabo2021_fc_ptf02_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(
-            Fc.PTF02,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc(Fc.PTF02, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_PTF02.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_ptf02_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_PTF02, Euptf2FcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(Fc.PTF02, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_PTF02')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_ptf02_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_PTF02.vector(use_out=use_out)
+    result = model.prepare_fc(Fc.PTF02, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_PTF02.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_ptf02_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_PTF02, Euptf2FcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(Fc.PTF02, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_FC_PTF03, CASES_CALC_PTF_SZABO2021_FC_PTF03_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_ptf03'
+CASES_CALC_PTF_SZABO2021_FC_PTF03 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_ptf03',
+    result_type=Euptf2FcStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_PTF03,
-    ids=CASES_CALC_PTF_SZABO2021_FC_PTF03_IDS,
-)
+@for_qrf_model('FC_PTF03')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_PTF03.params())
 def test_calc_ptf_szabo2021_fc_ptf03_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(
-            Fc.PTF03,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                bd=inputs['bd'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc(Fc.PTF03, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_PTF03.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_ptf03_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_PTF03, Euptf2FcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(Fc.PTF03, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_PTF03')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_ptf03_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_PTF03.vector(use_out=use_out)
+    result = model.prepare_fc(Fc.PTF03, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_PTF03.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_ptf03_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_PTF03, Euptf2FcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(Fc.PTF03, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_FC_PTF04, CASES_CALC_PTF_SZABO2021_FC_PTF04_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_ptf04'
+CASES_CALC_PTF_SZABO2021_FC_PTF04 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_ptf04',
+    result_type=Euptf2FcStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_PTF04,
-    ids=CASES_CALC_PTF_SZABO2021_FC_PTF04_IDS,
-)
+@for_qrf_model('FC_PTF04')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_PTF04.params())
 def test_calc_ptf_szabo2021_fc_ptf04_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(
-            Fc.PTF04,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                caco3=inputs['caco3'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc(Fc.PTF04, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_PTF04.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_ptf04_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_PTF04, Euptf2FcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(Fc.PTF04, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_PTF04')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_ptf04_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_PTF04.vector(use_out=use_out)
+    result = model.prepare_fc(Fc.PTF04, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_PTF04.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_ptf04_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_PTF04, Euptf2FcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(Fc.PTF04, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_FC_PTF06, CASES_CALC_PTF_SZABO2021_FC_PTF06_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_ptf06'
+CASES_CALC_PTF_SZABO2021_FC_PTF06 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_ptf06',
+    result_type=Euptf2FcStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_PTF06,
-    ids=CASES_CALC_PTF_SZABO2021_FC_PTF06_IDS,
-)
+@for_qrf_model('FC_PTF06')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_PTF06.params())
 def test_calc_ptf_szabo2021_fc_ptf06_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(
-            Fc.PTF06,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                cec=inputs['cec'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc(Fc.PTF06, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_PTF06.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_ptf06_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_PTF06, Euptf2FcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(Fc.PTF06, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_PTF06')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_ptf06_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_PTF06.vector(use_out=use_out)
+    result = model.prepare_fc(Fc.PTF06, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_PTF06.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_ptf06_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_PTF06, Euptf2FcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(Fc.PTF06, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_FC_PTF07, CASES_CALC_PTF_SZABO2021_FC_PTF07_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_ptf07'
+CASES_CALC_PTF_SZABO2021_FC_PTF07 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_ptf07',
+    result_type=Euptf2FcStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_PTF07,
-    ids=CASES_CALC_PTF_SZABO2021_FC_PTF07_IDS,
-)
+@for_qrf_model('FC_PTF07')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_PTF07.params())
 def test_calc_ptf_szabo2021_fc_ptf07_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(
-            Fc.PTF07,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                bd=inputs['bd'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc(Fc.PTF07, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_PTF07.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_ptf07_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_PTF07, Euptf2FcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(Fc.PTF07, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_PTF07')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_ptf07_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_PTF07.vector(use_out=use_out)
+    result = model.prepare_fc(Fc.PTF07, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_PTF07.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_ptf07_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_PTF07, Euptf2FcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(Fc.PTF07, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_FC_PTF08, CASES_CALC_PTF_SZABO2021_FC_PTF08_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_ptf08'
+CASES_CALC_PTF_SZABO2021_FC_PTF08 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_ptf08',
+    result_type=Euptf2FcStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_PTF08,
-    ids=CASES_CALC_PTF_SZABO2021_FC_PTF08_IDS,
-)
+@for_qrf_model('FC_PTF08')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_PTF08.params())
 def test_calc_ptf_szabo2021_fc_ptf08_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(
-            Fc.PTF08,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                caco3=inputs['caco3'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc(Fc.PTF08, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_PTF08.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_ptf08_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_PTF08, Euptf2FcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(Fc.PTF08, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_PTF08')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_ptf08_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_PTF08.vector(use_out=use_out)
+    result = model.prepare_fc(Fc.PTF08, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_PTF08.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_ptf08_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_PTF08, Euptf2FcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(Fc.PTF08, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_FC_PTF09, CASES_CALC_PTF_SZABO2021_FC_PTF09_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_ptf09'
+CASES_CALC_PTF_SZABO2021_FC_PTF09 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_ptf09',
+    result_type=Euptf2FcStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_PTF09,
-    ids=CASES_CALC_PTF_SZABO2021_FC_PTF09_IDS,
-)
+@for_qrf_model('FC_PTF09')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_PTF09.params())
 def test_calc_ptf_szabo2021_fc_ptf09_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(
-            Fc.PTF09,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                ph_h2o=inputs['ph_h2o'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc(Fc.PTF09, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_PTF09.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_ptf09_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_PTF09, Euptf2FcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(Fc.PTF09, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_PTF09')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_ptf09_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_PTF09.vector(use_out=use_out)
+    result = model.prepare_fc(Fc.PTF09, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_PTF09.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_ptf09_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_PTF09, Euptf2FcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(Fc.PTF09, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_FC_PTF11, CASES_CALC_PTF_SZABO2021_FC_PTF11_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_ptf11'
+CASES_CALC_PTF_SZABO2021_FC_PTF11 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_ptf11',
+    result_type=Euptf2FcStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_PTF11,
-    ids=CASES_CALC_PTF_SZABO2021_FC_PTF11_IDS,
-)
+@for_qrf_model('FC_PTF11')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_PTF11.params())
 def test_calc_ptf_szabo2021_fc_ptf11_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(
-            Fc.PTF11,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                bd=inputs['bd'],
-                caco3=inputs['caco3'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc(Fc.PTF11, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_PTF11.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_ptf11_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_PTF11, Euptf2FcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(Fc.PTF11, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_PTF11')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_ptf11_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_PTF11.vector(use_out=use_out)
+    result = model.prepare_fc(Fc.PTF11, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_PTF11.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_ptf11_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_PTF11, Euptf2FcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(Fc.PTF11, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_FC_PTF14, CASES_CALC_PTF_SZABO2021_FC_PTF14_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_fc_ptf14'
+CASES_CALC_PTF_SZABO2021_FC_PTF14 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_fc_ptf14',
+    result_type=Euptf2FcStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_FC_PTF14,
-    ids=CASES_CALC_PTF_SZABO2021_FC_PTF14_IDS,
-)
+@for_qrf_model('FC_PTF14')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_FC_PTF14.params())
 def test_calc_ptf_szabo2021_fc_ptf14_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(
-            Fc.PTF14,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                caco3=inputs['caco3'],
-                ph_h2o=inputs['ph_h2o'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_fc(Fc.PTF14, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_FC_PTF14.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_ptf14_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_PTF14, Euptf2FcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(Fc.PTF14, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('FC_PTF14')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_fc_ptf14_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_FC_PTF14.vector(use_out=use_out)
+    result = model.prepare_fc(Fc.PTF14, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_FC_PTF14.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_fc_ptf14_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_FC_PTF14, Euptf2FcStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_fc(Fc.PTF14, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+TOLERANCES_CALC_PTF_SZABO2021_KS_PTF01 = {
+    'mean': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY,
+    'q05': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY,
+    'q25': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY,
+    'q50': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY,
+    'q75': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY,
+    'q95': tol.SATURATED_HYDRAULIC_CONDUCTIVITY_CENTIMETER_PER_DAY,
+}
 
-
-CASES_CALC_PTF_SZABO2021_KS_PTF01, CASES_CALC_PTF_SZABO2021_KS_PTF01_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_ks_ptf01'
+CASES_CALC_PTF_SZABO2021_KS_PTF01 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_ks_ptf01',
+    result_type=Euptf2KsStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_KS_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_KS_PTF01,
-    ids=CASES_CALC_PTF_SZABO2021_KS_PTF01_IDS,
-)
+@for_qrf_model('KS_PTF01')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_KS_PTF01.params())
 def test_calc_ptf_szabo2021_ks_ptf01_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ks(
-            Ks.PTF01,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_ks(Ks.PTF01, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_0, index=None)
+    CASES_CALC_PTF_SZABO2021_KS_PTF01.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_ks_ptf01_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_KS_PTF01, Euptf2KsStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ks(Ks.PTF01, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_0, index=0)
+@for_qrf_model('KS_PTF01')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_ks_ptf01_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_KS_PTF01.vector(use_out=use_out)
+    result = model.prepare_ks(Ks.PTF01, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_KS_PTF01.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_ks_ptf01_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_KS_PTF01, Euptf2KsStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ks(Ks.PTF01, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_0, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_KS_PTF02, CASES_CALC_PTF_SZABO2021_KS_PTF02_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_ks_ptf02'
+CASES_CALC_PTF_SZABO2021_KS_PTF02 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_ks_ptf02',
+    result_type=Euptf2KsStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_KS_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_KS_PTF02,
-    ids=CASES_CALC_PTF_SZABO2021_KS_PTF02_IDS,
-)
+@for_qrf_model('KS_PTF02')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_KS_PTF02.params())
 def test_calc_ptf_szabo2021_ks_ptf02_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ks(
-            Ks.PTF02,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_ks(Ks.PTF02, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_0, index=None)
+    CASES_CALC_PTF_SZABO2021_KS_PTF02.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_ks_ptf02_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_KS_PTF02, Euptf2KsStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ks(Ks.PTF02, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_0, index=0)
+@for_qrf_model('KS_PTF02')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_ks_ptf02_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_KS_PTF02.vector(use_out=use_out)
+    result = model.prepare_ks(Ks.PTF02, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_KS_PTF02.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_ks_ptf02_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_KS_PTF02, Euptf2KsStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ks(Ks.PTF02, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_0, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_KS_PTF05, CASES_CALC_PTF_SZABO2021_KS_PTF05_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_ks_ptf05'
+CASES_CALC_PTF_SZABO2021_KS_PTF05 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_ks_ptf05',
+    result_type=Euptf2KsStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_KS_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_KS_PTF05,
-    ids=CASES_CALC_PTF_SZABO2021_KS_PTF05_IDS,
-)
+@for_qrf_model('KS_PTF05')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_KS_PTF05.params())
 def test_calc_ptf_szabo2021_ks_ptf05_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ks(
-            Ks.PTF05,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                ph_h2o=inputs['ph_h2o'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_ks(Ks.PTF05, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_0, index=None)
+    CASES_CALC_PTF_SZABO2021_KS_PTF05.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_ks_ptf05_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_KS_PTF05, Euptf2KsStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ks(Ks.PTF05, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_0, index=0)
+@for_qrf_model('KS_PTF05')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_ks_ptf05_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_KS_PTF05.vector(use_out=use_out)
+    result = model.prepare_ks(Ks.PTF05, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_KS_PTF05.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_ks_ptf05_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_KS_PTF05, Euptf2KsStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ks(Ks.PTF05, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_0, index=0)
+TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01 = {
+    'ths_mean': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'thr_mean': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'alp_mean': tol.CALC_PTF_SZABO2021_MVG_PTF01_ALP_MEAN,
+    'n_mean': tol.CALC_PTF_SZABO2021_MVG_PTF01_N_MEAN,
+    'k0_mean': tol.CALC_PTF_SZABO2021_MVG_PTF01_K0_MEAN,
+    'l_mean': tol.CALC_PTF_SZABO2021_MVG_PTF01_L_MEAN,
+    'm_mean': tol.CALC_PTF_SZABO2021_MVG_PTF01_M_MEAN,
+    'ths_q05': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'ths_q25': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'ths_q50': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'ths_q75': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'ths_q95': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'thr_q05': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'thr_q25': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'thr_q50': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'thr_q75': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'thr_q95': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'alp_q05': tol.CALC_PTF_SZABO2021_MVG_PTF01_ALP_MEAN,
+    'alp_q25': tol.CALC_PTF_SZABO2021_MVG_PTF01_ALP_MEAN,
+    'alp_q50': tol.CALC_PTF_SZABO2021_MVG_PTF01_ALP_MEAN,
+    'alp_q75': tol.CALC_PTF_SZABO2021_MVG_PTF01_ALP_MEAN,
+    'alp_q95': tol.CALC_PTF_SZABO2021_MVG_PTF01_ALP_MEAN,
+    'n_q05': tol.CALC_PTF_SZABO2021_MVG_PTF01_N_MEAN,
+    'n_q25': tol.CALC_PTF_SZABO2021_MVG_PTF01_N_MEAN,
+    'n_q50': tol.CALC_PTF_SZABO2021_MVG_PTF01_N_MEAN,
+    'n_q75': tol.CALC_PTF_SZABO2021_MVG_PTF01_N_MEAN,
+    'n_q95': tol.CALC_PTF_SZABO2021_MVG_PTF01_N_MEAN,
+    'k0_q05': tol.CALC_PTF_SZABO2021_MVG_PTF01_K0_MEAN,
+    'k0_q25': tol.CALC_PTF_SZABO2021_MVG_PTF01_K0_MEAN,
+    'k0_q50': tol.CALC_PTF_SZABO2021_MVG_PTF01_K0_MEAN,
+    'k0_q75': tol.CALC_PTF_SZABO2021_MVG_PTF01_K0_MEAN,
+    'k0_q95': tol.CALC_PTF_SZABO2021_MVG_PTF01_K0_MEAN,
+    'l_q05': tol.CALC_PTF_SZABO2021_MVG_PTF01_L_MEAN,
+    'l_q25': tol.CALC_PTF_SZABO2021_MVG_PTF01_L_MEAN,
+    'l_q50': tol.CALC_PTF_SZABO2021_MVG_PTF01_L_MEAN,
+    'l_q75': tol.CALC_PTF_SZABO2021_MVG_PTF01_L_MEAN,
+    'l_q95': tol.CALC_PTF_SZABO2021_MVG_PTF01_L_MEAN,
+}
 
-
-CASES_CALC_PTF_SZABO2021_MVG_PTF01, CASES_CALC_PTF_SZABO2021_MVG_PTF01_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_mvg_ptf01'
+CASES_CALC_PTF_SZABO2021_MVG_PTF01 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_mvg_ptf01',
+    result_type=Euptf2MvgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_MVG_PTF01,
-    ids=CASES_CALC_PTF_SZABO2021_MVG_PTF01_IDS,
-)
+@for_qrf_model('MVG_PTF01')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_MVG_PTF01.params())
 def test_calc_ptf_szabo2021_mvg_ptf01_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(
-            Mvg.PTF01,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_mvg(Mvg.PTF01, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
+    CASES_CALC_PTF_SZABO2021_MVG_PTF01.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf01_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF01, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF01, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
+@for_qrf_model('MVG_PTF01')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_mvg_ptf01_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_MVG_PTF01.vector(use_out=use_out)
+    result = model.prepare_mvg(Mvg.PTF01, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_MVG_PTF01.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf01_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF01, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF01, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_MVG_PTF02, CASES_CALC_PTF_SZABO2021_MVG_PTF02_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_mvg_ptf02'
+CASES_CALC_PTF_SZABO2021_MVG_PTF02 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_mvg_ptf02',
+    result_type=Euptf2MvgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_MVG_PTF02,
-    ids=CASES_CALC_PTF_SZABO2021_MVG_PTF02_IDS,
-)
+@for_qrf_model('MVG_PTF02')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_MVG_PTF02.params())
 def test_calc_ptf_szabo2021_mvg_ptf02_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(
-            Mvg.PTF02,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_mvg(Mvg.PTF02, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
+    CASES_CALC_PTF_SZABO2021_MVG_PTF02.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf02_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF02, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF02, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
+@for_qrf_model('MVG_PTF02')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_mvg_ptf02_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_MVG_PTF02.vector(use_out=use_out)
+    result = model.prepare_mvg(Mvg.PTF02, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_MVG_PTF02.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf02_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF02, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF02, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_MVG_PTF04, CASES_CALC_PTF_SZABO2021_MVG_PTF04_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_mvg_ptf04'
+CASES_CALC_PTF_SZABO2021_MVG_PTF04 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_mvg_ptf04',
+    result_type=Euptf2MvgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_MVG_PTF04,
-    ids=CASES_CALC_PTF_SZABO2021_MVG_PTF04_IDS,
-)
+@for_qrf_model('MVG_PTF04')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_MVG_PTF04.params())
 def test_calc_ptf_szabo2021_mvg_ptf04_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(
-            Mvg.PTF04,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                caco3=inputs['caco3'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_mvg(Mvg.PTF04, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
+    CASES_CALC_PTF_SZABO2021_MVG_PTF04.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf04_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF04, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF04, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
+@for_qrf_model('MVG_PTF04')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_mvg_ptf04_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_MVG_PTF04.vector(use_out=use_out)
+    result = model.prepare_mvg(Mvg.PTF04, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_MVG_PTF04.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf04_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF04, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF04, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_MVG_PTF05, CASES_CALC_PTF_SZABO2021_MVG_PTF05_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_mvg_ptf05'
+CASES_CALC_PTF_SZABO2021_MVG_PTF05 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_mvg_ptf05',
+    result_type=Euptf2MvgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_MVG_PTF05,
-    ids=CASES_CALC_PTF_SZABO2021_MVG_PTF05_IDS,
-)
+@for_qrf_model('MVG_PTF05')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_MVG_PTF05.params())
 def test_calc_ptf_szabo2021_mvg_ptf05_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(
-            Mvg.PTF05,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                ph_h2o=inputs['ph_h2o'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_mvg(Mvg.PTF05, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
+    CASES_CALC_PTF_SZABO2021_MVG_PTF05.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf05_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF05, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF05, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
+@for_qrf_model('MVG_PTF05')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_mvg_ptf05_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_MVG_PTF05.vector(use_out=use_out)
+    result = model.prepare_mvg(Mvg.PTF05, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_MVG_PTF05.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf05_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF05, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF05, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_MVG_PTF06, CASES_CALC_PTF_SZABO2021_MVG_PTF06_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_mvg_ptf06'
+CASES_CALC_PTF_SZABO2021_MVG_PTF06 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_mvg_ptf06',
+    result_type=Euptf2MvgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_MVG_PTF06,
-    ids=CASES_CALC_PTF_SZABO2021_MVG_PTF06_IDS,
-)
+@for_qrf_model('MVG_PTF06')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_MVG_PTF06.params())
 def test_calc_ptf_szabo2021_mvg_ptf06_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(
-            Mvg.PTF06,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                cec=inputs['cec'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_mvg(Mvg.PTF06, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
+    CASES_CALC_PTF_SZABO2021_MVG_PTF06.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf06_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF06, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF06, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
+@for_qrf_model('MVG_PTF06')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_mvg_ptf06_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_MVG_PTF06.vector(use_out=use_out)
+    result = model.prepare_mvg(Mvg.PTF06, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_MVG_PTF06.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf06_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF06, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF06, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_MVG_PTF12, CASES_CALC_PTF_SZABO2021_MVG_PTF12_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_mvg_ptf12'
+CASES_CALC_PTF_SZABO2021_MVG_PTF12 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_mvg_ptf12',
+    result_type=Euptf2MvgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_MVG_PTF12,
-    ids=CASES_CALC_PTF_SZABO2021_MVG_PTF12_IDS,
-)
+@for_qrf_model('MVG_PTF12')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_MVG_PTF12.params())
 def test_calc_ptf_szabo2021_mvg_ptf12_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(
-            Mvg.PTF12,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                bd=inputs['bd'],
-                ph_h2o=inputs['ph_h2o'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_mvg(Mvg.PTF12, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
+    CASES_CALC_PTF_SZABO2021_MVG_PTF12.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf12_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF12, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF12, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
+@for_qrf_model('MVG_PTF12')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_mvg_ptf12_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_MVG_PTF12.vector(use_out=use_out)
+    result = model.prepare_mvg(Mvg.PTF12, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_MVG_PTF12.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf12_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF12, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF12, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_MVG_PTF13, CASES_CALC_PTF_SZABO2021_MVG_PTF13_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_mvg_ptf13'
+CASES_CALC_PTF_SZABO2021_MVG_PTF13 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_mvg_ptf13',
+    result_type=Euptf2MvgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_MVG_PTF13,
-    ids=CASES_CALC_PTF_SZABO2021_MVG_PTF13_IDS,
-)
+@for_qrf_model('MVG_PTF13')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_MVG_PTF13.params())
 def test_calc_ptf_szabo2021_mvg_ptf13_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(
-            Mvg.PTF13,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                bd=inputs['bd'],
-                cec=inputs['cec'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_mvg(Mvg.PTF13, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
+    CASES_CALC_PTF_SZABO2021_MVG_PTF13.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf13_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF13, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF13, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
+@for_qrf_model('MVG_PTF13')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_mvg_ptf13_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_MVG_PTF13.vector(use_out=use_out)
+    result = model.prepare_mvg(Mvg.PTF13, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_MVG_PTF13.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf13_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF13, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF13, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_MVG_PTF20, CASES_CALC_PTF_SZABO2021_MVG_PTF20_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_mvg_ptf20'
+CASES_CALC_PTF_SZABO2021_MVG_PTF20 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_mvg_ptf20',
+    result_type=Euptf2MvgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_MVG_PTF20,
-    ids=CASES_CALC_PTF_SZABO2021_MVG_PTF20_IDS,
-)
+@for_qrf_model('MVG_PTF20')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_MVG_PTF20.params())
 def test_calc_ptf_szabo2021_mvg_ptf20_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(
-            Mvg.PTF20,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                caco3=inputs['caco3'],
-                ph_h2o=inputs['ph_h2o'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_mvg(Mvg.PTF20, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
+    CASES_CALC_PTF_SZABO2021_MVG_PTF20.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf20_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF20, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF20, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
+@for_qrf_model('MVG_PTF20')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_mvg_ptf20_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_MVG_PTF20.vector(use_out=use_out)
+    result = model.prepare_mvg(Mvg.PTF20, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_MVG_PTF20.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf20_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF20, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF20, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_MVG_PTF21, CASES_CALC_PTF_SZABO2021_MVG_PTF21_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_mvg_ptf21'
+CASES_CALC_PTF_SZABO2021_MVG_PTF21 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_mvg_ptf21',
+    result_type=Euptf2MvgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_MVG_PTF21,
-    ids=CASES_CALC_PTF_SZABO2021_MVG_PTF21_IDS,
-)
+@for_qrf_model('MVG_PTF21')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_MVG_PTF21.params())
 def test_calc_ptf_szabo2021_mvg_ptf21_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(
-            Mvg.PTF21,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                caco3=inputs['caco3'],
-                cec=inputs['cec'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_mvg(Mvg.PTF21, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
+    CASES_CALC_PTF_SZABO2021_MVG_PTF21.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf21_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF21, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF21, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
+@for_qrf_model('MVG_PTF21')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_mvg_ptf21_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_MVG_PTF21.vector(use_out=use_out)
+    result = model.prepare_mvg(Mvg.PTF21, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_MVG_PTF21.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf21_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF21, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF21, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_MVG_PTF23, CASES_CALC_PTF_SZABO2021_MVG_PTF23_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_mvg_ptf23'
+CASES_CALC_PTF_SZABO2021_MVG_PTF23 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_mvg_ptf23',
+    result_type=Euptf2MvgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_MVG_PTF23,
-    ids=CASES_CALC_PTF_SZABO2021_MVG_PTF23_IDS,
-)
+@for_qrf_model('MVG_PTF23')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_MVG_PTF23.params())
 def test_calc_ptf_szabo2021_mvg_ptf23_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(
-            Mvg.PTF23,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                bd=inputs['bd'],
-                caco3=inputs['caco3'],
-                ph_h2o=inputs['ph_h2o'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_mvg(Mvg.PTF23, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
+    CASES_CALC_PTF_SZABO2021_MVG_PTF23.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf23_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF23, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF23, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
+@for_qrf_model('MVG_PTF23')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_mvg_ptf23_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_MVG_PTF23.vector(use_out=use_out)
+    result = model.prepare_mvg(Mvg.PTF23, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_MVG_PTF23.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf23_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF23, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF23, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_MVG_PTF27, CASES_CALC_PTF_SZABO2021_MVG_PTF27_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_mvg_ptf27'
+CASES_CALC_PTF_SZABO2021_MVG_PTF27 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_mvg_ptf27',
+    result_type=Euptf2MvgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_MVG_PTF27,
-    ids=CASES_CALC_PTF_SZABO2021_MVG_PTF27_IDS,
-)
+@for_qrf_model('MVG_PTF27')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_MVG_PTF27.params())
 def test_calc_ptf_szabo2021_mvg_ptf27_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(
-            Mvg.PTF27,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                bd=inputs['bd'],
-                caco3=inputs['caco3'],
-                ph_h2o=inputs['ph_h2o'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_mvg(Mvg.PTF27, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
+    CASES_CALC_PTF_SZABO2021_MVG_PTF27.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf27_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF27, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF27, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
+@for_qrf_model('MVG_PTF27')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_mvg_ptf27_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_MVG_PTF27.vector(use_out=use_out)
+    result = model.prepare_mvg(Mvg.PTF27, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_MVG_PTF27.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf27_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF27, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF27, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_MVG_PTF28, CASES_CALC_PTF_SZABO2021_MVG_PTF28_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_mvg_ptf28'
+CASES_CALC_PTF_SZABO2021_MVG_PTF28 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_mvg_ptf28',
+    result_type=Euptf2MvgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_MVG_PTF28,
-    ids=CASES_CALC_PTF_SZABO2021_MVG_PTF28_IDS,
-)
+@for_qrf_model('MVG_PTF28')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_MVG_PTF28.params())
 def test_calc_ptf_szabo2021_mvg_ptf28_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(
-            Mvg.PTF28,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                bd=inputs['bd'],
-                caco3=inputs['caco3'],
-                cec=inputs['cec'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_mvg(Mvg.PTF28, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
+    CASES_CALC_PTF_SZABO2021_MVG_PTF28.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf28_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF28, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF28, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
+@for_qrf_model('MVG_PTF28')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_mvg_ptf28_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_MVG_PTF28.vector(use_out=use_out)
+    result = model.prepare_mvg(Mvg.PTF28, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_MVG_PTF28.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf28_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF28, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF28, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_MVG_PTF29, CASES_CALC_PTF_SZABO2021_MVG_PTF29_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_mvg_ptf29'
+CASES_CALC_PTF_SZABO2021_MVG_PTF29 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_mvg_ptf29',
+    result_type=Euptf2MvgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_MVG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_MVG_PTF29,
-    ids=CASES_CALC_PTF_SZABO2021_MVG_PTF29_IDS,
-)
+@for_qrf_model('MVG_PTF29')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_MVG_PTF29.params())
 def test_calc_ptf_szabo2021_mvg_ptf29_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(
-            Mvg.PTF29,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                bd=inputs['bd'],
-                ph_h2o=inputs['ph_h2o'],
-                cec=inputs['cec'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_mvg(Mvg.PTF29, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=None)
+    CASES_CALC_PTF_SZABO2021_MVG_PTF29.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf29_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF29, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF29, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
+@for_qrf_model('MVG_PTF29')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_mvg_ptf29_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_MVG_PTF29.vector(use_out=use_out)
+    result = model.prepare_mvg(Mvg.PTF29, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_MVG_PTF29.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_mvg_ptf29_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_MVG_PTF29, Euptf2MvgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_mvg(Mvg.PTF29, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_3, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_THS_PTF01, CASES_CALC_PTF_SZABO2021_THS_PTF01_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_ths_ptf01'
+CASES_CALC_PTF_SZABO2021_THS_PTF01 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_ths_ptf01',
+    result_type=Euptf2ThsStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_THS_PTF01,
-    ids=CASES_CALC_PTF_SZABO2021_THS_PTF01_IDS,
-)
+@for_qrf_model('THS_PTF01')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_THS_PTF01.params())
 def test_calc_ptf_szabo2021_ths_ptf01_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ths(
-            Ths.PTF01,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_ths(Ths.PTF01, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_THS_PTF01.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_ths_ptf01_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_THS_PTF01, Euptf2ThsStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ths(Ths.PTF01, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('THS_PTF01')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_ths_ptf01_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_THS_PTF01.vector(use_out=use_out)
+    result = model.prepare_ths(Ths.PTF01, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_THS_PTF01.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_ths_ptf01_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_THS_PTF01, Euptf2ThsStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ths(Ths.PTF01, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_THS_PTF02, CASES_CALC_PTF_SZABO2021_THS_PTF02_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_ths_ptf02'
+CASES_CALC_PTF_SZABO2021_THS_PTF02 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_ths_ptf02',
+    result_type=Euptf2ThsStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_THS_PTF02,
-    ids=CASES_CALC_PTF_SZABO2021_THS_PTF02_IDS,
-)
+@for_qrf_model('THS_PTF02')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_THS_PTF02.params())
 def test_calc_ptf_szabo2021_ths_ptf02_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ths(
-            Ths.PTF02,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_ths(Ths.PTF02, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_THS_PTF02.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_ths_ptf02_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_THS_PTF02, Euptf2ThsStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ths(Ths.PTF02, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('THS_PTF02')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_ths_ptf02_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_THS_PTF02.vector(use_out=use_out)
+    result = model.prepare_ths(Ths.PTF02, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_THS_PTF02.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_ths_ptf02_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_THS_PTF02, Euptf2ThsStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ths(Ths.PTF02, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_THS_PTF03, CASES_CALC_PTF_SZABO2021_THS_PTF03_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_ths_ptf03'
+CASES_CALC_PTF_SZABO2021_THS_PTF03 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_ths_ptf03',
+    result_type=Euptf2ThsStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_THS_PTF03,
-    ids=CASES_CALC_PTF_SZABO2021_THS_PTF03_IDS,
-)
+@for_qrf_model('THS_PTF03')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_THS_PTF03.params())
 def test_calc_ptf_szabo2021_ths_ptf03_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ths(
-            Ths.PTF03,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                bd=inputs['bd'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_ths(Ths.PTF03, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_THS_PTF03.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_ths_ptf03_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_THS_PTF03, Euptf2ThsStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ths(Ths.PTF03, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('THS_PTF03')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_ths_ptf03_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_THS_PTF03.vector(use_out=use_out)
+    result = model.prepare_ths(Ths.PTF03, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_THS_PTF03.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_ths_ptf03_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_THS_PTF03, Euptf2ThsStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ths(Ths.PTF03, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_THS_PTF04, CASES_CALC_PTF_SZABO2021_THS_PTF04_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_ths_ptf04'
+CASES_CALC_PTF_SZABO2021_THS_PTF04 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_ths_ptf04',
+    result_type=Euptf2ThsStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_THS_PTF04,
-    ids=CASES_CALC_PTF_SZABO2021_THS_PTF04_IDS,
-)
+@for_qrf_model('THS_PTF04')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_THS_PTF04.params())
 def test_calc_ptf_szabo2021_ths_ptf04_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ths(
-            Ths.PTF04,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                caco3=inputs['caco3'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_ths(Ths.PTF04, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_THS_PTF04.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_ths_ptf04_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_THS_PTF04, Euptf2ThsStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ths(Ths.PTF04, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('THS_PTF04')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_ths_ptf04_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_THS_PTF04.vector(use_out=use_out)
+    result = model.prepare_ths(Ths.PTF04, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_THS_PTF04.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_ths_ptf04_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_THS_PTF04, Euptf2ThsStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ths(Ths.PTF04, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_THS_PTF05, CASES_CALC_PTF_SZABO2021_THS_PTF05_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_ths_ptf05'
+CASES_CALC_PTF_SZABO2021_THS_PTF05 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_ths_ptf05',
+    result_type=Euptf2ThsStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_THS_PTF05,
-    ids=CASES_CALC_PTF_SZABO2021_THS_PTF05_IDS,
-)
+@for_qrf_model('THS_PTF05')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_THS_PTF05.params())
 def test_calc_ptf_szabo2021_ths_ptf05_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ths(
-            Ths.PTF05,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                ph_h2o=inputs['ph_h2o'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_ths(Ths.PTF05, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_THS_PTF05.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_ths_ptf05_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_THS_PTF05, Euptf2ThsStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ths(Ths.PTF05, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('THS_PTF05')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_ths_ptf05_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_THS_PTF05.vector(use_out=use_out)
+    result = model.prepare_ths(Ths.PTF05, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_THS_PTF05.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_ths_ptf05_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_THS_PTF05, Euptf2ThsStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_ths(Ths.PTF05, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01 = {
+    'ths_mean': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'thr_mean': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'alp_mean': tol.CALC_PTF_SZABO2021_MVG_PTF01_ALP_MEAN,
+    'n_mean': tol.CALC_PTF_SZABO2021_MVG_PTF01_N_MEAN,
+    'm_mean': tol.CALC_PTF_SZABO2021_MVG_PTF01_M_MEAN,
+    'ths_q05': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'ths_q25': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'ths_q50': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'ths_q75': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'ths_q95': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'thr_q05': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'thr_q25': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'thr_q50': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'thr_q75': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'thr_q95': tol.CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN,
+    'alp_q05': tol.CALC_PTF_SZABO2021_MVG_PTF01_ALP_MEAN,
+    'alp_q25': tol.CALC_PTF_SZABO2021_MVG_PTF01_ALP_MEAN,
+    'alp_q50': tol.CALC_PTF_SZABO2021_MVG_PTF01_ALP_MEAN,
+    'alp_q75': tol.CALC_PTF_SZABO2021_MVG_PTF01_ALP_MEAN,
+    'alp_q95': tol.CALC_PTF_SZABO2021_MVG_PTF01_ALP_MEAN,
+    'n_q05': tol.CALC_PTF_SZABO2021_MVG_PTF01_N_MEAN,
+    'n_q25': tol.CALC_PTF_SZABO2021_MVG_PTF01_N_MEAN,
+    'n_q50': tol.CALC_PTF_SZABO2021_MVG_PTF01_N_MEAN,
+    'n_q75': tol.CALC_PTF_SZABO2021_MVG_PTF01_N_MEAN,
+    'n_q95': tol.CALC_PTF_SZABO2021_MVG_PTF01_N_MEAN,
+}
 
-
-CASES_CALC_PTF_SZABO2021_VG_PTF01, CASES_CALC_PTF_SZABO2021_VG_PTF01_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_vg_ptf01'
+CASES_CALC_PTF_SZABO2021_VG_PTF01 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_vg_ptf01',
+    result_type=Euptf2VgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_VG_PTF01,
-    ids=CASES_CALC_PTF_SZABO2021_VG_PTF01_IDS,
-)
+@for_qrf_model('VG_PTF01')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_VG_PTF01.params())
 def test_calc_ptf_szabo2021_vg_ptf01_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(
-            Vg.PTF01,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_vg(Vg.PTF01, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
+    CASES_CALC_PTF_SZABO2021_VG_PTF01.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf01_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF01, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF01, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+@for_qrf_model('VG_PTF01')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_vg_ptf01_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_VG_PTF01.vector(use_out=use_out)
+    result = model.prepare_vg(Vg.PTF01, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_VG_PTF01.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf01_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF01, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF01, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_VG_PTF02, CASES_CALC_PTF_SZABO2021_VG_PTF02_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_vg_ptf02'
+CASES_CALC_PTF_SZABO2021_VG_PTF02 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_vg_ptf02',
+    result_type=Euptf2VgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_VG_PTF02,
-    ids=CASES_CALC_PTF_SZABO2021_VG_PTF02_IDS,
-)
+@for_qrf_model('VG_PTF02')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_VG_PTF02.params())
 def test_calc_ptf_szabo2021_vg_ptf02_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(
-            Vg.PTF02,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_vg(Vg.PTF02, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
+    CASES_CALC_PTF_SZABO2021_VG_PTF02.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf02_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF02, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF02, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+@for_qrf_model('VG_PTF02')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_vg_ptf02_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_VG_PTF02.vector(use_out=use_out)
+    result = model.prepare_vg(Vg.PTF02, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_VG_PTF02.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf02_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF02, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF02, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_VG_PTF03, CASES_CALC_PTF_SZABO2021_VG_PTF03_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_vg_ptf03'
+CASES_CALC_PTF_SZABO2021_VG_PTF03 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_vg_ptf03',
+    result_type=Euptf2VgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_VG_PTF03,
-    ids=CASES_CALC_PTF_SZABO2021_VG_PTF03_IDS,
-)
+@for_qrf_model('VG_PTF03')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_VG_PTF03.params())
 def test_calc_ptf_szabo2021_vg_ptf03_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(
-            Vg.PTF03,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                bd=inputs['bd'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_vg(Vg.PTF03, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
+    CASES_CALC_PTF_SZABO2021_VG_PTF03.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf03_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF03, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF03, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+@for_qrf_model('VG_PTF03')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_vg_ptf03_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_VG_PTF03.vector(use_out=use_out)
+    result = model.prepare_vg(Vg.PTF03, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_VG_PTF03.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf03_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF03, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF03, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_VG_PTF04, CASES_CALC_PTF_SZABO2021_VG_PTF04_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_vg_ptf04'
+CASES_CALC_PTF_SZABO2021_VG_PTF04 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_vg_ptf04',
+    result_type=Euptf2VgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_VG_PTF04,
-    ids=CASES_CALC_PTF_SZABO2021_VG_PTF04_IDS,
-)
+@for_qrf_model('VG_PTF04')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_VG_PTF04.params())
 def test_calc_ptf_szabo2021_vg_ptf04_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(
-            Vg.PTF04,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                caco3=inputs['caco3'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_vg(Vg.PTF04, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
+    CASES_CALC_PTF_SZABO2021_VG_PTF04.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf04_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF04, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF04, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+@for_qrf_model('VG_PTF04')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_vg_ptf04_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_VG_PTF04.vector(use_out=use_out)
+    result = model.prepare_vg(Vg.PTF04, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_VG_PTF04.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf04_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF04, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF04, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_VG_PTF05, CASES_CALC_PTF_SZABO2021_VG_PTF05_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_vg_ptf05'
+CASES_CALC_PTF_SZABO2021_VG_PTF05 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_vg_ptf05',
+    result_type=Euptf2VgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_VG_PTF05,
-    ids=CASES_CALC_PTF_SZABO2021_VG_PTF05_IDS,
-)
+@for_qrf_model('VG_PTF05')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_VG_PTF05.params())
 def test_calc_ptf_szabo2021_vg_ptf05_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(
-            Vg.PTF05,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                ph_h2o=inputs['ph_h2o'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_vg(Vg.PTF05, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
+    CASES_CALC_PTF_SZABO2021_VG_PTF05.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf05_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF05, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF05, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+@for_qrf_model('VG_PTF05')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_vg_ptf05_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_VG_PTF05.vector(use_out=use_out)
+    result = model.prepare_vg(Vg.PTF05, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_VG_PTF05.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf05_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF05, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF05, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_VG_PTF06, CASES_CALC_PTF_SZABO2021_VG_PTF06_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_vg_ptf06'
+CASES_CALC_PTF_SZABO2021_VG_PTF06 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_vg_ptf06',
+    result_type=Euptf2VgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_VG_PTF06,
-    ids=CASES_CALC_PTF_SZABO2021_VG_PTF06_IDS,
-)
+@for_qrf_model('VG_PTF06')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_VG_PTF06.params())
 def test_calc_ptf_szabo2021_vg_ptf06_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(
-            Vg.PTF06,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                cec=inputs['cec'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_vg(Vg.PTF06, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
+    CASES_CALC_PTF_SZABO2021_VG_PTF06.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf06_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF06, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF06, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+@for_qrf_model('VG_PTF06')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_vg_ptf06_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_VG_PTF06.vector(use_out=use_out)
+    result = model.prepare_vg(Vg.PTF06, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_VG_PTF06.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf06_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF06, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF06, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_VG_PTF07, CASES_CALC_PTF_SZABO2021_VG_PTF07_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_vg_ptf07'
+CASES_CALC_PTF_SZABO2021_VG_PTF07 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_vg_ptf07',
+    result_type=Euptf2VgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_VG_PTF07,
-    ids=CASES_CALC_PTF_SZABO2021_VG_PTF07_IDS,
-)
+@for_qrf_model('VG_PTF07')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_VG_PTF07.params())
 def test_calc_ptf_szabo2021_vg_ptf07_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(
-            Vg.PTF07,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                bd=inputs['bd'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_vg(Vg.PTF07, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
+    CASES_CALC_PTF_SZABO2021_VG_PTF07.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf07_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF07, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF07, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+@for_qrf_model('VG_PTF07')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_vg_ptf07_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_VG_PTF07.vector(use_out=use_out)
+    result = model.prepare_vg(Vg.PTF07, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_VG_PTF07.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf07_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF07, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF07, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_VG_PTF08, CASES_CALC_PTF_SZABO2021_VG_PTF08_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_vg_ptf08'
+CASES_CALC_PTF_SZABO2021_VG_PTF08 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_vg_ptf08',
+    result_type=Euptf2VgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_VG_PTF08,
-    ids=CASES_CALC_PTF_SZABO2021_VG_PTF08_IDS,
-)
+@for_qrf_model('VG_PTF08')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_VG_PTF08.params())
 def test_calc_ptf_szabo2021_vg_ptf08_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(
-            Vg.PTF08,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                caco3=inputs['caco3'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_vg(Vg.PTF08, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
+    CASES_CALC_PTF_SZABO2021_VG_PTF08.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf08_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF08, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF08, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+@for_qrf_model('VG_PTF08')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_vg_ptf08_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_VG_PTF08.vector(use_out=use_out)
+    result = model.prepare_vg(Vg.PTF08, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_VG_PTF08.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf08_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF08, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF08, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_VG_PTF09, CASES_CALC_PTF_SZABO2021_VG_PTF09_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_vg_ptf09'
+CASES_CALC_PTF_SZABO2021_VG_PTF09 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_vg_ptf09',
+    result_type=Euptf2VgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_VG_PTF09,
-    ids=CASES_CALC_PTF_SZABO2021_VG_PTF09_IDS,
-)
+@for_qrf_model('VG_PTF09')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_VG_PTF09.params())
 def test_calc_ptf_szabo2021_vg_ptf09_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(
-            Vg.PTF09,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                ph_h2o=inputs['ph_h2o'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_vg(Vg.PTF09, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
+    CASES_CALC_PTF_SZABO2021_VG_PTF09.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf09_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF09, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF09, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+@for_qrf_model('VG_PTF09')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_vg_ptf09_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_VG_PTF09.vector(use_out=use_out)
+    result = model.prepare_vg(Vg.PTF09, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_VG_PTF09.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf09_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF09, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF09, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_VG_PTF10, CASES_CALC_PTF_SZABO2021_VG_PTF10_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_vg_ptf10'
+CASES_CALC_PTF_SZABO2021_VG_PTF10 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_vg_ptf10',
+    result_type=Euptf2VgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_VG_PTF10,
-    ids=CASES_CALC_PTF_SZABO2021_VG_PTF10_IDS,
-)
+@for_qrf_model('VG_PTF10')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_VG_PTF10.params())
 def test_calc_ptf_szabo2021_vg_ptf10_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(
-            Vg.PTF10,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                cec=inputs['cec'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_vg(Vg.PTF10, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
+    CASES_CALC_PTF_SZABO2021_VG_PTF10.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf10_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF10, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF10, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+@for_qrf_model('VG_PTF10')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_vg_ptf10_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_VG_PTF10.vector(use_out=use_out)
+    result = model.prepare_vg(Vg.PTF10, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_VG_PTF10.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf10_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF10, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF10, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_VG_PTF11, CASES_CALC_PTF_SZABO2021_VG_PTF11_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_vg_ptf11'
+CASES_CALC_PTF_SZABO2021_VG_PTF11 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_vg_ptf11',
+    result_type=Euptf2VgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_VG_PTF11,
-    ids=CASES_CALC_PTF_SZABO2021_VG_PTF11_IDS,
-)
+@for_qrf_model('VG_PTF11')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_VG_PTF11.params())
 def test_calc_ptf_szabo2021_vg_ptf11_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(
-            Vg.PTF11,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                bd=inputs['bd'],
-                caco3=inputs['caco3'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_vg(Vg.PTF11, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
+    CASES_CALC_PTF_SZABO2021_VG_PTF11.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf11_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF11, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF11, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+@for_qrf_model('VG_PTF11')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_vg_ptf11_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_VG_PTF11.vector(use_out=use_out)
+    result = model.prepare_vg(Vg.PTF11, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_VG_PTF11.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf11_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF11, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF11, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_VG_PTF12, CASES_CALC_PTF_SZABO2021_VG_PTF12_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_vg_ptf12'
+CASES_CALC_PTF_SZABO2021_VG_PTF12 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_vg_ptf12',
+    result_type=Euptf2VgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_VG_PTF12,
-    ids=CASES_CALC_PTF_SZABO2021_VG_PTF12_IDS,
-)
+@for_qrf_model('VG_PTF12')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_VG_PTF12.params())
 def test_calc_ptf_szabo2021_vg_ptf12_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(
-            Vg.PTF12,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                bd=inputs['bd'],
-                ph_h2o=inputs['ph_h2o'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_vg(Vg.PTF12, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
+    CASES_CALC_PTF_SZABO2021_VG_PTF12.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf12_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF12, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF12, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+@for_qrf_model('VG_PTF12')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_vg_ptf12_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_VG_PTF12.vector(use_out=use_out)
+    result = model.prepare_vg(Vg.PTF12, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_VG_PTF12.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf12_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF12, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF12, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_VG_PTF13, CASES_CALC_PTF_SZABO2021_VG_PTF13_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_vg_ptf13'
+CASES_CALC_PTF_SZABO2021_VG_PTF13 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_vg_ptf13',
+    result_type=Euptf2VgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_VG_PTF13,
-    ids=CASES_CALC_PTF_SZABO2021_VG_PTF13_IDS,
-)
+@for_qrf_model('VG_PTF13')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_VG_PTF13.params())
 def test_calc_ptf_szabo2021_vg_ptf13_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(
-            Vg.PTF13,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                bd=inputs['bd'],
-                cec=inputs['cec'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_vg(Vg.PTF13, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
+    CASES_CALC_PTF_SZABO2021_VG_PTF13.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf13_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF13, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF13, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+@for_qrf_model('VG_PTF13')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_vg_ptf13_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_VG_PTF13.vector(use_out=use_out)
+    result = model.prepare_vg(Vg.PTF13, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_VG_PTF13.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf13_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF13, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF13, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_VG_PTF14, CASES_CALC_PTF_SZABO2021_VG_PTF14_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_vg_ptf14'
+CASES_CALC_PTF_SZABO2021_VG_PTF14 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_vg_ptf14',
+    result_type=Euptf2VgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_VG_PTF14,
-    ids=CASES_CALC_PTF_SZABO2021_VG_PTF14_IDS,
-)
+@for_qrf_model('VG_PTF14')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_VG_PTF14.params())
 def test_calc_ptf_szabo2021_vg_ptf14_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(
-            Vg.PTF14,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                caco3=inputs['caco3'],
-                ph_h2o=inputs['ph_h2o'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_vg(Vg.PTF14, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
+    CASES_CALC_PTF_SZABO2021_VG_PTF14.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf14_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF14, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF14, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+@for_qrf_model('VG_PTF14')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_vg_ptf14_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_VG_PTF14.vector(use_out=use_out)
+    result = model.prepare_vg(Vg.PTF14, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_VG_PTF14.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf14_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF14, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF14, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_VG_PTF15, CASES_CALC_PTF_SZABO2021_VG_PTF15_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_vg_ptf15'
+CASES_CALC_PTF_SZABO2021_VG_PTF15 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_vg_ptf15',
+    result_type=Euptf2VgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_VG_PTF15,
-    ids=CASES_CALC_PTF_SZABO2021_VG_PTF15_IDS,
-)
+@for_qrf_model('VG_PTF15')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_VG_PTF15.params())
 def test_calc_ptf_szabo2021_vg_ptf15_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(
-            Vg.PTF15,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                caco3=inputs['caco3'],
-                cec=inputs['cec'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_vg(Vg.PTF15, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
+    CASES_CALC_PTF_SZABO2021_VG_PTF15.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf15_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF15, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF15, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+@for_qrf_model('VG_PTF15')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_vg_ptf15_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_VG_PTF15.vector(use_out=use_out)
+    result = model.prepare_vg(Vg.PTF15, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_VG_PTF15.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf15_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF15, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF15, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_VG_PTF16, CASES_CALC_PTF_SZABO2021_VG_PTF16_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_vg_ptf16'
+CASES_CALC_PTF_SZABO2021_VG_PTF16 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_vg_ptf16',
+    result_type=Euptf2VgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_VG_PTF16,
-    ids=CASES_CALC_PTF_SZABO2021_VG_PTF16_IDS,
-)
+@for_qrf_model('VG_PTF16')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_VG_PTF16.params())
 def test_calc_ptf_szabo2021_vg_ptf16_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(
-            Vg.PTF16,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                ph_h2o=inputs['ph_h2o'],
-                cec=inputs['cec'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_vg(Vg.PTF16, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
+    CASES_CALC_PTF_SZABO2021_VG_PTF16.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf16_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF16, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF16, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+@for_qrf_model('VG_PTF16')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_vg_ptf16_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_VG_PTF16.vector(use_out=use_out)
+    result = model.prepare_vg(Vg.PTF16, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_VG_PTF16.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf16_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF16, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF16, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_VG_PTF21, CASES_CALC_PTF_SZABO2021_VG_PTF21_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_vg_ptf21'
+CASES_CALC_PTF_SZABO2021_VG_PTF21 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_vg_ptf21',
+    result_type=Euptf2VgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_VG_PTF21,
-    ids=CASES_CALC_PTF_SZABO2021_VG_PTF21_IDS,
-)
+@for_qrf_model('VG_PTF21')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_VG_PTF21.params())
 def test_calc_ptf_szabo2021_vg_ptf21_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(
-            Vg.PTF21,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                caco3=inputs['caco3'],
-                cec=inputs['cec'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_vg(Vg.PTF21, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
+    CASES_CALC_PTF_SZABO2021_VG_PTF21.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf21_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF21, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF21, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+@for_qrf_model('VG_PTF21')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_vg_ptf21_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_VG_PTF21.vector(use_out=use_out)
+    result = model.prepare_vg(Vg.PTF21, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_VG_PTF21.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf21_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF21, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF21, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_VG_PTF22, CASES_CALC_PTF_SZABO2021_VG_PTF22_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_vg_ptf22'
+CASES_CALC_PTF_SZABO2021_VG_PTF22 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_vg_ptf22',
+    result_type=Euptf2VgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_VG_PTF22,
-    ids=CASES_CALC_PTF_SZABO2021_VG_PTF22_IDS,
-)
+@for_qrf_model('VG_PTF22')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_VG_PTF22.params())
 def test_calc_ptf_szabo2021_vg_ptf22_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(
-            Vg.PTF22,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                ph_h2o=inputs['ph_h2o'],
-                cec=inputs['cec'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_vg(Vg.PTF22, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
+    CASES_CALC_PTF_SZABO2021_VG_PTF22.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf22_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF22, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF22, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+@for_qrf_model('VG_PTF22')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_vg_ptf22_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_VG_PTF22.vector(use_out=use_out)
+    result = model.prepare_vg(Vg.PTF22, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_VG_PTF22.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf22_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF22, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF22, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_VG_PTF24, CASES_CALC_PTF_SZABO2021_VG_PTF24_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_vg_ptf24'
+CASES_CALC_PTF_SZABO2021_VG_PTF24 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_vg_ptf24',
+    result_type=Euptf2VgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_VG_PTF24,
-    ids=CASES_CALC_PTF_SZABO2021_VG_PTF24_IDS,
-)
+@for_qrf_model('VG_PTF24')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_VG_PTF24.params())
 def test_calc_ptf_szabo2021_vg_ptf24_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(
-            Vg.PTF24,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                bd=inputs['bd'],
-                caco3=inputs['caco3'],
-                cec=inputs['cec'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_vg(Vg.PTF24, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
+    CASES_CALC_PTF_SZABO2021_VG_PTF24.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf24_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF24, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF24, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+@for_qrf_model('VG_PTF24')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_vg_ptf24_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_VG_PTF24.vector(use_out=use_out)
+    result = model.prepare_vg(Vg.PTF24, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_VG_PTF24.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf24_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF24, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF24, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_VG_PTF25, CASES_CALC_PTF_SZABO2021_VG_PTF25_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_vg_ptf25'
+CASES_CALC_PTF_SZABO2021_VG_PTF25 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_vg_ptf25',
+    result_type=Euptf2VgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_VG_PTF25,
-    ids=CASES_CALC_PTF_SZABO2021_VG_PTF25_IDS,
-)
+@for_qrf_model('VG_PTF25')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_VG_PTF25.params())
 def test_calc_ptf_szabo2021_vg_ptf25_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(
-            Vg.PTF25,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                bd=inputs['bd'],
-                ph_h2o=inputs['ph_h2o'],
-                cec=inputs['cec'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_vg(Vg.PTF25, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
+    CASES_CALC_PTF_SZABO2021_VG_PTF25.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf25_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF25, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF25, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+@for_qrf_model('VG_PTF25')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_vg_ptf25_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_VG_PTF25.vector(use_out=use_out)
+    result = model.prepare_vg(Vg.PTF25, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_VG_PTF25.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf25_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF25, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF25, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_VG_PTF29, CASES_CALC_PTF_SZABO2021_VG_PTF29_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_vg_ptf29'
+CASES_CALC_PTF_SZABO2021_VG_PTF29 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_vg_ptf29',
+    result_type=Euptf2VgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_VG_PTF29,
-    ids=CASES_CALC_PTF_SZABO2021_VG_PTF29_IDS,
-)
+@for_qrf_model('VG_PTF29')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_VG_PTF29.params())
 def test_calc_ptf_szabo2021_vg_ptf29_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(
-            Vg.PTF29,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                bd=inputs['bd'],
-                ph_h2o=inputs['ph_h2o'],
-                cec=inputs['cec'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_vg(Vg.PTF29, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
+    CASES_CALC_PTF_SZABO2021_VG_PTF29.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf29_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF29, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF29, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+@for_qrf_model('VG_PTF29')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_vg_ptf29_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_VG_PTF29.vector(use_out=use_out)
+    result = model.prepare_vg(Vg.PTF29, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_VG_PTF29.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf29_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF29, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF29, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_WP_PTF01, CASES_CALC_PTF_SZABO2021_WP_PTF01_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_wp_ptf01'
+CASES_CALC_PTF_SZABO2021_WP_PTF01 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_wp_ptf01',
+    result_type=Euptf2WpStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_WP_PTF01,
-    ids=CASES_CALC_PTF_SZABO2021_WP_PTF01_IDS,
-)
+@for_qrf_model('WP_PTF01')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_WP_PTF01.params())
 def test_calc_ptf_szabo2021_wp_ptf01_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_wp(
-            Wp.PTF01,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_wp(Wp.PTF01, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_WP_PTF01.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_wp_ptf01_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_WP_PTF01, Euptf2WpStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_wp(Wp.PTF01, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('WP_PTF01')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_wp_ptf01_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_WP_PTF01.vector(use_out=use_out)
+    result = model.prepare_wp(Wp.PTF01, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_WP_PTF01.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_wp_ptf01_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_WP_PTF01, Euptf2WpStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_wp(Wp.PTF01, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_WP_PTF02, CASES_CALC_PTF_SZABO2021_WP_PTF02_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_wp_ptf02'
+CASES_CALC_PTF_SZABO2021_WP_PTF02 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_wp_ptf02',
+    result_type=Euptf2WpStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_WP_PTF02,
-    ids=CASES_CALC_PTF_SZABO2021_WP_PTF02_IDS,
-)
+@for_qrf_model('WP_PTF02')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_WP_PTF02.params())
 def test_calc_ptf_szabo2021_wp_ptf02_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_wp(
-            Wp.PTF02,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_wp(Wp.PTF02, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_WP_PTF02.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_wp_ptf02_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_WP_PTF02, Euptf2WpStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_wp(Wp.PTF02, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('WP_PTF02')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_wp_ptf02_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_WP_PTF02.vector(use_out=use_out)
+    result = model.prepare_wp(Wp.PTF02, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_WP_PTF02.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_wp_ptf02_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_WP_PTF02, Euptf2WpStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_wp(Wp.PTF02, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_WP_PTF05, CASES_CALC_PTF_SZABO2021_WP_PTF05_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_wp_ptf05'
+CASES_CALC_PTF_SZABO2021_WP_PTF05 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_wp_ptf05',
+    result_type=Euptf2WpStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_WP_PTF05,
-    ids=CASES_CALC_PTF_SZABO2021_WP_PTF05_IDS,
-)
+@for_qrf_model('WP_PTF05')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_WP_PTF05.params())
 def test_calc_ptf_szabo2021_wp_ptf05_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_wp(
-            Wp.PTF05,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                ph_h2o=inputs['ph_h2o'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_wp(Wp.PTF05, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_WP_PTF05.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_wp_ptf05_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_WP_PTF05, Euptf2WpStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_wp(Wp.PTF05, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('WP_PTF05')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_wp_ptf05_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_WP_PTF05.vector(use_out=use_out)
+    result = model.prepare_wp(Wp.PTF05, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_WP_PTF05.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_wp_ptf05_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_WP_PTF05, Euptf2WpStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_wp(Wp.PTF05, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_WP_PTF07, CASES_CALC_PTF_SZABO2021_WP_PTF07_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_wp_ptf07'
+CASES_CALC_PTF_SZABO2021_WP_PTF07 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_wp_ptf07',
+    result_type=Euptf2WpStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_WP_PTF07,
-    ids=CASES_CALC_PTF_SZABO2021_WP_PTF07_IDS,
-)
+@for_qrf_model('WP_PTF07')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_WP_PTF07.params())
 def test_calc_ptf_szabo2021_wp_ptf07_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_wp(
-            Wp.PTF07,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                bd=inputs['bd'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_wp(Wp.PTF07, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_WP_PTF07.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_wp_ptf07_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_WP_PTF07, Euptf2WpStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_wp(Wp.PTF07, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('WP_PTF07')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_wp_ptf07_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_WP_PTF07.vector(use_out=use_out)
+    result = model.prepare_wp(Wp.PTF07, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_WP_PTF07.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_wp_ptf07_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_WP_PTF07, Euptf2WpStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_wp(Wp.PTF07, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_WP_PTF08, CASES_CALC_PTF_SZABO2021_WP_PTF08_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_wp_ptf08'
+CASES_CALC_PTF_SZABO2021_WP_PTF08 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_wp_ptf08',
+    result_type=Euptf2WpStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_WP_PTF08,
-    ids=CASES_CALC_PTF_SZABO2021_WP_PTF08_IDS,
-)
+@for_qrf_model('WP_PTF08')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_WP_PTF08.params())
 def test_calc_ptf_szabo2021_wp_ptf08_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_wp(
-            Wp.PTF08,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                caco3=inputs['caco3'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_wp(Wp.PTF08, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_WP_PTF08.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_wp_ptf08_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_WP_PTF08, Euptf2WpStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_wp(Wp.PTF08, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('WP_PTF08')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_wp_ptf08_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_WP_PTF08.vector(use_out=use_out)
+    result = model.prepare_wp(Wp.PTF08, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_WP_PTF08.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_wp_ptf08_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_WP_PTF08, Euptf2WpStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_wp(Wp.PTF08, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_WP_PTF09, CASES_CALC_PTF_SZABO2021_WP_PTF09_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_wp_ptf09'
+CASES_CALC_PTF_SZABO2021_WP_PTF09 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_wp_ptf09',
+    result_type=Euptf2WpStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_WP_PTF09,
-    ids=CASES_CALC_PTF_SZABO2021_WP_PTF09_IDS,
-)
+@for_qrf_model('WP_PTF09')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_WP_PTF09.params())
 def test_calc_ptf_szabo2021_wp_ptf09_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_wp(
-            Wp.PTF09,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                ph_h2o=inputs['ph_h2o'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_wp(Wp.PTF09, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_WP_PTF09.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_wp_ptf09_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_WP_PTF09, Euptf2WpStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_wp(Wp.PTF09, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('WP_PTF09')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_wp_ptf09_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_WP_PTF09.vector(use_out=use_out)
+    result = model.prepare_wp(Wp.PTF09, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_WP_PTF09.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_wp_ptf09_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_WP_PTF09, Euptf2WpStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_wp(Wp.PTF09, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_WP_PTF17, CASES_CALC_PTF_SZABO2021_WP_PTF17_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_wp_ptf17'
+CASES_CALC_PTF_SZABO2021_WP_PTF17 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_wp_ptf17',
+    result_type=Euptf2WpStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_FC_2_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_WP_PTF17,
-    ids=CASES_CALC_PTF_SZABO2021_WP_PTF17_IDS,
-)
+@for_qrf_model('WP_PTF17')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_WP_PTF17.params())
 def test_calc_ptf_szabo2021_wp_ptf17_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_wp(
-            Wp.PTF17,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                oc=inputs['oc'],
-                bd=inputs['bd'],
-                caco3=inputs['caco3'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_wp(Wp.PTF17, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=None)
+    CASES_CALC_PTF_SZABO2021_WP_PTF17.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_wp_ptf17_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_WP_PTF17, Euptf2WpStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_wp(Wp.PTF17, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
+@for_qrf_model('WP_PTF17')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_wp_ptf17_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_WP_PTF17.vector(use_out=use_out)
+    result = model.prepare_wp(Wp.PTF17, QrfInputs(**inputs)).calc(out=out)
+
+    CASES_CALC_PTF_SZABO2021_WP_PTF17.assert_vector_result(result, expected, out)
 
 
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_wp_ptf17_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_WP_PTF17, Euptf2WpStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_wp(Wp.PTF17, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_2, index=0)
-
-
-CASES_CALC_PTF_SZABO2021_VG_PTF26, CASES_CALC_PTF_SZABO2021_VG_PTF26_IDS = load_qrf_cases(
-    'szabo_weynants_weber2021', 'calc_ptf_szabo2021_vg_ptf26'
+CASES_CALC_PTF_SZABO2021_VG_PTF26 = VerificationCases(
+    'szabo_weynants_weber2021.yaml',
+    'calc_ptf_szabo2021_vg_ptf26',
+    result_type=Euptf2VgStatistics,
+    tolerances=TOLERANCES_CALC_PTF_SZABO2021_VG_PTF01,
+    parsers={},
 )
 
 
 @pytest.mark.qrf
-@pytest.mark.parametrize(
-    ('inputs', 'expected'),
-    CASES_CALC_PTF_SZABO2021_VG_PTF26,
-    ids=CASES_CALC_PTF_SZABO2021_VG_PTF26_IDS,
-)
+@for_qrf_model('VG_PTF26')
+@pytest.mark.parametrize(('inputs', 'expected'), CASES_CALC_PTF_SZABO2021_VG_PTF26.params())
 def test_calc_ptf_szabo2021_vg_ptf26_verification(
-    inputs: dict[str, float], expected: dict[str, float]
+    model: QrfCollection, inputs: dict[str, float], expected: dict[str, float]
 ):
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(
-            Vg.PTF26,
-            QrfInputs(
-                ussand=inputs['ussand'],
-                ussilt=inputs['ussilt'],
-                usclay=inputs['usclay'],
-                depth_m=inputs['depth_m'],
-                caco3=inputs['caco3'],
-                ph_h2o=inputs['ph_h2o'],
-                cec=inputs['cec'],
-            ),
-        )
-        .calc()
-    )
+    result = model.prepare_vg(Vg.PTF26, QrfInputs(**inputs)).calc()
 
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=None)
+    CASES_CALC_PTF_SZABO2021_VG_PTF26.assert_result(result, expected)
 
 
 @pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf26_array():
-    inputs, expected, _out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF26, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF26, QrfInputs(**inputs))
-        .calc()
-    )
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+@for_qrf_model('VG_PTF26')
+@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])
+def test_calc_ptf_szabo2021_vg_ptf26_vector(model: QrfCollection, *, use_out: bool):
+    inputs, expected, out = CASES_CALC_PTF_SZABO2021_VG_PTF26.vector(use_out=use_out)
+    result = model.prepare_vg(Vg.PTF26, QrfInputs(**inputs)).calc(out=out)
 
-
-@pytest.mark.qrf
-def test_calc_ptf_szabo2021_vg_ptf26_out():
-    inputs, expected, out = prepare_vector_case(
-        CASES_CALC_PTF_SZABO2021_VG_PTF26, Euptf2VgStatistics
-    )
-    result = (
-        qrf_model(QrfCollection, 'szabo_weynants_weber2021')
-        .prepare_vg(Vg.PTF26, QrfInputs(**inputs))
-        .calc(out=out)
-    )
-    for actual, expected_out in zip(result, out, strict=True):
-        assert actual is expected_out
-    assert_qrf_record(result, expected, QRF_TOLERANCES_4, index=0)
+    CASES_CALC_PTF_SZABO2021_VG_PTF26.assert_vector_result(result, expected, out)

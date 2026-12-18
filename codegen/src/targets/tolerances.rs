@@ -93,7 +93,16 @@ impl Tolerances {
                 unit,
                 source,
             } = tolerance;
-            let source = serde_json::to_string(&source_label(source)).expect("string serializes");
+            let source = source_label(source)
+                .chars()
+                .collect::<Vec<_>>()
+                .chunks(80)
+                .map(|part| {
+                    serde_json::to_string(&part.iter().collect::<String>())
+                        .expect("string serializes")
+                })
+                .collect::<Vec<_>>()
+                .join("\n");
             writeln!(text, "\n{name} = Tolerance(absolute={absolute:?}, relative={relative:?}, quantity={quantity:?}, unit={unit:?}, source={source})").unwrap();
         }
         GeneratedFile::new("tests/_tolerances.py".into(), text)

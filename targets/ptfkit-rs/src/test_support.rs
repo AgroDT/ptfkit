@@ -29,11 +29,3 @@ fn checks_independent_tolerances_and_boundaries(
         "above-threshold value must panic"
     );
 }
-
-#[allow(dead_code)] // Used by generated QRF unit tests outside the EU-PTF v2 suite.
-pub(crate) fn qrf_weights_dir(source: &str) -> Option<std::ffi::OsString> {
-    match source {
-        "szabo_weynants_weber2021" => std::env::var_os("PTFKIT_EUPTF2_WEIGHTS_DIR"),
-        _ => None,
-    }
-}

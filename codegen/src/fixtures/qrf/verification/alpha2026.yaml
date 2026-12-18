@@ -1,0 +1,3 @@
+calc_ptf_alpha2026:
+  cases:
+  - {id: constant_leaf, kind: calculated, inputs: {depth: 30}, expected: {mean: 0.25, q50: 0.25}, rationale: A single leaf with response 0.25 predicts 0.25 for both statistics.}

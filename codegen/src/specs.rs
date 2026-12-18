@@ -146,20 +146,7 @@ pub(crate) fn load_all(root: &Path) -> Result<LoadedSpecifications> {
         };
         spec.set_definition_origins(&path, &shared);
         for index in external {
-            let file = case_file.clone();
-            let function = &mut spec.functions[index];
-            if crate::qrf::enabled(function) {
-                errors.push(
-                    DocumentError::from(verification::Error::Unsupported {
-                        function: function.name.clone(),
-                        file,
-                    })
-                    .at(&path)
-                    .into(),
-                );
-            } else {
-                function.verification_cases_file = Some(file);
-            }
+            spec.functions[index].verification_cases_file = Some(case_file.clone());
         }
         if let Err(error) = resolve_random_forest_payloads(&path, &mut spec) {
             errors.push(error.at(&path).into());

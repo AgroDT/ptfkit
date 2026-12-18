@@ -16,10 +16,11 @@ dir = "targets/ptfkit-py"
 run = "uv build"
 
 ["python:test"]
-depends = ["models:prepare"]
+depends = ["models:prepare", "models:fetch-test-weights"]
 wait_for = ["python:sync", "python:typecheck", "python:typecheck-fix"]
 description = "Rebuild the local extension and run the Python test suite"
 dir = "targets/ptfkit-py"
+env = { PTFKIT_EUPTF2_WEIGHTS_DIR = "{{ vars.euptf2_test_weights_dir }}" }
 run = "uv run --frozen --all-groups --all-extras --reinstall-package ptfkit pytest"
 
 ["python:lint"]

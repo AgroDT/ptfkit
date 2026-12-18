@@ -2,6 +2,7 @@
 set(PTFKIT_QRF_REPO "AgroDT/euptf2")
 set(PTFKIT_QRF_REVISION "0d4e892b189a3fce905ea2c96850da9d53b928df")
 set(PTFKIT_QRF_FILES
+    "LICENSE"
     "awc_2_ptf01.npy"
     "awc_2_ptf02.npy"
     "awc_2_ptf03.npy"

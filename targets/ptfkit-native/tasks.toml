@@ -15,9 +15,10 @@ run_windows = '''powershell -NoProfile -Command "& { $vswhere = Join-Path ([Envi
 
 ["native:test"]
 description = "Build and run native CTest tests"
-depends = ["native:build"]
+depends = ["native:build", "models:fetch-test-weights"]
 dir = "targets/ptfkit-native"
-run = 'ctest --test-dir build --output-on-failure'
+env = { PTFKIT_EUPTF2_WEIGHTS_DIR = "{{ vars.euptf2_test_weights_dir }}" }
+run = "ctest --test-dir build --output-on-failure"
 
 ["native:format"]
 description = "Check C and C++ source formatting"

@@ -18,6 +18,54 @@ pub(crate) const AVAILABLE_WATER_CAPACITY_VOLUME_FRACTION: Tolerance = Tolerance
     source: "registry",
 };
 
+pub(crate) const CALC_PTF_SZABO2021_MVG_PTF01_ALP_MEAN: Tolerance = Tolerance {
+    absolute: 2e-14,
+    relative: 2e-13,
+    quantity: "van_genuchten_alpha",
+    unit: "inverse_centimeter",
+    source: "source override: Binary64 upstream reproduction policy: docs/src/contributing/euptf2-collection.md#independent-verification.",
+};
+
+pub(crate) const CALC_PTF_SZABO2021_MVG_PTF01_K0_MEAN: Tolerance = Tolerance {
+    absolute: 2e-14,
+    relative: 2e-13,
+    quantity: "unsaturated_hydraulic_conductivity",
+    unit: "centimeter_per_day",
+    source: "source override: Binary64 upstream reproduction policy: docs/src/contributing/euptf2-collection.md#independent-verification.",
+};
+
+pub(crate) const CALC_PTF_SZABO2021_MVG_PTF01_L_MEAN: Tolerance = Tolerance {
+    absolute: 2e-14,
+    relative: 2e-13,
+    quantity: "conductivity_shape_parameter",
+    unit: "dimensionless",
+    source: "source override: Binary64 upstream reproduction policy: docs/src/contributing/euptf2-collection.md#independent-verification.",
+};
+
+pub(crate) const CALC_PTF_SZABO2021_MVG_PTF01_M_MEAN: Tolerance = Tolerance {
+    absolute: 2e-14,
+    relative: 2e-13,
+    quantity: "van_genuchten_m",
+    unit: "dimensionless",
+    source: "source override: Binary64 upstream reproduction policy: docs/src/contributing/euptf2-collection.md#independent-verification.",
+};
+
+pub(crate) const CALC_PTF_SZABO2021_MVG_PTF01_N_MEAN: Tolerance = Tolerance {
+    absolute: 2e-14,
+    relative: 2e-13,
+    quantity: "van_genuchten_n",
+    unit: "dimensionless",
+    source: "source override: Binary64 upstream reproduction policy: docs/src/contributing/euptf2-collection.md#independent-verification.",
+};
+
+pub(crate) const CALC_PTF_SZABO2021_MVG_PTF01_THS_MEAN: Tolerance = Tolerance {
+    absolute: 2e-14,
+    relative: 2e-13,
+    quantity: "volumetric_water_content",
+    unit: "volume_fraction",
+    source: "source override: Binary64 upstream reproduction policy: docs/src/contributing/euptf2-collection.md#independent-verification.",
+};
+
 pub(crate) const CAMPBELL_B_DIMENSIONLESS: Tolerance = Tolerance {
     absolute: 0.001,
     relative: 0.0,

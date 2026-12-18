@@ -97,9 +97,9 @@ pub(crate) fn render_python_extension_for_test(
     Ok(python::render(functions)?.extension)
 }
 
-pub(super) fn group_by_source(
-    functions: &[CompiledFunction],
-) -> BTreeMap<&str, Vec<&CompiledFunction>> {
+pub(super) fn group_by_source<'a>(
+    functions: impl IntoIterator<Item = &'a CompiledFunction>,
+) -> BTreeMap<&'a str, Vec<&'a CompiledFunction>> {
     let mut sources: BTreeMap<&str, Vec<&CompiledFunction>> = BTreeMap::new();
     for function in functions {
         sources
@@ -140,8 +140,8 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
     let tolerances = Tolerances::new(&all_compiled);
     let mut python_tests = python::render_tests(&all_compiled, &tolerances);
     python_tests.push(tolerances.python());
-    let (verification, mut rust_tests) = crate::qrf::verification::render(&all_compiled);
-    rust_tests.extend(rust::verification::render(&all_compiled, &tolerances));
+    let verification = crate::qrf::verification::render(&all_compiled, &tolerances)?;
+    let mut rust_tests = rust::verification::render(&all_compiled, &tolerances);
     rust_tests.push(tolerances.rust());
     let compiled = all_compiled
         .into_iter()
@@ -251,13 +251,6 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
         }
     }
 
-    for tests in verification.rust {
-        rust.iter_mut()
-            .find(|f| f.path == tests.path)
-            .unwrap()
-            .contents
-            .push_str(&tests.contents);
-    }
     native.c_tests.extend(verification.c_tests);
     native.cpp_tests.extend(verification.cpp_tests);
     output::commit(

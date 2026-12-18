@@ -1,4 +1,4 @@
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 
 use crate::{
     model::{CompiledFunction, Function, Outputs, PythonGeneration, VerificationInput},
@@ -69,18 +69,15 @@ fn module_source(slug: &str, functions: &[&CompiledFunction], tolerances: &Toler
     module.line("import pytest");
     module.blank_line();
     let mut helpers = Vec::new();
-    let inline = functions.iter().any(|f| {
-        let spec = &f.entry.spec.functions[f.function_index];
-        !crate::qrf::enabled(spec) && spec.verification_cases_file.is_none()
-    });
-    if inline || qrf {
-        helpers.push("prepare_vector_case");
+    if functions.iter().any(|f| {
+        f.entry.spec.functions[f.function_index]
+            .verification_cases_file
+            .is_none()
+    }) {
+        helpers.extend(["assert_close", "prepare_vector_case"]);
     }
     if qrf {
-        helpers.extend(["assert_qrf_record", "load_qrf_cases", "qrf_model"]);
-    }
-    if inline {
-        helpers.push("assert_close");
+        helpers.extend(["for_qrf_model", "qrf_model"]);
     }
     if functions.iter().any(|f| {
         f.entry.spec.functions[f.function_index]
@@ -107,17 +104,11 @@ fn module_source(slug: &str, functions: &[&CompiledFunction], tolerances: &Toler
     module.import(&format!("ptfkit.{slug}"), imports.join(", "));
     module.blank_line();
     module.blank_line();
-    let tables = functions
-        .iter()
-        .filter(|f| crate::qrf::enabled(&f.entry.spec.functions[f.function_index]))
-        .map(|f| qrf_tolerances(f))
-        .collect::<BTreeSet<_>>()
-        .into_iter()
-        .enumerate()
-        .map(|(index, table)| (table, format!("QRF_TOLERANCES_{index}")))
-        .collect::<BTreeMap<_, _>>();
-    for (table, name) in &tables {
-        module.assignment(name, table);
+    if qrf {
+        let class = qrf_class(functions[0]);
+        module.line("@pytest.fixture(scope='module', name='model')");
+        module.line(format_args!("def _model() -> {class}:"));
+        module.indented(|writer| writer.line(format_args!("return qrf_model({class}, {slug:?})")));
         module.blank_line();
         module.blank_line();
     }
@@ -129,9 +120,7 @@ fn module_source(slug: &str, functions: &[&CompiledFunction], tolerances: &Toler
         }
         let spec = &resolved.entry.spec.functions[resolved.function_index];
         let external;
-        let comparison = if crate::qrf::enabled(spec) {
-            Comparison::Qrf(&tables[&qrf_tolerances(resolved)])
-        } else if let Some(file) = &spec.verification_cases_file {
+        let comparison = if let Some(file) = &spec.verification_cases_file {
             let fields = spec
                 .outputs
                 .fields()
@@ -180,15 +169,40 @@ fn qrf_binding(resolved: &CompiledFunction) -> Option<QrfBinding> {
     })
 }
 
-fn prepared_qrf_call(resolved: &CompiledFunction, arguments: &str, out: &str) -> Option<String> {
+fn qrf_class(resolved: &CompiledFunction) -> &'static str {
+    if resolved.entry.spec.qrf_selection.is_some() {
+        "QrfCollection"
+    } else {
+        "QrfModel"
+    }
+}
+
+fn qrf_test_fixture(module: &mut Module, resolved: &CompiledFunction) -> String {
+    let function = &resolved.entry.spec.functions[resolved.function_index];
+    if !crate::qrf::enabled(function) {
+        return String::new();
+    }
+    let forest = &function
+        .implementation
+        .as_ref()
+        .unwrap()
+        .qrf_model
+        .as_ref()
+        .unwrap()
+        .name;
+    module.line("@pytest.mark.qrf");
+    module.line(format_args!("@for_qrf_model({forest:?})"));
+    format!("model: {}, ", qrf_class(resolved))
+}
+
+fn prepared_qrf_call(resolved: &CompiledFunction, out: &str) -> Option<String> {
     let QrfBinding {
         method,
         selector,
         variant,
     } = qrf_binding(resolved)?;
     Some(format!(
-        "qrf_model(QrfCollection, {:?}).prepare_{method}({selector}.{variant}, QrfInputs({arguments})).calc({out})",
-        resolved.entry.slug,
+        "model.prepare_{method}({selector}.{variant}, QrfInputs(**inputs)).calc({out})",
     ))
 }
 
@@ -196,7 +210,6 @@ fn prepared_qrf_call(resolved: &CompiledFunction, arguments: &str, out: &str) ->
 enum Comparison<'a> {
     Inline,
     External { file: &'a str, table: &'a str },
-    Qrf(&'a str),
 }
 
 fn function_source(
@@ -210,7 +223,7 @@ fn function_source(
     let name = &function.public_api.name;
     let qrf = crate::qrf::enabled(function);
     let callable = if qrf {
-        format!("qrf_model(QrfModel, {:?}).{name}", resolved.entry.slug)
+        format!("model.{name}")
     } else if method {
         format!("{model_class}().{name}")
     } else {
@@ -246,11 +259,6 @@ fn function_source(
                 function.name
             ),
         );
-    } else if qrf {
-        module.line(format_args!(
-            "{cases_name}, {case_ids_name} = load_qrf_cases({:?}, {name:?})",
-            resolved.entry.slug
-        ));
     } else {
         module.assignment(&cases_name, "[");
         module.indented(|writer| {
@@ -307,9 +315,7 @@ fn function_source(
     } else {
         ("", "", "")
     };
-    if qrf {
-        module.line("@pytest.mark.qrf");
-    }
+    let fixture = qrf_test_fixture(module, resolved);
     let params = if external {
         format!("{cases_name}.params()")
     } else {
@@ -319,21 +325,11 @@ fn function_source(
         "@pytest.mark.parametrize(('inputs', 'expected'{mode_param}), {params})"
     ));
     module.line(format_args!(
-        "def test_{name}_verification(inputs: dict[str, {input_value_type}], expected: dict[str, float]{mode_type}):"
+        "def test_{name}_verification({fixture}inputs: dict[str, {input_value_type}], expected: dict[str, float]{mode_type}):"
     ));
     module.indented(|writer| {
-        if qrf {
-            let arguments = function
-                .inputs
-                .iter()
-                .map(|input| format!("{}=inputs[{:?}]", input.name(), input.name()))
-                .collect::<Vec<_>>()
-                .join(", ");
-            if let Some(prepared) = prepared_qrf_call(resolved, &arguments, "") {
-                writer.line(format_args!("result = {prepared}"));
-            } else {
-                writer.line(format_args!("result = {callable}({arguments})"));
-            }
+        if let Some(prepared) = prepared_qrf_call(resolved, "") {
+            writer.line(format_args!("result = {prepared}"));
         } else if function
             .inputs
             .iter()
@@ -349,7 +345,7 @@ fn function_source(
         if external {
             writer.line(format_args!("{cases_name}.assert_result(result, expected)"));
         } else {
-            render_expected_assertion(writer, resolved, "", comparison);
+            render_expected_assertion(writer, resolved, "");
         }
     });
     if function.verification_cases.is_empty() {
@@ -358,13 +354,18 @@ fn function_source(
     if external {
         module.blank_line();
         module.blank_line();
+        let fixture = qrf_test_fixture(module, resolved);
         module.line("@pytest.mark.parametrize('use_out', [False, True], ids=['array', 'out'])");
-        module.line(format_args!("def test_{name}_vector(*, use_out: bool):"));
+        module.line(format_args!(
+            "def test_{name}_vector({fixture}*, use_out: bool):"
+        ));
         module.indented(|writer| {
             writer.line(format_args!(
                 "inputs, expected, out = {cases_name}.vector(use_out=use_out)"
             ));
-            writer.line(format_args!("result = {callable}(**inputs, out=out)"));
+            let call = prepared_qrf_call(resolved, "out=out")
+                .unwrap_or_else(|| format!("{callable}(**inputs, out=out)"));
+            writer.line(format_args!("result = {call}"));
             writer.blank_line();
             writer.line(format_args!(
                 "{cases_name}.assert_vector_result(result, expected, out)"
@@ -376,14 +377,7 @@ fn function_source(
         } else {
             String::new()
         };
-        vector_test_source(
-            module,
-            resolved,
-            &cases_name,
-            &callable,
-            &mode_arg,
-            comparison,
-        );
+        vector_test_source(module, resolved, &cases_name, &callable, &mode_arg);
     }
 }
 
@@ -393,7 +387,6 @@ fn vector_test_source(
     cases_name: &str,
     callable: &str,
     mode_arg: &str,
-    comparison: Comparison<'_>,
 ) {
     let function = &resolved.entry.spec.functions[resolved.function_index];
     let result_cls = function
@@ -403,42 +396,28 @@ fn vector_test_source(
     let name = &function.public_api.name;
     module.blank_line();
     module.blank_line();
-    if crate::qrf::enabled(function) {
-        module.line("@pytest.mark.qrf");
-    }
     module.line(format_args!("def test_{name}_array():"));
     module.indented(|writer| {
         writer.line(format_args!(
             "inputs, expected, _out = prepare_vector_case({cases_name}{result_cls})"
         ));
-        if let Some(prepared) = prepared_qrf_call(resolved, "**inputs", "") {
-            writer.line(format_args!("result = {prepared}"));
-        } else {
-            writer.line(format_args!(
-                "result = {callable}(**inputs{mode_arg}, out=None)"
-            ));
-        }
-        render_expected_assertion(writer, resolved, "[0]", comparison);
+        writer.line(format_args!(
+            "result = {callable}(**inputs{mode_arg}, out=None)"
+        ));
+        render_expected_assertion(writer, resolved, "[0]");
     });
     module.blank_line();
     module.blank_line();
-    if crate::qrf::enabled(function) {
-        module.line("@pytest.mark.qrf");
-    }
     module.line(format_args!("def test_{name}_out():"));
     module.indented(|writer| {
         writer.line(format_args!(
             "inputs, expected, out = prepare_vector_case({cases_name}{result_cls})"
         ));
-        if let Some(prepared) = prepared_qrf_call(resolved, "**inputs", "out=out") {
-            writer.line(format_args!("result = {prepared}"));
-        } else {
-            writer.line(format_args!(
-                "result = {callable}(**inputs{mode_arg}, out=out)"
-            ));
-        }
+        writer.line(format_args!(
+            "result = {callable}(**inputs{mode_arg}, out=out)"
+        ));
         render_out_assertion(writer, function);
-        render_expected_assertion(writer, resolved, "[0]", comparison);
+        render_expected_assertion(writer, resolved, "[0]");
     });
 }
 
@@ -446,15 +425,7 @@ fn render_expected_assertion(
     writer: &mut crate::render::Writer,
     resolved: &CompiledFunction,
     index: &str,
-    comparison: Comparison<'_>,
 ) {
-    if let Comparison::Qrf(name) = comparison {
-        writer.line(format_args!(
-            "assert_qrf_record(result, expected, {name}, index={})",
-            if index.is_empty() { "None" } else { "0" }
-        ));
-        return;
-    }
     let function = &resolved.entry.spec.functions[resolved.function_index];
     match &function.outputs {
         Outputs::Scalar { field } => writer.line(assertion(
@@ -472,41 +443,6 @@ fn render_expected_assertion(
             }
         }
     }
-}
-
-fn qrf_tolerances(resolved: &CompiledFunction) -> String {
-    let function = &resolved.entry.spec.functions[resolved.function_index];
-    let fields = function
-        .outputs
-        .fields()
-        .iter()
-        .zip(&resolved.output_tolerances)
-        .map(|(field, tolerance)| {
-            let source = match &tolerance.source {
-                crate::model::ToleranceSource::Registry => "registry".to_owned(),
-                crate::model::ToleranceSource::SourceOverride(location) => {
-                    format!("source override: {location}")
-                }
-            };
-            let source = source
-                .chars()
-                .collect::<Vec<_>>()
-                .chunks(60)
-                .map(|chunk| format!("{:?}", chunk.iter().collect::<String>()))
-                .collect::<Vec<_>>()
-                .join("\n");
-            format!(
-                "    {:?}: ({:?}, {:?}, {:?}, {:?}, ({source})),",
-                field.name,
-                tolerance.absolute,
-                tolerance.relative,
-                tolerance.quantity,
-                tolerance.unit
-            )
-        })
-        .collect::<Vec<_>>()
-        .join("\n");
-    format!("{{\n{fields}\n}}")
 }
 
 fn assertion(actual: &str, field: &str, tolerance: &crate::model::CompiledTolerance) -> String {

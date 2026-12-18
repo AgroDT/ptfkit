@@ -1,8 +1,7 @@
 from __future__ import annotations
 
-import json
 from enum import Enum
-from functools import cache, lru_cache
+from functools import lru_cache
 from os import environ
 from pathlib import Path
 from typing import TYPE_CHECKING, NamedTuple, TypeVar, overload
@@ -29,52 +28,20 @@ if TYPE_CHECKING:
     VectorCaseTuple = tuple[*VectorCasePart, R]
 
 
-@cache
+def for_qrf_model(name: str) -> pytest.MarkDecorator:
+    """Share one module-scoped fixture across the selected cases for this forest."""
+    return pytest.mark.parametrize(
+        'model', [pytest.param(name, id=pytest.HIDDEN_PARAM)], indirect=True, scope='module'
+    )
+
+
 def qrf_model(model: type[T], source: str) -> T:
-    if source != 'szabo_weynants_weber2021':
-        pytest.skip(f'weights directory not configured for {source}')
-
-    directory = environ.get('PTFKIT_EUPTF2_WEIGHTS_DIR')
+    directory = environ.get(f'PTFKIT_TEST_WEIGHTS_{source}')
+    if source == 'szabo_weynants_weber2021':
+        directory = environ.get('PTFKIT_EUPTF2_WEIGHTS_DIR', directory)
     if directory is None:
-        pytest.skip('set PTFKIT_EUPTF2_WEIGHTS_DIR to run EU-PTF v2 verification')
+        pytest.skip(f'weights directory not configured for {source}')
     return model.from_dir(directory)
-
-
-@cache
-def _qrf_tables(source: str) -> dict[str, list[tuple[str, dict[str, float], dict[str, float]]]]:
-    path = Path(__file__).parent / 'prepared' / f'{source}.json'
-    return json.loads(path.read_bytes())
-
-
-def load_qrf_cases(
-    source: str, function: str
-) -> tuple[list[tuple[dict[str, float], dict[str, float]]], list[str]]:
-    rows = _qrf_tables(source)[function]
-    return [(inputs, expected) for _, inputs, expected in rows], [case_id for case_id, _, _ in rows]
-
-
-def assert_qrf_record(
-    result: object,
-    expected: Mapping[str, float],
-    tolerances: Mapping[str, tuple[float, float, str, str, str]],
-    *,
-    index: int | None = None,
-) -> None:
-    assert expected.keys() == tolerances.keys()
-    for name, value in expected.items():
-        actual = getattr(result, name)
-        if index is not None:
-            actual = actual[index]
-        absolute, relative, quantity, unit, source = tolerances[name]
-        assert_close(
-            actual,
-            value,
-            absolute=absolute,
-            relative=relative,
-            quantity=quantity,
-            unit=unit,
-            source=source,
-        )
 
 
 class VerificationCaseError(ValueError):

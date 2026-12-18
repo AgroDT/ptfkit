@@ -1,6 +1,7 @@
 # Local environment overrides
 .env*.local
 .mise.local.toml
+/.cache/test-weights/
 
 # Test coverage
 .coverage*
@@ -12,9 +13,6 @@ __pycache__/
 # Prepared exact model arrays are shipped in packages, never committed.
 targets/ptfkit-rs/src/model_data/
 targets/ptfkit-native/model_data/
-targets/ptfkit-native/tests/prepared/
-targets/ptfkit-py/tests/prepared/
-targets/ptfkit-rs/src/model_cases/
 
 # Staged YAML fixtures for the Rust source package.
 targets/ptfkit-rs/tests/verification/data/
