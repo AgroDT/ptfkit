@@ -84,11 +84,5 @@ depends = ["bench:clean", "codegen:clean", "docs:clean", "native:clean", "python
 
 [tasks.corpus-report]
 description = "Summarize the validated specification corpus"
-usage = '''
-flag "--format <value>" help="Output format" {
-  choices "text" "json"
-  default "text"
-}
-'''
 dir = "codegen"
-run = "cargo run corpus-report --format {{ usage.format }}"
+run = "cargo run corpus-report"

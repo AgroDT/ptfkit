@@ -130,94 +130,243 @@ pub(super) fn shared_enum_groups<'a>(
     groups
 }
 
-pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<()> {
-    let LoadedSpecifications {
-        entries,
-        definitions,
-    } = loaded;
-    let catalog = catalog::render(&entries, &definitions);
-    let all_compiled = compile::functions(entries.clone())?;
-    let tolerances = Tolerances::new(&all_compiled);
-    let mut python_tests = python::render_tests(&all_compiled, &tolerances);
-    python_tests.push(tolerances.python());
-    let verification = crate::qrf::verification::render(&all_compiled, &tolerances)?;
-    let mut rust_tests = rust::verification::render(&all_compiled, &tolerances);
-    rust_tests.push(tolerances.rust());
-    let compiled = all_compiled
-        .into_iter()
-        .filter(|f| {
-            let spec = &f.entry.spec.functions[f.function_index];
-            !crate::neural::public::enabled(spec) && !crate::qrf::enabled(spec)
-        })
-        .collect::<Vec<_>>();
-    let reference_python = reference::python::render(&entries, &compiled);
-    let mut reference_c = reference::c::render(&compiled)?;
-    let mut reference_cpp = reference::cpp::render(&compiled)?;
-    let mut rust = rust::render_with_definitions(&compiled, &definitions)?;
-    let mut python = python::render_with_definitions(&compiled, &definitions)?;
-    let mut native = native::render_with_definitions(&compiled, &definitions, &tolerances)?;
-    let mut native_cmake = Vec::new();
-    let formula_sources = compiled.iter().map(|f| f.entry.slug.as_str()).collect();
-    if let Some(models) = {
-        let mut files = crate::neural::public::render(&entries, &formula_sources, &tolerances)?;
-        if let Some(mut qrf) = crate::qrf::render(&entries)? {
-            for entry in entries.iter().filter(|e| {
-                formula_sources.contains(e.slug.as_str())
-                    && e.spec.functions.iter().any(crate::qrf::enabled)
-            }) {
-                qrf_mixed::combine(
-                    entry,
-                    &mut qrf,
-                    &mut rust,
-                    &mut native,
-                    &mut python.wrappers,
-                    &mut reference_c,
-                    &mut reference_cpp,
-                );
-            }
-            files.get_or_insert_with(Default::default).append(qrf);
+type Shared<'a> = BTreeMap<&'a str, Vec<&'a crate::model::EnumDefinition>>;
+
+#[derive(Clone, Debug, redb_derive::Value)]
+pub(crate) struct Source {
+    pub(crate) slug: String,
+    summary: String,
+    territory: Option<String>,
+    names: Vec<String>,
+    formulas: Vec<(String, String)>,
+    enums: Vec<(String, String)>,
+    callbacks: Vec<(String, String, bool)>,
+    policies: Vec<tolerances::Policy>,
+    python: bool,
+    dense: bool,
+    pub(crate) qrf: bool,
+}
+
+fn formula(f: &CompiledFunction) -> bool {
+    let spec = &f.entry.spec.functions[f.function_index];
+    !crate::neural::public::enabled(spec) && !crate::qrf::enabled(spec)
+}
+
+fn public_python(entry: &crate::model::Entry, functions: &[CompiledFunction]) -> bool {
+    functions.iter().any(|f| f.entry.slug == entry.slug)
+        || entry
+            .spec
+            .functions
+            .iter()
+            .any(|f| crate::neural::public::enabled(f) || crate::qrf::enabled(f))
+        || matches!(
+            entry.spec.generation.public_python,
+            crate::model::PythonGeneration::Manual
+        )
+}
+
+impl Source {
+    fn new(entry: &crate::model::Entry, functions: &[CompiledFunction]) -> Self {
+        let local = || functions.iter().filter(|f| f.entry.slug == entry.slug);
+        let formulas = local()
+            .filter(|f| formula(f))
+            .map(|f| {
+                (
+                    f.core.name.clone(),
+                    f.entry.spec.functions[f.function_index]
+                        .public_api
+                        .summary
+                        .clone(),
+                )
+            })
+            .collect();
+        let enums = shared_enum_groups(local().filter(|f| formula(f)))
+            .into_iter()
+            .flat_map(|(module, defs)| {
+                defs.into_iter()
+                    .map(move |d| (module.to_owned(), d.enum_type.name.clone()))
+            })
+            .collect();
+        let callbacks = local()
+            .filter_map(|f| {
+                let spec = &f.entry.spec.functions[f.function_index];
+                Some((
+                    spec.verification_cases_file.clone()?,
+                    spec.name.clone(),
+                    crate::qrf::enabled(spec),
+                ))
+            })
+            .collect();
+        Self {
+            slug: entry.slug.clone(),
+            summary: entry.spec.source.summary.clone(),
+            territory: entry.spec.scope.territory.clone(),
+            names: entry
+                .spec
+                .functions
+                .iter()
+                .map(|f| f.name.clone())
+                .collect(),
+            formulas,
+            enums,
+            callbacks,
+            policies: Vec::new(),
+            python: public_python(entry, functions),
+            dense: crate::neural::public::has_model(entry),
+            qrf: entry.spec.functions.iter().any(crate::qrf::enabled),
         }
-        files
-    } {
+    }
+}
+
+#[cfg(test)]
+fn formula_metadata(functions: &[CompiledFunction]) -> Vec<Source> {
+    group_by_source(functions)
+        .into_values()
+        .map(|group| Source::new(&group[0].entry, functions))
+        .collect()
+}
+
+pub(crate) fn local(
+    entries: Vec<crate::model::Entry>,
+) -> anyhow::Result<(Vec<Source>, Vec<Output>)> {
+    let all = compile::functions(entries.clone())?;
+    let tolerances = Tolerances::new(&all);
+    let mut metadata = entries
+        .iter()
+        .map(|entry| Source::new(entry, &all))
+        .collect::<Vec<_>>();
+    metadata[0].policies = tolerances.policies();
+    let python_tests = python::render_tests(&all, &tolerances);
+    let verification = crate::qrf::verification::render(&all, &tolerances)?;
+    let rust_tests = rust::verification::local(&all, &tolerances);
+    let compiled = all.into_iter().filter(formula).collect::<Vec<_>>();
+    let reference_python = reference::python::local(&entries, &compiled);
+    let mut reference_c = reference::c::local(&compiled)?;
+    let mut reference_cpp = reference::cpp::local(&compiled)?;
+    let mut rust = rust::local(&compiled)?;
+    let mut python = python::local(&compiled)?;
+    let mut native = native::local(&compiled, &tolerances)?;
+    let formula_sources = compiled.iter().map(|f| f.entry.slug.as_str()).collect();
+    let mut models = crate::neural::public::local(&entries, &formula_sources, &tolerances)?;
+    if let Some(mut qrf) = crate::qrf::render(&entries)? {
+        for entry in entries.iter().filter(|e| {
+            formula_sources.contains(e.slug.as_str())
+                && e.spec.functions.iter().any(crate::qrf::enabled)
+        }) {
+            qrf_mixed::combine(
+                entry,
+                &mut qrf,
+                &mut rust,
+                &mut native,
+                &mut python.wrappers,
+                &mut reference_c,
+                &mut reference_cpp,
+            );
+        }
+        models.append(qrf);
+    }
+    rust.extend(models.rust);
+    native.c_tests.extend(models.c_tests);
+    native.cpp_tests.extend(models.cpp_tests);
+    native.c_headers.extend(models.c);
+    native.cpp_modules.extend(models.cpp);
+    python.extension.extend(models.extension);
+    python.wrappers.extend(models.python);
+    reference_c.extend(models.c_docs);
+    reference_cpp.extend(models.cpp_docs);
+    native.c_tests.extend(verification.c_tests);
+    native.cpp_tests.extend(verification.cpp_tests);
+    Ok((
+        metadata,
+        vec![
+            Output::new(&output::CATALOG, catalog::local(&entries)),
+            Output::new(&output::REFERENCE_C, reference_c),
+            Output::new(&output::REFERENCE_CPP, reference_cpp),
+            Output::new(&output::REFERENCE_PYTHON, reference_python),
+            Output::new(&output::RUST, rust),
+            Output::new(&output::RUST_TEST, rust_tests),
+            Output::new(&output::PYTHON_EXTENSION, python.extension),
+            Output::new(&output::PYTHON_WRAPPER, python.wrappers),
+            Output::new(&output::PYTHON_TEST, python_tests),
+            Output::new(&output::NATIVE_C, native.c_headers),
+            Output::new(&output::NATIVE_CMAKE, models.cmake),
+            Output::new(&output::NATIVE_CPP_MODULE, native.cpp_modules),
+            Output::new(&output::NATIVE_C_TEST, native.c_tests),
+            Output::new(&output::NATIVE_CPP_TEST, native.cpp_tests),
+        ],
+    ))
+}
+
+pub(crate) fn shared(
+    entries: &[Source],
+    definitions: &[crate::specs::DefinitionDocument],
+) -> anyhow::Result<Vec<Output>> {
+    let mut names = BTreeMap::new();
+    let mut shared = Shared::new();
+    let mut seen = std::collections::BTreeSet::new();
+    for entry in entries {
+        for name in &entry.names {
+            if let Some(previous) = names.insert(name, &entry.slug) {
+                anyhow::bail!("duplicate function {name} in {previous} and {}", entry.slug);
+            }
+        }
+        for (module, name) in &entry.enums {
+            if seen.insert((module, name)) {
+                let definition = definitions
+                    .iter()
+                    .find(|d| d.module == *module)
+                    .and_then(|d| d.definitions.iter().find(|e| e.enum_type.name == *name))
+                    .ok_or_else(|| anyhow::anyhow!("unknown definition {module}.{name}"))?;
+                shared.entry(module).or_default().push(definition);
+            }
+        }
+    }
+    let formulas = entries
+        .iter()
+        .filter(|e| !e.formulas.is_empty())
+        .collect::<Vec<_>>();
+    let slugs = formulas.iter().map(|e| e.slug.as_str()).collect::<Vec<_>>();
+    let catalog = catalog::shared(entries, definitions);
+    let tolerances = Tolerances::merge(entries)?;
+    let mut reference_c = reference::c::shared(&formulas, &shared)?;
+    let mut reference_cpp = reference::cpp::shared(&formulas, &shared)?;
+    let reference_python = reference::python::shared(entries, &shared);
+    let mut rust = rust::shared(&shared, &slugs, definitions);
+    let python = python::shared(&shared, &formulas, definitions);
+    let (mut c_headers, mut cpp_modules) = native::shared(&shared, &slugs, definitions);
+    let dense = entries.iter().any(|e| e.dense);
+    let qrf = entries.iter().any(|e| e.qrf);
+    if dense || qrf {
         let sources = entries
             .iter()
-            .filter(|e| {
-                !formula_sources.contains(e.slug.as_str())
-                    && (crate::neural::public::has_model(e)
-                        || e.spec.functions.iter().any(crate::qrf::enabled))
-            })
+            .filter(|e| e.formulas.is_empty() && (e.dense || e.qrf))
             .collect::<Vec<_>>();
         let lib = rust
             .iter_mut()
             .find(|f| f.path == Path::new("lib.rs"))
             .unwrap();
-        if entries.iter().any(crate::neural::public::has_model) {
+        if dense {
             lib.contents.push_str("\nmod dense_models;\n");
         }
-        if entries
-            .iter()
-            .any(|e| e.spec.functions.iter().any(crate::qrf::enabled))
-        {
+        if qrf {
             lib.contents.push_str("\npub mod models;\n");
         }
         for entry in &sources {
             lib.contents.push_str(&format!("pub mod {};\n", entry.slug));
         }
-        rust.extend(models.rust);
+
         let includes = sources
             .iter()
             .map(|e| format!("#include <ptfkit/{}.h>\n", e.slug))
             .collect::<String>();
-        let umbrella = native
-            .c_headers
+        let umbrella = c_headers
             .iter_mut()
             .find(|f| f.path == Path::new("ptfkit/ptfkit.h"))
             .unwrap();
         umbrella.contents = umbrella
             .contents
             .replace("\n#endif\n", &format!("\n{includes}#endif\n"));
-        let umbrella = native
-            .cpp_modules
+        let umbrella = cpp_modules
             .iter_mut()
             .find(|f| f.path == Path::new("ptfkit.cppm"))
             .unwrap();
@@ -226,16 +375,9 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
                 .contents
                 .push_str(&format!("\nexport import ptfkit.{};\n", entry.slug));
         }
-        native.c_tests.extend(models.c_tests);
-        native.cpp_tests.extend(models.cpp_tests);
-        native.c_headers.extend(models.c);
-        native_cmake.extend(models.cmake);
-        native.cpp_modules.extend(models.cpp);
-        python.extension.extend(models.extension);
-        python.wrappers.extend(models.python);
-        for (files, extra, directory) in [
-            (&mut reference_c, models.c_docs, "headers"),
-            (&mut reference_cpp, models.cpp_docs, "modules"),
+        for (files, directory) in [
+            (&mut reference_c, "headers"),
+            (&mut reference_cpp, "modules"),
         ] {
             let index = files
                 .iter_mut()
@@ -247,33 +389,44 @@ pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<(
                     entry.slug, entry.slug
                 ));
             }
-            files.extend(extra);
         }
     }
+    if dense {
+        let models = crate::neural::public::shared();
+        rust.extend(models.rust);
+        c_headers.extend(models.c);
+        cpp_modules.extend(models.cpp);
+    }
+    Ok(vec![
+        Output::new(&output::CATALOG, catalog.sources),
+        Output::new(&output::CATALOG_DEFINITIONS, catalog.definitions),
+        Output::new(&output::REFERENCE_C, reference_c),
+        Output::new(&output::REFERENCE_CPP, reference_cpp),
+        Output::new(&output::REFERENCE_PYTHON, reference_python),
+        Output::new(&output::RUST, rust),
+        Output::new(
+            &output::RUST_TEST,
+            vec![rust::verification::registry(entries), tolerances.rust()],
+        ),
+        Output::new(&output::PYTHON_EXTENSION, python.extension),
+        Output::new(&output::PYTHON_WRAPPER, python.wrappers),
+        Output::new(&output::PYTHON_TEST, vec![tolerances.python()]),
+        Output::new(&output::NATIVE_C, c_headers),
+        Output::new(&output::NATIVE_CPP_MODULE, cpp_modules),
+        Output::new(&output::NATIVE_TEST_SUPPORT, vec![tolerances.native()]),
+    ])
+}
 
-    native.c_tests.extend(verification.c_tests);
-    native.cpp_tests.extend(verification.cpp_tests);
-    output::commit(
-        root,
-        &[
-            Output::new(&output::CATALOG, catalog.sources),
-            Output::new(&output::CATALOG_DEFINITIONS, catalog.definitions),
-            Output::new(&output::REFERENCE_C, reference_c),
-            Output::new(&output::REFERENCE_CPP, reference_cpp),
-            Output::new(&output::REFERENCE_PYTHON, reference_python),
-            Output::new(&output::RUST, rust),
-            Output::new(&output::RUST_TEST, rust_tests),
-            Output::new(&output::PYTHON_EXTENSION, python.extension),
-            Output::new(&output::PYTHON_WRAPPER, python.wrappers),
-            Output::new(&output::PYTHON_TEST, python_tests),
-            Output::new(&output::NATIVE_C, native.c_headers),
-            Output::new(&output::NATIVE_CMAKE, native_cmake),
-            Output::new(&output::NATIVE_CPP_MODULE, native.cpp_modules),
-            Output::new(&output::NATIVE_C_TEST, native.c_tests),
-            Output::new(&output::NATIVE_CPP_TEST, native.cpp_tests),
-            Output::new(&output::NATIVE_TEST_SUPPORT, vec![tolerances.native()]),
-        ],
-    )
+// QRF collections share consecutive model IDs and one computation table.
+pub(crate) fn groups(entries: Vec<crate::model::Entry>) -> Vec<Vec<crate::model::Entry>> {
+    let (qrf, other): (Vec<_>, Vec<_>) = entries
+        .into_iter()
+        .partition(|e| e.spec.functions.iter().any(crate::qrf::enabled));
+    let mut groups = other.into_iter().map(|e| vec![e]).collect::<Vec<_>>();
+    if !qrf.is_empty() {
+        groups.push(qrf);
+    }
+    groups
 }
 
 /// Regenerate every target and fail when that changes a codegen-owned file.
@@ -281,6 +434,24 @@ pub(crate) fn check_generated(root: &Path, loaded: LoadedSpecifications) -> anyh
     let before = output::snapshot_generated(root)?;
     run(root, loaded)?;
     output::assert_unchanged(root, before)
+}
+
+pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<()> {
+    let mut sources = Vec::new();
+    let mut outputs = Vec::new();
+    for group in groups(loaded.entries) {
+        let (metadata, files) = local(group)?;
+        sources.extend(metadata);
+        outputs.extend(files);
+    }
+    sources.sort_by(|a, b| a.slug.cmp(&b.slug));
+    outputs.extend(shared(&sources, &loaded.definitions)?);
+    for layout in output::LAYOUTS {
+        if !outputs.iter().any(|o| std::ptr::eq(o.layout, layout)) {
+            outputs.push(Output::new(layout, Vec::new()));
+        }
+    }
+    output::commit(root, outputs)
 }
 
 #[cfg(test)]

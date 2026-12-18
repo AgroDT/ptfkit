@@ -40,6 +40,10 @@ pub(crate) fn render(functions: &[CompiledFunction]) -> Result<Vec<GeneratedFile
             source.into_string(),
         ));
     }
+    Ok(writes)
+}
+
+pub(super) fn registry(sources: &[&str]) -> GeneratedFile {
     let mut entry = Writer::new();
     entry.write(C_HEADER);
     entry.write(
@@ -51,7 +55,7 @@ pub(crate) fn render(functions: &[CompiledFunction]) -> Result<Vec<GeneratedFile
 #include <numpy/ufuncobject.h>"#,
     );
     entry.blank_line();
-    for slug in sources.keys() {
+    for slug in sources {
         entry.line(format_args!("#include \"{slug}.c\""));
     }
     entry.write("\n\nstatic struct PyModuleDef module_def = { PyModuleDef_HEAD_INIT, \"_ptfkit\", NULL, -1, NULL };\n\nPyMODINIT_FUNC PyInit__ptfkit(void) {\n");
@@ -60,7 +64,7 @@ pub(crate) fn render(functions: &[CompiledFunction]) -> Result<Vec<GeneratedFile
         writer.line("if (module == NULL) return NULL;");
         writer.line("import_array();");
         writer.line("import_ufunc();");
-        for slug in sources.keys() {
+        for slug in sources {
             writer.line(format_args!(
                 "if (ptfkit_register_{slug}(module) < 0) {{ Py_DECREF(module); return NULL; }}"
             ));
@@ -68,11 +72,7 @@ pub(crate) fn render(functions: &[CompiledFunction]) -> Result<Vec<GeneratedFile
         writer.line("return module;");
     });
     entry.line("}");
-    writes.push(GeneratedFile::new(
-        "src/ptfkit/ptfkit.c".into(),
-        entry.into_string(),
-    ));
-    Ok(writes)
+    GeneratedFile::new("src/ptfkit/ptfkit.c".into(), entry.into_string())
 }
 
 fn ufunc(function: &CompiledFunction) -> Result<String> {
@@ -229,11 +229,11 @@ fn output_count(output: &Output) -> usize {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
-
     #[test]
     fn registers_each_source_once_and_preserves_ufunc_arities() {
-        let rendered = render(&crate::test_support::functions()).unwrap();
+        let rendered =
+            crate::targets::render_python_extension_for_test(&crate::test_support::functions())
+                .unwrap();
         let entry = &rendered
             .iter()
             .find(|file| file.path.ends_with("ptfkit.c"))

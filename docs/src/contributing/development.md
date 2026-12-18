@@ -93,6 +93,32 @@ reference pages directly. Regenerate every target and the PTF catalog with:
 mise run generate
 ```
 
+Generation reuses formatted files from a local cache shared by all checkouts.
+Cache hits restore missing or edited generated files and preserve unchanged files.
+Generation and drift checks format temporary files beside their destinations.
+Only files whose final contents differ are replaced. A formatter failure
+leaves existing generated files intact.
+Use `mise run generate --force` to rebuild everything and refresh the cache.
+The cache survives `mise run clean` and removal of Cargo build directories.
+
+```sh
+mise run codegen:cache info
+mise run codegen:cache clear
+```
+
+The info command prints the path even when the file does not exist. By default,
+the clear command deletes the database shared by all local checkouts, including
+older snapshots. Use it if the database is corrupt or its format has changed.
+
+To isolate a run, pass the same file to each command. Relative paths in these
+Mise tasks start at the repository root.
+
+```sh
+mise run generate --cache-file codegen/target/test.redb
+mise run codegen:cache info --cache-file codegen/target/test.redb
+mise run codegen:cache clear --cache-file codegen/target/test.redb
+```
+
 When changing the generator, specification schema, output formatting, or
 generation infrastructure, verify deterministic regeneration across every
 codegen-owned target family with:
@@ -101,7 +127,7 @@ codegen-owned target family with:
 mise run generate-check
 ```
 
-The command regenerates the targets through the normal pipeline and reports
+The command bypasses the cache, regenerates all targets, and reports
 added, removed, or modified generated files.
 
 ### Preparing model builds and tests

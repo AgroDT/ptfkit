@@ -1,13 +1,15 @@
-//! Generated-artifact layout, formatting, and atomic filesystem commit.
+//! Generated-artifact layout, formatting, and filesystem synchronization.
 
 pub(crate) mod error;
 mod write;
 
 use std::path::PathBuf;
 
-pub(crate) use write::{assert_unchanged, commit, snapshot_generated};
+pub(crate) use write::{
+    Staged, apply, assert_unchanged, commit, snapshot_generated, stage_and_format, write,
+};
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) enum Formatter {
     None,
     Rust,
@@ -17,10 +19,10 @@ pub(crate) enum Formatter {
 }
 
 pub(crate) struct Layout {
-    pub(super) output_directory: &'static str,
+    pub(crate) output_directory: &'static str,
     pub(super) cleanup_directory: &'static str,
     pub(super) generated_header: &'static str,
-    pub(super) formatter: Formatter,
+    pub(crate) formatter: Formatter,
 }
 
 macro_rules! layout {
@@ -173,8 +175,8 @@ pub(crate) const LAYOUTS: [&Layout; 16] = [
 ];
 
 pub(crate) struct Output {
-    pub(super) layout: &'static Layout,
-    pub(super) files: Vec<GeneratedFile>,
+    pub(crate) layout: &'static Layout,
+    pub(crate) files: Vec<GeneratedFile>,
 }
 
 impl Output {
@@ -193,7 +195,7 @@ impl GeneratedFile {
         Self { path, contents }
     }
 
-    pub(super) fn bytes(&self) -> &[u8] {
+    pub(crate) fn bytes(&self) -> &[u8] {
         self.contents.as_bytes()
     }
 }

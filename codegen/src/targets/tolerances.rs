@@ -10,7 +10,58 @@ use crate::{
 #[derive(Default)]
 pub(crate) struct Tolerances(BTreeMap<String, CompiledTolerance>);
 
+#[derive(Debug, Clone, redb_derive::Value)]
+pub(super) struct Policy {
+    name: String,
+    absolute: f64,
+    relative: f64,
+    quantity: String,
+    unit: String,
+    location: Option<String>,
+}
+
 impl Tolerances {
+    pub(super) fn policies(&self) -> Vec<Policy> {
+        self.0
+            .iter()
+            .map(|(name, t)| Policy {
+                name: name.clone(),
+                absolute: t.absolute,
+                relative: t.relative,
+                quantity: t.quantity.clone(),
+                unit: t.unit.clone(),
+                location: match &t.source {
+                    ToleranceSource::Registry => None,
+                    ToleranceSource::SourceOverride(location) => Some(location.clone()),
+                },
+            })
+            .collect()
+    }
+
+    pub(super) fn merge(sources: &[super::Source]) -> anyhow::Result<Self> {
+        let mut table = Self::default();
+        for policy in sources.iter().flat_map(|s| &s.policies) {
+            let tolerance = CompiledTolerance {
+                absolute: policy.absolute,
+                relative: policy.relative,
+                quantity: policy.quantity.clone(),
+                unit: policy.unit.clone(),
+                source: policy
+                    .location
+                    .clone()
+                    .map_or(ToleranceSource::Registry, ToleranceSource::SourceOverride),
+            };
+            if let Some(previous) = table.0.insert(policy.name.clone(), tolerance.clone()) {
+                anyhow::ensure!(
+                    previous == tolerance,
+                    "conflicting tolerance {}",
+                    policy.name
+                );
+            }
+        }
+        Ok(table)
+    }
+
     pub(super) fn new(functions: &[CompiledFunction]) -> Self {
         let mut table = Self::default();
         let mut external = functions

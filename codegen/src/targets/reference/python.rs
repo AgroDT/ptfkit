@@ -4,28 +4,24 @@ use crate::{
     model::{CompiledFunction, Entry, EnumDefinition},
     output::GeneratedFile,
     render::{Render, Writer, markdown},
-    targets::{python::natural_sort_key, shared_enum_groups},
+    targets::python::natural_sort_key,
 };
 
+#[cfg(test)]
 pub(crate) fn render(entries: &[Entry], functions: &[CompiledFunction]) -> Vec<GeneratedFile> {
-    let compiled_sources: BTreeSet<_> = functions.iter().map(|f| f.entry.slug.as_str()).collect();
-    let mut entries = entries
+    let metadata = entries
         .iter()
-        .filter(|entry| {
-            compiled_sources.contains(entry.slug.as_str())
-                || entry
-                    .spec
-                    .functions
-                    .iter()
-                    .any(|f| crate::neural::public::enabled(f) || crate::qrf::enabled(f))
-                || matches!(
-                    entry.spec.generation.public_python,
-                    crate::model::PythonGeneration::Manual
-                )
-        })
+        .map(|entry| crate::targets::Source::new(entry, functions))
         .collect::<Vec<_>>();
-    entries.sort_by_key(|entry| natural_sort_key(&entry.slug));
-    let shared = shared_enum_groups(functions);
+    let mut files = shared(&metadata, &crate::targets::shared_enum_groups(functions));
+    files.extend(local(entries, functions));
+    files
+}
+
+pub(in crate::targets) fn local(
+    entries: &[Entry],
+    functions: &[CompiledFunction],
+) -> Vec<GeneratedFile> {
     let mut source_shared = BTreeMap::<&str, BTreeSet<(&str, &str)>>::new();
     for function in functions {
         for definition in function.entry.spec.functions[function.function_index]
@@ -42,23 +38,11 @@ pub(crate) fn render(entries: &[Entry], functions: &[CompiledFunction]) -> Vec<G
         }
     }
 
-    let mut files = vec![markdown::markdown_file("index.md", |writer| {
-        IndexPage {
-            entries: &entries,
-            shared: &shared,
-        }
-        .render(writer);
-    })];
-    for module in shared.keys() {
-        files.push(markdown::markdown_file(format!("{module}.md"), |writer| {
-            markdown::generated_frontmatter(writer, |writer| {
-                writer.line(format_args!("title: Python module ptfkit.{module}"));
-                writer.line(format_args!("nav-title: ptfkit.{module}"));
-            });
-            writer.line(format_args!("::: ptfkit.{module}"));
-        }));
-    }
-    for entry in entries {
+    let mut files = Vec::new();
+    for entry in entries
+        .iter()
+        .filter(|e| crate::targets::public_python(e, functions))
+    {
         files.push(markdown::markdown_file(
             format!("{}.md", entry.slug),
             |writer| {
@@ -73,8 +57,33 @@ pub(crate) fn render(entries: &[Entry], functions: &[CompiledFunction]) -> Vec<G
     files
 }
 
+pub(in crate::targets) fn shared(
+    entries: &[crate::targets::Source],
+    shared: &crate::targets::Shared<'_>,
+) -> Vec<GeneratedFile> {
+    let mut entries = entries.iter().filter(|s| s.python).collect::<Vec<_>>();
+    entries.sort_by_key(|s| natural_sort_key(&s.slug));
+    let mut files = vec![markdown::markdown_file("index.md", |writer| {
+        IndexPage {
+            entries: &entries,
+            shared,
+        }
+        .render(writer);
+    })];
+    for module in shared.keys() {
+        files.push(markdown::markdown_file(format!("{module}.md"), |writer| {
+            markdown::generated_frontmatter(writer, |writer| {
+                writer.line(format_args!("title: Python module ptfkit.{module}"));
+                writer.line(format_args!("nav-title: ptfkit.{module}"));
+            });
+            writer.line(format_args!("::: ptfkit.{module}"));
+        }));
+    }
+    files
+}
+
 struct IndexPage<'a> {
-    entries: &'a [&'a Entry],
+    entries: &'a [&'a crate::targets::Source],
     shared: &'a BTreeMap<&'a str, Vec<&'a EnumDefinition>>,
 }
 
@@ -130,13 +139,13 @@ impl Render for ModulePage<'_> {
 }
 
 struct ModuleReference<'a> {
-    entry: &'a Entry,
+    entry: &'a crate::targets::Source,
 }
 
 impl Render for ModuleReference<'_> {
     fn render(&self, writer: &mut Writer) {
         let slug = &self.entry.slug;
-        let summary = &self.entry.spec.source.summary;
+        let summary = &self.entry.summary;
         writer.line(format_args!("- [`ptfkit.{slug}`]({slug}.md) — {summary}"));
     }
 }

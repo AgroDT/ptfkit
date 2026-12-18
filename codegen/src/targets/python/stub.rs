@@ -1,12 +1,18 @@
+#[cfg(test)]
 use crate::model::CompiledFunction;
 
 use super::{WRAPPER_HEADER, syntax::Module};
 
+#[cfg(test)]
 pub(super) fn render(functions: &[CompiledFunction]) -> String {
-    let mut names = functions
+    let names = functions
         .iter()
         .map(|function| function.core.name.as_str())
         .collect::<Vec<_>>();
+    registry(names)
+}
+
+pub(super) fn registry(mut names: Vec<&str>) -> String {
     names.sort_unstable();
 
     let mut module = Module::new(WRAPPER_HEADER);

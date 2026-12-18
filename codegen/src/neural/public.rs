@@ -95,6 +95,7 @@ fn cpp_estimate() -> String {
     writer.into_string()
 }
 
+#[cfg(test)]
 pub(crate) fn render(
     entries: &[Entry],
     formula_sources: &BTreeSet<&str>,
@@ -104,6 +105,12 @@ pub(crate) fn render(
     if !entries.iter().any(has_model) {
         return Ok(None);
     }
+    let mut files = shared();
+    files.append(local(entries, formula_sources, tolerances)?);
+    Ok(Some(files))
+}
+
+pub(crate) fn shared() -> Files {
     let mut files = Files::default();
     files.rust.push(file(
         "dense_models.rs",
@@ -163,6 +170,15 @@ public:
 "#
         .replace("@ESTIMATE@", &cpp_estimate()),
     ));
+    files
+}
+
+pub(crate) fn local(
+    entries: &[Entry],
+    formula_sources: &BTreeSet<&str>,
+    tolerances: &Tolerances,
+) -> Result<Files> {
+    let mut files = Files::default();
     for entry in entries.iter().filter(|e| has_model(e)) {
         render_entry(
             entry,
@@ -171,7 +187,7 @@ public:
             &mut files,
         )?;
     }
-    Ok(Some(files))
+    Ok(files)
 }
 
 impl Files {

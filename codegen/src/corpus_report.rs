@@ -1,6 +1,9 @@
 //! Deterministic corpus-level statistics derived from validated specifications.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    fmt,
+};
 
 use serde::Serialize;
 
@@ -368,85 +371,90 @@ impl Report {
             blocked_functions,
         }
     }
+}
 
-    pub(crate) fn to_text(&self) -> String {
-        let mut output = String::from("ptfkit corpus report\n\nSources\n-------\n");
-        output.push_str(&format!(
-            "Specifications: {}\nRepresented publications: {}\n",
+impl fmt::Display for Report {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        writeln!(f, "ptfkit corpus report\n\nSources\n-------")?;
+        writeln!(
+            f,
+            "Specifications: {}\nRepresented publications: {}",
             self.sources.specification_files, self.sources.represented_publications
-        ));
+        )?;
         match (
             self.sources.earliest_publication_year,
             self.sources.latest_publication_year,
         ) {
             (Some(first), Some(last)) => {
-                output.push_str(&format!("Publication years: {first}-{last}\n"));
+                writeln!(f, "Publication years: {first}-{last}")?;
             }
-            _ => output.push_str("Publication years: unavailable\n"),
+            _ => writeln!(f, "Publication years: unavailable")?,
         }
         if !self.sources.unresolved_publication_years.is_empty() {
-            output.push_str(&format!(
-                "Unresolved publication years: {}\n",
+            writeln!(
+                f,
+                "Unresolved publication years: {}",
                 self.sources.unresolved_publication_years.join(", ")
-            ));
+            )?;
         }
 
-        output.push_str("\nFunctions\n---------\n");
-        output.push_str(&format!("Total: {}\n", self.functions.total));
+        writeln!(f, "\nFunctions\n---------")?;
+        writeln!(f, "Total: {}", self.functions.total)?;
         for status in &self.functions.by_status {
-            output.push_str(&format!(
-                "{}: {} ({:.1}%)\n",
+            writeln!(
+                f,
+                "{}: {} ({:.1}%)",
                 status_label(&status.value),
                 status.count,
                 status.percentage
-            ));
+            )?;
         }
 
-        output.push_str("\nVerification\n------------\n");
-        output.push_str(&format!(
-            "Total verification cases: {}\nPublished cases: {}\nCalculated cases: {}\nFunctions without verification cases: {}\n",
+        writeln!(f, "\nVerification\n------------")?;
+        writeln!(
+            f,
+            "Total verification cases: {}\nPublished cases: {}\nCalculated cases: {}\nFunctions without verification cases: {}",
             self.verification.cases_total,
             self.verification.published_cases,
             self.verification.calculated_cases,
             self.verification.functions_without_cases,
-        ));
-        output.push_str("Cases by provenance:\n");
+        )?;
+        writeln!(f, "Cases by provenance:")?;
         for (kind, count) in &self.verification.by_kind {
-            output.push_str(&format!("  {kind}: {count}\n"));
+            writeln!(f, "  {kind}: {count}")?;
         }
+        render_verification(f, "All functions", &self.verification.all_functions)?;
         render_verification(
-            &mut output,
-            "All functions",
-            &self.verification.all_functions,
-        );
-        render_verification(
-            &mut output,
+            f,
             "Implemented functions",
             &self.verification.implemented_functions,
-        );
+        )?;
         render_verification(
-            &mut output,
+            f,
             "Ready-for-implementation functions",
             &self.verification.ready_for_implementation_functions,
-        );
+        )?;
 
-        output.push_str("\nQuantity registry\n-----------------\n");
-        output.push_str(&format!(
-            "Registered quantities: {}\nQuantity-unit combinations in use: {}\nOutputs using registry defaults: {}\nOutputs using source-specific overrides: {}\n",
+        writeln!(f, "\nQuantity registry\n-----------------")?;
+        writeln!(
+            f,
+            "Registered quantities: {}\nQuantity-unit combinations in use: {}\nOutputs using registry defaults: {}\nOutputs using source-specific overrides: {}",
             self.quantity_registry.registered_quantities,
             self.quantity_registry.quantity_unit_combinations_in_use,
             self.quantity_registry.outputs_using_registry_defaults,
-            self.quantity_registry.outputs_using_source_specific_overrides,
-        ));
-        output.push_str("Unused quantity-unit entries:\n");
+            self.quantity_registry
+                .outputs_using_source_specific_overrides,
+        )?;
+        writeln!(f, "Unused quantity-unit entries:")?;
         for entry in &self.quantity_registry.unused_quantity_unit_entries {
-            output.push_str(&format!("  {} [{}]\n", entry.quantity, entry.unit));
+            writeln!(f, "  {} [{}]", entry.quantity, entry.unit)?;
         }
 
-        output.push_str("\nInputs\n------\n");
+        writeln!(f, "\nInputs\n------")?;
         for input in &self.inputs {
-            output.push_str(&format!(
-                "{} ({}): {} ({:.1}%)\n",
+            writeln!(
+                f,
+                "{} ({}): {} ({:.1}%)",
                 input.name,
                 match input.kind {
                     InputKind::Numeric => "numeric",
@@ -454,65 +462,71 @@ impl Report {
                 },
                 input.functions,
                 input.percentage
-            ));
+            )?;
         }
 
-        output.push_str("\nOutputs\n-------\n");
-        output.push_str(&format!(
-            "Scalar functions: {}\nRecord functions: {}\nOutput fields:\n",
+        writeln!(f, "\nOutputs\n-------")?;
+        writeln!(
+            f,
+            "Scalar functions: {}\nRecord functions: {}\nOutput fields:",
             self.outputs.scalar_functions, self.outputs.record_functions
-        ));
+        )?;
         for field in &self.outputs.field_names {
-            output.push_str(&format!("  {}: {}\n", field.value, field.count));
+            writeln!(f, "  {}: {}", field.value, field.count)?;
         }
 
-        output.push_str("\nScope\n-----\nPrediction targets:\n");
+        writeln!(f, "\nScope\n-----\nPrediction targets:")?;
         for target in &self.scope.prediction_targets {
-            output.push_str(&format!("  {}: {}\n", target.value, target.count));
+            writeln!(f, "  {}: {}", target.value, target.count)?;
         }
-        output.push_str("h(theta) models:\n");
-        render_values(&mut output, &self.scope.models.h_theta);
-        output.push_str("K(h) models:\n");
-        render_values(&mut output, &self.scope.models.k_h);
+        writeln!(f, "h(theta) models:")?;
+        render_values(f, &self.scope.models.h_theta)?;
+        writeln!(f, "K(h) models:")?;
+        render_values(f, &self.scope.models.k_h)?;
         let geography = &self.scope.calibration_geography;
-        output.push_str(&format!(
-            "Sources with territory: {}\nFunctions with territory: {}\nSources with dataset descriptions: {}\n",
+        writeln!(
+            f,
+            "Sources with territory: {}\nFunctions with territory: {}\nSources with dataset descriptions: {}",
             geography.source_specifications_with_territory,
             geography.functions_with_territory,
             geography.source_specifications_with_dataset
-        ));
+        )?;
         for territory in &geography.territories {
-            output.push_str(&format!(
-                "  {}: {} sources, {} functions\n",
+            writeln!(
+                f,
+                "  {}: {} sources, {} functions",
                 territory.territory, territory.source_specifications, territory.functions
-            ));
+            )?;
         }
 
-        output.push_str("\nBlocked functions\n-----------------\n");
+        writeln!(f, "\nBlocked functions\n-----------------")?;
         if self.blocked_functions.is_empty() {
-            output.push_str("None\n");
+            write!(f, "None")
         } else {
             for function in &self.blocked_functions {
-                output.push_str(&format!(
-                    "{} / {}\n",
+                writeln!(
+                    f,
+                    "{} / {}",
                     function.source_identifier, function.function_name
-                ));
+                )?;
                 for warning in &function.documentation_warnings {
-                    output.push_str(&format!("  Warning: {warning}\n"));
+                    writeln!(f, "  Warning: {warning}")?;
                 }
                 for note in &function.documentation_notes {
-                    output.push_str(&format!("  Note: {note}\n"));
+                    writeln!(f, "  Note: {note}")?;
                 }
                 if let Some(notes) = &function.scientific_notes {
-                    output.push_str("  Source scientific notes:\n");
+                    writeln!(f, "  Source scientific notes:")?;
                     for line in notes.lines() {
-                        output.push_str(&format!("    {line}\n"));
+                        writeln!(f, "    {line}")?;
                     }
                 }
             }
-            output.push_str("Blocker classification: unavailable from the current schema.\n");
+            write!(
+                f,
+                "Blocker classification: unavailable from the current schema."
+            )
         }
-        output
     }
 }
 
@@ -621,26 +635,32 @@ fn status_label(status: &str) -> String {
     label
 }
 
-fn render_verification(output: &mut String, label: &str, coverage: &VerificationCoverage) {
-    output.push_str(&format!(
-        "{label}:\n  Verification cases: {}\n  Functions with verification cases: {} ({:.1}%)\n  Edge cases: {}\n  Functions with edge cases: {} ({:.1}%)\n",
+fn render_verification(
+    f: &mut fmt::Formatter<'_>,
+    label: &str,
+    coverage: &VerificationCoverage,
+) -> fmt::Result {
+    writeln!(
+        f,
+        "{label}:\n  Verification cases: {}\n  Functions with verification cases: {} ({:.1}%)\n  Edge cases: {}\n  Functions with edge cases: {} ({:.1}%)",
         coverage.verification_cases,
         coverage.functions_with_verification_cases,
         coverage.functions_with_verification_cases_percentage,
         coverage.edge_cases,
         coverage.functions_with_edge_cases,
         coverage.functions_with_edge_cases_percentage
-    ));
+    )
 }
 
-fn render_values(output: &mut String, values: &[Frequency]) {
+fn render_values(f: &mut fmt::Formatter<'_>, values: &[Frequency]) -> fmt::Result {
     if values.is_empty() {
-        output.push_str("  None declared\n");
+        writeln!(f, "  None declared")?;
     } else {
         for value in values {
-            output.push_str(&format!("  {}: {}\n", value.value, value.count));
+            writeln!(f, "  {}: {}", value.value, value.count)?;
         }
     }
+    Ok(())
 }
 
 #[cfg(test)]
@@ -862,7 +882,7 @@ functions:
             serde_json::to_value(&forward).unwrap(),
             serde_json::to_value(&reverse).unwrap()
         );
-        assert_eq!(forward.to_text(), reverse.to_text());
+        assert_eq!(forward.to_string(), reverse.to_string());
         assert_eq!(forward.sources.earliest_publication_year, Some(1990));
         assert_eq!(forward.sources.latest_publication_year, Some(2020));
     }
@@ -885,7 +905,7 @@ functions:
             snapbox::file!["fixtures/expected/corpus_report/report.json"],
         );
         snapbox::assert_data_eq!(
-            report.to_text(),
+            format!("{report}\n"),
             snapbox::file!["fixtures/expected/corpus_report/report.txt"],
         );
     }

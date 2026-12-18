@@ -25,21 +25,50 @@ pub(super) fn render(functions: &[CompiledFunction]) -> crate::targets::Result<O
     render_with_definitions(functions, &[])
 }
 
+#[cfg(test)]
 pub(super) fn render_with_definitions(
     functions: &[CompiledFunction],
     documents: &[DefinitionDocument],
 ) -> crate::targets::Result<Output> {
+    let mut files = local(functions)?;
+    let metadata = super::formula_metadata(functions);
+    let common = shared(
+        &super::shared_enum_groups(functions),
+        &metadata.iter().collect::<Vec<_>>(),
+        documents,
+    );
+    files.wrappers.extend(common.wrappers);
+    files.extension.extend(common.extension);
+    Ok(files)
+}
+
+pub(super) fn local(functions: &[CompiledFunction]) -> crate::targets::Result<Output> {
     Ok(Output {
         extension: extension::render(functions)?,
-        wrappers: {
-            let mut wrappers = wrapper::render_with_definitions(functions, documents)?;
-            wrappers.push(GeneratedFile::new(
-                "ptfkit/_ptfkit.pyi".into(),
-                stub::render(functions),
-            ));
-            wrappers
-        },
+        wrappers: wrapper::local(functions)?,
     })
+}
+
+pub(super) fn shared(
+    shared: &super::Shared<'_>,
+    sources: &[&super::Source],
+    documents: &[DefinitionDocument],
+) -> Output {
+    let mut wrappers = wrapper::shared(shared, documents);
+    let names = sources
+        .iter()
+        .flat_map(|s| s.formulas.iter().map(|(name, _)| name.as_str()))
+        .collect();
+    wrappers.push(GeneratedFile::new(
+        "ptfkit/_ptfkit.pyi".into(),
+        stub::registry(names),
+    ));
+    Output {
+        extension: vec![extension::registry(
+            &sources.iter().map(|s| s.slug.as_str()).collect::<Vec<_>>(),
+        )],
+        wrappers,
+    }
 }
 
 pub(crate) fn natural_sort_key(value: &str) -> String {

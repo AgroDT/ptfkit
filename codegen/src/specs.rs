@@ -43,6 +43,14 @@ pub(crate) fn load(root: &Path) -> Result<Vec<Entry>> {
 }
 
 pub(crate) fn load_all(root: &Path) -> Result<LoadedSpecifications> {
+    load_selected(root, |_| true, |_, _| {})
+}
+
+pub(crate) fn load_selected(
+    root: &Path,
+    select: impl Fn(&str) -> bool,
+    mut dependency: impl FnMut(&str, &Path),
+) -> Result<LoadedSpecifications> {
     let quantities = load_quantities(root)?;
     let schema: Value =
         serde_json::from_slice(&fs::read(root.join("specs/schema/ptf-spec.schema.json"))?)?;
@@ -94,6 +102,9 @@ pub(crate) fn load_all(root: &Path) -> Result<LoadedSpecifications> {
             );
             continue;
         }
+        if !select(&slug) {
+            continue;
+        }
         let text = fs::read_to_string(&path)?;
         let yaml_value: serde_yaml::Value = match serde_yaml::from_str(&text) {
             Ok(value) => value,
@@ -125,6 +136,7 @@ pub(crate) fn load_all(root: &Path) -> Result<LoadedSpecifications> {
         let external = match verification::resolve(
             &root.join("specs/verification").join(&case_file),
             &mut value,
+            |path| dependency(&slug, path),
         ) {
             Ok(indices) => indices,
             Err(error) => {
@@ -144,11 +156,16 @@ pub(crate) fn load_all(root: &Path) -> Result<LoadedSpecifications> {
                 continue;
             }
         };
+        for origin in shared.values() {
+            dependency(&slug, &origin.document);
+        }
         spec.set_definition_origins(&path, &shared);
         for index in external {
             spec.functions[index].verification_cases_file = Some(case_file.clone());
         }
-        if let Err(error) = resolve_random_forest_payloads(&path, &mut spec) {
+        if let Err(error) =
+            resolve_random_forest_payloads(&path, &mut spec, |path| dependency(&slug, path))
+        {
             errors.push(error.at(&path).into());
             continue;
         }
@@ -275,6 +292,7 @@ fn load_definitions(
 fn resolve_random_forest_payloads(
     specification_path: &Path,
     spec: &mut Spec,
+    mut dependency: impl FnMut(&Path),
 ) -> Result<(), DocumentError> {
     let specification_directory = specification_path
         .parent()
@@ -326,10 +344,11 @@ fn resolve_random_forest_payloads(
             crate::model::validate_random_forest_definition(&definition).map_err(|source| {
                 DocumentError::RandomForestDefinition {
                     reference: forest.payload.clone(),
-                    path: canonical_path,
+                    path: canonical_path.clone(),
                     source: Box::new(source),
                 }
             })?;
+            dependency(&canonical_path);
             forest.definition = Some(definition);
         }
     }
