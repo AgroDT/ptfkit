@@ -231,12 +231,13 @@ pub(crate) fn prepare(root: &Path, entries: &[Entry]) -> anyhow::Result<()> {
             );
             continue;
         }
-        std::fs::create_dir_all(c_path.parent().unwrap())?;
-        std::fs::create_dir_all(rs_path.parent().unwrap())?;
-        std::fs::write(&c_path, c)?;
-        std::fs::write(&rs_path, rust)?;
-        prepared.insert(c_path);
-        prepared.insert(rs_path);
+        for (path, contents) in [(c_path, c), (rs_path, rust)] {
+            if !path.try_exists()? || std::fs::read(&path)? != contents.as_bytes() {
+                std::fs::create_dir_all(path.parent().unwrap())?;
+                std::fs::write(&path, contents)?;
+            }
+            prepared.insert(path);
+        }
     }
     for directory in [
         root.join("targets/ptfkit-native/model_data"),
