@@ -77,8 +77,8 @@ restored from the cache. Use `-f json` or `--format json` with `generate`,
 Add target-local syntax and escaping beside its renderer. Reusable C-family
 expression precedence belongs in `render::c`; reusable Markdown file/block
 composition belongs in `render::markdown`. Use `render::Writer` only where
-indentation-aware text composition is natural; Rust remains token-based with
-`proc_macro2` and `quote`. Add an `output::Layout` only when a new output group
+indentation-aware text composition is natural. Render Rust as source text with
+`///` and `//!` doc comments. Add an `output::Layout` only when a new output group
 needs a distinct root, cleanup root, marker, or formatter. Do not introduce a
 cross-language syntax AST or let renderers own filesystem, formatting,
 or cleanup policy.

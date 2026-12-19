@@ -12,36 +12,20 @@ fn reference(reference: Reference, ir: &semantic::Function) -> &str {
     }
 }
 
-fn expression(
-    expr: &Expr,
-    inputs: &[String],
-    ir: &semantic::Function,
-    rust: bool,
-) -> anyhow::Result<String> {
+fn expression(expr: &Expr, inputs: &[String], ir: &semantic::Function, rust: bool) -> String {
     if rust {
-        Ok(crate::targets::rust::render_expression(
-            expr,
-            inputs,
-            &ir.variables,
-        )?)
+        crate::targets::rust::render_expression(expr, inputs, &ir.variables)
     } else {
-        Ok(
-            crate::render::c::expression(expr, inputs, &ir.variables, crate::render::c::Dialect::C)
-                .to_string(),
-        )
+        crate::render::c::expression(expr, inputs, &ir.variables, crate::render::c::Dialect::C)
+            .to_string()
     }
 }
 
-fn condition(
-    c: &Condition,
-    inputs: &[String],
-    ir: &semantic::Function,
-    rust: bool,
-) -> anyhow::Result<String> {
-    let left = expression(&c.left, inputs, ir, rust)?;
-    let right = expression(&c.right, inputs, ir, rust)?;
+fn condition(c: &Condition, inputs: &[String], ir: &semantic::Function, rust: bool) -> String {
+    let left = expression(&c.left, inputs, ir, rust);
+    let right = expression(&c.right, inputs, ir, rust);
     use crate::model::NeuralComparison::*;
-    Ok(if rust {
+    if rust {
         let order = match c.op {
             Lt => "Some(std::cmp::Ordering::Less)",
             Le => "Some(std::cmp::Ordering::Less | std::cmp::Ordering::Equal)",
@@ -57,7 +41,7 @@ fn condition(
             Ge => ">=",
         };
         format!("({left} {op} {right})")
-    })
+    }
 }
 
 pub(super) fn render_function(
@@ -89,7 +73,7 @@ pub(super) fn render_function(
         let name = &variable.name;
         match &variable.value {
             VariableValue::Expression(e) => {
-                let value = expression(e, &inputs, ir, rust)?;
+                let value = expression(e, &inputs, ir, rust);
                 if rust {
                     writeln!(text, "let {name}:f64={value};")?;
                 } else {
@@ -109,12 +93,12 @@ pub(super) fn render_function(
                     let args = arguments
                         .iter()
                         .map(|a| expression(a, &inputs, ir, rust))
-                        .collect::<anyhow::Result<Vec<_>>>()?
+                        .collect::<Vec<_>>()
                         .join(",");
                     let conditions = when
                         .iter()
                         .map(|c| condition(c, &inputs, ir, rust))
-                        .collect::<anyhow::Result<Vec<_>>>()?
+                        .collect::<Vec<_>>()
                         .join(" && ");
                     if rust {
                         let prediction =
@@ -177,7 +161,7 @@ pub(super) fn render_function(
                     let values = expressions
                         .iter()
                         .map(|e| expression(e, &aliases, ir, rust))
-                        .collect::<anyhow::Result<Vec<_>>>()?;
+                        .collect::<Vec<_>>();
                     if rust {
                         writeln!(
                             text,
@@ -233,9 +217,9 @@ pub(super) fn render_function(
                     log10,
                     geometric,
                 } => {
-                    let a = expression(arithmetic, &inputs, ir, rust)?;
-                    let l = expression(log10, &inputs, ir, rust)?;
-                    let g = expression(geometric, &inputs, ir, rust)?;
+                    let a = expression(arithmetic, &inputs, ir, rust);
+                    let l = expression(log10, &inputs, ir, rust);
+                    let g = expression(geometric, &inputs, ir, rust);
                     if rust {
                         writeln!(
                             text,
@@ -250,7 +234,7 @@ pub(super) fn render_function(
                 }
                 Operation::Require(conditions) => {
                     for c in conditions {
-                        let valid = condition(c, &inputs, ir, rust)?;
+                        let valid = condition(c, &inputs, ir, rust);
                         if rust {
                             writeln!(text, "if !{valid} {{return None;}}")?;
                         } else {

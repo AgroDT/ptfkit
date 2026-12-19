@@ -1,17 +1,15 @@
-use std::{collections::BTreeSet, path::PathBuf, str::FromStr};
+use std::{collections::BTreeSet, path::PathBuf};
 
 use crate::targets::Result;
 use convert_case::{Case, Casing};
-use proc_macro2::{Ident, Literal, TokenStream, TokenTree};
-use quote::{format_ident, quote};
 
 use crate::{
     documentation::{self as docs, FunctionDocument, Returns, SourceDocument},
     model::{CompiledFunction, EnumDefinition, EnumType, Output},
     semantic::{
         self, BinaryOp, DecisionTree, DecisionTreeLeaf, DecisionTreePredicate, Expr, MathFunction,
-        Number, RandomForestCall, RandomForestDefinition, RecordLookup, Reference, ResultBinding,
-        TreeCall, TreeDefinition, UnaryOp, ValueType, VariableValue,
+        Number, RandomForestDefinition, RecordLookup, Reference, ResultBinding, TreeDefinition,
+        UnaryOp, ValueType, VariableValue,
     },
 };
 
@@ -59,18 +57,15 @@ pub(super) fn shared(
         let module_docs = documents
             .iter()
             .find(|entry| entry.module == *document)
-            .map(|entry| {
-                let description = &entry.description;
-                quote!(#![doc = #description])
-            })
+            .map(|entry| module_comments([entry.description.clone()]))
             .unwrap_or_default();
         let definitions = definitions
             .iter()
-            .map(|definition| enum_tokens(definition))
+            .map(|definition| render_enum(definition))
             .collect::<Vec<_>>();
         generated.push(GeneratedFile::new(
             PathBuf::from(format!("{document}.rs")),
-            render_tokens(module_docs, quote!(#(#definitions)*)),
+            render_module(module_docs, definitions.join("\n")),
         ));
     }
     generated
@@ -83,65 +78,65 @@ pub(super) fn local(functions: &[CompiledFunction]) -> Result<Vec<GeneratedFile>
             let first = functions
                 .first()
                 .expect("generated source contains at least one function");
-            let module_docs = module_doc_tokens(docs::for_source(
+            let module_docs = module_docs(docs::for_source(
                 &first.entry.spec.source,
                 &first.entry.spec.scope,
             ));
-            let neural = crate::neural::public::has_model(&first.entry).then(|| {
+            let mut items = Vec::new();
+            if crate::neural::public::has_model(&first.entry) {
                 let path = format!("detail/{slug}.rs");
-                quote!(#[path = #path] mod neural; pub use neural::*;)
-            });
+                items.push(format!("#[path = {path:?}] mod neural; pub use neural::*;"));
+            }
             let mut enum_names = BTreeSet::new();
-            let enum_definitions = functions
-                .iter()
-                .flat_map(|resolved| {
-                    resolved.entry.spec.functions[resolved.function_index]
-                        .inputs
-                        .iter()
-                        .filter_map(|input| input.enum_type())
-                })
-                .filter(|definition| {
-                    !definition.is_shared() && enum_names.insert(definition.identity().to_owned())
-                })
-                .map(enum_tokens)
-                .collect::<Vec<_>>();
+            items.extend(
+                functions
+                    .iter()
+                    .flat_map(|resolved| {
+                        resolved.entry.spec.functions[resolved.function_index]
+                            .inputs
+                            .iter()
+                            .filter_map(|input| input.enum_type())
+                    })
+                    .filter(|definition| {
+                        !definition.is_shared()
+                            && enum_names.insert(definition.identity().to_owned())
+                    })
+                    .map(render_enum),
+            );
             let public_record_names = functions
                 .iter()
                 .filter_map(|resolved| {
                     resolved.entry.spec.functions[resolved.function_index].result_class()
                 })
                 .collect::<BTreeSet<_>>();
-            let internal_record_definitions = record_types(&functions)?
-                .into_iter()
-                .filter(|(name, _)| !public_record_names.contains(name.as_str()))
-                .map(|(name, fields)| internal_record_tokens(&name, &fields))
-                .collect::<Vec<_>>();
-            let lookup_conversions = lookup_conversion_tokens(&functions);
-            let tree_definitions = tree_definitions(&functions)
-                .into_iter()
-                .map(tree_definition_tokens)
-                .collect::<Vec<_>>();
-            let forest_definitions = forest_definitions(&functions)
-                .into_iter()
-                .map(forest_definition_tokens)
-                .collect::<Vec<_>>();
+            items.extend(
+                record_types(&functions)?
+                    .into_iter()
+                    .filter(|(name, _)| !public_record_names.contains(name.as_str()))
+                    .map(|(name, fields)| render_internal_record(&name, &fields)),
+            );
+            items.extend(render_lookup_conversion(&functions));
+            items.extend(
+                tree_definitions(&functions)
+                    .into_iter()
+                    .map(render_tree_definition),
+            );
+            items.extend(
+                forest_definitions(&functions)
+                    .into_iter()
+                    .map(render_forest_definition),
+            );
             let mut defined_result_classes = BTreeSet::new();
-            let definitions = functions
-                .into_iter()
-                .map(|resolved| {
-                    let function = &resolved.entry.spec.functions[resolved.function_index];
-                    let define_output = function
-                        .result_class()
-                        .is_some_and(|name| defined_result_classes.insert(name));
-                    module_tokens(resolved, &resolved.ir, define_output)
-                })
-                .collect::<Result<TokenStream>>()?;
+            for resolved in functions {
+                let function = &resolved.entry.spec.functions[resolved.function_index];
+                let define_output = function
+                    .result_class()
+                    .is_some_and(|name| defined_result_classes.insert(name));
+                items.push(render_function(resolved, &resolved.ir, define_output)?);
+            }
             Ok(GeneratedFile::new(
                 PathBuf::from(format!("{slug}.rs")),
-                render_tokens(
-                    module_docs,
-                    quote!(#neural #(#enum_definitions)* #(#internal_record_definitions)* #(#lookup_conversions)* #(#tree_definitions)* #(#forest_definitions)* #definitions),
-                ),
+                render_module(module_docs, items.join("\n")),
             ))
         })
         .collect()
@@ -167,41 +162,36 @@ fn crate_root(shared_modules: &[&str], source_modules: &[&str]) -> String {
     output
 }
 
-fn enum_type_tokens(enum_type: &EnumType) -> TokenStream {
-    let name = format_ident!("{}", enum_type.name);
+fn enum_name(enum_type: &EnumType) -> String {
     match &enum_type.shared_module {
-        Some(module) => {
-            let module = format_ident!("{module}");
-            quote!(crate::#module::#name)
-        }
-        None => quote!(#name),
+        Some(module) => format!("crate::{module}::{}", enum_type.name),
+        None => enum_type.name.clone(),
     }
 }
 
-fn module_tokens(
+fn render_function(
     resolved: &CompiledFunction,
     ir: &semantic::Function,
     define_output: bool,
-) -> Result<TokenStream> {
+) -> Result<String> {
     let function = &resolved.core;
     let specification = &resolved.entry.spec.functions[resolved.function_index];
-    let function_docs = function_doc_tokens(docs::for_function(specification));
-    let name = format_ident!("{}", function.name);
-    let inputs = function
+    let function_docs = function_docs(docs::for_function(specification));
+    let name = &function.name;
+    let inputs = &function.inputs;
+    let parameters = specification
         .inputs
         .iter()
-        .map(|name| format_ident!("{name}"))
-        .collect::<Vec<_>>();
-    let input_types = specification
-        .inputs
-        .iter()
-        .map(|input| {
-            input.enum_type().map_or_else(
-                || quote!(f64),
-                |definition| enum_type_tokens(&definition.enum_type),
-            )
+        .zip(inputs)
+        .map(|(input, name)| {
+            let ty = input.enum_type().map_or_else(
+                || "f64".to_owned(),
+                |definition| enum_name(&definition.enum_type),
+            );
+            format!("{name}: {ty}")
         })
-        .collect::<Vec<_>>();
+        .collect::<Vec<_>>()
+        .join(", ");
     let scalar_output = matches!(function.output, Output::Scalar).then(|| {
         resolved.entry.spec.functions[resolved.function_index]
             .outputs
@@ -235,136 +225,131 @@ fn module_tokens(
                 - usize::from(terminal_output.is_some() || terminal_record.is_some()),
         )
         .map(|variable| {
-            let name = format_ident!("{}", variable.name);
-            match &variable.value {
-                VariableValue::Neural(_) | VariableValue::Qrf(_) => {
-                    unreachable!("model functions use dedicated backends")
-                }
-                VariableValue::Expression(expression) => {
-                    let expression = expression_tokens(expression, &inputs, &ir.variables)?.tokens;
-                    Ok(quote!(let #name = #expression;))
-                }
-                VariableValue::RecordLookup(lookup) => {
-                    let expression = record_lookup_tokens(lookup, &inputs, &ir.variables)?;
-                    Ok(quote!(let #name = #expression;))
-                }
-                VariableValue::Tree(tree) => {
-                    let expression = tree_call_tokens(tree, &inputs, &ir.variables);
-                    Ok(quote!(let #name = #expression;))
-                }
-                VariableValue::Forest(forest) => {
-                    let expression = forest_call_tokens(forest, &inputs, &ir.variables);
-                    Ok(quote!(let #name = #expression;))
-                }
-            }
+            let expression = render_value(&variable.value, inputs, &ir.variables);
+            format!("let {} = {expression};", variable.name)
         })
-        .collect::<Result<Vec<_>>>()?;
-    let OutputTokens {
+        .collect::<Vec<_>>()
+        .join("\n");
+    let RenderedOutput {
         definition,
         return_type,
         expression,
-        separates_result,
-    } = output_tokens(
+    } = render_output(
         resolved,
         terminal_output,
         terminal_record,
-        &inputs,
+        inputs,
         &ir.variables,
         define_output,
     )?;
-    let items = quote! {
-        #definition
-
-        #function_docs
-        #[cfg_attr(feature = "inline", inline)]
-        #[must_use]
-        pub fn #name(#(#inputs: #input_types),*) -> #return_type {
-            #(#variables)*
-            #separates_result
-            #expression
-        }
-    };
-    Ok(items)
+    Ok(format!(
+        "{definition}{function_docs}#[cfg_attr(feature = \"inline\", inline)]\n\
+         #[must_use]\npub fn {name}({parameters}) -> {return_type} {{\n{variables}\n{expression}\n}}"
+    ))
 }
 
-fn enum_tokens(definition: &EnumDefinition) -> TokenStream {
-    let name = format_ident!("{}", definition.enum_type.name);
-    let docs = doc_tokens([definition.description.clone()]);
-    let members = definition.values.iter().map(|member| {
-        let member_name = format_ident!("{}", member.name.to_case(Case::Pascal));
-        let docs = member
-            .description
-            .as_ref()
-            .map(|description| doc_tokens([description.clone()]));
-        quote!(#docs #member_name)
-    });
+fn render_value(
+    value: &VariableValue,
+    inputs: &[String],
+    variables: &[semantic::Variable],
+) -> String {
+    match value {
+        VariableValue::Neural(_) | VariableValue::Qrf(_) => {
+            unreachable!("model functions use dedicated backends")
+        }
+        VariableValue::Expression(expression) => render_expression(expression, inputs, variables),
+        VariableValue::RecordLookup(lookup) => render_record_lookup(lookup, inputs, variables),
+        VariableValue::Tree(tree) => render_call(
+            &tree.definition.name.to_case(Case::Snake),
+            &tree.arguments,
+            inputs,
+            variables,
+        ),
+        VariableValue::Forest(forest) => render_call(
+            &forest.definition.name,
+            &forest.arguments,
+            inputs,
+            variables,
+        ),
+    }
+}
+
+fn render_enum(definition: &EnumDefinition) -> String {
+    let name = &definition.enum_type.name;
+    let docs = item_comments([definition.description.clone()]);
+    let mut members = String::new();
+    for member in &definition.values {
+        if let Some(description) = &member.description {
+            members.push_str(&item_comments([description.clone()]));
+        }
+        members.push_str(&format!("{},\n", member.name.to_case(Case::Pascal)));
+    }
     let parser = enum_parser(
-        &definition.enum_type.name,
+        name,
         definition
             .values
             .iter()
             .map(|member| (member.name.as_str(), member.name.to_case(Case::Pascal))),
     );
-    quote! {
-        #docs
-        #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-        pub enum #name { #(#members),* }
-
-        #parser
-    }
+    format!(
+        "{docs}#[derive(Clone, Copy, Debug, Eq, PartialEq)]\npub enum {name} {{\n{members}}}\n\n{parser}"
+    )
 }
 
 pub(crate) fn enum_parser<'a>(
     ty: &str,
     variants: impl IntoIterator<Item = (&'a str, impl AsRef<str>)>,
-) -> TokenStream {
-    let name = format_ident!("{ty}");
-    let (values, members): (Vec<_>, Vec<_>) = variants
-        .into_iter()
-        .map(|(value, member)| (value, format_ident!("{}", member.as_ref())))
-        .unzip();
-    let error = format!("unknown {ty} value {{value:?}}");
-    let docs = doc_tokens([format!(
+) -> String {
+    let mut values = Vec::new();
+    let mut arms = String::new();
+    for (value, member) in variants {
+        values.push(value);
+        arms.push_str(&format!("{value:?} => Ok(Self::{}),\n", member.as_ref()));
+    }
+    let docs = item_comments([format!(
         "Parses an exact, case-sensitive name: `{}`. Unknown names return a string identifying the type and input.",
         values.join("`, `")
     )]);
+    format!(
+        r#"{docs}impl std::str::FromStr for {ty} {{
+    type Err = String;
 
-    quote! {
-        #docs
-        impl std::str::FromStr for #name {
-            type Err = String;
-
-            fn from_str(value: &str) -> Result<Self, Self::Err> {
-                match value {
-                    #(#values => Ok(Self::#members),)*
-                    _ => Err(format!(#error)),
-                }
-            }
-        }
-    }
+    fn from_str(value: &str) -> Result<Self, Self::Err> {{
+        match value {{
+            {arms}_ => Err(format!("unknown {ty} value {{value:?}}")),
+        }}
+    }}
+}}"#
+    )
 }
 
-fn internal_record_tokens(name: &str, fields: &[String]) -> TokenStream {
-    let name = format_ident!("{name}");
-    let fields = fields.iter().map(|field| format_ident!("{field}"));
-    quote!(#[derive(Clone, Copy, Debug, PartialEq)] struct #name { #(#fields: f64),* })
+fn numeric_fields(fields: &[String]) -> String {
+    fields
+        .iter()
+        .map(|field| format!("{field}: f64"))
+        .collect::<Vec<_>>()
+        .join(", ")
 }
 
-struct OutputTokens {
-    definition: TokenStream,
-    return_type: TokenStream,
-    expression: TokenStream,
-    separates_result: TokenStream,
+fn render_internal_record(name: &str, fields: &[String]) -> String {
+    let fields = numeric_fields(fields);
+    format!("#[derive(Clone, Copy, Debug, PartialEq)]\nstruct {name} {{ {fields} }}")
 }
 
-fn output_tokens(
+struct RenderedOutput {
+    definition: String,
+    return_type: String,
+    expression: String,
+}
+
+fn render_output(
     resolved: &CompiledFunction,
     terminal_output: Option<&semantic::Variable>,
     terminal_record: Option<&RecordLookup>,
-    inputs: &[Ident],
+    inputs: &[String],
     variables: &[semantic::Variable],
     define_output: bool,
-) -> Result<OutputTokens> {
+) -> Result<RenderedOutput> {
     match &resolved.core.output {
         Output::Scalar => {
             let name = &resolved.entry.spec.functions[resolved.function_index]
@@ -372,29 +357,13 @@ fn output_tokens(
                 .fields()[0]
                 .name;
             let expression = match terminal_output {
-                Some(variable) => match &variable.value {
-                    VariableValue::Neural(_) | VariableValue::Qrf(_) => {
-                        unreachable!("model functions use dedicated backends")
-                    }
-                    VariableValue::Expression(expression) => {
-                        expression_tokens(expression, inputs, variables)?.tokens
-                    }
-                    VariableValue::Tree(tree) => tree_call_tokens(tree, inputs, variables),
-                    VariableValue::Forest(forest) => forest_call_tokens(forest, inputs, variables),
-                    VariableValue::RecordLookup(_) => {
-                        unreachable!("scalar terminal output is numeric")
-                    }
-                },
-                None => {
-                    let name = format_ident!("{name}");
-                    quote!(#name)
-                }
+                Some(variable) => render_value(&variable.value, inputs, variables),
+                None => name.clone(),
             };
-            Ok(OutputTokens {
-                definition: TokenStream::new(),
-                return_type: quote!(f64),
+            Ok(RenderedOutput {
+                definition: String::new(),
+                return_type: "f64".into(),
                 expression,
-                separates_result: TokenStream::new(),
             })
         }
         Output::Struct(fields) => {
@@ -402,86 +371,92 @@ fn output_tokens(
             let result = specification
                 .result_class()
                 .ok_or(crate::targets::GenerationError::MissingResultClass)?;
-            let result = format_ident!("{result}");
             let definitions = fields.iter().map(|field| {
-                let field = format_ident!("{field}");
                 let parameter = specification
                     .outputs
                     .fields()
                     .iter()
-                    .find(|parameter| field == parameter.name)
+                    .find(|parameter| field == &parameter.name)
                     .expect("core output field matches specification");
-                let docs = doc_tokens([docs::parameter_details(parameter)]);
-                quote!(#docs pub #field: f64)
+                let docs = item_comments([docs::parameter_details(parameter)]);
+                format!("{docs}pub {field}: f64,\n")
             });
             let expression = match resolved.ir.result {
-                ResultBinding::RecordVariable(_) if terminal_record.is_some() => {
-                    record_lookup_tokens(
-                        terminal_record.expect("checked terminal record"),
-                        inputs,
-                        variables,
-                    )?
-                }
-                ResultBinding::RecordVariable(index) => {
-                    let variable = format_ident!("{}", resolved.ir.variables[index].name);
-                    quote!(#variable)
-                }
-                ResultBinding::Fields => {
-                    let values = fields.iter().map(|field| format_ident!("{field}"));
-                    quote!(#result { #(#values),* })
-                }
+                ResultBinding::RecordVariable(index) => match terminal_record {
+                    Some(lookup) => render_record_lookup(lookup, inputs, variables),
+                    None => variables[index].name.clone(),
+                },
+                ResultBinding::Fields => format!("{result} {{ {} }}", fields.join(", ")),
             };
-            Ok(OutputTokens {
+            Ok(RenderedOutput {
                 definition: if define_output {
                     let docs =
-                        doc_tokens([format!("Results returned by `{}`.", resolved.core.name)]);
-                    quote!(#docs #[derive(Clone, Copy, Debug, PartialEq)] pub struct #result { #(#definitions),* })
+                        item_comments([format!("Results returned by `{}`.", resolved.core.name)]);
+                    let fields = definitions.collect::<String>();
+                    format!(
+                        "{docs}#[derive(Clone, Copy, Debug, PartialEq)]\npub struct {result} {{\n{fields}}}\n\n"
+                    )
                 } else {
-                    TokenStream::new()
+                    String::new()
                 },
-                return_type: quote!(#result),
+                return_type: result.to_owned(),
                 expression,
-                separates_result: quote!(),
             })
         }
     }
 }
 
-fn record_lookup_tokens(
+fn render_record_lookup(
     lookup: &RecordLookup,
-    inputs: &[Ident],
+    inputs: &[String],
     variables: &[semantic::Variable],
-) -> Result<TokenStream> {
+) -> String {
     let key = reference_ident(lookup.key, inputs, variables);
-    Ok(quote!(#key.into()))
+    format!("{key}.into()")
 }
 
-fn tree_node_tokens(
+fn record_values(fields: &[String], values: &[Number]) -> String {
+    fields
+        .iter()
+        .zip(values)
+        .map(|(field, value)| format!("{field}: {}", rust_float_literal(value)))
+        .collect::<Vec<_>>()
+        .join(", ")
+}
+
+fn enum_patterns(ty: &EnumType, members: &[String]) -> String {
+    let name = enum_name(ty);
+    members
+        .iter()
+        .map(|member| format!("{name}::{}", member.to_case(Case::Pascal)))
+        .collect::<Vec<_>>()
+        .join(" | ")
+}
+
+fn render_tree_node(
     tree: &DecisionTree,
-    inputs: &[Ident],
+    inputs: &[String],
     variables: &[semantic::Variable],
     output: &ValueType,
-) -> TokenStream {
+) -> String {
     match tree {
-        DecisionTree::Leaf(DecisionTreeLeaf::Number(value)) => {
-            let value = rust_float_literal(value);
-            quote!(#value)
-        }
+        DecisionTree::Leaf(DecisionTreeLeaf::Number(value)) => rust_float_literal(value),
         DecisionTree::Leaf(DecisionTreeLeaf::Record(values)) => {
             let ValueType::Record(record) = output else {
                 unreachable!("record tree leaf has a record output")
             };
-            let name = format_ident!("{}", record.name);
-            let fields = record.fields.iter().map(|field| format_ident!("{field}"));
-            let values = values.iter().map(rust_float_literal);
-            quote!(#name { #(#fields: #values),* })
+            format!(
+                "{} {{ {} }}",
+                record.name,
+                record_values(&record.fields, values)
+            )
         }
         DecisionTree::Split { predicate, yes, no } => {
             let predicate = match predicate {
                 DecisionTreePredicate::LessThan { input, value } => {
                     let input = reference_ident(*input, inputs, variables);
                     let value = rust_float_literal(value);
-                    quote!(#input < #value)
+                    format!("{input} < {value}")
                 }
                 DecisionTreePredicate::EnumIn {
                     input,
@@ -489,21 +464,17 @@ fn tree_node_tokens(
                     members,
                 } => {
                     let input = reference_ident(*input, inputs, variables);
-                    let enum_name = enum_type_tokens(enum_type);
-                    let patterns = members.iter().map(|member| {
-                        let member = format_ident!("{}", member.to_case(Case::Pascal));
-                        quote!(#enum_name::#member)
-                    });
-                    quote!(matches!(#input, #(#patterns)|*))
+                    let patterns = enum_patterns(enum_type, members);
+                    format!("matches!({input}, {patterns})")
                 }
             };
-            let yes = tree_node_tokens(yes, inputs, variables, output);
+            let yes = render_tree_node(yes, inputs, variables, output);
             let no_is_split = matches!(no.as_ref(), DecisionTree::Split { .. });
-            let no = tree_node_tokens(no, inputs, variables, output);
+            let no = render_tree_node(no, inputs, variables, output);
             if no_is_split {
-                quote!(if #predicate { #yes } else #no)
+                format!("if {predicate} {{ {yes} }} else {no}")
             } else {
-                quote!(if #predicate { #yes } else { #no })
+                format!("if {predicate} {{ {yes} }} else {{ {no} }}")
             }
         }
         DecisionTree::Match {
@@ -512,31 +483,32 @@ fn tree_node_tokens(
             cases,
         } => {
             let input = reference_ident(*input, inputs, variables);
-            let enum_name = enum_type_tokens(enum_type);
-            let arms = cases.iter().map(|case| {
-                let patterns = case.members.iter().map(|member| {
-                    let member = format_ident!("{}", member.to_case(Case::Pascal));
-                    quote!(#enum_name::#member)
-                });
-                let then = tree_node_tokens(&case.then, inputs, variables, output);
-                quote!(#(#patterns)|* => #then)
-            });
-            quote!(match #input { #(#arms),* })
+            let arms = cases
+                .iter()
+                .map(|case| {
+                    let patterns = enum_patterns(enum_type, &case.members);
+                    let then = render_tree_node(&case.then, inputs, variables, output);
+                    format!("{patterns} => {then}")
+                })
+                .collect::<Vec<_>>()
+                .join(", ");
+            format!("match {input} {{ {arms} }}")
         }
     }
 }
 
-fn tree_call_tokens(
-    tree: &TreeCall,
-    inputs: &[Ident],
+fn render_call(
+    name: &str,
+    arguments: &[Reference],
+    inputs: &[String],
     variables: &[semantic::Variable],
-) -> TokenStream {
-    let name = format_ident!("{}", tree.definition.name.to_case(Case::Snake));
-    let arguments = tree
-        .arguments
+) -> String {
+    let arguments = arguments
         .iter()
-        .map(|reference| reference_ident(*reference, inputs, variables));
-    quote!(#name(#(#arguments),*))
+        .map(|reference| reference_ident(*reference, inputs, variables))
+        .collect::<Vec<_>>()
+        .join(", ");
+    format!("{name}({arguments})")
 }
 
 fn tree_definitions<'a>(functions: &[&'a CompiledFunction]) -> Vec<&'a TreeDefinition> {
@@ -556,48 +528,38 @@ fn tree_definitions<'a>(functions: &[&'a CompiledFunction]) -> Vec<&'a TreeDefin
         .collect()
 }
 
-fn tree_definition_tokens(definition: &TreeDefinition) -> TokenStream {
-    let name = format_ident!("{}", definition.name.to_case(Case::Snake));
+fn render_tree_definition(definition: &TreeDefinition) -> String {
+    let name = definition.name.to_case(Case::Snake);
     let inputs = definition
         .inputs
         .iter()
-        .map(|input| format_ident!("{}", input.name))
+        .map(|input| input.name.clone())
         .collect::<Vec<_>>();
     let input_types = definition
         .inputs
         .iter()
         .map(|input| match &input.value_type {
-            ValueType::Number => quote!(f64),
-            ValueType::Enum(enum_type) => enum_type_tokens(enum_type),
+            ValueType::Number => "f64".to_owned(),
+            ValueType::Enum(enum_type) => enum_name(enum_type),
             ValueType::Ensemble(_) | ValueType::Effect | ValueType::Record(_) => {
                 unreachable!("tree inputs cannot be records")
             }
         });
     let output = match &definition.output {
-        ValueType::Number => quote!(f64),
-        ValueType::Record(record) => {
-            let name = format_ident!("{}", record.name);
-            quote!(#name)
-        }
+        ValueType::Number => "f64".to_owned(),
+        ValueType::Record(record) => record.name.clone(),
         ValueType::Ensemble(_) | ValueType::Effect | ValueType::Enum(_) => {
             unreachable!("tree outputs cannot be enums")
         }
     };
-    let body = tree_node_tokens(&definition.root, &inputs, &[], &definition.output);
-    quote!(#[inline] fn #name(#(#inputs: #input_types),*) -> #output { #body })
-}
-
-fn forest_call_tokens(
-    forest: &RandomForestCall,
-    inputs: &[Ident],
-    variables: &[semantic::Variable],
-) -> TokenStream {
-    let name = format_ident!("{}", forest.definition.name);
-    let arguments = forest
-        .arguments
+    let body = render_tree_node(&definition.root, &inputs, &[], &definition.output);
+    let parameters = inputs
         .iter()
-        .map(|reference| reference_ident(*reference, inputs, variables));
-    quote!(#name(#(#arguments),*))
+        .zip(input_types)
+        .map(|(name, ty)| format!("{name}: {ty}"))
+        .collect::<Vec<_>>()
+        .join(", ");
+    format!("#[inline] fn {name}({parameters}) -> {output} {{ {body} }}")
 }
 
 fn forest_definitions<'a>(functions: &[&'a CompiledFunction]) -> Vec<&'a RandomForestDefinition> {
@@ -617,60 +579,52 @@ fn forest_definitions<'a>(functions: &[&'a CompiledFunction]) -> Vec<&'a RandomF
         .collect()
 }
 
-fn forest_definition_tokens(definition: &RandomForestDefinition) -> TokenStream {
-    let name = format_ident!("{}", definition.name);
-    let features = definition
-        .features
-        .iter()
-        .map(|feature| format_ident!("{feature}"))
-        .collect::<Vec<_>>();
+fn render_forest_definition(definition: &RandomForestDefinition) -> String {
+    let name = &definition.name;
+    let parameters = numeric_fields(&definition.features);
+    let features = definition.features.join(", ");
     let flattened = definition.flattened();
-    let roots = flattened
-        .roots
-        .iter()
-        .map(|value| Literal::usize_unsuffixed(*value));
-    let children_left = flattened
-        .children_left
-        .iter()
-        .map(|value| Literal::usize_unsuffixed(*value));
-    let children_right = flattened
-        .children_right
-        .iter()
-        .map(|value| Literal::usize_unsuffixed(*value));
-    let node_features = flattened
-        .features
-        .iter()
-        .map(|value| Literal::i32_unsuffixed(*value));
-    let thresholds = flattened.thresholds.iter().map(rust_float_literal);
-    let values = flattened.values.iter().map(rust_float_literal);
-    quote! {
-        #[inline]
-        fn #name(#(#features: f64),*) -> f64 {
-            const ROOTS: &[usize] = &[#(#roots),*];
-            const CHILDREN_LEFT: &[usize] = &[#(#children_left),*];
-            const CHILDREN_RIGHT: &[usize] = &[#(#children_right),*];
-            const FEATURES: &[i32] = &[#(#node_features),*];
-            const THRESHOLDS: &[f64] = &[#(#thresholds),*];
-            const VALUES: &[f64] = &[#(#values),*];
-            let inputs = [#(#features),*];
+    let roots = &flattened.roots;
+    let left = &flattened.children_left;
+    let right = &flattened.children_right;
+    let node_features = &flattened.features;
+    let floats = |numbers: &[Number]| {
+        numbers
+            .iter()
+            .map(rust_float_literal)
+            .collect::<Vec<_>>()
+            .join(", ")
+    };
+    let thresholds = floats(&flattened.thresholds);
+    let values = floats(&flattened.values);
+    format!(
+        "#[inline]
+        fn {name}({parameters}) -> f64 {{
+            const ROOTS: &[usize] = &{roots:?};
+            const CHILDREN_LEFT: &[usize] = &{left:?};
+            const CHILDREN_RIGHT: &[usize] = &{right:?};
+            const FEATURES: &[i32] = &{node_features:?};
+            const THRESHOLDS: &[f64] = &[{thresholds}];
+            const VALUES: &[f64] = &[{values}];
+            let inputs = [{features}];
             let mut sum = 0.0;
-            for &root in ROOTS {
+            for &root in ROOTS {{
                 let mut node = root;
-                while FEATURES[node] >= 0 {
-                    node = if inputs[FEATURES[node] as usize] <= THRESHOLDS[node] {
+                while FEATURES[node] >= 0 {{
+                    node = if inputs[FEATURES[node] as usize] <= THRESHOLDS[node] {{
                         CHILDREN_LEFT[node]
-                    } else {
+                    }} else {{
                         CHILDREN_RIGHT[node]
-                    };
-                }
+                    }};
+                }}
                 sum += VALUES[node];
-            }
+            }}
             sum / ROOTS.len() as f64
-        }
-    }
+        }}"
+    )
 }
 
-fn lookup_conversion_tokens(functions: &[&CompiledFunction]) -> Vec<TokenStream> {
+fn render_lookup_conversion(functions: &[&CompiledFunction]) -> Vec<String> {
     let mut names = BTreeSet::new();
     functions
         .iter()
@@ -685,44 +639,41 @@ fn lookup_conversion_tokens(functions: &[&CompiledFunction]) -> Vec<TokenStream>
         })
         .filter(|lookup| names.insert((lookup.enum_type.clone(), lookup.output.name.clone())))
         .map(|lookup| {
-            let enum_name = enum_type_tokens(&lookup.enum_type);
-            let output = format_ident!("{}", lookup.output.name);
-            let fields = lookup
-                .output
-                .fields
+            let enum_name = enum_name(&lookup.enum_type);
+            let output = &lookup.output.name;
+            let arms = lookup
+                .cases
                 .iter()
-                .map(|field| format_ident!("{field}"))
-                .collect::<Vec<_>>();
-            let arms = lookup.cases.iter().map(|case| {
-                let member = format_ident!("{}", case.member.to_case(Case::Pascal));
-                let values = case.values.iter().map(rust_float_literal);
-                quote!(#enum_name::#member => Self { #(#fields: #values),* })
-            });
-            quote! {
-                impl From<#enum_name> for #output {
-                    fn from(value: #enum_name) -> Self {
-                        match value {
-                            #(#arms),*
-                        }
-                    }
-                }
-            }
+                .map(|case| {
+                    let member = case.member.to_case(Case::Pascal);
+                    let values = record_values(&lookup.output.fields, &case.values);
+                    format!("{enum_name}::{member} => Self {{ {values} }}")
+                })
+                .collect::<Vec<_>>()
+                .join(", ");
+            format!(
+                "impl From<{enum_name}> for {output} {{
+                fn from(value: {enum_name}) -> Self {{
+                    match value {{ {arms} }}
+                }}
+            }}"
+            )
         })
         .collect()
 }
 
 fn reference_ident(
     reference: Reference,
-    inputs: &[Ident],
+    inputs: &[String],
     variables: &[semantic::Variable],
-) -> Ident {
+) -> String {
     match reference {
         Reference::Input(index) => inputs[index].clone(),
-        Reference::Variable(index) => format_ident!("{}", variables[index].name),
+        Reference::Variable(index) => variables[index].name.clone(),
     }
 }
 
-fn module_doc_tokens(document: SourceDocument<'_>) -> TokenStream {
+fn module_docs(document: SourceDocument<'_>) -> String {
     let mut lines = vec![
         document.summary.into(),
         String::new(),
@@ -749,10 +700,10 @@ fn module_doc_tokens(document: SourceDocument<'_>) -> TokenStream {
             dataset.into(),
         ]);
     }
-    inner_doc_tokens(lines)
+    module_comments(lines)
 }
 
-fn function_doc_tokens(document: FunctionDocument<'_>) -> TokenStream {
+fn function_docs(document: FunctionDocument<'_>) -> String {
     let mut lines = vec![
         document.summary.into(),
         String::new(),
@@ -800,7 +751,7 @@ fn function_doc_tokens(document: FunctionDocument<'_>) -> TokenStream {
         lines.extend([String::new(), "# Warnings".into(), String::new()]);
         lines.extend(document.warnings.iter().cloned());
     }
-    doc_tokens(lines)
+    item_comments(lines)
 }
 
 fn return_doc_lines(returns: Returns<'_>) -> Vec<String> {
@@ -819,14 +770,27 @@ fn return_doc_lines(returns: Returns<'_>) -> Vec<String> {
     }
 }
 
-fn doc_tokens(lines: impl IntoIterator<Item = String>) -> TokenStream {
-    let documentation = raw_doc_literal(wrap_doc_lines(lines).join("\n"));
-    quote!(#[doc = #documentation])
+fn item_comments(lines: impl IntoIterator<Item = String>) -> String {
+    doc_comments("///", lines)
 }
 
-fn inner_doc_tokens(lines: impl IntoIterator<Item = String>) -> TokenStream {
-    let documentation = raw_doc_literal(wrap_doc_lines(lines).join("\n"));
-    quote!(#![doc = #documentation])
+fn module_comments(lines: impl IntoIterator<Item = String>) -> String {
+    doc_comments("//!", lines)
+}
+
+fn doc_comments(prefix: &str, lines: impl IntoIterator<Item = String>) -> String {
+    let mut comments = String::new();
+    for line in wrap_doc_lines(lines) {
+        for part in line.split('\n') {
+            comments.push_str(prefix);
+            if !part.is_empty() {
+                comments.push(' ');
+                comments.push_str(part);
+            }
+            comments.push('\n');
+        }
+    }
+    comments
 }
 
 fn wrap_doc_lines(lines: impl IntoIterator<Item = String>) -> Vec<String> {
@@ -872,20 +836,6 @@ fn wrap_doc_line(text: &str, first_prefix: &str, continuation_prefix: &str) -> V
     lines
 }
 
-fn raw_doc_literal(documentation: String) -> Literal {
-    for hashes in 0.. {
-        let delimiter = "#".repeat(hashes);
-        let source = format!("r{delimiter}\"{documentation}\"{delimiter}");
-        if let Ok(tokens) = TokenStream::from_str(&source) {
-            let mut tokens = tokens.into_iter();
-            if let (Some(TokenTree::Literal(literal)), None) = (tokens.next(), tokens.next()) {
-                return literal;
-            }
-        }
-    }
-    unreachable!("a raw string delimiter is always available")
-}
-
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
 enum Precedence {
     Sum,
@@ -895,84 +845,64 @@ enum Precedence {
 }
 
 struct RenderedExpression {
-    tokens: TokenStream,
+    code: String,
     precedence: Precedence,
 }
 
 impl RenderedExpression {
-    fn binary_operand_tokens(&self, parent: Precedence, is_right: bool) -> TokenStream {
+    fn render_binary_operand(&self, parent: Precedence, is_right: bool) -> String {
         let needs_parentheses = self.precedence < parent || (is_right && self.precedence == parent);
         if needs_parentheses {
-            let tokens = &self.tokens;
-            quote!((#tokens))
+            let code = &self.code;
+            format!("({code})")
         } else {
-            self.tokens.clone()
+            self.code.clone()
         }
     }
 
-    fn unary_operand_tokens(&self) -> TokenStream {
+    fn render_unary_operand(&self) -> String {
         if self.precedence <= Precedence::Unary {
-            let tokens = &self.tokens;
-            quote!((#tokens))
+            let code = &self.code;
+            format!("({code})")
         } else {
-            self.tokens.clone()
+            self.code.clone()
         }
     }
 
-    fn method_receiver_tokens(&self) -> TokenStream {
+    fn render_method_receiver(&self) -> String {
         if self.precedence < Precedence::Primary {
-            let tokens = &self.tokens;
-            quote!((#tokens))
+            let code = &self.code;
+            format!("({code})")
         } else {
-            self.tokens.clone()
+            self.code.clone()
         }
     }
 }
 
-fn expression_tokens(
+fn render_expr(
     expression: &Expr,
-    inputs: &[Ident],
+    inputs: &[String],
     variables: &[semantic::Variable],
-) -> Result<RenderedExpression> {
+) -> RenderedExpression {
     match expression {
-        Expr::Number(number) => {
-            let value = rust_float_literal(number);
-            Ok(RenderedExpression {
-                tokens: quote!(#value),
-                precedence: Precedence::Primary,
-            })
-        }
-        Expr::Reference(Reference::Input(index)) => {
-            let input = &inputs[*index];
-            Ok(RenderedExpression {
-                tokens: quote!(#input),
-                precedence: Precedence::Primary,
-            })
-        }
-        Expr::Reference(Reference::Variable(index)) => {
-            let name = format_ident!("{}", variables[*index].name);
-            Ok(RenderedExpression {
-                tokens: quote!(#name),
-                precedence: Precedence::Primary,
-            })
-        }
+        Expr::Number(number) => primary(rust_float_literal(number)),
+        Expr::Reference(reference) => primary(reference_ident(*reference, inputs, variables)),
         Expr::Field { record, field } => {
             let record = reference_ident(*record, inputs, variables);
-            let field = format_ident!("{field}");
-            Ok(primary_tokens(quote!(#record.#field)))
+            primary(format!("{record}.{field}"))
         }
         Expr::Unary { op, operand } => {
-            let operand = expression_tokens(operand, inputs, variables)?;
-            Ok(match op {
+            let operand = render_expr(operand, inputs, variables);
+            match op {
                 UnaryOp::Plus => operand,
                 UnaryOp::Minus => RenderedExpression {
-                    tokens: {
-                        let operand = operand.unary_operand_tokens();
-                        quote!(-#operand)
+                    code: {
+                        let operand = operand.render_unary_operand();
+                        format!("-{operand}")
                     },
                     precedence: Precedence::Unary,
                 },
-            })
+            }
         }
         Expr::Binary { op, left, right } => {
             let exponent_is_i32 = matches!(op, BinaryOp::Power)
@@ -981,43 +911,43 @@ fn expression_tokens(
                 Expr::Number(number) => Some(number.value as i32),
                 _ => None,
             };
-            let left = expression_tokens(left, inputs, variables)?;
-            let right = expression_tokens(right, inputs, variables)?;
-            Ok(match op {
-                BinaryOp::Add => binary_tokens(left, right, Precedence::Sum, quote!(+)),
-                BinaryOp::Subtract => binary_tokens(left, right, Precedence::Sum, quote!(-)),
-                BinaryOp::Multiply => binary_tokens(left, right, Precedence::Product, quote!(*)),
-                BinaryOp::Divide => binary_tokens(left, right, Precedence::Product, quote!(/)),
-                BinaryOp::Power if exponent_is_i32 => power_tokens(left, right, exponent_value),
-                BinaryOp::Power => power_tokens(left, right, None),
-            })
+            let left = render_expr(left, inputs, variables);
+            let right = render_expr(right, inputs, variables);
+            match op {
+                BinaryOp::Add => binary(left, right, Precedence::Sum, "+"),
+                BinaryOp::Subtract => binary(left, right, Precedence::Sum, "-"),
+                BinaryOp::Multiply => binary(left, right, Precedence::Product, "*"),
+                BinaryOp::Divide => binary(left, right, Precedence::Product, "/"),
+                BinaryOp::Power if exponent_is_i32 => power(left, right, exponent_value),
+                BinaryOp::Power => power(left, right, None),
+            }
         }
         Expr::Call { function, args } => {
             let args = args
                 .iter()
-                .map(|arg| expression_tokens(arg, inputs, variables))
-                .collect::<Result<Vec<_>>>()?;
-            let first = args[0].method_receiver_tokens();
-            Ok(match function {
-                MathFunction::Sqrt => primary_tokens(quote!(#first.sqrt())),
-                MathFunction::Exp => primary_tokens(quote!(#first.exp())),
-                MathFunction::Ln => primary_tokens(quote!(#first.ln())),
-                MathFunction::Log10 => primary_tokens(quote!(#first.log10())),
-                MathFunction::Abs => primary_tokens(quote!(#first.abs())),
+                .map(|arg| render_expr(arg, inputs, variables))
+                .collect::<Vec<_>>();
+            let first = args[0].render_method_receiver();
+            match function {
+                MathFunction::Sqrt => primary(format!("{first}.sqrt()")),
+                MathFunction::Exp => primary(format!("{first}.exp()")),
+                MathFunction::Ln => primary(format!("{first}.ln()")),
+                MathFunction::Log10 => primary(format!("{first}.log10()")),
+                MathFunction::Abs => primary(format!("{first}.abs()")),
                 MathFunction::Min => {
-                    let second = &args[1].tokens;
-                    primary_tokens(quote!(#first.min(#second)))
+                    let second = &args[1].code;
+                    primary(format!("{first}.min({second})"))
                 }
                 MathFunction::Max => {
-                    let second = &args[1].tokens;
-                    primary_tokens(quote!(#first.max(#second)))
+                    let second = &args[1].code;
+                    primary(format!("{first}.max({second})"))
                 }
-            })
+            }
         }
     }
 }
 
-fn rust_float_literal(number: &Number) -> Literal {
+fn rust_float_literal(number: &Number) -> String {
     let mut lexeme = number.lexeme.clone();
     if lexeme.starts_with('.') {
         lexeme.insert(0, '0');
@@ -1028,61 +958,54 @@ fn rust_float_literal(number: &Number) -> Literal {
     if !lexeme.contains(['.', 'e', 'E']) {
         lexeme.push_str(".0");
     }
-    Literal::from_str(&format!("{lexeme}f64")).expect("validated formula number is a Rust float")
+    format!("{lexeme}f64")
 }
 
-fn binary_tokens(
+fn binary(
     left: RenderedExpression,
     right: RenderedExpression,
     precedence: Precedence,
-    operator: TokenStream,
+    operator: &str,
 ) -> RenderedExpression {
-    let left = left.binary_operand_tokens(precedence, false);
-    let right = right.binary_operand_tokens(precedence, true);
+    let left = left.render_binary_operand(precedence, false);
+    let right = right.render_binary_operand(precedence, true);
     RenderedExpression {
-        tokens: quote!(#left #operator #right),
+        code: format!("{left} {operator} {right}"),
         precedence,
     }
 }
 
-fn primary_tokens(tokens: TokenStream) -> RenderedExpression {
+fn primary(code: String) -> RenderedExpression {
     RenderedExpression {
-        tokens,
+        code,
         precedence: Precedence::Primary,
     }
 }
 
-fn power_tokens(
+fn power(
     base: RenderedExpression,
     exponent: RenderedExpression,
     integer_exponent: Option<i32>,
 ) -> RenderedExpression {
-    let base = base.method_receiver_tokens();
-    let exponent = exponent.tokens;
+    let base = base.render_method_receiver();
+    let exponent = exponent.code;
     if let Some(value) = integer_exponent {
-        let exponent = Literal::i32_unsuffixed(value);
-        primary_tokens(quote!(#base.powi(#exponent)))
+        primary(format!("{base}.powi({value})"))
     } else {
-        primary_tokens(quote!(#base.powf(#exponent)))
+        primary(format!("{base}.powf({exponent})"))
     }
 }
 
-fn render_tokens(module_docs: TokenStream, tokens: TokenStream) -> String {
-    format!("{HEADER}\n{module_docs}\n\n{tokens}")
+fn render_module(module_docs: String, code: String) -> String {
+    format!("{HEADER}\n{module_docs}\n{code}\n")
 }
 
 pub(crate) fn render_expression(
     expression: &Expr,
     inputs: &[String],
     variables: &[semantic::Variable],
-) -> Result<String> {
-    let inputs = inputs
-        .iter()
-        .map(|s| format_ident!("{s}"))
-        .collect::<Vec<_>>();
-    Ok(expression_tokens(expression, &inputs, variables)?
-        .tokens
-        .to_string())
+) -> String {
+    render_expr(expression, inputs, variables).code
 }
 
 #[cfg(test)]
@@ -1106,12 +1029,12 @@ values:
         .unwrap();
         definition.enum_type.name = "SoilGroup".into();
 
-        let generated = enum_tokens(&definition).to_string();
+        let generated = render_enum(&definition);
         for arm in [
-            quote!("fine_sand" => Ok(Self::FineSand)),
-            quote!("group_2" => Ok(Self::Group2)),
+            r#""fine_sand" => Ok(Self::FineSand)"#,
+            r#""group_2" => Ok(Self::Group2)"#,
         ] {
-            assert!(generated.contains(&arm.to_string()), "missing {arm}");
+            assert!(generated.contains(arm), "missing {arm}");
         }
     }
 
@@ -1124,13 +1047,13 @@ values:
         let files = render(&crate::compile::functions(entries).unwrap()).unwrap();
 
         // The local and shared types deliberately have the same Rust name.
-        let parser = quote!(impl std::str::FromStr for SharedCategory).to_string();
+        let parser = "impl std::str::FromStr for SharedCategory";
         for (path, count) in [("soil.rs", 1), ("first2026.rs", 1), ("second2026.rs", 0)] {
             let file = files
                 .iter()
                 .find(|file| file.path == std::path::Path::new(path))
                 .unwrap();
-            assert_eq!(file.contents.matches(&parser).count(), count, "{path}");
+            assert_eq!(file.contents.matches(parser).count(), count, "{path}");
         }
     }
 
@@ -1208,71 +1131,57 @@ values:
     #[case::subtract(BinaryOp::Subtract, "x - y")]
     #[case::multiply(BinaryOp::Multiply, "x * y")]
     #[case::divide(BinaryOp::Divide, "x / y")]
-    #[case::power(BinaryOp::Power, "x . powf (y)")]
+    #[case::power(BinaryOp::Power, "x.powf(y)")]
     fn renders_binary_operator(#[case] op: BinaryOp, #[case] expected: &str) {
-        let inputs = [format_ident!("x"), format_ident!("y")];
+        let inputs = ["x".into(), "y".into()];
         let expression = Expr::Binary {
             op,
             left: Box::new(Expr::Reference(Reference::Input(0))),
             right: Box::new(Expr::Reference(Reference::Input(1))),
         };
-        assert_eq!(
-            expression_tokens(&expression, &inputs, &[])
-                .unwrap()
-                .tokens
-                .to_string(),
-            expected
-        );
+        assert_eq!(render_expr(&expression, &inputs, &[]).code, expected);
     }
 
     #[rstest::rstest]
-    #[case::sqrt(MathFunction::Sqrt, 1, "x . sqrt ()")]
-    #[case::exp(MathFunction::Exp, 1, "x . exp ()")]
-    #[case::ln(MathFunction::Ln, 1, "x . ln ()")]
-    #[case::log10(MathFunction::Log10, 1, "x . log10 ()")]
-    #[case::abs(MathFunction::Abs, 1, "x . abs ()")]
-    #[case::min(MathFunction::Min, 2, "x . min (y)")]
-    #[case::max(MathFunction::Max, 2, "x . max (y)")]
+    #[case::sqrt(MathFunction::Sqrt, 1, "x.sqrt()")]
+    #[case::exp(MathFunction::Exp, 1, "x.exp()")]
+    #[case::ln(MathFunction::Ln, 1, "x.ln()")]
+    #[case::log10(MathFunction::Log10, 1, "x.log10()")]
+    #[case::abs(MathFunction::Abs, 1, "x.abs()")]
+    #[case::min(MathFunction::Min, 2, "x.min(y)")]
+    #[case::max(MathFunction::Max, 2, "x.max(y)")]
     fn renders_math_function(
         #[case] function: MathFunction,
         #[case] arity: usize,
         #[case] expected: &str,
     ) {
-        let inputs = [format_ident!("x"), format_ident!("y")];
+        let inputs = ["x".into(), "y".into()];
         let args = (0..arity)
             .map(|index| Expr::Reference(Reference::Input(index)))
             .collect();
         assert_eq!(
-            expression_tokens(&Expr::Call { function, args }, &inputs, &[])
-                .unwrap()
-                .tokens
-                .to_string(),
+            render_expr(&Expr::Call { function, args }, &inputs, &[]).code,
             expected
         );
     }
 
     #[rstest::rstest]
-    #[case::square(2.0, "x . powi (2)")]
-    #[case::cube(3.0, "x . powi (3)")]
-    #[case::fourth_power(4.0, "x . powi (4)")]
+    #[case::square(2.0, "x.powi(2)")]
+    #[case::cube(3.0, "x.powi(3)")]
+    #[case::fourth_power(4.0, "x.powi(4)")]
     fn renders_small_integer_power(#[case] exponent: f64, #[case] expected: &str) {
         let expression = Expr::Binary {
             op: BinaryOp::Power,
             left: Box::new(Expr::Reference(Reference::Input(0))),
             right: Box::new(number(exponent)),
         };
-        assert_eq!(
-            expression_tokens(&expression, &[format_ident!("x")], &[])
-                .unwrap()
-                .tokens
-                .to_string(),
-            expected
-        );
+        let rendered = render_expr(&expression, &["x".into()], &[]);
+        assert_eq!(rendered.code, expected);
     }
 
     #[test]
     fn omits_parentheses_when_precedence_preserves_the_expression() {
-        let inputs = vec![format_ident!("x"), format_ident!("y"), format_ident!("z")];
+        let inputs = vec!["x".into(), "y".into(), "z".into()];
         let vars = Vec::new();
         let input = |index| Expr::Reference(Reference::Input(index));
         let binary = |op, left, right| Expr::Binary {
@@ -1310,12 +1219,12 @@ values:
                     function: MathFunction::Sqrt,
                     args: vec![binary(BinaryOp::Add, input(0), input(1))],
                 },
-                "(x + y) . sqrt ()",
+                "(x + y).sqrt()",
             ),
         ];
         for (expression, expected) in cases {
-            let rendered = expression_tokens(&expression, &inputs, &vars).unwrap();
-            assert_eq!(rendered.tokens.to_string(), expected);
+            let rendered = render_expr(&expression, &inputs, &vars);
+            assert_eq!(rendered.code, expected);
         }
     }
 
@@ -1326,7 +1235,6 @@ values:
                 value: lexeme.parse().unwrap(),
                 lexeme: lexeme.into(),
             })
-            .to_string()
         };
         assert_eq!(literal("1.00"), "1.00f64");
         assert_eq!(literal(".5e1"), "0.5e1f64");
@@ -1346,42 +1254,25 @@ values:
                 lexeme: "0.0".into(),
             })),
         }];
-        let rendered = expression_tokens(&expression, &[], &variables)
-            .unwrap()
-            .tokens;
+        let rendered = render_expr(&expression, &[], &variables).code;
 
-        assert_eq!(rendered.to_string(), "parameters . b");
+        assert_eq!(rendered, "parameters.b");
     }
 
     #[test]
-    fn renders_outer_and_inner_rustdoc_attributes() {
-        let module_docs = inner_doc_tokens(["Source summary.".into(), "# Reference".into()]);
-        let function_docs = doc_tokens(["Function summary.".into(), "# Arguments".into()]);
-        let generated = quote!(#module_docs #function_docs pub fn calculate() {});
-        let file = syn::parse_file(&generated.to_string()).unwrap();
-        assert_eq!(file.attrs.len(), 1);
-        assert!(matches!(file.attrs[0].style, syn::AttrStyle::Inner(_)));
-        let syn::Item::Fn(function) = &file.items[0] else {
-            panic!("expected function");
-        };
-        assert_eq!(function.attrs.len(), 1);
-        assert!(matches!(function.attrs[0].style, syn::AttrStyle::Outer));
-        for (attribute, expected) in [
-            (&file.attrs[0], "Source summary.\n# Reference"),
-            (&function.attrs[0], "Function summary.\n# Arguments"),
-        ] {
-            assert!(attribute.path().is_ident("doc"));
-            let syn::Meta::NameValue(meta) = &attribute.meta else {
-                panic!("expected doc value");
-            };
-            let syn::Expr::Lit(value) = &meta.value else {
-                panic!("expected literal");
-            };
-            let syn::Lit::Str(value) = &value.lit else {
-                panic!("expected doc string");
-            };
-            assert_eq!(value.value(), expected);
-        }
+    fn renders_outer_and_inner_rustdoc_comments() {
+        assert_eq!(
+            module_comments([
+                "Source summary.".into(),
+                String::new(),
+                "# Reference".into()
+            ]),
+            "//! Source summary.\n//!\n//! # Reference\n"
+        );
+        assert_eq!(
+            item_comments(["Function summary.".into(), "# Arguments\nMore text".into()]),
+            "/// Function summary.\n/// # Arguments\n/// More text\n"
+        );
     }
 
     #[test]

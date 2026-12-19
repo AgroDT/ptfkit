@@ -33,10 +33,11 @@ impl Model {
     }
 }
 
-#[doc = r"Parses an exact, case-sensitive name: `input`. Unknown names return a string identifying the
-type and input."]
+/// Parses an exact, case-sensitive name: `input`. Unknown names return a string identifying the
+/// type and input.
 impl std::str::FromStr for ModelError {
     type Err = String;
+
     fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "input" => Ok(Self::Input),

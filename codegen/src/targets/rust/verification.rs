@@ -1,7 +1,5 @@
 use std::collections::BTreeMap;
 
-use quote::{format_ident, quote};
-
 use crate::{
     model::{CompiledFunction, Output},
     output::GeneratedFile,
@@ -58,41 +56,44 @@ pub(in crate::targets) fn registry(sources: &[crate::targets::Source]) -> Genera
         }
         let slug = &source.slug;
         registry.push_str(&format!("mod {slug};\n"));
-        let module = format_ident!("{slug}");
         let file = format!("{slug}.yaml");
-        let functions = source.callbacks.iter().map(|(name, weights)| {
-            let callback = format_ident!("{name}");
-            let options = weights.then(|| quote!(, with_weights));
-            quote! {function!(#module::#callback #options)}
-        });
-        suites.push(quote! {
-            Suite {
-                file: #file,
-                functions: &[#(#functions),*],
-            }
-        });
+        let functions = source
+            .callbacks
+            .iter()
+            .map(|(name, weights)| {
+                let options = if *weights { ", with_weights" } else { "" };
+                format!("function!({slug}::{name}{options})")
+            })
+            .collect::<Vec<_>>()
+            .join(", ");
+        suites.push(format!(
+            "Suite {{ file: {file:?}, functions: &[{functions}], }}"
+        ));
     }
-    let declaration = quote! {
-        pub(super) const SUITES: &[Suite] = &[#(#suites),*];
-    };
-    registry.push_str(&format!("\n{declaration}\n"));
+    let suites = suites.join(", ");
+    registry.push_str(&format!(
+        "\npub(super) const SUITES: &[Suite] = &[{suites}];\n"
+    ));
     GeneratedFile::new("verification/generated/mod.rs".into(), registry)
 }
 
 fn render_function(function: &CompiledFunction, tolerances: &Tolerances) -> String {
     let spec = &function.entry.spec.functions[function.function_index];
-    let name = &spec.name;
+    let call = &spec.name;
     let slug = &function.entry.slug;
-    let source = format_ident!("{slug}");
-    let call = format_ident!("{name}");
-    let inputs = spec.inputs.iter().map(|input| {
-        let name = input.name();
-        if input.enum_type().is_some() {
-            quote!(case.choice(#name)?)
-        } else {
-            quote!(case.input(#name)?)
-        }
-    });
+    let mut inputs = spec
+        .inputs
+        .iter()
+        .map(|input| {
+            let name = input.name();
+            let method = if input.enum_type().is_some() {
+                "choice"
+            } else {
+                "input"
+            };
+            format!("case.{method}({name:?})?")
+        })
+        .collect::<Vec<_>>();
     let assertions = spec
         .outputs
         .fields()
@@ -101,16 +102,13 @@ fn render_function(function: &CompiledFunction, tolerances: &Tolerances) -> Stri
         .map(|(field, tolerance)| {
             let name = &field.name;
             let actual = match &function.core.output {
-                Output::Scalar => quote!(result),
-                Output::Struct(_) => {
-                    let field = format_ident!("{name}");
-                    quote!(result.#field)
-                }
+                Output::Scalar => "result".to_owned(),
+                Output::Struct(_) => format!("result.{name}"),
             };
-            let policy = format_ident!("{}", tolerances.name(tolerance));
-            quote!(case.check_expected(#name, #actual, tol::#policy)?;)
+            let policy = tolerances.name(tolerance);
+            format!("case.check_expected({name:?}, {actual}, tol::{policy})?;")
         });
-    let checks = quote!(#(#assertions)*);
+    let checks = assertions.collect::<Vec<_>>().join("\n");
     if crate::qrf::enabled(spec) {
         let binding = spec
             .implementation
@@ -123,37 +121,44 @@ fn render_function(function: &CompiledFunction, tolerances: &Tolerances) -> Stri
         let (load, calculate) = if let Some(selection) = &function.entry.spec.qrf_selection {
             let target = binding.target.as_deref().unwrap();
             let (method, ty) = crate::qrf::target_names(target);
-            let prepare = format_ident!("prepare_{method}");
-            let selector = format_ident!("{ty}");
-            let variant = format_ident!("{}", crate::qrf::variant_name(target, model));
-            let required = selection.required_predictors.iter().map(|name| {
-                if spec.inputs.iter().any(|input| input.name() == name) {
-                    quote!(case.input(#name)?)
-                } else {
-                    quote!(0.0)
-                }
-            });
-            let optional = spec.inputs.iter().filter_map(|input| {
-                let name = input.name();
-                let setter = format_ident!("with_{name}");
-                (!selection
-                    .required_predictors
-                    .iter()
-                    .any(|required| required == name))
-                .then(|| quote!(.#setter(case.input(#name)?)))
-            });
+            let variant = crate::qrf::variant_name(target, model);
+            let required = selection
+                .required_predictors
+                .iter()
+                .map(|name| {
+                    if spec.inputs.iter().any(|input| input.name() == name) {
+                        format!("case.input({name:?})?")
+                    } else {
+                        "0.0".to_owned()
+                    }
+                })
+                .collect::<Vec<_>>()
+                .join(", ");
+            let optional = spec
+                .inputs
+                .iter()
+                .filter_map(|input| {
+                    let name = input.name();
+                    (!selection
+                        .required_predictors
+                        .iter()
+                        .any(|required| required == name))
+                    .then(|| format!(".with_{name}(case.input({name:?})?)"))
+                })
+                .collect::<String>();
             (
-                quote!(crate::weights_directory(#slug).map(ptfkit::#source::QrfCollection::from_dir)),
-                quote! {
-                    let soil = ptfkit::#source::QrfInputs::new(#(#required),*) #(#optional)*;
-                    let result = model.#prepare(ptfkit::#source::#selector::#variant, &soil)
-                        .map_err(|error| error.to_string())?.calc().map_err(|error| error.to_string())?;
-                },
+                format!("crate::weights_directory({slug:?}).map(ptfkit::{slug}::QrfCollection::from_dir)"),
+                format!("let soil = ptfkit::{slug}::QrfInputs::new({required}){optional};\n\
+                         let result = model.prepare_{method}(ptfkit::{slug}::{ty}::{variant}, &soil)
+                         .map_err(|error| error.to_string())?.calc().map_err(|error| error.to_string())?;"),
             )
         } else {
+            let inputs = inputs.join(", ");
             (
-                quote!(crate::weights_directory(#slug).and_then(|directory| ptfkit::#source::QrfModel::from_dir(directory, #model))),
-                quote!(let result = model.#call(#(#inputs),*).map_err(|error| error.to_string())?;),
+                format!(
+                    "crate::weights_directory({slug:?}).and_then(|directory| ptfkit::{slug}::QrfModel::from_dir(directory, {model:?}))"
+                ),
+                format!("let result = model.{call}({inputs}).map_err(|error| error.to_string())?;"),
             )
         };
         return format!(
@@ -165,13 +170,16 @@ fn render_function(function: &CompiledFunction, tolerances: &Tolerances) -> Stri
         );
     }
     let run = if crate::neural::public::enabled(spec) {
-        let class = format_ident!("{}", crate::neural::public::model_class(&function.entry));
-        quote! {
-            let model = ptfkit::#source::#class::builtin().map_err(|error| error.to_string())?;
-            let result = model.#call(#(#inputs,)* case.estimate()?).map_err(|error| error.to_string())?;
-        }
+        let class = crate::neural::public::model_class(&function.entry);
+        inputs.push("case.estimate()?".to_owned());
+        let inputs = inputs.join(", ");
+        format!(
+            "let model = ptfkit::{slug}::{class}::builtin().map_err(|error| error.to_string())?;\n\
+                 let result = model.{call}({inputs}).map_err(|error| error.to_string())?;"
+        )
     } else {
-        quote!(let result = ptfkit::#source::#call(#(#inputs),*);)
+        let inputs = inputs.join(", ");
+        format!("let result = ptfkit::{slug}::{call}({inputs});")
     };
     format!(
         "pub(super) fn {call}(case: &Case) -> Result<(), String> {{\n{run}\n\n{checks}\n\nOk(())\n}}"

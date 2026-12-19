@@ -199,10 +199,11 @@ pub enum Awc {
     Ptf03,
 }
 
-#[doc = r"Parses an exact, case-sensitive name: `auto`, `AWC_PTF01`, `AWC_PTF03`. Unknown names return a
-string identifying the type and input."]
+/// Parses an exact, case-sensitive name: `auto`, `AWC_PTF01`, `AWC_PTF03`. Unknown names return a
+/// string identifying the type and input.
 impl std::str::FromStr for Awc {
     type Err = String;
+
     fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "auto" => Ok(Self::Auto),
@@ -321,10 +322,11 @@ pub enum Awc2 {
     Ptf03,
 }
 
-#[doc = r"Parses an exact, case-sensitive name: `auto`, `AWC_2_PTF01`, `AWC_2_PTF02`, `AWC_2_PTF03`.
-Unknown names return a string identifying the type and input."]
+/// Parses an exact, case-sensitive name: `auto`, `AWC_2_PTF01`, `AWC_2_PTF02`, `AWC_2_PTF03`.
+/// Unknown names return a string identifying the type and input.
 impl std::str::FromStr for Awc2 {
     type Err = String;
+
     fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "auto" => Ok(Self::Auto),
@@ -475,11 +477,12 @@ pub enum Fc {
     Ptf14,
 }
 
-#[doc = r"Parses an exact, case-sensitive name: `auto`, `FC_PTF01`, `FC_PTF02`, `FC_PTF03`, `FC_PTF04`,
-`FC_PTF06`, `FC_PTF07`, `FC_PTF08`, `FC_PTF09`, `FC_PTF11`, `FC_PTF14`. Unknown names return a
-string identifying the type and input."]
+/// Parses an exact, case-sensitive name: `auto`, `FC_PTF01`, `FC_PTF02`, `FC_PTF03`, `FC_PTF04`,
+/// `FC_PTF06`, `FC_PTF07`, `FC_PTF08`, `FC_PTF09`, `FC_PTF11`, `FC_PTF14`. Unknown names return a
+/// string identifying the type and input.
 impl std::str::FromStr for Fc {
     type Err = String;
+
     fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "auto" => Ok(Self::Auto),
@@ -682,12 +685,13 @@ pub enum Fc2 {
     Ptf18,
 }
 
-#[doc = r"Parses an exact, case-sensitive name: `auto`, `FC_2_PTF01`, `FC_2_PTF02`, `FC_2_PTF03`,
-`FC_2_PTF04`, `FC_2_PTF05`, `FC_2_PTF06`, `FC_2_PTF07`, `FC_2_PTF08`, `FC_2_PTF09`,
-`FC_2_PTF11`, `FC_2_PTF12`, `FC_2_PTF13`, `FC_2_PTF18`. Unknown names return a string
-identifying the type and input."]
+/// Parses an exact, case-sensitive name: `auto`, `FC_2_PTF01`, `FC_2_PTF02`, `FC_2_PTF03`,
+/// `FC_2_PTF04`, `FC_2_PTF05`, `FC_2_PTF06`, `FC_2_PTF07`, `FC_2_PTF08`, `FC_2_PTF09`,
+/// `FC_2_PTF11`, `FC_2_PTF12`, `FC_2_PTF13`, `FC_2_PTF18`. Unknown names return a string
+/// identifying the type and input.
 impl std::str::FromStr for Fc2 {
     type Err = String;
+
     fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "auto" => Ok(Self::Auto),
@@ -894,10 +898,11 @@ pub enum Ks {
     Ptf05,
 }
 
-#[doc = r"Parses an exact, case-sensitive name: `auto`, `KS_PTF01`, `KS_PTF02`, `KS_PTF05`. Unknown names
-return a string identifying the type and input."]
+/// Parses an exact, case-sensitive name: `auto`, `KS_PTF01`, `KS_PTF02`, `KS_PTF05`. Unknown names
+/// return a string identifying the type and input.
 impl std::str::FromStr for Ks {
     type Err = String;
+
     fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "auto" => Ok(Self::Auto),
@@ -1044,12 +1049,13 @@ pub enum Mvg {
     Ptf29,
 }
 
-#[doc = r"Parses an exact, case-sensitive name: `auto`, `MVG_PTF01`, `MVG_PTF02`, `MVG_PTF04`,
-`MVG_PTF05`, `MVG_PTF06`, `MVG_PTF12`, `MVG_PTF13`, `MVG_PTF20`, `MVG_PTF21`, `MVG_PTF23`,
-`MVG_PTF27`, `MVG_PTF28`, `MVG_PTF29`. Unknown names return a string identifying the type and
-input."]
+/// Parses an exact, case-sensitive name: `auto`, `MVG_PTF01`, `MVG_PTF02`, `MVG_PTF04`,
+/// `MVG_PTF05`, `MVG_PTF06`, `MVG_PTF12`, `MVG_PTF13`, `MVG_PTF20`, `MVG_PTF21`, `MVG_PTF23`,
+/// `MVG_PTF27`, `MVG_PTF28`, `MVG_PTF29`. Unknown names return a string identifying the type and
+/// input.
 impl std::str::FromStr for Mvg {
     type Err = String;
+
     fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "auto" => Ok(Self::Auto),
@@ -1291,10 +1297,11 @@ pub enum Ths {
     Ptf05,
 }
 
-#[doc = r"Parses an exact, case-sensitive name: `auto`, `THS_PTF01`, `THS_PTF02`, `THS_PTF03`,
-`THS_PTF04`, `THS_PTF05`. Unknown names return a string identifying the type and input."]
+/// Parses an exact, case-sensitive name: `auto`, `THS_PTF01`, `THS_PTF02`, `THS_PTF03`,
+/// `THS_PTF04`, `THS_PTF05`. Unknown names return a string identifying the type and input.
 impl std::str::FromStr for Ths {
     type Err = String;
+
     fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "auto" => Ok(Self::Auto),
@@ -1475,12 +1482,13 @@ pub enum Vg {
     Ptf26,
 }
 
-#[doc = r"Parses an exact, case-sensitive name: `auto`, `VG_PTF01`, `VG_PTF02`, `VG_PTF03`, `VG_PTF04`,
-`VG_PTF05`, `VG_PTF06`, `VG_PTF07`, `VG_PTF08`, `VG_PTF09`, `VG_PTF10`, `VG_PTF11`, `VG_PTF12`,
-`VG_PTF13`, `VG_PTF14`, `VG_PTF15`, `VG_PTF16`, `VG_PTF21`, `VG_PTF22`, `VG_PTF24`, `VG_PTF25`,
-`VG_PTF29`, `VG_PTF26`. Unknown names return a string identifying the type and input."]
+/// Parses an exact, case-sensitive name: `auto`, `VG_PTF01`, `VG_PTF02`, `VG_PTF03`, `VG_PTF04`,
+/// `VG_PTF05`, `VG_PTF06`, `VG_PTF07`, `VG_PTF08`, `VG_PTF09`, `VG_PTF10`, `VG_PTF11`, `VG_PTF12`,
+/// `VG_PTF13`, `VG_PTF14`, `VG_PTF15`, `VG_PTF16`, `VG_PTF21`, `VG_PTF22`, `VG_PTF24`, `VG_PTF25`,
+/// `VG_PTF29`, `VG_PTF26`. Unknown names return a string identifying the type and input.
 impl std::str::FromStr for Vg {
     type Err = String;
+
     fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "auto" => Ok(Self::Auto),
@@ -1786,11 +1794,12 @@ pub enum Wp {
     Ptf17,
 }
 
-#[doc = r"Parses an exact, case-sensitive name: `auto`, `WP_PTF01`, `WP_PTF02`, `WP_PTF05`, `WP_PTF07`,
-`WP_PTF08`, `WP_PTF09`, `WP_PTF17`. Unknown names return a string identifying the type and
-input."]
+/// Parses an exact, case-sensitive name: `auto`, `WP_PTF01`, `WP_PTF02`, `WP_PTF05`, `WP_PTF07`,
+/// `WP_PTF08`, `WP_PTF09`, `WP_PTF17`. Unknown names return a string identifying the type and
+/// input.
 impl std::str::FromStr for Wp {
     type Err = String;
+
     fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "auto" => Ok(Self::Auto),

@@ -1204,7 +1204,7 @@ functions:
             .unwrap()
             .contents;
         assert!(
-            rust.contains("matches ! (category , Category :: Coarse)"),
+            rust.contains("matches!(category, Category::Coarse)"),
             "{rust}"
         );
         assert!(rust.contains("predictor < 2.0f64"), "{rust}");

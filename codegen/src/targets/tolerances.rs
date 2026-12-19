@@ -275,10 +275,7 @@ mod tests {
                     "check_expected(sample, \"{field}\", result.{field}, {policy})"
                 )));
             }
-            let call = format!("case.check_expected(\"{field}\", result.{field}, tol::{policy})")
-                .parse::<proc_macro2::TokenStream>()
-                .unwrap()
-                .to_string();
+            let call = format!("case.check_expected(\"{field}\", result.{field}, tol::{policy})");
             assert!(rust.contains(&call), "{call}");
             let entry = format!("'{field}': tol.{policy}");
             assert_eq!(py.matches(&entry).count(), 1, "{entry}");
