@@ -11,17 +11,6 @@ use crate::{
     targets::group_by_source,
 };
 
-#[cfg(test)]
-pub(crate) fn render(functions: &[CompiledFunction]) -> Result<Vec<GeneratedFile>> {
-    let metadata = crate::targets::formula_metadata(functions);
-    let mut files = shared(
-        &metadata.iter().collect::<Vec<_>>(),
-        &crate::targets::shared_enum_groups(functions),
-    )?;
-    files.extend(local(functions)?);
-    Ok(files)
-}
-
 pub(in crate::targets) fn local(functions: &[CompiledFunction]) -> Result<Vec<GeneratedFile>> {
     let mut files = Vec::new();
     for (slug, functions) in group_by_source(functions) {
@@ -411,32 +400,17 @@ fn natural_sort_key(value: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    use std::path::Path;
-
     use super::*;
-
-    fn rendered_files() -> Vec<GeneratedFile> {
-        let mut entries = crate::test_support::entries();
-        entries.reverse();
-        let compiled = crate::compile::functions(entries).expect("test specifications compile");
-        render(&compiled).expect("C++ documentation renders")
-    }
-
-    fn contents<'a>(files: &'a [GeneratedFile], path: &str) -> &'a str {
-        &files
-            .iter()
-            .find(|file| file.path == Path::new(path))
-            .unwrap_or_else(|| panic!("missing generated file {path}"))
-            .contents
-    }
+    use crate::test_support::{contents, files};
+    use crate::{output, targets};
 
     #[test]
     fn shared_enum_is_documented_at_its_module_and_linked_from_consumers() {
         let root = crate::test_support::fixture_root("cpp-shared-reference");
         crate::test_support::copy_shared_definition_fixture(&root);
-        let entries = crate::load_validated_specifications(&root).unwrap();
-        let functions = crate::compile::functions(entries).unwrap();
-        let files = render(&functions).unwrap();
+        let loaded = crate::specs::load_all(&root).unwrap();
+        let outputs = targets::render(loaded.entries, &loaded.definitions).unwrap();
+        let files = files(&outputs, &output::REFERENCE_CPP);
         let shared = contents(&files, "modules/soil.md");
         assert!(shared.contains("## `SharedCategory`"));
         assert!(shared.contains("Shared category."));
@@ -454,7 +428,10 @@ mod tests {
 
     #[test]
     fn documents_modules_functions_and_record_fields_from_compiled_sources() {
-        let files = rendered_files();
+        let mut entries = crate::test_support::entries();
+        entries.reverse();
+        let outputs = targets::render(entries, &[]).unwrap();
+        let files = files(&outputs, &output::REFERENCE_CPP);
         let index = contents(&files, "index.md");
         let page = contents(&files, "modules/example2000.md");
         let function_index = contents(&files, "functions.md");
@@ -475,7 +452,10 @@ mod tests {
 
     #[test]
     fn umbrella_lists_each_source_module_once_in_slug_order() {
-        let files = rendered_files();
+        let mut entries = crate::test_support::entries();
+        entries.reverse();
+        let outputs = targets::render(entries, &[]).unwrap();
+        let files = files(&outputs, &output::REFERENCE_CPP);
         let umbrella = contents(&files, "modules/ptfkit.md");
         assert_eq!(
             umbrella

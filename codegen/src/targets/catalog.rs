@@ -11,17 +11,6 @@ pub(super) struct Output {
     pub(super) definitions: Vec<GeneratedFile>,
 }
 
-#[cfg(test)]
-pub(super) fn render(entries: &[Entry], definitions: &[DefinitionDocument]) -> Output {
-    let metadata = entries
-        .iter()
-        .map(|e| super::Source::new(e, &[]))
-        .collect::<Vec<_>>();
-    let mut result = shared(&metadata, definitions);
-    result.sources.extend(local(entries));
-    result
-}
-
 pub(super) fn local(entries: &[Entry]) -> Vec<GeneratedFile> {
     let mut files = Vec::new();
     for entry in entries {

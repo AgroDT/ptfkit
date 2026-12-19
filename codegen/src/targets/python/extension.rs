@@ -229,16 +229,13 @@ fn output_count(output: &Output) -> usize {
 
 #[cfg(test)]
 mod tests {
+    use crate::test_support::{contents, files};
+
     #[test]
     fn registers_each_source_once_and_preserves_ufunc_arities() {
-        let rendered =
-            crate::targets::render_python_extension_for_test(&crate::test_support::functions())
-                .unwrap();
-        let entry = &rendered
-            .iter()
-            .find(|file| file.path.ends_with("ptfkit.c"))
-            .unwrap()
-            .contents;
+        let outputs = crate::targets::render(crate::test_support::entries(), &[]).unwrap();
+        let rendered = files(&outputs, &crate::output::PYTHON_EXTENSION);
+        let entry = contents(&rendered, "src/ptfkit/ptfkit.c");
         snapbox::assert_data_eq!(
             entry,
             snapbox::file!["../../fixtures/expected/python/extension/ptfkit.c"]
@@ -246,11 +243,7 @@ mod tests {
         for slug in ["example2000", "example1999"] {
             assert_eq!(entry.matches(&format!("#include \"{slug}.c\"")).count(), 1);
             assert_eq!(entry.matches(&format!("if (ptfkit_register_{slug}(module) < 0) {{ Py_DECREF(module); return NULL; }}")).count(), 1);
-            let source = &rendered
-                .iter()
-                .find(|file| file.path.ends_with(format!("{slug}.c")))
-                .unwrap()
-                .contents;
+            let source = contents(&rendered, &format!("src/ptfkit/{slug}.c"));
             if slug == "example2000" {
                 snapbox::assert_data_eq!(
                     source,

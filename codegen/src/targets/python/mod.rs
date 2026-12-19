@@ -20,28 +20,6 @@ pub(super) struct Output {
     pub(super) wrappers: Vec<GeneratedFile>,
 }
 
-#[cfg(test)]
-pub(super) fn render(functions: &[CompiledFunction]) -> crate::targets::Result<Output> {
-    render_with_definitions(functions, &[])
-}
-
-#[cfg(test)]
-pub(super) fn render_with_definitions(
-    functions: &[CompiledFunction],
-    documents: &[DefinitionDocument],
-) -> crate::targets::Result<Output> {
-    let mut files = local(functions)?;
-    let metadata = super::formula_metadata(functions);
-    let common = shared(
-        &super::shared_enum_groups(functions),
-        &metadata.iter().collect::<Vec<_>>(),
-        documents,
-    );
-    files.wrappers.extend(common.wrappers);
-    files.extension.extend(common.extension);
-    Ok(files)
-}
-
 pub(super) fn local(functions: &[CompiledFunction]) -> crate::targets::Result<Output> {
     Ok(Output {
         extension: extension::render(functions)?,

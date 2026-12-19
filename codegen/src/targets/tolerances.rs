@@ -181,6 +181,7 @@ fn source_label(source: &ToleranceSource) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::neural::public;
     use crate::targets::{python, rust};
     use std::{fs, path::Path};
 
@@ -245,10 +246,8 @@ mod tests {
             }
         }
 
-        let native = crate::neural::public::render(&entries, &Default::default(), &table)
-            .unwrap()
-            .unwrap();
-        let rust = rust::verification::render(&functions, &table)
+        let native = public::local(&entries, &Default::default(), &table).unwrap();
+        let rust = rust::verification::local(&functions, &table)
             .into_iter()
             .find(|file| file.path == Path::new("verification/generated/example2026.rs"))
             .unwrap()

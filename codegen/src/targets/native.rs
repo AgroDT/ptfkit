@@ -35,28 +35,6 @@ pub(super) struct OutputFiles {
     pub(super) cpp_tests: Vec<GeneratedFile>,
 }
 
-#[cfg(test)]
-pub(super) fn render(functions: &[CompiledFunction]) -> Result<OutputFiles> {
-    render_with_definitions(functions, &[], &Tolerances::new(functions))
-}
-
-#[cfg(test)]
-pub(super) fn render_with_definitions(
-    functions: &[CompiledFunction],
-    documents: &[crate::specs::DefinitionDocument],
-    tolerances: &Tolerances,
-) -> Result<OutputFiles> {
-    let mut files = local(functions, tolerances)?;
-    let (headers, modules) = shared(
-        &super::shared_enum_groups(functions),
-        &group_by_source(functions).into_keys().collect::<Vec<_>>(),
-        documents,
-    );
-    files.c_headers.extend(headers);
-    files.cpp_modules.extend(modules);
-    Ok(files)
-}
-
 pub(super) fn local(
     functions: &[CompiledFunction],
     tolerances: &Tolerances,

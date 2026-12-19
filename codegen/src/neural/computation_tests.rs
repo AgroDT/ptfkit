@@ -360,10 +360,12 @@ fn blocked_model_needs_no_parameter_file() {
     blocked.spec.functions[0].status = "blocked".into();
     fs::remove_file(root.join("specs/functions/controlled.npy")).unwrap();
     super::parameters::prepare(&root, std::slice::from_ref(&blocked)).unwrap();
-    assert!(
-        super::public::render(&[blocked], &Default::default(), &Default::default())
-            .unwrap()
-            .is_none()
-    );
+    let outputs = crate::targets::render(vec![blocked], &[]).unwrap();
+    let rust = crate::test_support::files(&outputs, &crate::output::RUST);
+    let module = crate::test_support::contents(&rust, "example2026.rs");
+    assert!(module.contains("fn calc_ptf_example2026_scalar("));
+    assert!(!module.contains("mod neural;"));
+    let lib = crate::test_support::contents(&rust, "lib.rs");
+    assert!(!lib.contains("dense_models"));
     fs::remove_dir_all(root).unwrap();
 }

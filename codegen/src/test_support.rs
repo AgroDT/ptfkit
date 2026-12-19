@@ -5,6 +5,8 @@ use std::{
     path::{Path, PathBuf},
 };
 
+use crate::output::{GeneratedFile, Layout, Output};
+
 static NEXT_ROOT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 
 pub(crate) fn fixture_root(label: &str) -> PathBuf {
@@ -78,6 +80,20 @@ pub(crate) fn copy_shared_definition_fixture(root: &Path) {
     }
 }
 
-pub(crate) fn functions() -> Vec<crate::model::CompiledFunction> {
-    crate::compile::functions(entries()).expect("test specifications compile")
+pub(crate) fn files<'a>(outputs: &'a [Output], layout: &Layout) -> Vec<&'a GeneratedFile> {
+    outputs
+        .iter()
+        .filter(|output| std::ptr::eq(output.layout, layout))
+        .flat_map(|output| &output.files)
+        .collect()
+}
+
+pub(crate) fn contents<'a>(files: &[&'a GeneratedFile], path: &str) -> &'a str {
+    let mut matches = files
+        .iter()
+        .copied()
+        .filter(|file| file.path == Path::new(path));
+    let file = matches.next().unwrap_or_else(|| panic!("missing {path}"));
+    assert!(matches.next().is_none(), "duplicate {path}");
+    &file.contents
 }

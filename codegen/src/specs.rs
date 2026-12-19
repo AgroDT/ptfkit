@@ -808,7 +808,8 @@ mod tests {
     use super::load;
     use crate::model::PythonGeneration;
 
-    use crate::test_support::{fixture_root, write_cases};
+    use crate::output;
+    use crate::test_support::{contents, files, fixture_root, write_cases};
 
     fn specification(slug: &str, implementation: &str, generation: &str) -> String {
         format!(
@@ -1123,32 +1124,21 @@ functions:
             implementation.variables[1].value,
             crate::semantic::VariableValue::Expression(_)
         ));
-        let compiled = crate::compile::functions(entries).unwrap();
-        let rust = crate::targets::render_rust_for_test(&compiled).unwrap();
-        let rust = &rust
-            .iter()
-            .find(|file| file.path.ends_with("test2026.rs"))
-            .unwrap()
-            .contents;
+        let (_, outputs) = crate::targets::local(entries).unwrap();
+        let rust = contents(&files(&outputs, &output::RUST), "test2026.rs");
         snapbox::assert_data_eq!(
             rust,
             snapbox::file!["fixtures/expected/record_lookup/source.rs"]
         );
-        let (c_headers, cpp_modules) = crate::targets::render_native_for_test(&compiled).unwrap();
-        let c = &c_headers
-            .iter()
-            .find(|file| file.path.ends_with("test2026.h"))
-            .unwrap()
-            .contents;
+        let c = contents(&files(&outputs, &output::NATIVE_C), "ptfkit/test2026.h");
         snapbox::assert_data_eq!(
             c,
             snapbox::file!["fixtures/expected/record_lookup/source.h"]
         );
-        let cpp = &cpp_modules
-            .iter()
-            .find(|file| file.path.ends_with("test2026.cppm"))
-            .unwrap()
-            .contents;
+        let cpp = contents(
+            &files(&outputs, &output::NATIVE_CPP_MODULE),
+            "test2026.cppm",
+        );
         assert!(cpp.contains("namespace ptfkit::test2026 {"));
         assert!(!cpp.contains("export namespace ptfkit::test2026"));
         assert!(cpp.contains("export enum class Texture"));
@@ -1164,12 +1154,10 @@ functions:
             format!("{}\n", cpp.trim_end_matches('\n')),
             snapbox::file!["fixtures/expected/record_lookup/source.cppm"]
         );
-        let extension = crate::targets::render_python_extension_for_test(&compiled).unwrap();
-        let extension = &extension
-            .iter()
-            .find(|file| file.path.ends_with("test2026.c"))
-            .unwrap()
-            .contents;
+        let extension = contents(
+            &files(&outputs, &output::PYTHON_EXTENSION),
+            "src/ptfkit/test2026.c",
+        );
         snapbox::assert_data_eq!(
             extension,
             snapbox::file!["fixtures/expected/record_lookup/extension.c"]
@@ -1196,19 +1184,7 @@ functions:
             entries[0].implementations[0].as_ref().unwrap().variables[0].value,
             crate::semantic::VariableValue::Tree(_)
         ));
-        let compiled = crate::compile::functions(entries).unwrap();
-        let rust = crate::targets::render_rust_for_test(&compiled).unwrap();
-        let rust = &rust
-            .iter()
-            .find(|file| file.path.ends_with("test2026.rs"))
-            .unwrap()
-            .contents;
-        assert!(
-            rust.contains("matches!(category, Category::Coarse)"),
-            "{rust}"
-        );
-        assert!(rust.contains("predictor < 2.0f64"), "{rust}");
-        let boundary = compiled[0].entry.spec.functions[0]
+        let boundary = entries[0].spec.functions[0]
             .verification
             .cases
             .iter()
@@ -1219,14 +1195,16 @@ functions:
             crate::model::VerificationInput::Number(2.0)
         ));
         assert_eq!(boundary.expected["value"], 2.0);
+        let (_, outputs) = crate::targets::local(entries).unwrap();
+        let rust = contents(&files(&outputs, &output::RUST), "test2026.rs");
+        assert!(
+            rust.contains("matches!(category, Category::Coarse)"),
+            "{rust}"
+        );
+        assert!(rust.contains("predictor < 2.0f64"), "{rust}");
         snapbox::assert_data_eq!(rust, snapbox::file!["fixtures/expected/tree/branch.rs"]);
 
-        let (c_headers, cpp_modules) = crate::targets::render_native_for_test(&compiled).unwrap();
-        let c = &c_headers
-            .iter()
-            .find(|file| file.path.ends_with("test2026.h"))
-            .unwrap()
-            .contents;
+        let c = contents(&files(&outputs, &output::NATIVE_C), "ptfkit/test2026.h");
         assert!(
             c.contains("if (category == test2026_category_coarse)"),
             "{c}"
@@ -1237,22 +1215,19 @@ functions:
         assert!(c.contains("return 3.0;"), "{c}");
         snapbox::assert_data_eq!(c, snapbox::file!["fixtures/expected/tree/branch.h"]);
 
-        let cpp = &cpp_modules
-            .iter()
-            .find(|file| file.path.ends_with("test2026.cppm"))
-            .unwrap()
-            .contents;
+        let cpp = contents(
+            &files(&outputs, &output::NATIVE_CPP_MODULE),
+            "test2026.cppm",
+        );
         assert!(cpp.contains("if (category == Category::Coarse)"), "{cpp}");
         assert!(cpp.contains("if (predictor < 2.0)"), "{cpp}");
         assert_eq!(cpp.matches("namespace ptfkit::test2026 {").count(), 1);
         snapbox::assert_data_eq!(cpp, snapbox::file!["fixtures/expected/tree/branch.cppm"]);
 
-        let extension = crate::targets::render_python_extension_for_test(&compiled).unwrap();
-        let extension = &extension
-            .iter()
-            .find(|file| file.path.ends_with("test2026.c"))
-            .unwrap()
-            .contents;
+        let extension = contents(
+            &files(&outputs, &output::PYTHON_EXTENSION),
+            "src/ptfkit/test2026.c",
+        );
         assert!(
             extension.contains("calc_ptf_tree_branch(category, x)"),
             "{extension}"
@@ -1339,32 +1314,21 @@ functions:
             entries[0].implementations[0].as_ref().unwrap().variables[0].value,
             crate::semantic::VariableValue::Forest(_)
         ));
-        let compiled = crate::compile::functions(entries).unwrap();
-        let rust = crate::targets::render_rust_for_test(&compiled).unwrap();
-        let rust = &rust
-            .iter()
-            .find(|file| file.path.ends_with("test2026.rs"))
-            .unwrap()
-            .contents;
+        let (_, outputs) = crate::targets::local(entries).unwrap();
+        let rust = contents(&files(&outputs, &output::RUST), "test2026.rs");
         snapbox::assert_data_eq!(
             rust,
             snapbox::file!["fixtures/expected/random_forest/source.rs"]
         );
-        let (c_headers, cpp_modules) = crate::targets::render_native_for_test(&compiled).unwrap();
-        let c = &c_headers
-            .iter()
-            .find(|file| file.path.ends_with("test2026.h"))
-            .unwrap()
-            .contents;
+        let c = contents(&files(&outputs, &output::NATIVE_C), "ptfkit/test2026.h");
         snapbox::assert_data_eq!(
             c,
             snapbox::file!["fixtures/expected/random_forest/source.h"]
         );
-        let cpp = &cpp_modules
-            .iter()
-            .find(|file| file.path.ends_with("test2026.cppm"))
-            .unwrap()
-            .contents;
+        let cpp = contents(
+            &files(&outputs, &output::NATIVE_CPP_MODULE),
+            "test2026.cppm",
+        );
         snapbox::assert_data_eq!(
             cpp,
             snapbox::file!["fixtures/expected/random_forest/source.cppm"]
@@ -1392,33 +1356,22 @@ functions:
         write_cases(&root, "test2026", &cases);
         fs::write(root.join("specs/functions/test2026.yaml"), specification).unwrap();
 
-        let compiled = crate::compile::functions(load(&root).unwrap()).unwrap();
-        let rust = crate::targets::render_rust_for_test(&compiled).unwrap();
-        let rust = &rust
-            .iter()
-            .find(|file| file.path.ends_with("test2026.rs"))
-            .unwrap()
-            .contents;
+        let (_, outputs) = crate::targets::local(load(&root).unwrap()).unwrap();
+        let rust = contents(&files(&outputs, &output::RUST), "test2026.rs");
         assert!(rust.contains("let branch_value = scalar_tree"), "{rust}");
         assert!(rust.contains("branch_value * 10.0f64"), "{rust}");
         snapbox::assert_data_eq!(rust, snapbox::file!["fixtures/expected/tree/variable.rs"]);
 
-        let (c_headers, cpp_modules) = crate::targets::render_native_for_test(&compiled).unwrap();
-        let c = &c_headers
-            .iter()
-            .find(|file| file.path.ends_with("test2026.h"))
-            .unwrap()
-            .contents;
+        let c = contents(&files(&outputs, &output::NATIVE_C), "ptfkit/test2026.h");
         assert!(c.contains("const double branch_value ="), "{c}");
         assert!(c.contains("test2026_scalar_tree"), "{c}");
         assert!(!c.contains(" ? "), "{c}");
         assert!(c.contains("branch_value * 10.0"), "{c}");
         snapbox::assert_data_eq!(c, snapbox::file!["fixtures/expected/tree/variable.h"]);
-        let cpp = &cpp_modules
-            .iter()
-            .find(|file| file.path.ends_with("test2026.cppm"))
-            .unwrap()
-            .contents;
+        let cpp = contents(
+            &files(&outputs, &output::NATIVE_CPP_MODULE),
+            "test2026.cppm",
+        );
         assert!(cpp.contains("const double branch_value ="), "{cpp}");
         assert!(cpp.contains("branch_value * 10.0"), "{cpp}");
         snapbox::assert_data_eq!(cpp, snapbox::file!["fixtures/expected/tree/variable.cppm"]);
