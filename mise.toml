@@ -19,7 +19,6 @@ rust = { version = "stable", components = ["rustfmt", "clippy"] }
 uv = "0.13.13"
 cmake = "4.5.1"
 ninja = "1.13.2"
-clang = "23.1.7"
 clang_tools = "23.1.7"
 clangxx = "23.1.7"
 ruff = "0.17.6"

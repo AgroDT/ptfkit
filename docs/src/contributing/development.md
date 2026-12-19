@@ -33,10 +33,18 @@ Ninja, Clang, Ruff, ty, and prek toolchains; `mise.lock` records their resolved
 downloads and checksums. The native target requires the C11/C++23 compiler
 provided by Clang.
 
-On POSIX, `native:configure` uses `clang` and `clang++` from the pinned
-`clangxx` environment, which includes the C++ standard library headers.
-Both compilers share the same sysroot and runtime dependencies. The module
-scanner comes from the matching pinned `clang_tools` environment.
+The pinned `clangxx` Conda environment supplies both C and C++ compilers.
+The matching `clang_tools` environment provides `clang-scan-deps` and
+`clang-format`. The native CI job builds and tests both the source tree
+and a C++ client of the installed SDK on all three platforms.
+
+- Linux uses `clang` and `clang++` with a shared sysroot. The build RPATH
+  prioritizes the toolchain runtime over libraries from host directories.
+- macOS uses the same compiler drivers with the macOS SDK from Xcode or
+  the Command Line Tools.
+- Windows uses `clang-cl` for both languages. Install Visual Studio Build
+  Tools with the C++ workload and a Windows SDK. The native tasks locate
+  Visual Studio with `vswhere` and initialize the x64 build environment.
 
 From the repository root, trust the repository configuration and install the
 pinned toolchains:

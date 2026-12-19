@@ -44,6 +44,9 @@ jobs:
       - name: Set up development toolchains
         uses: jdx/mise-action@v4
 
+      - name: Expose the pinned clang-format for code generation and formatting
+        run: echo "$(mise where clang_tools)/bin" >> "$GITHUB_PATH"
+
       - name: Set up EU-PTF v2 weights
         uses: ./.github/actions/setup-euptf2
 
@@ -81,7 +84,7 @@ jobs:
       - name: Check codegen tests
         id: codegen-tests
         continue-on-error: true
-        run: cargo test --manifest-path codegen/Cargo.toml
+        run: mise run codegen:test
 
       - name: Check Python target and GitHub script lint
         id: ptfkit-py-lint
@@ -218,11 +221,13 @@ jobs:
         run: uv run --locked --python 3.13 --with "huggingface-hub${HF_REQUIREMENT}" pytest --no-cov tests/test_hf.py
 
   native:
-    name: Tests Native
-    runs-on: ubuntu-26.04
+    name: Tests Native (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-26.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     env:
-      CC: clang
-      CXX: clang++
       CMAKE_GENERATOR: Ninja
     steps:
       - name: Checkout
@@ -230,22 +235,35 @@ jobs:
       - name: Fetch model weights
         run: git lfs pull --include="specs/models/*.npy"
 
+      - name: Install unzip for mise
+        if: runner.os == 'Windows'
+        run: choco install unzip -y --no-progress
+
       - name: Set up development toolchains
         uses: jdx/mise-action@v4
 
       - name: Set up EU-PTF v2 weights
         uses: ./.github/actions/setup-euptf2
 
-      - name: Configure ptfkit-native
-        run: mise run native:configure
+      - name: Build and test ptfkit-native
+        run: mise run native:test
 
-      - name: Build ptfkit-native
-        run: cmake --build targets/ptfkit-native/build
-
-      - name: Test ptfkit-native
-        run: ctest --test-dir targets/ptfkit-native/build --output-on-failure
+      - name: Set up MSVC and Windows SDK for the C++ client
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'Visual Studio C++ build tools not found' }
+          & "$vs\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+          "INCLUDE=$env:INCLUDE" >> $env:GITHUB_ENV
+          "LIB=$env:LIB" >> $env:GITHUB_ENV
+          "LIBPATH=$env:LIBPATH" >> $env:GITHUB_ENV
+          Split-Path (Get-Command link.exe).Source >> $env:GITHUB_PATH
+          Split-Path (Get-Command rc.exe).Source >> $env:GITHUB_PATH
 
       - name: Test installed SDK from a C++-only project
+        shell: bash
         run: |
           sdk="$RUNNER_TEMP/ptfkit-sdk"
           cmake -S targets/ptfkit-native -B targets/ptfkit-native/build \
@@ -255,9 +273,16 @@ jobs:
           bundled_weights="$sdk/share/ptfkit/euptf2"
           cmp "$PTFKIT_EUPTF2_WEIGHTS_DIR/LICENSE" "$bundled_weights/LICENSE"
           test -f "$bundled_weights/MODEL_NOTICE.txt"
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            cxx="$(mise where clangxx)/Library/bin/clang-cl.exe"
+            scanner="$(mise where clang_tools)/Library/bin/clang-scan-deps.exe"
+          else
+            cxx="$(mise where clangxx)/bin/clang++"
+            scanner="$(mise where clang_tools)/bin/clang-scan-deps"
+          fi
           cmake -S targets/ptfkit-native/tests/installed_cpp -B "$RUNNER_TEMP/ptfkit-client" \
-            -DCMAKE_CXX_COMPILER="$(mise where clangxx)/bin/clang++" \
-            -DCMAKE_CXX_COMPILER_CLANG_SCAN_DEPS="$(mise where clang_tools)/bin/clang-scan-deps" \
+            "-DCMAKE_CXX_COMPILER=$cxx" \
+            "-DCMAKE_CXX_COMPILER_CLANG_SCAN_DEPS=$scanner" \
             -DCMAKE_PREFIX_PATH="$sdk"
           cmake --build "$RUNNER_TEMP/ptfkit-client"
           PTFKIT_EUPTF2_WEIGHTS_DIR="$bundled_weights" \
