@@ -143,24 +143,13 @@ pub(super) fn validate(entry: &Entry, contract: &Contract) -> Result<(), Computa
     Ok(())
 }
 
-fn expression(expr: &Expr, ir: &semantic::Function, rust: bool) -> anyhow::Result<String> {
+fn expression(expr: &Expr, ir: &semantic::Function, rust: bool) -> String {
     let inputs = ir.inputs.iter().map(|i| i.name.clone()).collect::<Vec<_>>();
     if rust {
-        Ok(crate::targets::rust::render_expression(
-            expr,
-            &inputs,
-            &ir.variables,
-        )?)
+        crate::targets::rust::render_expression(expr, &inputs, &ir.variables)
     } else {
-        Ok(
-            crate::render::c::expression(
-                expr,
-                &inputs,
-                &ir.variables,
-                crate::render::c::Dialect::C,
-            )
-            .to_string(),
-        )
+        crate::render::c::expression(expr, &inputs, &ir.variables, crate::render::c::Dialect::C)
+            .to_string()
     }
 }
 
@@ -217,7 +206,7 @@ pub(super) fn render(entry: &Entry, contract: &Contract, rust: bool) -> anyhow::
                     .arguments
                     .iter()
                     .map(|a| expression(a, ir, rust))
-                    .collect::<anyhow::Result<Vec<_>>>()?
+                    .collect::<Vec<_>>()
                     .join(",");
                 let component = stats.component;
                 if rust {
@@ -259,7 +248,7 @@ pub(super) fn render(entry: &Entry, contract: &Contract, rust: bool) -> anyhow::
                     "{} {name}{}={};",
                     if rust { "let" } else { "const double" },
                     if rust { ":f64" } else { "" },
-                    expression(expr, ir, rust)?
+                    expression(expr, ir, rust)
                 )?;
             }
             _ => unreachable!("QRF operations were validated"),

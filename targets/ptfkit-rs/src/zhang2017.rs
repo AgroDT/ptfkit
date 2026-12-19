@@ -16,10 +16,11 @@ pub enum Estimate {
     Geometric = 2,
 }
 
-#[doc = r"Parses an exact, case-sensitive name: `arithmetic`, `log10`, `geometric`. Unknown names return a
-string identifying the type and input."]
+/// Parses an exact, case-sensitive name: `arithmetic`, `log10`, `geometric`. Unknown names return a
+/// string identifying the type and input.
 impl std::str::FromStr for Estimate {
     type Err = String;
+
     fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "arithmetic" => Ok(Self::Arithmetic),
