@@ -5,7 +5,7 @@ import ptfkit;
 
 static_assert(ptfkit::soil::usda_texture_class_from_string("loamy_sand") ==
               ptfkit::soil::UsdaTextureClass::LoamySand);
-static_assert(noexcept(ptfkit::soil::usda_texture_class_from_string("sand")));
+static_assert(noexcept(ptfkit::soil::usda_texture_class_from_string(std::string_view{})));
 static_assert(ptfkit::williams1992::texture_class_from_string("class_1") ==
               ptfkit::williams1992::TextureClass::Class1);
 static_assert(!ptfkit::williams1992::texture_class_from_string("1"));
