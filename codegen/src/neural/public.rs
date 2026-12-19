@@ -95,21 +95,6 @@ fn cpp_estimate() -> String {
     writer.into_string()
 }
 
-#[cfg(test)]
-pub(crate) fn render(
-    entries: &[Entry],
-    formula_sources: &BTreeSet<&str>,
-    tolerances: &Tolerances,
-) -> Result<Option<Files>> {
-    validate(entries)?;
-    if !entries.iter().any(has_model) {
-        return Ok(None);
-    }
-    let mut files = shared();
-    files.append(local(entries, formula_sources, tolerances)?);
-    Ok(Some(files))
-}
-
 pub(crate) fn shared() -> Files {
     let mut files = Files::default();
     files.rust.push(file(

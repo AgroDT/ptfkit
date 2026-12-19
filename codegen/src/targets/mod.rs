@@ -75,28 +75,6 @@ fn insert_record_type(
     Ok(())
 }
 
-#[cfg(test)]
-pub(crate) fn render_rust_for_test(
-    functions: &[CompiledFunction],
-) -> Result<Vec<output::GeneratedFile>> {
-    rust::render(functions)
-}
-
-#[cfg(test)]
-pub(crate) fn render_native_for_test(
-    functions: &[CompiledFunction],
-) -> Result<(Vec<output::GeneratedFile>, Vec<output::GeneratedFile>)> {
-    let rendered = native::render(functions)?;
-    Ok((rendered.c_headers, rendered.cpp_modules))
-}
-
-#[cfg(test)]
-pub(crate) fn render_python_extension_for_test(
-    functions: &[CompiledFunction],
-) -> Result<Vec<output::GeneratedFile>> {
-    Ok(python::render(functions)?.extension)
-}
-
 pub(super) fn group_by_source<'a>(
     functions: impl IntoIterator<Item = &'a CompiledFunction>,
 ) -> BTreeMap<&'a str, Vec<&'a CompiledFunction>> {
@@ -212,14 +190,6 @@ impl Source {
             qrf: entry.spec.functions.iter().any(crate::qrf::enabled),
         }
     }
-}
-
-#[cfg(test)]
-fn formula_metadata(functions: &[CompiledFunction]) -> Vec<Source> {
-    group_by_source(functions)
-        .into_values()
-        .map(|group| Source::new(&group[0].entry, functions))
-        .collect()
 }
 
 pub(crate) fn local(
@@ -433,55 +403,58 @@ pub(crate) fn check_generated(root: &Path, loaded: LoadedSpecifications) -> anyh
 }
 
 pub(crate) fn run(root: &Path, loaded: LoadedSpecifications) -> anyhow::Result<()> {
+    output::commit(root, render(loaded.entries, &loaded.definitions)?)
+}
+
+pub(crate) fn render(
+    entries: Vec<crate::model::Entry>,
+    definitions: &[crate::specs::DefinitionDocument],
+) -> anyhow::Result<Vec<Output>> {
     let mut sources = Vec::new();
     let mut outputs = Vec::new();
-    for group in groups(loaded.entries) {
+    for group in groups(entries) {
         let (metadata, files) = local(group)?;
         sources.extend(metadata);
         outputs.extend(files);
     }
     sources.sort_by(|a, b| a.slug.cmp(&b.slug));
-    outputs.extend(shared(&sources, &loaded.definitions)?);
+    outputs.extend(shared(&sources, definitions)?);
     for layout in output::LAYOUTS {
         if !outputs.iter().any(|o| std::ptr::eq(o.layout, layout)) {
             outputs.push(Output::new(layout, Vec::new()));
         }
     }
-    output::commit(root, outputs)
+    Ok(outputs)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::{contents, files};
 
     #[test]
     fn external_case_values_do_not_change_rendered_tests() {
-        let mut function = crate::test_support::functions().remove(0);
-        let index = function.function_index;
-        let file = format!("{}.yaml", function.entry.slug);
-        let render_tests = |function: &CompiledFunction| {
-            let functions = std::slice::from_ref(function);
-            let tolerances = Tolerances::new(functions);
-            let rust = rust::verification::render(functions, &tolerances)
-                .into_iter()
-                .map(|file| (file.path, file.contents))
-                .collect::<BTreeMap<_, _>>();
-            let native = native::render(functions).unwrap();
-            let other = native
-                .c_tests
-                .into_iter()
-                .chain(native.cpp_tests)
-                .chain(python::render_tests(functions, &tolerances))
-                .map(|file| file.contents)
-                .collect::<Vec<_>>();
-            (rust, other)
+        let mut entry = crate::test_support::entries().remove(0);
+        let file = format!("{}.yaml", entry.slug);
+        let render_tests = |entry: &crate::model::Entry| {
+            let outputs = render(vec![entry.clone()], &[]).unwrap();
+            let slug = &entry.slug;
+            let rust = files(&outputs, &output::RUST_TEST);
+            let registry = contents(&rust, "verification/generated/mod.rs");
+            let module = contents(&rust, &format!("verification/generated/{slug}.rs"));
+            let tests = [
+                (&output::NATIVE_C_TEST, format!("{slug}.c")),
+                (&output::NATIVE_CPP_TEST, format!("{slug}.cpp")),
+                (&output::PYTHON_TEST, format!("tests/test_{slug}.py")),
+            ]
+            .map(|(layout, path)| contents(&files(&outputs, layout), &path).to_owned());
+            (registry.to_owned(), module.to_owned(), tests)
         };
-        let original = render_tests(&function);
-        assert!(original.0[Path::new("verification/generated/mod.rs")].contains(&file));
-        assert_eq!(original.1.len(), 3);
-        assert!(original.1.iter().all(|test| test.contains(&file)));
+        let original = render_tests(&entry);
+        assert!(original.0.contains(&file));
+        assert!(original.2.iter().all(|test| test.contains(&file)));
 
-        let source = &mut function.entry.spec.functions[index];
+        let source = &mut entry.spec.functions[0];
         let input = source.inputs[0].name();
         source.verification.cases[0].inputs.insert(
             input.to_owned(),
@@ -492,29 +465,25 @@ mod tests {
             .values_mut()
             .next()
             .unwrap() = 123.0;
-        assert_eq!(render_tests(&function), original);
+        assert_eq!(render_tests(&entry), original);
 
-        let source = &mut function.entry.spec.functions[index];
+        let source = &mut entry.spec.functions[0];
         let mut extra = source.verification.cases[0].clone();
         extra.id = "additional_case".into();
         source.verification.cases.push(extra);
-        assert_eq!(render_tests(&function), original);
+        assert_eq!(render_tests(&entry), original);
     }
 
     #[test]
     fn rust_verification_groups_callbacks_by_source_and_suites_by_file() {
-        let functions = crate::test_support::functions();
-        let files = rust::verification::render(&functions, &Tolerances::new(&functions))
-            .into_iter()
-            .map(|file| (file.path, file.contents))
-            .collect::<BTreeMap<_, _>>();
-        let registry = &files[Path::new("verification/generated/mod.rs")];
-
+        let outputs = render(crate::test_support::entries(), &[]).unwrap();
+        let rust = files(&outputs, &output::RUST_TEST);
+        let registry = contents(&rust, "verification/generated/mod.rs");
         let compact = registry.split_whitespace().collect::<String>();
         for slug in ["example2000", "example1999"] {
             assert_eq!(registry.matches(&format!("{slug}.yaml")).count(), 1);
             let path = format!("verification/generated/{slug}.rs");
-            let module = &files[Path::new(&path)];
+            let module = contents(&rust, &path);
             assert!(registry.contains(&format!("mod {slug};")));
             assert_eq!(module.matches("pub(super) fn ").count(), 2);
             assert!(module.contains("}\n\npub(super) fn "));
@@ -531,62 +500,22 @@ mod tests {
         let root = crate::test_support::fixture_root("shared-document-description");
         crate::test_support::copy_shared_definition_fixture(&root);
         let loaded = crate::specs::load_all(&root).unwrap();
-        let catalog = catalog::render(&loaded.entries, &loaded.definitions);
-        let page = catalog
-            .definitions
-            .iter()
-            .find(|file| file.path == Path::new("soil.md"))
-            .unwrap();
-        assert!(
-            page.contents
-                .contains("Shared soil categories for test sources.")
-        );
-        assert!(page.contents.contains("### `SharedCategory`"));
-
-        let functions = compile::functions(loaded.entries).unwrap();
-        let rust = rust::render_with_definitions(&functions, &loaded.definitions).unwrap();
-        let python = python::render_with_definitions(&functions, &loaded.definitions).unwrap();
-        let native = native::render_with_definitions(
-            &functions,
-            &loaded.definitions,
-            &Tolerances::new(&functions),
-        )
-        .unwrap();
+        let outputs = render(loaded.entries, &loaded.definitions).unwrap();
+        let definitions = files(&outputs, &output::CATALOG_DEFINITIONS);
+        let page = contents(&definitions, "soil.md");
         let expected = "Shared soil categories for test sources.";
-        assert!(
-            rust.iter()
-                .find(|file| file.path == Path::new("soil.rs"))
-                .unwrap()
-                .contents
-                .contains(expected)
-        );
-        assert!(
-            python
-                .wrappers
-                .iter()
-                .find(|file| file.path == Path::new("ptfkit/soil.py"))
-                .unwrap()
-                .contents
-                .contains(&format!("\"\"\"{expected}\"\"\""))
-        );
-        assert!(
-            native
-                .c_headers
-                .iter()
-                .find(|file| file.path == Path::new("ptfkit/soil.h"))
-                .unwrap()
-                .contents
-                .contains(expected)
-        );
-        assert!(
-            native
-                .cpp_modules
-                .iter()
-                .find(|file| file.path == Path::new("soil.cppm"))
-                .unwrap()
-                .contents
-                .contains(expected)
-        );
+        assert!(page.contains(expected));
+        assert!(page.contains("### `SharedCategory`"));
+        for (layout, path) in [
+            (&output::RUST, "soil.rs"),
+            (&output::NATIVE_C, "ptfkit/soil.h"),
+            (&output::NATIVE_CPP_MODULE, "soil.cppm"),
+        ] {
+            assert!(contents(&files(&outputs, layout), path).contains(expected));
+        }
+        let wrappers = files(&outputs, &output::PYTHON_WRAPPER);
+        let module = contents(&wrappers, "ptfkit/soil.py");
+        assert!(module.contains(&format!("\"\"\"{expected}\"\"\"")));
         std::fs::remove_dir_all(root).unwrap();
     }
 
@@ -604,24 +533,12 @@ mod tests {
         )
         .unwrap();
         let loaded = crate::specs::load_all(&root).unwrap();
-        let catalog = catalog::render(&loaded.entries, &loaded.definitions);
-        let page = catalog
-            .definitions
-            .iter()
-            .find(|file| file.path == Path::new("unused.md"))
-            .unwrap();
-        assert!(page.contents.contains("Unused example categories."));
+        let outputs = render(loaded.entries, &loaded.definitions).unwrap();
+        let definitions = files(&outputs, &output::CATALOG_DEFINITIONS);
+        assert!(contents(&definitions, "unused.md").contains("Unused example categories."));
+        assert!(contents(&definitions, "index.md").contains("unused.md"));
         assert!(
-            catalog
-                .definitions
-                .iter()
-                .any(|file| file.path == Path::new("index.md")
-                    && file.contents.contains("unused.md"))
-        );
-        let functions = compile::functions(loaded.entries).unwrap();
-        assert!(
-            !rust::render_with_definitions(&functions, &loaded.definitions)
-                .unwrap()
+            !files(&outputs, &output::RUST)
                 .iter()
                 .any(|file| file.path == Path::new("unused.rs"))
         );
@@ -637,8 +554,9 @@ mod tests {
         entries.retain(|entry| entry.slug == "first2026");
 
         let functions = compile::functions(entries).unwrap();
-        let native = native::render(&functions).unwrap();
-        let python = python::render_tests(&functions, &Tolerances::new(&functions));
+        let tolerances = Tolerances::new(&functions);
+        let native = native::local(&functions, &tolerances).unwrap();
+        let python = python::render_tests(&functions, &tolerances);
         let c = &native.c_tests[0].contents;
         let cpp = &native.cpp_tests[0].contents;
         let py = &python[0].contents;
@@ -655,12 +573,11 @@ mod tests {
     fn shared_enum_declarations_and_references_preserve_the_defining_module() {
         let root = crate::test_support::fixture_root("shared-rendering");
         crate::test_support::copy_shared_definition_fixture(&root);
-        let entries = crate::load_validated_specifications(&root).unwrap();
-        let functions = compile::functions(entries).unwrap();
-        let native = native::render(&functions).unwrap();
-        for (files, shared_path, first_path, second_path, declaration, reference) in [
+        let loaded = crate::specs::load_all(&root).unwrap();
+        let outputs = render(loaded.entries, &loaded.definitions).unwrap();
+        for (layout, shared_path, first_path, second_path, declaration, reference) in [
             (
-                rust::render(&functions).unwrap(),
+                &output::RUST,
                 "soil.rs",
                 "first2026.rs",
                 "second2026.rs",
@@ -668,7 +585,7 @@ mod tests {
                 "crate::soil::SharedCategory",
             ),
             (
-                native.c_headers,
+                &output::NATIVE_C,
                 "ptfkit/soil.h",
                 "ptfkit/first2026.h",
                 "ptfkit/second2026.h",
@@ -676,7 +593,7 @@ mod tests {
                 "ptfkit_soil_shared_categorycategory",
             ),
             (
-                native.cpp_modules,
+                &output::NATIVE_CPP_MODULE,
                 "soil.cppm",
                 "first2026.cppm",
                 "second2026.cppm",
@@ -684,7 +601,7 @@ mod tests {
                 "ptfkit::soil::SharedCategorycategory",
             ),
             (
-                python::render(&functions).unwrap().wrappers,
+                &output::PYTHON_WRAPPER,
                 "ptfkit/soil.py",
                 "ptfkit/first2026.py",
                 "ptfkit/second2026.py",
@@ -692,13 +609,11 @@ mod tests {
                 "_soil.SharedCategory",
             ),
         ] {
+            let generated = files(&outputs, layout);
             let text = |path: &str| {
-                let matches = files
-                    .iter()
-                    .filter(|file| file.path == Path::new(path))
-                    .collect::<Vec<_>>();
-                assert_eq!(matches.len(), 1, "expected one generated {path}");
-                matches[0].contents.split_whitespace().collect::<String>()
+                contents(&generated, path)
+                    .split_whitespace()
+                    .collect::<String>()
             };
             assert_eq!(
                 text(shared_path).matches(declaration).count(),
@@ -716,14 +631,8 @@ mod tests {
                 "{second_path} must not redeclare the shared type"
             );
         }
-        let python = python::render(&functions).unwrap().wrappers;
-        let generated = |path: &str| {
-            &python
-                .iter()
-                .find(|file| file.path == Path::new(path))
-                .unwrap()
-                .contents
-        };
+        let python = files(&outputs, &output::PYTHON_WRAPPER);
+        let generated = |path: &str| contents(&python, path);
         assert!(
             generated("ptfkit/soil.py")
                 .contains("from typing import TYPE_CHECKING\n\nfrom ptfkit.enums import EnumArray")

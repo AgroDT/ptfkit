@@ -6,16 +6,6 @@ use crate::{
     targets::Tolerances,
 };
 
-#[cfg(test)]
-pub(in crate::targets) fn render(
-    functions: &[CompiledFunction],
-    tolerances: &Tolerances,
-) -> Vec<GeneratedFile> {
-    let mut files = local(functions, tolerances);
-    files.push(registry(&crate::targets::formula_metadata(functions)));
-    files
-}
-
 pub(in crate::targets) fn local(
     functions: &[CompiledFunction],
     tolerances: &Tolerances,

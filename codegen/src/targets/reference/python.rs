@@ -7,17 +7,6 @@ use crate::{
     targets::python::natural_sort_key,
 };
 
-#[cfg(test)]
-pub(crate) fn render(entries: &[Entry], functions: &[CompiledFunction]) -> Vec<GeneratedFile> {
-    let metadata = entries
-        .iter()
-        .map(|entry| crate::targets::Source::new(entry, functions))
-        .collect::<Vec<_>>();
-    let mut files = shared(&metadata, &crate::targets::shared_enum_groups(functions));
-    files.extend(local(entries, functions));
-    files
-}
-
 pub(in crate::targets) fn local(
     entries: &[Entry],
     functions: &[CompiledFunction],
@@ -155,32 +144,16 @@ mod tests {
     use std::path::Path;
 
     use crate::model::PythonGeneration;
-
-    use super::*;
-
-    fn rendered_files() -> Vec<GeneratedFile> {
-        let entries = crate::test_support::entries();
-        render(
-            &entries,
-            &crate::compile::functions(entries.clone()).unwrap(),
-        )
-    }
-
-    fn contents<'a>(files: &'a [GeneratedFile], path: &str) -> &'a str {
-        &files
-            .iter()
-            .find(|file| file.path == Path::new(path))
-            .unwrap_or_else(|| panic!("missing generated file {path}"))
-            .contents
-    }
+    use crate::test_support::{contents, files};
+    use crate::{output, targets};
 
     #[test]
     fn shared_module_has_its_own_page_and_consumer_links() {
         let root = crate::test_support::fixture_root("python-shared-reference");
         crate::test_support::copy_shared_definition_fixture(&root);
-        let entries = crate::load_validated_specifications(&root).unwrap();
-        let functions = crate::compile::functions(entries.clone()).unwrap();
-        let files = render(&entries, &functions);
+        let loaded = crate::specs::load_all(&root).unwrap();
+        let outputs = targets::render(loaded.entries, &loaded.definitions).unwrap();
+        let files = files(&outputs, &output::REFERENCE_PYTHON);
         assert!(contents(&files, "soil.md").contains("::: ptfkit.soil"));
         assert!(contents(&files, "index.md").contains("[`ptfkit.soil`](soil.md)"));
         for source in ["first2026", "second2026"] {
@@ -195,13 +168,12 @@ mod tests {
     #[test]
     fn renders_one_page_for_each_source_module() {
         let entries = crate::test_support::entries();
-        let files = render(
-            &entries,
-            &crate::compile::functions(entries.clone()).unwrap(),
-        );
+        let count = entries.len();
+        let outputs = targets::render(entries, &[]).unwrap();
+        let files = files(&outputs, &output::REFERENCE_PYTHON);
         let index = contents(&files, "index.md");
 
-        assert_eq!(files.len(), entries.len() + 1);
+        assert_eq!(files.len(), count + 1);
         snapbox::assert_data_eq!(
             index,
             snapbox::file!["../../fixtures/expected/reference/python/index.md"]
@@ -228,10 +200,8 @@ mod tests {
             .find(|entry| entry.slug == "example2000")
             .unwrap();
         manual.spec.generation.public_python = PythonGeneration::Manual;
-        let files = render(
-            &entries,
-            &crate::compile::functions(entries.clone()).unwrap(),
-        );
+        let outputs = targets::render(entries, &[]).unwrap();
+        let files = files(&outputs, &output::REFERENCE_PYTHON);
 
         assert!(contents(&files, "example2000.md").contains("::: ptfkit.example2000"));
     }
@@ -249,7 +219,8 @@ mod tests {
         let functions = crate::compile::functions(entries.clone()).unwrap();
         assert!(!functions.iter().any(|f| f.entry.slug == "example2000"));
         assert!(functions.iter().any(|f| f.entry.slug == "example1999"));
-        let files = render(&entries, &functions);
+        let outputs = targets::render(entries, &[]).unwrap();
+        let files = files(&outputs, &output::REFERENCE_PYTHON);
         assert!(!files.iter().any(|f| f.path == Path::new("example2000.md")));
         assert!(!contents(&files, "index.md").contains("ptfkit.example2000"));
         assert!(contents(&files, "example1999.md").contains("::: ptfkit.example1999"));
@@ -257,7 +228,9 @@ mod tests {
 
     #[test]
     fn excludes_private_implementation_modules() {
-        let files = rendered_files();
+        let entries = crate::test_support::entries();
+        let outputs = targets::render(entries, &[]).unwrap();
+        let files = files(&outputs, &output::REFERENCE_PYTHON);
         let index = contents(&files, "index.md");
 
         assert!(!index.contains("_ptfkit"));
