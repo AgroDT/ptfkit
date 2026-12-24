@@ -8,7 +8,7 @@ their source publications.
 
 ```toml
 [dependencies]
-ptfkit = "0.5.0"
+ptfkit = "0.6.0"
 ```
 
 ## Usage
@@ -72,7 +72,7 @@ To disable the inline hint, disable the crate's default features:
 
 ```toml
 [dependencies]
-ptfkit = { version = "0.5.0", default-features = false }
+ptfkit = { version = "0.6.0", default-features = false }
 ```
 
 ## EU-PTF v2
